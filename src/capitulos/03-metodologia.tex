@@ -119,46 +119,34 @@ reais coletados serão anonimizados e transformados em casos de teste
 (\textit{prompts}). Isso permitirá testar os três cenários arquitetônicos
 contra as ``dores'' reais relatadas pela comunidade acadêmica.
 
-\subsection{Fase 3: Validação por Especialistas}
+\subsection{Fase 3: Avaliação Normativa e Análise Crítica}
 
 A fase final consiste na validação do rigor normativo e institucional do
-sistema por especialistas de domínio (membros do Núcleo Docente
-Estruturante -- NDE, coordenadores de curso e/ou técnicos da secretaria
-acadêmica).
+sistema, realizada pelo próprio pesquisador, dispensando a aplicação de testes
+com especialistas terceiros. Essa decisão visa garantir a reprodutibilidade,
+mitigar vieses de interpretação e adequar o escopo do estudo ao cronograma
+de execução.
 
-\textbf{Avaliação Estática (Teste Cego):} Será aplicado um teste de
-comparação em ambiente controlado, no qual o especialista avaliará, sem
-identificação de autoria, duas respostas distintas para um mesmo cenário
-do \textit{dataset}: uma gerada pelo modelo de linguagem e outra
-elaborada com base nos documentos institucionais oficiais (Projeto
-Pedagógico do Curso e regulamentos acadêmicos), funcionando como
-gabarito normativo.
+\textbf{Avaliação Baseada em Gabarito Normativo:} Será aplicado um teste de
+comparação em ambiente controlado, no qual as respostas geradas pelo modelo
+de linguagem serão contrastadas diretamente com um gabarito normativo.
+Esse gabarito será construído previamente pelo pesquisador com base
+estritamente nos documentos institucionais oficiais (Regulamento de
+Organização Didática e Projeto Pedagógico do Curso).
 
-As respostas de referência serão construídas pelo pesquisador a partir
-dessas fontes, garantindo consistência, padronização e aderência às
-regras institucionais. Essa estratégia visa assegurar a
-reprodutibilidade do experimento e evitar variações interpretativas
-decorrentes de respostas humanas não controladas.
+Essa estratégia metodológica assegura consistência e padronização. A
+eficácia da arquitetura será determinada através da análise criteriosa
+que aplicará a métrica de Precisão e a avaliação de Completude definidas
+neste estudo. O modelo será considerado eficaz se as suas respostas se
+mantiverem estritamente fiéis às regras do Instituto Federal e atingirem
+uma cobertura satisfatória das subdemandas do usuário.
 
-A avaliação será realizada por especialistas de domínio, que atribuirão
-pontuações conforme os critérios definidos na matriz de métricas. A
-eficácia da arquitetura será corroborada quando a média de pontuação das
-respostas geradas pelo modelo for igual ou superior à média das respostas
-de referência no conjunto de cenários avaliados.
-
-Para a consolidação dos resultados, serão calculadas as médias de
-pontuação por cenário, bem como a comparação percentual dos desempenhos
+Para a consolidação dos resultados, será feita a comparação do desempenho
 entre os três cenários experimentais (RAG isolado, MCP isolado e
-arquitetura híbrida). Esse delineamento permite avaliar o desempenho do
-modelo não apenas em termos absolutos, mas também em relação a um padrão
-normativo institucional, garantindo maior rigor na interpretação dos
-resultados.
-
-\textbf{Avaliação Dinâmica (Teste de Estresse):} Interação em tempo real
-onde o especialista utilizará o sistema logado em um Arquétipo Mockado
-para tentar ``quebrar'' a lógica da IA por meio de perguntas complexas de
-sua rotina administrativa. Ao final, o especialista responderá a uma
-breve entrevista qualitativa sobre a utilidade e segurança da ferramenta.
+arquitetura híbrida). Esse delineamento permite avaliar o comportamento do
+modelo em relação a um padrão normativo rígido, conferindo fundamentação
+teórica e validade à análise crítica dos dados obtidos sem a necessidade de
+avaliações externas.
 
 % ------------------------------------------------------------------
 \section{Matriz de Métricas e Avaliação}
