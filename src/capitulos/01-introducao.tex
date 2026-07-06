@@ -1,0 +1,155 @@
+% ==================================================================
+% CAPÍTULO 1 — INTRODUÇÃO
+% ==================================================================
+
+\chapter{Introdução}
+\label{cap:introducao}
+
+% ------------------------------------------------------------------
+\section{Contextualização}
+\label{sec:contextualizacao}
+% ------------------------------------------------------------------
+
+A administração de dados acadêmicos em Instituições Federais de Ensino (IFEs) envolve um
+ecossistema complexo de dados dinâmicos (históricos acadêmicos, notas,
+frequências) e dados estáticos ou semiestruturados (Projetos Pedagógicos de
+Curso -- PPC, regulamentos, ementas). O cruzamento dessas informações,
+essencial para processos rotineiros como aconselhamento de matrículas e
+análise de equivalências, historicamente tem gerado ambiguidades
+interpretativas e sobrecarga administrativa, sendo um desafio que a
+comunidade acadêmica tenta resolver há anos com o uso de \textit{chatbots}
+clássicos baseados em árvores de decisão
+\cite{feitoza2021,silva2022}.
+
+O avanço dos Modelos de Linguagem de Grande Escala (LLMs) introduziu
+alternativas para a automação do atendimento por meio de interfaces
+conversacionais. Tradicionalmente, assistentes virtuais acadêmicos utilizam
+a técnica de \textit{Retrieval-Augmented Generation} (RAG) para buscar
+respostas em documentos institucionais, apresentando alta eficácia na
+resolução de dúvidas gerais sobre sistemas corporativos
+\cite{oliveira2025,cabral2025}. Contudo, essa abordagem revela-se
+insuficiente para demandas que exigem a integração de múltiplas fontes de
+contexto, pois o modelo não possui acesso aos dados individuais e
+atualizados do usuário em tempo real
+\cite{honorato2026}. Tentativas de superar essa limitação geralmente
+envolvem a criação de integrações rígidas via APIs REST tradicionais
+\cite{neves2024}, o que engessa o desenvolvimento e dificulta a
+escalabilidade.
+
+Recentemente, o \textit{Model Context Protocol} (MCP) emergiu como um
+padrão aberto para a integração segura entre LLMs e APIs de sistemas
+externos, permitindo a extração de dados estruturados em tempo real. A
+união do RAG (para o contexto institucional) com o MCP (para o contexto
+individual do aluno) propõe uma arquitetura híbrida capaz de mitigar as
+lacunas interpretativas observadas nos assistentes atuais.
+
+Para investigar essa integração, esta pesquisa adota uma abordagem de
+métodos mistos (quali-quantitativa) e de natureza aplicada, caracterizada
+como um experimento computacional. A metodologia concentra-se na testagem
+controlada de diferentes arquiteturas para mensurar objetivamente o
+desempenho dos modelos de linguagem. Estruturalmente, este trabalho está
+organizado em cinco capítulos: após esta introdução, o Capítulo~2
+apresenta a fundamentação teórica e a revisão de trabalhos correlatos,
+traçando um panorama desde os assistentes de fluxos convencionais até as
+abordagens isoladas com RAG, o que justifica o avanço e a pertinência
+do protocolo MCP; o Capítulo~3 detalha os procedimentos metodológicos e
+as métricas de avaliação; o Capítulo~4 expõe os resultados do
+experimento e a análise dos dados; e, por fim, o Capítulo~5 tece as
+considerações finais e sugere trabalhos futuros.
+
+% ------------------------------------------------------------------
+\section{Problema de Pesquisa}
+\label{sec:problema}
+% ------------------------------------------------------------------
+
+Como diferentes arquiteturas de injeção de contexto (RAG isolado, MCP
+isolado e arquitetura híbrida) impactam as métricas de precisão e
+completude de Modelos de Linguagem de Grande Escala na resolução de
+demandas acadêmicas complexas no curso de Sistemas de Informação do IFS
+\textit{Campus} Lagarto?
+
+% ------------------------------------------------------------------
+\section{Hipótese}
+\label{sec:hipotese}
+% ------------------------------------------------------------------
+
+A integração simultânea de conhecimento institucional estático (via RAG)
+e dados estruturados dinâmicos (via MCP) em uma arquitetura híbrida
+aumenta as taxas de precisão e completude das respostas geradas por LLMs.
+Hipotetiza-se que esta abordagem reduz quantitativamente a incidência de
+alucinações e erros de contexto em comparação com a aplicação isolada de
+RAG ou MCP, viabilizando o processamento exato de demandas que exigem o
+cruzamento de regulamentos do curso com os históricos individuais dos
+alunos.
+
+% ------------------------------------------------------------------
+\section{Objetivos}
+\label{sec:objetivos}
+% ------------------------------------------------------------------
+
+\subsection{Objetivo Geral}
+
+Mensurar o nível de precisão e completude de modelos de linguagem na
+resolução de demandas acadêmicas, por meio do desenvolvimento e da
+avaliação comparativa de uma arquitetura híbrida (RAG e MCP) contra
+abordagens isoladas, no contexto do curso de Sistemas de Informação do
+IFS \textit{Campus} Lagarto.
+
+\subsection{Objetivos Específicos}
+
+\begin{enumerate}
+    \item \textbf{Implementar} um protótipo conversacional integrando um
+    LLM à API do SUAP (via protocolo MCP) e aos documentos do PPC (via
+    técnica RAG).
+
+    \item \textbf{Validar} tecnicamente a comunicação com a API do SUAP
+    por meio de autoexperimentação em ambiente restrito.
+
+    \item \textbf{Modelar} a orquestração das fontes de dados, definindo
+    instruções claras (\textit{Tool Descriptions}) para a diferenciação
+    entre o escopo institucional e o escopo individual do aluno.
+
+    \item \textbf{Levantar} requisitos e dúvidas reais da comunidade
+    acadêmica do IFS \textit{Campus} Lagarto.
+
+    \item \textbf{Elaborar} um conjunto de dados (\textit{dataset}) de
+    avaliação contendo demandas acadêmicas de diferentes níveis de
+    complexidade baseadas nos requisitos levantados.
+
+    \item \textbf{Avaliar e comparar} a precisão e a completude das
+    respostas geradas pelas três arquiteturas de integração (RAG isolado,
+    MCP isolado e arquitetura híbrida) em ambiente controlado.
+
+    \item \textbf{Analisar} qualitativamente o comportamento e a
+    utilidade prática do sistema híbrido por meio de critérios
+    pré-definidos e justificados teoricamente.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+\section{Justificativa}
+\label{sec:justificativa}
+% ------------------------------------------------------------------
+
+Do ponto de vista científico e tecnológico, a pesquisa justifica-se pela
+necessidade de mitigar lacunas na literatura sobre interoperabilidade
+entre modelos de linguagem e sistemas institucionais complexos. Trabalhos
+recentes, como o MINERVA, já comprovaram a utilidade de LLMs na gestão
+acadêmica, mas notaram a necessidade de cruzar os PDFs com os dados
+individuais dos alunos em tempo real \cite{honorato2026}. Assim, a
+maioria dos estudos restringe-se à aplicação do RAG em domínios fechados
+ou à automação de APIs genéricas. O presente trabalho entra para
+preencher essa lacuna tecnológica, buscando viabilizar a leitura de
+dados dinâmicos individuais por meio do padrão MCP conectado ao SUAP.
+Avaliar a capacidade de processamento semântico e geração contextualizada
+de um LLM ao atuar como ponte entre um protocolo de dados restritos (MCP)
+e um motor de busca vetorial (RAG) fornece insumos empíricos para o
+avanço das arquiteturas de sistemas de informação inteligentes.
+
+No âmbito operacional e institucional, a pesquisa foca em gargalos reais.
+Os processos de transição de Projetos Pedagógicos de Curso (PPCs) geram
+dúvidas sistêmicas e sobrecarregam as coordenações e o setor de registros
+acadêmicos. Ao testar se os LLMs podem processar o cenário individual do
+aluno sob as regras vigentes do IFS \textit{Campus} Lagarto, o trabalho
+estabelece bases metodológicas para ferramentas de automação acadêmica.
+Dessa forma, a pesquisa avalia a viabilidade técnica dos modelos e sua
+capacidade de otimizar o acesso à informação institucional.
