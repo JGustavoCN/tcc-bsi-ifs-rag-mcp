@@ -191,4 +191,70 @@ Ao investigar se a arquitetura híbrida é capaz de tomar decisões
 normativamente conformes e materializá-las em documentos prontos para o
 fluxo institucional, o trabalho estabelece bases metodológicas para
 ferramentas de automação acadêmica e avalia a viabilidade técnica dos
-modelos nesse domínio.
+modelos nesse domínio. A escolha dos requerimentos acadêmicos como cenário
+experimental não decorre de uma limitação do protótipo desenvolvido, mas de
+uma decisão metodológica destinada a isolar variáveis e permitir uma
+avaliação objetiva das arquiteturas de injeção de contexto.
+
+% ------------------------------------------------------------------
+\section{Delimitação da Pesquisa}
+\label{sec:delimitacao}
+% ------------------------------------------------------------------
+
+O protótipo desenvolvido possui natureza mais ampla do que o escopo
+experimental adotado neste trabalho, contemplando funcionalidades típicas de
+assistentes acadêmicos, como consultas a informações institucionais e
+recuperação de dados do discente. Entretanto, a presente pesquisa restringe
+sua avaliação aos processos de validação normativa e geração de requerimentos
+acadêmicos, por constituírem um cenário que exige simultaneamente
+interpretação de normas institucionais, acesso a dados individuais e
+produção de um artefato documental passível de verificação objetiva.
+
+A Figura~\ref{fig:escopo_funcional} ilustra visualmente o recorte adotado
+para a avaliação experimental em relação ao escopo total do protótipo.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{verbatim}
+    Protótipo desenvolvido
+    
+    |-- Consulta de informações
+    |-- Dúvidas institucionais
+    |-- Consulta de dados acadêmicos
+    `-- Geração de requerimentos
+              ^
+              |
+        objeto avaliado
+        neste trabalho
+    \end{verbatim}
+    \caption{Recorte experimental em relação ao protótipo desenvolvido.}
+    \label{fig:escopo_funcional}
+\end{figure}
+
+Para garantir a reprodutibilidade e o isolamento do fenômeno investigado, o
+trabalho está delimitado nos seguintes eixos:
+
+\subsection{Escopo Funcional}
+\begin{itemize}
+    \item \textbf{Resolução de dúvidas institucionais:} O assistente é capaz
+    de responder perguntas abertas sobre o Regulamento de Organização
+    Didática e o Projeto Pedagógico do Curso.
+    \item \textbf{Consulta de dados acadêmicos:} Permite ao aluno verificar
+    seu histórico de notas, integralização e situação de matrícula.
+    \item \textbf{Geração de requerimentos:} Permite estruturar e
+    materializar pedidos administrativos.
+\end{itemize}
+
+\subsection{Escopo Experimental}
+\begin{itemize}
+    \item A experimentação científica e a métrica de sucesso aplicam-se
+    \textbf{exclusivamente} à geração de requerimentos acadêmicos.
+    \item A avaliação abrange \textbf{apenas dois tipos} de requerimentos:
+    Trancamento de Matrícula e Exame de Proficiência, descartando pedidos que
+    exijam o processamento de documentos externos (como atestados médicos).
+    \item A pesquisa \textbf{não} compara LLMs base, \textbf{não} compara
+    modelos de \textit{embedding}, \textbf{não} avalia o reconhecimento óptico
+    de caracteres (OCR) em digitalizações e \textbf{não} automatiza a
+    assinatura final do documento, concentrando-se puramente na comparação de
+    arquiteturas de injeção de contexto (RAG, MCP e Híbrida).
+\end{itemize}

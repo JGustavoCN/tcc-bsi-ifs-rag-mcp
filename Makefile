@@ -17,6 +17,11 @@ CLEAN_ALL_CMD = latexmk -C -outdir=$(BUILD_DIR) -cd $(SRC_DIR)/$(MAIN_FILE)
 all: build
 
 build:
+	@echo "Compilando diagramas Mermaid (se houver)..."
+	@if [ -f $(SRC_DIR)/figuras/arquitetura.mmd ]; then \
+		npx -y @mermaid-js/mermaid-cli -i $(SRC_DIR)/figuras/arquitetura.mmd -o $(SRC_DIR)/figuras/arquitetura.pdf; \
+		pdfcrop $(SRC_DIR)/figuras/arquitetura.pdf $(SRC_DIR)/figuras/arquitetura.pdf; \
+	fi
 	@echo "Compilando $(MAIN_FILE)..."
 	@$(BUILD_CMD)
 	@echo "Compilação concluída. PDF gerado em $(SRC_DIR)/$(BUILD_DIR)/"

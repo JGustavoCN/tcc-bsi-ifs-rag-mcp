@@ -1,0 +1,18 @@
+graph TD
+    A["Pergunta do aluno"] --> B("Modelo de Linguagem")
+    
+    subgraph Contextos
+        C["Recuperação via RAG<br>(ROD, PPC, Calendário)"]
+        D["Consulta via MCP<br>(SUAP/API)"]
+    end
+    
+    B --> C
+    B --> D
+    
+    C --> E["Integração dos Contextos"]
+    D --> E
+    
+    E --> F["Validação Normativa da Solicitação"]
+    
+    F -->|Solicitação válida| G["Gerar PDF"]
+    F -->|Solicitação inválida| H["Informar impedimento"]

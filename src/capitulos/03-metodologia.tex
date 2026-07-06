@@ -6,10 +6,28 @@
 \label{cap:metodologia}
 
 Este capítulo detalha o percurso metodológico adotado para o
-desenvolvimento e a avaliação da arquitetura híbrida proposta. São
-descritos a classificação da pesquisa, o desenho do experimento
-computacional, as fases de execução, a matriz de métricas e os
-aspectos éticos envolvidos.
+desenvolvimento e a avaliação da arquitetura híbrida proposta. Para fins
+de clareza metodológica, é fundamental distinguir a totalidade da solução
+tecnológica desenvolvida e o recorte específico avaliado por este
+trabalho, conforme sistematizado no Quadro~\ref{quadro:escopo_metodologico}.
+
+\begin{table}[htb]
+\centering
+\caption{Distinção entre o protótipo funcional e o objeto de investigação}
+\label{quadro:escopo_metodologico}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Elemento} & \textbf{Protótipo desenvolvido} & \textbf{Objeto de investigação} \\ \midrule
+Finalidade        & Assistente acadêmico            & Avaliar arquiteturas \\
+Escopo            & Diversas funcionalidades        & Requerimentos acadêmicos \\
+Papel             & Produto tecnológico             & Experimento científico \\
+Avaliação         & Não realizada (neste escopo)    & Taxa de Conformidade (TCD) \\ \bottomrule
+\end{tabular}
+\end{table}
+
+A partir desta delimitação, são descritos a classificação da pesquisa, o
+desenho do experimento computacional, as fases de execução, a matriz de
+métricas e os aspectos éticos envolvidos.
 
 % ------------------------------------------------------------------
 \section{Classificação da Pesquisa}
@@ -88,17 +106,27 @@ dividida em três fases principais:
 
 \subsection{Fase 1: Desenvolvimento e Autoexperimentação}
 
-Nesta fase inicial, o foco recai sobre a engenharia de \textit{software}
-e a construção da integração de dados.
+Nesta fase inicial, o foco recai sobre a engenharia de software e a
+construção da integração de dados.
 
 \textbf{Arquitetura:} Implementação computacional do motor RAG para
 indexação de documentos normativos (Regulamento de Organização Didática e
 Calendário Acadêmico) e do servidor MCP para consulta e extração de dados
 estruturados da API do SUAP. Adicionalmente, será implementado o módulo de
 geração de PDF responsável por transcrever as saídas estruturadas do LLM
-para o modelo de formulário oficial da instituição.
+para o modelo de formulário oficial da instituição. A
+Figura~\ref{fig:diagrama_arquitetura} ilustra o fluxo de processamento e a
+integração dos contextos para a tomada de decisão.
 
-\textbf{Instrumentos:} Criação de \textbf{Arquétipos Mockados} (personas
+\begin{figure}[htb]
+    \centering
+    % Caso o aluno exporte o mermaid para PDF, usar a extensão .pdf
+    \includegraphics[width=0.9\textwidth]{figuras/arquitetura.pdf}
+    \caption{Fluxo de processamento e integração de contextos (RAG/MCP) para validação normativa.}
+    \label{fig:diagrama_arquitetura}
+\end{figure}
+
+\textbf{Instrumentos:} Criação de Arquétipos \textit{Mockados} (personas
 fictícias com cenários acadêmicos complexos, como ``Aluno Jubilando'',
 ``Aluno Transferido'' ou ``Aluno Formando'') para embasar os testes
 controlados.
