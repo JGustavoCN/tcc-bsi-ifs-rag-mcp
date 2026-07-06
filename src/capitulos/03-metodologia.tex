@@ -35,9 +35,10 @@ mensurar seus resultados.
 
 \textbf{Quanto à Abordagem:} Adota-se uma abordagem \textbf{Mista
 (Quali-Quantitativa)}. A dimensão quantitativa ocorre na mensuração
-estatística das taxas de precisão e completude das respostas do modelo. A
-dimensão qualitativa consolida-se na avaliação dinâmica do comportamento
-do sistema e na utilidade prática atestada por especialistas do domínio.
+estatística das taxas de precisão (fidelidade das informações) das respostas do
+modelo. A dimensão qualitativa consolida-se na análise da completude
+(abrangência e profundidade), na avaliação dinâmica do comportamento do
+sistema e na utilidade prática atestada por especialistas do domínio.
 
 % ------------------------------------------------------------------
 \section{Desenho do Experimento Computacional}
@@ -69,9 +70,9 @@ de injeção de contexto, que será manipulada em três cenários distintos:
 \end{enumerate}
 
 \textbf{Variáveis Dependentes (Métricas de Desfecho):} Os efeitos
-observados que determinarão o sucesso do experimento são os níveis de
-\textbf{Precisão (Fidelidade)} e \textbf{Completude (Relevância)} das
-respostas geradas pelo modelo (detalhadas na Seção~\ref{sec:metricas}).
+observados que determinarão o sucesso do experimento são a taxa de
+\textbf{Precisão (Fidelidade)} e a análise qualitativa da \textbf{Completude
+(Relevância)} das respostas geradas pelo modelo (detalhadas na Seção~\ref{sec:metricas}).
 
 % ------------------------------------------------------------------
 \section{Procedimentos Metodológicos e Fases de Execução}
@@ -192,23 +193,23 @@ Mede estritamente a ocorrência de alucinações ou contradições em relação
     mínima).
 \end{description}
 
-\subsection{Métrica de Completude (Relevância / \textit{Answer Fraction})}
+\subsection{Avaliação de Completude (Abrangência e Profundidade)}
 
-Transforma a completude da resposta em uma fração matemática. Mede se o
-modelo atendeu a todas as subdemandas embutidas na pergunta do usuário.
+Dada a subjetividade inerente em medir o quão completa é uma resposta, a
+completude será tratada como um parâmetro qualitativo. Avalia-se de forma
+discursiva se o modelo atendeu a todas as subdemandas embutidas na pergunta
+do usuário, sem forçar uma quantificação matemática (fração de acertos).
 Para cada pergunta do \textit{dataset}, será elaborado um ``Gabarito de
-Requisitos'' (\textit{Checklist}).
+Requisitos'' (\textit{Checklist}) que servirá como guia para a análise crítica.
 
 \textbf{Exemplo de Aplicação:} Para a solicitação ``Quais disciplinas me
 faltam para formar e quais delas eu já tenho o pré-requisito?'', o
-avaliador verificará três requisitos: (1)~Listou as disciplinas faltantes
-corretamente? (2)~Identificou os pré-requisitos delas no PPC?
-(3)~Cruzou com o histórico do MCP para atestar o cumprimento do
-pré-requisito?
-
-\textbf{Cálculo:} Se o modelo atender a 2 dos 3 requisitos estabelecidos
-no gabarito, sua Completude para aquela iteração será de 66,6\% (ou
-0.66).
+avaliador discutirá qualitativamente se o modelo: (1)~Listou as disciplinas
+faltantes; (2)~Identificou os pré-requisitos no PPC; e (3)~Cruzou com o
+histórico do MCP de maneira satisfatória. A análise evidenciará se o modelo
+foi superficial, se omitiu contexto crucial ou se entregou uma resposta
+robusta e útil, focando no valor prático da interação em vez de uma nota
+percentual.
 
 % ------------------------------------------------------------------
 \section{Aspectos Éticos e Comitê de Ética}
