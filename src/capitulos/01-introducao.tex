@@ -54,24 +54,25 @@ padrão aberto para a integração segura entre LLMs e APIs de sistemas
 externos, permitindo a extração de dados estruturados em tempo real. A
 união do RAG (para o contexto normativo institucional) com o MCP (para os
 dados individuais do aluno) propõe uma arquitetura híbrida capaz de
-automatizar a geração de documentos acadêmicos com validação normativa
-integrada --- como, por exemplo, verificar se o aluno cumpre os
+subsidiar o processo decisório que antecede a geração de documentos
+acadêmicos --- como, por exemplo, verificar se o aluno cumpre os
 pré-requisitos de prazo e situação acadêmica antes de gerar um
 requerimento de trancamento de matrícula.
 
 Para investigar essa integração, esta pesquisa adota uma abordagem de
 métodos mistos (quali-quantitativa) e de natureza aplicada, caracterizada
 como um experimento computacional. A metodologia concentra-se na testagem
-controlada de diferentes arquiteturas para mensurar objetivamente a taxa de
-conformidade dos documentos gerados. Estruturalmente, este trabalho está
-organizado em cinco capítulos: após esta introdução, o Capítulo~2
-apresenta a fundamentação teórica e a revisão de trabalhos correlatos,
-traçando um panorama desde os assistentes de fluxos convencionais até as
-abordagens isoladas com RAG, o que justifica o avanço e a pertinência
-do protocolo MCP; o Capítulo~3 detalha os procedimentos metodológicos e
-as métricas de avaliação; o Capítulo~4 expõe os resultados do
-experimento e a análise dos dados; e, por fim, o Capítulo~5 tece as
-considerações finais e sugere trabalhos futuros.
+controlada de diferentes arquiteturas para mensurar objetivamente a
+conformidade normativa das decisões tomadas pelo modelo, materializada nos
+documentos gerados. Estruturalmente, este trabalho está organizado em cinco
+capítulos: após esta introdução, o Capítulo~2 apresenta a fundamentação
+teórica e a revisão de trabalhos correlatos, traçando um panorama desde os
+assistentes de fluxos convencionais até as abordagens isoladas com RAG, o
+que justifica o avanço e a pertinência do protocolo MCP; o Capítulo~3
+detalha os procedimentos metodológicos e as métricas de avaliação; o
+Capítulo~4 expõe os resultados do experimento e a análise dos dados; e,
+por fim, o Capítulo~5 tece as considerações finais e sugere trabalhos
+futuros.
 
 % ------------------------------------------------------------------
 \section{Problema de Pesquisa}
@@ -79,11 +80,12 @@ considerações finais e sugere trabalhos futuros.
 % ------------------------------------------------------------------
 
 Como a integração de \textit{Retrieval-Augmented Generation} (RAG) e
-\textit{Model Context Protocol} (MCP) impacta a taxa de conformidade na
-geração automatizada de requerimentos acadêmicos --- especificamente
-Trancamento de Matrícula e Exame de Proficiência --- em comparação com
-abordagens isoladas, no contexto do curso de Sistemas de Informação do IFS
-\textit{Campus} Lagarto?
+\textit{Model Context Protocol} (MCP) impacta a conformidade normativa
+do processo decisório para validação e geração automatizada de
+requerimentos acadêmicos --- especificamente Trancamento de Matrícula e
+Exame de Proficiência --- em comparação com abordagens isoladas, no
+contexto do curso de Sistemas de Informação do IFS \textit{Campus}
+Lagarto?
 
 % ------------------------------------------------------------------
 \section{Hipótese}
@@ -92,13 +94,14 @@ abordagens isoladas, no contexto do curso de Sistemas de Informação do IFS
 
 A integração simultânea de conhecimento normativo institucional (via RAG)
 e dados estruturados dinâmicos do discente (via MCP) em uma arquitetura
-híbrida viabiliza a geração automatizada de formulários PDF de
-requerimentos acadêmicos em conformidade com o Regulamento de Organização
-Didática (ROD) e preenchidos com os dados corretos extraídos do SUAP.
-Hipotetiza-se que esta abordagem alcança uma taxa de conformidade
-superior à aplicação isolada de RAG ou MCP, reduzindo quantitativamente
-a incidência de alucinações normativas e erros de dados do aluno na
-geração dos documentos.
+híbrida potencializa a conformidade normativa do processo decisório que
+antecede a validação e geração de requerimentos acadêmicos.
+Hipotetiza-se que essa integração resulta em decisões administrativas
+mais conformes ao Regulamento de Organização Didática (ROD) e aos dados
+do SUAP do que a aplicação isolada de RAG ou MCP, reduzindo
+quantitativamente a incidência de alucinações normativas e erros de dados
+do aluno nos documentos gerados --- os quais materializam as decisões
+tomadas pela arquitetura.
 
 % ------------------------------------------------------------------
 \section{Objetivos}
@@ -107,10 +110,10 @@ geração dos documentos.
 
 \subsection{Objetivo Geral}
 
-Mensurar a taxa de conformidade na geração automatizada de requerimentos
-acadêmicos (em formato PDF), por meio do desenvolvimento e da avaliação
-comparativa de uma arquitetura híbrida (RAG e MCP) contra abordagens
-isoladas, no contexto do curso de Sistemas de Informação do IFS
+Avaliar experimentalmente o impacto de uma arquitetura híbrida (RAG e MCP)
+sobre a conformidade normativa do processo decisório para validação e
+geração automatizada de requerimentos acadêmicos, em comparação com
+abordagens isoladas, no contexto do curso de Sistemas de Informação do IFS
 \textit{Campus} Lagarto.
 
 \subsection{Objetivos Específicos}
@@ -140,9 +143,10 @@ isoladas, no contexto do curso de Sistemas de Informação do IFS
     (\textit{dataset}) contendo cenários de teste simulados para
     solicitações de Trancamento de Matrícula e Exame de Proficiência.
 
-    \item \textbf{Avaliar e comparar} a Taxa de Conformidade dos
-    formulários PDF gerados pelas três arquiteturas de integração (RAG
-    isolado, MCP isolado e arquitetura híbrida) em ambiente controlado.
+    \item \textbf{Avaliar e comparar} a Taxa de Conformidade do
+    Documento (TCD) das decisões materializadas nos formulários PDF pelas
+    três arquiteturas de integração (RAG isolado, MCP isolado e
+    arquitetura híbrida) em ambiente controlado.
 \end{enumerate}
 
 % ------------------------------------------------------------------
@@ -158,13 +162,11 @@ acadêmica, mas notaram a necessidade de cruzar os documentos normativos
 com os dados individuais dos alunos em tempo real \cite{honorato2026}.
 Assim, a maioria dos estudos restringe-se à aplicação do RAG em domínios
 fechados ou à automação de APIs genéricas. O presente trabalho entra para
-preencher essa lacuna tecnológica, buscando viabilizar a leitura de
-dados dinâmicos individuais por meio do padrão MCP conectado ao SUAP e a
-geração de artefatos documentais validados normativamente. Avaliar a
-capacidade de processamento semântico e geração contextualizada de um LLM
-ao atuar como ponte entre um protocolo de dados restritos (MCP) e um motor
-de busca vetorial (RAG) fornece insumos empíricos para o avanço das
-arquiteturas de sistemas de informação inteligentes.
+preencher essa lacuna, investigando experimentalmente o comportamento
+decisório de um LLM ao atuar como ponte interpretativa entre um protocolo
+de dados restritos (MCP/SUAP) e um motor de busca normativo (RAG/ROD).
+Essa avaliação fornece insumos empíricos para o avanço das arquiteturas de
+sistemas de informação inteligentes.
 
 No âmbito operacional e institucional, a pesquisa foca em gargalos reais.
 A escolha desse tema justifica-se por demandas operacionais reais do IFS
@@ -175,9 +177,18 @@ Coordenadoria de Registro Escolar (CRE). A CRE relatou que a maior
 dificuldade operacional atual não reside no processamento dos pedidos em
 si, mas na alta incidência de requerimentos que chegam com falhas de dados
 e de prazos, devido à ausência de orientação estruturada no sistema SUAP.
-Ao testar se a arquitetura híbrida é capaz de automatizar a triagem
-normativa e gerar documentos prontos para o fluxo institucional, o
-trabalho estabelece bases metodológicas para ferramentas de automação
-acadêmica. Dessa forma, a pesquisa avalia a viabilidade técnica dos
-modelos e sua capacidade de entregar artefatos documentais conformes às
-normas institucionais.
+
+A escolha específica dos requerimentos de Trancamento de Matrícula e Exame
+de Proficiência como escopo experimental afasta qualquer viés de seleção
+favorável à arquitetura, pois baseia-se em critérios rígidos: (1)~exigem
+consulta obrigatória ao regulamento institucional; (2)~exigem consulta aos
+dados individuais do aluno; (3)~possuem critérios objetivos de deferimento;
+e (4)~não dependem da análise de documentos externos. Esses cenários
+representam, portanto, o ambiente ideal para investigar a necessidade de
+integração entre as arquiteturas RAG e MCP.
+
+Ao investigar se a arquitetura híbrida é capaz de tomar decisões
+normativamente conformes e materializá-las em documentos prontos para o
+fluxo institucional, o trabalho estabelece bases metodológicas para
+ferramentas de automação acadêmica e avalia a viabilidade técnica dos
+modelos nesse domínio.

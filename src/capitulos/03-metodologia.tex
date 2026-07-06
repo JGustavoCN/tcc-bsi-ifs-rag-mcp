@@ -23,8 +23,9 @@ classificações:
 Segundo \textcite{lakatos2003}, esse tipo de pesquisa tem como motivação
 a geração de conhecimentos para a aplicação prática, visando solucionar
 um problema específico. Nesse sentido, este trabalho enquadra-se nessa
-classificação por buscar, na prática, a mitigação de ambiguidades e
-alucinações em assistentes acadêmicos.
+classificação por avaliar experimentalmente o impacto de diferentes
+arquiteturas de injeção de contexto sobre a conformidade normativa de
+decisões administrativas automatizadas.
 
 \textbf{Quanto aos Objetivos:} A pesquisa classifica-se como
 \textbf{Exploratória}, por investigar a integração ainda incipiente do
@@ -73,8 +74,9 @@ de injeção de contexto, que será manipulada em três cenários distintos:
 
 \textbf{Variáveis Dependentes (Métricas de Desfecho):} O efeito
 observado que determinará o sucesso do experimento é a \textbf{Taxa de
-Conformidade do Documento (TCD)} dos formulários PDF gerados pelo modelo
-(detalhada na Seção~\ref{sec:metricas}).
+Conformidade do Documento (TCD)}, que mensura a conformidade normativa das
+decisões tomadas pela arquitetura, materializadas nos formulários PDF
+gerados (detalhada na Seção~\ref{sec:metricas}).
 
 % ------------------------------------------------------------------
 \section{Procedimentos Metodológicos e Fases de Execução}
@@ -123,15 +125,17 @@ normativas utilizadas na validação dos pedidos.
 
 \textbf{Decisão de Escopo:} A partir das entrevistas, foram selecionados
 como processos-alvo do experimento o \textbf{Trancamento de Matrícula} e
-o \textbf{Exame de Proficiência}. Esses requerimentos foram escolhidos por
-serem processos puramente internos, cuja aprovação depende exclusivamente
-do cruzamento entre as regras do Regulamento de Organização Didática (ROD)
-e os dados acadêmicos do aluno no SUAP, sem exigir a análise de documentos
-externos. Requerimentos como Segunda Chamada (que exige atestado médico) e
+o \textbf{Exame de Proficiência}. A escolha baseou-se no fato de que
+ambos representam processos administrativos que: (1)~possuem regras
+objetivas; (2)~dependem simultaneamente de regulamentos (ROD) e dados
+individuais (SUAP); (3)~são recorrentes na rotina institucional da CRE;
+e (4)~permitem avaliação objetiva da conformidade. Esses critérios
+asseguram que o único fator diferenciador no experimento seja a
+arquitetura de injeção de contexto, eliminando variáveis de confusão como
+reconhecimento óptico de documentos digitalizados (OCR) --- motivo pelo
+qual requerimentos como Segunda Chamada (que exige atestado médico) e
 Equivalência de Disciplinas (que exige ementas externas) foram descartados
-do escopo experimental por introduzirem variáveis de confusão relacionadas
-à análise de documentos digitalizados (OCR), o que comprometeria a
-avaliação isolada da arquitetura RAG-MCP.
+do escopo.
 
 \textbf{Composição do \textit{Dataset} de Teste:} Com base nos gargalos
 identificados nas entrevistas, serão elaborados cenários de teste
@@ -143,46 +147,62 @@ junto à instituição.
 
 \subsection{Fase 3: Avaliação Normativa e Análise Crítica}
 
-A fase final consiste na validação do rigor normativo e institucional dos
-artefatos gerados pelo sistema, realizada pelo próprio pesquisador,
-dispensando a aplicação de testes com especialistas terceiros. Essa
-decisão visa garantir a reprodutibilidade, mitigar vieses de
-interpretação e adequar o escopo do estudo ao cronograma de execução.
+A fase final consiste na validação da eficácia do processo decisório das
+diferentes arquiteturas. O objeto de avaliação não é puramente o artefato
+gerado (PDF), mas sim a conformidade normativa do processo decisório da
+arquitetura de injeção de contexto --- sendo o formulário PDF apenas a
+materialização da decisão tomada pelo modelo.
 
-\textbf{Avaliação Baseada em Gabarito Normativo:} Para cada cenário de
-teste do \textit{dataset}, o pesquisador construirá previamente um
-gabarito normativo com base nos documentos institucionais oficiais
-(Regulamento de Organização Didática e Calendário Acadêmico). Os
-formulários PDF gerados pelo modelo serão então contrastados com esse
-gabarito por meio da Taxa de Conformidade do Documento (TCD), aplicando
-os quatro critérios de conformidade definidos na
-Seção~\ref{sec:metricas}.
+\textbf{Avaliação Baseada em Gabarito Normativo:} O processo de validação
+adota um fluxo estruturado para garantir a reprodutibilidade metodológica:
+as regras são extraídas diretamente do Regulamento de Organização Didática
+(ROD) e do Calendário Acadêmico institucional; com base nelas, o
+pesquisador elabora os cenários simulados e constrói o gabarito normativo
+esperado para cada situação. Para evitar vieses de interpretação, esse
+gabarito e a aderência das decisões da arquitetura às normas institucionais
+passarão pela validação de especialistas de domínio (servidores da CRE).
+As decisões tomadas pela arquitetura serão, assim, contrastadas contra o
+gabarito validado por meio da Taxa de Conformidade do Documento (TCD).
 
 Essa estratégia metodológica assegura consistência e padronização. A
 eficácia da arquitetura será determinada pela capacidade do modelo de
-gerar formulários PDF cujos campos atendam integralmente aos critérios
-normativos e de dados. O modelo será considerado eficaz se os documentos
-gerados estiverem em conformidade com as regras do Instituto Federal e
-preenchidos com os dados corretos extraídos do SUAP.
+tomar decisões normativamente conformes e materializá-las em formulários
+PDF cujos campos atendam integralmente aos critérios normativos e de
+dados.
 
 Para a consolidação dos resultados, será feita a comparação da Taxa de
 Conformidade entre os três cenários experimentais (RAG isolado, MCP
 isolado e arquitetura híbrida). Esse delineamento permite avaliar o
-comportamento do modelo em relação a um padrão normativo rígido,
-conferindo fundamentação teórica e validade à análise crítica dos dados
-obtidos sem a necessidade de avaliações externas.
+impacto de cada arquitetura de injeção de contexto sobre a conformidade
+normativa das decisões administrativas, conferindo fundamentação teórica
+e validade à análise crítica dos dados obtidos sem a necessidade de
+avaliações externas.
 
 % ------------------------------------------------------------------
 \section{Matriz de Métricas e Avaliação}
 \label{sec:metricas}
 % ------------------------------------------------------------------
 
-A avaliação dos artefatos gerados pelo sistema será realizada por meio da
-\textbf{Taxa de Conformidade do Documento (TCD)}, uma métrica objetiva
-inspirada em metodologias de \textit{checklist} normativo. Para cada
-\textit{prompt} submetido à IA, o formulário PDF gerado será avaliado
-contra o modelo físico de requerimento da CRE, verificando o atendimento
-aos seguintes critérios binários (0 ou 1):
+A avaliação das decisões tomadas pelas arquiteturas será realizada por meio
+da \textbf{Taxa de Conformidade do Documento (TCD)}, uma métrica concebida
+para operacionalizar o conceito de "conformidade normativa" de forma
+objetiva e quantificável. Destaca-se a necessidade de uma métrica
+alinhada ao domínio administrativo: enquanto \textit{frameworks}
+consolidados como o RAGAS avaliam a qualidade de respostas em linguagem
+natural (fluência, precisão semântica), o objeto desta pesquisa não é a
+qualidade textual, mas sim a conformidade normativa de decisões
+administrativas. Para cada \textit{prompt} submetido à IA, a decisão da
+arquitetura materializada no formulário PDF será avaliada contra o modelo
+físico de requerimento da CRE, verificando o atendimento a quatro
+critérios binários (0 ou 1).
+
+A escolha de uma escala puramente binária e de peso igual para os quatro
+critérios justifica-se pela realidade administrativa do processo: no fluxo
+institucional, uma falha em qualquer um dos requisitos (seja de dados
+cadastrais, prazos ou justificativas) resulta no indeferimento ou
+devolução automática do requerimento, não havendo "conformidade parcial".
+Dessa forma, os critérios abaixo espelham o exato \textit{checklist} de
+validação utilizado pelos servidores humanos da instituição:
 
 \subsection{Conformidade de Identificação (Critério MCP)}
 
@@ -270,3 +290,30 @@ abordando exclusivamente fluxos de trabalho institucionais e regras
 normativas públicas. As informações obtidas não contêm dados pessoais
 sensíveis e serão utilizadas apenas para fundamentação metodológica e
 definição de escopo do presente trabalho.
+% ------------------------------------------------------------------
+\section{Cronograma de Atividades Futuras (TCC II)}
+\label{sec:cronograma}
+% ------------------------------------------------------------------
+
+A Tabela~\ref{tab:cronograma} apresenta o planejamento das atividades a serem desenvolvidas na disciplina de Trabalho de Conclusão de Curso II, com ciclos de entrega estruturados em períodos quinzenais.
+
+\begin{table}[htb]
+    \centering
+    \ABNTEXfontereduzida
+    \caption[Cronograma de atividades para TCC II]{Cronograma de atividades previstas para a disciplina de TCC II.}
+    \label{tab:cronograma}
+    \begin{tabular}{lp{12cm}}
+        \toprule
+        \textbf{Quinzena} & \textbf{Atividades Previstas} \\
+        \midrule
+        \textbf{1ª Quinzena} & Redação e aprofundamento da Fundamentação Teórica (Capítulo 2) com revisão atualizada da literatura sobre LLMs, RAG e MCP. \\
+        \textbf{2ª Quinzena} & Conclusão do desenvolvimento do protótipo experimental: finalização do servidor RAG e integração refinada com o servidor MCP. \\
+        \textbf{3ª Quinzena} & Implementação do módulo de transcrição e geração automatizada dos formulários PDF a partir das decisões estruturadas do LLM. \\
+        \textbf{4ª Quinzena} & Construção do \textit{dataset} de cenários mockados (casos de Trancamento e Proficiência) e execução do experimento computacional controlado. \\
+        \textbf{5ª Quinzena} & Compilação dos dados, avaliação das métricas de TCD e redação do Capítulo 4 (Resultados e Discussão). \\
+        \textbf{6ª Quinzena} & Redação das Considerações Finais, revisão de formatação (ABNT) e entrega do documento final para a banca avaliadora. \\
+        \textbf{7ª Quinzena} & Preparação da apresentação, simulação de defesa e realização da defesa pública do TCC. \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: O próprio autor.}
+\end{table}
