@@ -1,19 +1,15 @@
 # Status Atual dos Comentários do TCC (Google Docs)
 
-> **Resumo Geral:** Até o momento, atacamos e fechamos 19 dos 20 comentários feitos pelo Prof. Diego Armando. Resta apenas 1 comentário pendente para resolvermos, focado no recorte do escopo da pesquisa.
+> **Resumo Geral:** Todos os 20 comentários feitos pelo Prof. Diego Armando foram atacados e fechados. O último comentário pendente (#6 - Recorte da Pesquisa) foi resolvido com a reestruturação completa do escopo do TCC.
 
 Abaixo está o balanço do status atualizado de cada apontamento, obtido em tempo real do Google Docs:
 
 ---
 
-## ⏳ Comentários Abertos (1/20)
+## ✅ Comentários Resolvidos (20/20)
 
-### Ajustes Metodológicos e de Escopo
-- **#6 (Recorte da Pesquisa) - ID: AAAB5JEKN8U:** O professor sugere reduzir o escopo definindo e justificando o que é uma "demanda acadêmica complexa" a partir de consulta à coordenação (como a entrevista da CRE). Isso pode virar um objetivo específico da pesquisa.
-
----
-
-## ✅ Comentários Resolvidos (19/20)
+### Reestruturação de Escopo (Iteração Final)
+- **#6 (Recorte da Pesquisa) - ID: AAAB5JEKN8U:** Resolvido com a condução de entrevistas semiestruturadas com a Coordenação do BSI e a CRE. O escopo foi reduzido para Trancamento de Matrícula e Exame de Proficiência. O título, problema de pesquisa, hipótese, objetivos, métricas (Taxa de Conformidade do Documento) e seção de ética foram todos reescritos.
 
 ### Citações e Referências (NBR 10520 e NBR 6023)
 - **#19, #7, #10, #11, #12:** Padronização das citações no texto para formato Minúsculo (Ex: `(Honorato; Alves, 2026)`), substituindo o antigo CAIXA ALTA. Resolvido nativamente com as macros `\cite{}` do BibLaTeX.

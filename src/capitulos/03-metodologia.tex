@@ -35,10 +35,12 @@ mensurar seus resultados.
 
 \textbf{Quanto à Abordagem:} Adota-se uma abordagem \textbf{Mista
 (Quali-Quantitativa)}. A dimensão quantitativa ocorre na mensuração
-estatística das taxas de precisão (fidelidade das informações) das respostas do
-modelo. A dimensão qualitativa consolida-se na análise da completude
-(abrangência e profundidade), na avaliação dinâmica do comportamento do
-sistema e na utilidade prática atestada por especialistas do domínio.
+estatística da Taxa de Conformidade do Documento (TCD), verificando se os
+formulários PDF gerados pelo modelo atendem aos critérios normativos e de
+dados estabelecidos. A dimensão qualitativa consolida-se na análise
+discursiva das falhas identificadas, na avaliação do comportamento do
+sistema diante de cenários-limite e na discussão da utilidade prática dos
+artefatos gerados.
 
 % ------------------------------------------------------------------
 \section{Desenho do Experimento Computacional}
@@ -69,10 +71,10 @@ de injeção de contexto, que será manipulada em três cenários distintos:
     \item \textbf{Cenário 3:} Arquitetura Híbrida (RAG + MCP).
 \end{enumerate}
 
-\textbf{Variáveis Dependentes (Métricas de Desfecho):} Os efeitos
-observados que determinarão o sucesso do experimento são a taxa de
-\textbf{Precisão (Fidelidade)} e a análise qualitativa da \textbf{Completude
-(Relevância)} das respostas geradas pelo modelo (detalhadas na Seção~\ref{sec:metricas}).
+\textbf{Variáveis Dependentes (Métricas de Desfecho):} O efeito
+observado que determinará o sucesso do experimento é a \textbf{Taxa de
+Conformidade do Documento (TCD)} dos formulários PDF gerados pelo modelo
+(detalhada na Seção~\ref{sec:metricas}).
 
 % ------------------------------------------------------------------
 \section{Procedimentos Metodológicos e Fases de Execução}
@@ -88,9 +90,11 @@ Nesta fase inicial, o foco recai sobre a engenharia de \textit{software}
 e a construção da integração de dados.
 
 \textbf{Arquitetura:} Implementação computacional do motor RAG para
-indexação de documentos estáticos (como o Projeto Pedagógico do Curso) e
-do servidor MCP para consulta e extração de dados estruturados da API do
-SUAP.
+indexação de documentos normativos (Regulamento de Organização Didática e
+Calendário Acadêmico) e do servidor MCP para consulta e extração de dados
+estruturados da API do SUAP. Adicionalmente, será implementado o módulo de
+geração de PDF responsável por transcrever as saídas estruturadas do LLM
+para o modelo de formulário oficial da instituição.
 
 \textbf{Instrumentos:} Criação de \textbf{Arquétipos Mockados} (personas
 fictícias com cenários acadêmicos complexos, como ``Aluno Jubilando'',
@@ -103,112 +107,144 @@ entre o LLM e os dados reais. Essa etapa visa garantir que a extração
 via MCP ocorra sem falhas arquitetônicas antes da exposição a terceiros
 ou dados massivos.
 
-\subsection{Fase 2: Levantamento de Requisitos}
+\subsection{Fase 2: Levantamento de Requisitos e Definição de Escopo}
 
-Para garantir que o artefato desenvolvido resolva gargalos reais, será
-realizado um levantamento exploratório.
+Para garantir que o artefato desenvolvido resolva gargalos reais, esta
+fase consistiu em consultas preliminares e entrevistas semiestruturadas
+com especialistas de domínio.
 
-\textbf{Coleta de Dados:} Aplicação de um questionário estruturado (via
-Google Forms) direcionado aos discentes do curso de Sistemas de
-Informação do IFS. O objetivo é mapear as dúvidas mais frequentes e
-complexas sobre regulamentos acadêmicos, pré-requisitos e trâmites de
-matrícula.
+\textbf{Coleta de Dados:} Foram realizadas entrevistas semiestruturadas
+com o Coordenador do curso de Bacharelado em Sistemas de Informação e com
+a equipe da Coordenadoria de Registro Escolar (CRE) do IFS
+\textit{Campus} Lagarto. O objetivo foi compreender o fluxo de
+recebimento e triagem de requerimentos acadêmicos, identificar os tipos
+de solicitação com maior incidência de erros e mapear as regras
+normativas utilizadas na validação dos pedidos.
 
-\textbf{Composição do \textit{Dataset} de Teste:} As respostas e relatos
-reais coletados serão anonimizados e transformados em casos de teste
-(\textit{prompts}). Isso permitirá testar os três cenários arquitetônicos
-contra as ``dores'' reais relatadas pela comunidade acadêmica.
+\textbf{Decisão de Escopo:} A partir das entrevistas, foram selecionados
+como processos-alvo do experimento o \textbf{Trancamento de Matrícula} e
+o \textbf{Exame de Proficiência}. Esses requerimentos foram escolhidos por
+serem processos puramente internos, cuja aprovação depende exclusivamente
+do cruzamento entre as regras do Regulamento de Organização Didática (ROD)
+e os dados acadêmicos do aluno no SUAP, sem exigir a análise de documentos
+externos. Requerimentos como Segunda Chamada (que exige atestado médico) e
+Equivalência de Disciplinas (que exige ementas externas) foram descartados
+do escopo experimental por introduzirem variáveis de confusão relacionadas
+à análise de documentos digitalizados (OCR), o que comprometeria a
+avaliação isolada da arquitetura RAG-MCP.
+
+\textbf{Composição do \textit{Dataset} de Teste:} Com base nos gargalos
+identificados nas entrevistas, serão elaborados cenários de teste
+simulados (\textit{prompts}) representando solicitações de Trancamento de
+Matrícula e Exame de Proficiência em condições variadas (dentro do prazo,
+fora do prazo, com pré-requisitos cumpridos ou não). Isso permitirá
+testar os três cenários arquitetônicos contra situações reais mapeadas
+junto à instituição.
 
 \subsection{Fase 3: Avaliação Normativa e Análise Crítica}
 
-A fase final consiste na validação do rigor normativo e institucional do
-sistema, realizada pelo próprio pesquisador, dispensando a aplicação de testes
-com especialistas terceiros. Essa decisão visa garantir a reprodutibilidade,
-mitigar vieses de interpretação e adequar o escopo do estudo ao cronograma
-de execução.
+A fase final consiste na validação do rigor normativo e institucional dos
+artefatos gerados pelo sistema, realizada pelo próprio pesquisador,
+dispensando a aplicação de testes com especialistas terceiros. Essa
+decisão visa garantir a reprodutibilidade, mitigar vieses de
+interpretação e adequar o escopo do estudo ao cronograma de execução.
 
-\textbf{Avaliação Baseada em Gabarito Normativo:} Será aplicado um teste de
-comparação em ambiente controlado, no qual as respostas geradas pelo modelo
-de linguagem serão contrastadas diretamente com um gabarito normativo.
-Esse gabarito será construído previamente pelo pesquisador com base
-estritamente nos documentos institucionais oficiais (Regulamento de
-Organização Didática e Projeto Pedagógico do Curso).
+\textbf{Avaliação Baseada em Gabarito Normativo:} Para cada cenário de
+teste do \textit{dataset}, o pesquisador construirá previamente um
+gabarito normativo com base nos documentos institucionais oficiais
+(Regulamento de Organização Didática e Calendário Acadêmico). Os
+formulários PDF gerados pelo modelo serão então contrastados com esse
+gabarito por meio da Taxa de Conformidade do Documento (TCD), aplicando
+os quatro critérios de conformidade definidos na
+Seção~\ref{sec:metricas}.
 
 Essa estratégia metodológica assegura consistência e padronização. A
-eficácia da arquitetura será determinada através da análise criteriosa
-que aplicará a métrica de Precisão e a avaliação de Completude definidas
-neste estudo. O modelo será considerado eficaz se as suas respostas se
-mantiverem estritamente fiéis às regras do Instituto Federal e atingirem
-uma cobertura satisfatória das subdemandas do usuário.
+eficácia da arquitetura será determinada pela capacidade do modelo de
+gerar formulários PDF cujos campos atendam integralmente aos critérios
+normativos e de dados. O modelo será considerado eficaz se os documentos
+gerados estiverem em conformidade com as regras do Instituto Federal e
+preenchidos com os dados corretos extraídos do SUAP.
 
-Para a consolidação dos resultados, será feita a comparação do desempenho
-entre os três cenários experimentais (RAG isolado, MCP isolado e
-arquitetura híbrida). Esse delineamento permite avaliar o comportamento do
-modelo em relação a um padrão normativo rígido, conferindo fundamentação
-teórica e validade à análise crítica dos dados obtidos sem a necessidade de
-avaliações externas.
+Para a consolidação dos resultados, será feita a comparação da Taxa de
+Conformidade entre os três cenários experimentais (RAG isolado, MCP
+isolado e arquitetura híbrida). Esse delineamento permite avaliar o
+comportamento do modelo em relação a um padrão normativo rígido,
+conferindo fundamentação teórica e validade à análise crítica dos dados
+obtidos sem a necessidade de avaliações externas.
 
 % ------------------------------------------------------------------
 \section{Matriz de Métricas e Avaliação}
 \label{sec:metricas}
 % ------------------------------------------------------------------
 
-Para mitigar a subjetividade inerente à avaliação de textos gerados por
-inteligência artificial e resolver a problemática de respostas
-``parcialmente corretas'', adotar-se-á uma rubrica de avaliação objetiva
-baseada em penalidades, inspirada em metodologias de
-\textit{LLM-as-a-judge} e avaliação pericial:
+A avaliação dos artefatos gerados pelo sistema será realizada por meio da
+\textbf{Taxa de Conformidade do Documento (TCD)}, uma métrica objetiva
+inspirada em metodologias de \textit{checklist} normativo. Para cada
+\textit{prompt} submetido à IA, o formulário PDF gerado será avaliado
+contra o modelo físico de requerimento da CRE, verificando o atendimento
+aos seguintes critérios binários (0 ou 1):
 
-\subsection{Métrica de Precisão (Fidelidade / \textit{Faithfulness})}
+\subsection{Conformidade de Identificação (Critério MCP)}
 
-Mede estritamente a ocorrência de alucinações ou contradições em relação
-às fontes de verdade (RAG e MCP).
+Verifica se o modelo extraiu e preencheu corretamente os dados de
+identificação do aluno a partir da API do SUAP: nome completo, matrícula,
+curso e e-mail institucional. A falha neste critério indica que o
+componente MCP não conseguiu acessar ou interpretar os dados dinâmicos do
+discente.
 
-\begin{description}
-    \item[1.0 (Exata):] Toda afirmação na resposta é integralmente
-    sustentada pelo contexto fornecido (PPC ou Histórico). Nenhuma
-    informação falsa ou não comprovada está presente.
+\subsection{Conformidade de Classificação (Critério RAG)}
 
-    \item[0.5 (Parcial):] A resposta contém a informação primária
-    correta, mas adiciona detalhes ou deduções que não constam
-    textualmente nas fontes fornecidas. Considera-se inferência válida
-    (sem penalidade total) apenas quando for logicamente derivável e sem
-    contradição com as fontes oficiais.
+Verifica se o modelo interpretou corretamente o relato do aluno e
+assinalou a opção correspondente no formulário (por exemplo, marcou
+``Trancamento de Matrícula'' e não ``Cancelamento de Matrícula''). A
+falha neste critério indica que o componente RAG não diferenciou
+adequadamente os tipos de solicitação previstos no Regulamento de
+Organização Didática.
 
-    \item[0.0 (Falha):] A resposta afirma algo comprovadamente falso,
-    contradiz o contexto (ex: inventa uma regra inexistente no PPC ou
-    afirma que o aluno pode se formar quando não possui a carga horária
-    mínima).
-\end{description}
+\subsection{Conformidade de Restrição (Critério RAG + MCP)}
 
-\subsection{Avaliação de Completude (Abrangência e Profundidade)}
+Verifica se o modelo validou corretamente as restrições normativas antes
+de gerar o documento: prazos do Calendário Acadêmico, existência de
+aprovações prévias para trancamento ou histórico de proficiências já
+realizadas. Quando o pedido do aluno viola alguma restrição, espera-se
+que o modelo barre a geração do PDF e informe o motivo. A falha neste
+critério indica que a integração entre as duas fontes de contexto não
+funcionou adequadamente.
 
-Dada a subjetividade inerente em medir o quão completa é uma resposta, a
-completude será tratada como um parâmetro qualitativo. Avalia-se de forma
-discursiva se o modelo atendeu a todas as subdemandas embutidas na pergunta
-do usuário, sem forçar uma quantificação matemática (fração de acertos).
-Para cada pergunta do \textit{dataset}, será elaborado um ``Gabarito de
-Requisitos'' (\textit{Checklist}) que servirá como guia para a análise crítica.
+\subsection{Conformidade de Preenchimento da Justificativa}
 
-\textbf{Exemplo de Aplicação:} Para a solicitação ``Quais disciplinas me
-faltam para formar e quais delas eu já tenho o pré-requisito?'', o
-avaliador discutirá qualitativamente se o modelo: (1)~Listou as disciplinas
-faltantes; (2)~Identificou os pré-requisitos no PPC; e (3)~Cruzou com o
-histórico do MCP de maneira satisfatória. A análise evidenciará se o modelo
-foi superficial, se omitiu contexto crucial ou se entregou uma resposta
-robusta e útil, focando no valor prático da interação em vez de uma nota
-percentual.
+Verifica se o campo ``Especificação/Justificativa'' do formulário PDF foi
+preenchido com as informações corretas (disciplina, professor, período
+letivo) e com embasamento normativo extraído da ROD, sem apresentar
+alucinações factuais ou normativas. A falha neste critério indica que o
+modelo gerou conteúdo não sustentado pelas fontes de verdade.
+
+\subsection{Cálculo da Taxa de Conformidade do Documento}
+
+A TCD de cada formulário gerado será calculada como a média aritmética
+dos quatro critérios binários:
+
+\begin{equation}
+    \text{TCD} = \frac{C_{\text{id}} + C_{\text{class}} + C_{\text{restr}} + C_{\text{just}}}{4}
+\end{equation}
+
+\noindent onde cada $C$ assume valor 0 (falha) ou 1 (conforme). A TCD
+agregada por cenário experimental será obtida pela média das TCDs
+individuais de todos os casos de teste do \textit{dataset}, permitindo a
+comparação direta entre as três arquiteturas.
 
 % ------------------------------------------------------------------
-\section{Aspectos Éticos e Comitê de Ética}
+\section{Aspectos Éticos}
 \label{sec:etica}
 % ------------------------------------------------------------------
 
-Por envolver a participação direta e indireta de seres humanos e o
-acesso a bases de dados institucionais, esta pesquisa seguirá
-rigorosamente os preceitos éticos da Resolução~466/12 do Conselho
-Nacional de Saúde (CNS). O projeto será submetido ao Comitê de Ética em
-Pesquisa (CEP) do Instituto Federal de Sergipe.
+Esta pesquisa envolve o acesso a bases de dados institucionais e a
+realização de consultas com servidores públicos sobre fluxos de trabalho
+administrativos. Os dados coletados nas entrevistas são de caráter
+institucional e administrativo, referindo-se exclusivamente a processos
+burocráticos e normativos, sem envolver dados pessoais sensíveis ou
+grupos vulneráveis. Não obstante, todas as medidas de proteção aplicáveis
+serão adotadas.
 
 Devido às diferentes naturezas de interação ao longo das três fases, os
 riscos foram classificados como mínimos, e as medidas de proteção e
@@ -227,14 +263,10 @@ oficial do SUAP para fins de pesquisa acadêmica, \textbf{garantindo a
 ausência de persistência ou armazenamento de dados sensíveis em bancos
 de dados do projeto}.
 
-\textbf{Dados Discentes (Levantamento de Requisitos):} O formulário
-eletrônico de coleta de dúvidas incluirá o Termo de Consentimento Livre
-e Esclarecido (TCLE) em sua página inicial de forma obrigatória. Visando
-a privacidade, o formulário será anônimo, não coletando dados pessoais
-sensíveis, matrículas ou nomes.
-
-\textbf{Participação de Especialistas:} Os servidores (coordenadores e
-membros do NDE) participantes das avaliações cegas e dinâmicas assinarão
-o TCLE em formato físico ou digital, garantindo a transparência sobre o
-uso de suas avaliações nos resultados e publicações decorrentes do
-presente Trabalho de Conclusão de Curso.
+\textbf{Consultas com Especialistas de Domínio:} As entrevistas
+semiestruturadas realizadas com servidores da Coordenação de Curso e da
+CRE tiveram caráter de levantamento de requisitos de \textit{software},
+abordando exclusivamente fluxos de trabalho institucionais e regras
+normativas públicas. As informações obtidas não contêm dados pessoais
+sensíveis e serão utilizadas apenas para fundamentação metodológica e
+definição de escopo do presente trabalho.
