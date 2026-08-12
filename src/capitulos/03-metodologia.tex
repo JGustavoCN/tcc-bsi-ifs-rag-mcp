@@ -140,18 +140,21 @@ ou dados massivos.
 \subsection{Fase 2: Levantamento de Requisitos e Definição de Escopo}
 
 Para garantir que o artefato desenvolvido resolva gargalos reais, esta
-fase consistiu em consultas preliminares e entrevistas semiestruturadas
-com especialistas de domínio.
+fase consistiu em um levantamento exploratório do domínio institucional.
 
-\textbf{Coleta de Dados:} Foram realizadas entrevistas semiestruturadas
-com o Coordenador do curso de Bacharelado em Sistemas de Informação e com
-a equipe da Coordenadoria de Registro Escolar (CRE) do IFS
-\textit{Campus} Lagarto. O objetivo foi compreender o fluxo de
-recebimento e triagem de requerimentos acadêmicos, identificar os tipos
-de solicitação com maior incidência de erros e mapear as regras
-normativas utilizadas na validação dos pedidos.
+\textbf{Caracterização do Domínio:} Foram realizadas consultas exploratórias
+junto ao IFS \textit{Campus} Lagarto: primeiramente com o Coordenador do
+curso de Bacharelado em Sistemas de Informação, que indicou a necessidade de
+aprofundar o entendimento junto à Coordenadoria de Registro Escolar (CRE),
+e em seguida com a Coordenadora da CRE. O objetivo foi compreender o fluxo
+de recebimento e triagem de requerimentos acadêmicos, identificar os tipos
+de solicitação com maior incidência de erros e mapear as regras normativas
+utilizadas na validação dos pedidos. As consultas exploratórias tiveram
+como finalidade compreender o fluxo administrativo e subsidiar a delimitação
+do problema de pesquisa, não sendo utilizadas para definição dos critérios
+de avaliação experimental.
 
-\textbf{Decisão de Escopo:} A partir das entrevistas, foram selecionados
+\textbf{Decisão de Escopo:} A partir das consultas exploratórias, foram selecionados
 como processos-alvo do experimento o \textbf{Trancamento de Matrícula} e
 o \textbf{Exame de Proficiência}. A escolha baseou-se no fato de que
 ambos representam processos administrativos que: (1)~possuem regras
@@ -166,7 +169,7 @@ Equivalência de Disciplinas (que exige ementas externas) foram descartados
 do escopo.
 
 \textbf{Composição do \textit{Dataset} de Teste:} Com base nos gargalos
-identificados nas entrevistas, serão elaborados cenários de teste
+identificados nas consultas exploratórias, serão elaborados cenários de teste
 simulados (\textit{prompts}) representando solicitações de Trancamento de
 Matrícula e Exame de Proficiência em condições variadas (dentro do prazo,
 fora do prazo, com pré-requisitos cumpridos ou não). Isso permitirá
@@ -186,11 +189,11 @@ adota um fluxo estruturado para garantir a reprodutibilidade metodológica:
 as regras são extraídas diretamente do Regulamento de Organização Didática
 (ROD) e do Calendário Acadêmico institucional; com base nelas, o
 pesquisador elabora os cenários simulados e constrói o gabarito normativo
-esperado para cada situação. Para evitar vieses de interpretação, esse
-gabarito e a aderência das decisões da arquitetura às normas institucionais
-passarão pela validação de especialistas de domínio (servidores da CRE).
-As decisões tomadas pela arquitetura serão, assim, contrastadas contra o
-gabarito validado por meio da Taxa de Conformidade do Documento (TCD).
+esperado para cada situação. A objetividade do gabarito é assegurada por
+sua derivação exclusiva de documentos normativos oficiais, dispensando
+validação subjetiva por terceiros. As decisões tomadas pela arquitetura
+serão contrastadas contra esse gabarito por meio da Taxa de Conformidade
+do Documento (TCD).
 
 Essa estratégia metodológica assegura consistência e padronização. A
 eficácia da arquitetura será determinada pela capacidade do modelo de
@@ -288,7 +291,7 @@ comparação direta entre as três arquiteturas.
 
 Esta pesquisa envolve o acesso a bases de dados institucionais e a
 realização de consultas com servidores públicos sobre fluxos de trabalho
-administrativos. Os dados coletados nas entrevistas são de caráter
+administrativos. Os dados coletados nas consultas exploratórias são de caráter
 institucional e administrativo, referindo-se exclusivamente a processos
 burocráticos e normativos, sem envolver dados pessoais sensíveis ou
 grupos vulneráveis. Não obstante, todas as medidas de proteção aplicáveis
@@ -311,13 +314,17 @@ oficial do SUAP para fins de pesquisa acadêmica, \textbf{garantindo a
 ausência de persistência ou armazenamento de dados sensíveis em bancos
 de dados do projeto}.
 
-\textbf{Consultas com Especialistas de Domínio:} As entrevistas
-semiestruturadas realizadas com servidores da Coordenação de Curso e da
-CRE tiveram caráter de levantamento de requisitos de \textit{software},
-abordando exclusivamente fluxos de trabalho institucionais e regras
-normativas públicas. As informações obtidas não contêm dados pessoais
-sensíveis e serão utilizadas apenas para fundamentação metodológica e
-definição de escopo do presente trabalho.
+\textbf{Levantamento Exploratório do Domínio Institucional:} As consultas
+exploratórias realizadas com o Coordenador do curso de Bacharelado em
+Sistemas de Informação e com a Coordenadora da CRE tiveram caráter de
+levantamento exploratório do domínio institucional, abordando
+exclusivamente fluxos de trabalho institucionais e regras normativas
+públicas. Essas consultas tiveram caráter exploratório e subsidiaram a
+contextualização do problema e a delimitação do escopo da pesquisa, não
+compondo o conjunto de dados utilizado na avaliação experimental. As
+informações obtidas não contêm dados pessoais sensíveis e serão
+utilizadas apenas para fundamentação metodológica e delimitação do
+problema de pesquisa.
 % ------------------------------------------------------------------
 \section{Cronograma de Atividades Futuras (TCC II)}
 \label{sec:cronograma}
