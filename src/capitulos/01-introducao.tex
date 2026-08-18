@@ -12,11 +12,11 @@
 
 A administração de dados acadêmicos em Instituições Federais de Ensino (IFEs) envolve um
 ecossistema complexo de dados dinâmicos (históricos acadêmicos, notas,
-frequências) e dados estáticos ou semiestruturados (Regulamento de
-Organização Didática -- ROD, calendários acadêmicos, ementas). O cruzamento
+frequências) e dados estáticos ou semiestruturados (como o Regulamento de
+Organização Didática -- ROD, calendários acadêmicos e ementas). O cruzamento
 dessas informações, essencial para processos rotineiros como submissão de
 requerimentos e análise de elegibilidade, historicamente tem gerado
-ambiguidades interpretativas e sobrecarga administrativa, sendo um desafio
+ambiguidades interpretativas e sobrecarga administrativa. Esse é um desafio
 que a comunidade acadêmica tenta resolver há anos com o uso de
 \textit{chatbots} clássicos baseados em árvores de decisão
 \cite{feitoza2021,silva2022}.
@@ -27,10 +27,10 @@ utilizados nas IFEs. No caso do Sistema Unificado de Administração Pública
 texto genérica, sem campos estruturados que o orientem sobre quais
 informações são obrigatórias para cada tipo de solicitação. Essa
 transferência de responsabilidade interpretativa para o aluno gera uma alta
-taxa de erros de preenchimento --- como omissão do nome do professor ou da
+taxa de erros de preenchimento (como omissão do nome do professor ou da
 disciplina, confusão entre tipos de solicitação e pedidos realizados fora
-do prazo normativo ---, sobrecarregando as Coordenadorias de Registro
-Escolar (CRE) e as Coordenações de Curso com retrabalho de triagem e
+do prazo normativo). Como consequência, as Coordenadorias de Registro
+Escolar (CRE) e as Coordenações de Curso lidam com constante retrabalho de triagem e
 devolução de processos.
 
 O avanço dos Modelos de Linguagem de Grande Escala (LLMs) introduziu
@@ -71,7 +71,7 @@ assistentes de fluxos convencionais até as abordagens isoladas com RAG, o
 que justifica o avanço e a pertinência do protocolo MCP; o Capítulo~3
 detalha os procedimentos metodológicos e as métricas de avaliação; o
 Capítulo~4 expõe os resultados do experimento e a análise dos dados; e,
-por fim, o Capítulo~5 tece as considerações finais e sugere trabalhos
+por fim, o Capítulo~5 apresenta as considerações finais e sugere trabalhos
 futuros.
 
 % ------------------------------------------------------------------
@@ -82,8 +82,8 @@ futuros.
 Como a integração de \textit{Retrieval-Augmented Generation} (RAG) e
 \textit{Model Context Protocol} (MCP) impacta a conformidade normativa
 do processo decisório para validação e geração automatizada de
-requerimentos acadêmicos --- especificamente Trancamento de Matrícula e
-Exame de Proficiência --- em comparação com abordagens isoladas, no
+requerimentos acadêmicos (especificamente Trancamento de Matrícula e
+Exame de Proficiência) em comparação com abordagens isoladas, no
 contexto do curso de Sistemas de Informação do IFS \textit{Campus}
 Lagarto?
 
@@ -96,12 +96,12 @@ A integração simultânea de conhecimento normativo institucional (via RAG)
 e dados estruturados dinâmicos do discente (via MCP) em uma arquitetura
 híbrida potencializa a conformidade normativa do processo decisório que
 antecede a validação e geração de requerimentos acadêmicos.
-Hipotetiza-se que essa integração resulta em decisões administrativas
+A hipótese desta pesquisa é de que essa integração resulta em decisões administrativas
 mais conformes ao Regulamento de Organização Didática (ROD) e aos dados
 do SUAP do que a aplicação isolada de RAG ou MCP, reduzindo
 quantitativamente a incidência de alucinações normativas e erros de dados
-do aluno nos documentos gerados --- os quais materializam as decisões
-tomadas pela arquitetura.
+do aluno nos documentos gerados (artefatos que materializam as decisões
+tomadas pela arquitetura).
 
 % ------------------------------------------------------------------
 \section{Objetivos}
@@ -122,7 +122,7 @@ abordagens isoladas, no contexto do curso de Sistemas de Informação do IFS
     \item \textbf{Realizar} consultas exploratórias com especialistas de
     domínio (Coordenação do curso de Bacharelado em Sistemas de Informação
     e Coordenadoria de Registro Escolar) para o levantamento de fluxos,
-    regras e gargalos na submissão de requerimentos acadêmicos, visando à
+    regras e gargalos na submissão de requerimentos acadêmicos, para a
     contextualização e delimitação do escopo da pesquisa.
 
     \item \textbf{Implementar} um protótipo conversacional integrando um
@@ -130,7 +130,7 @@ abordagens isoladas, no contexto do curso de Sistemas de Informação do IFS
     Didática (via técnica RAG).
 
     \item \textbf{Validar} tecnicamente a comunicação com a API do SUAP
-    por meio de autoexperimentação em ambiente restrito.
+    por meio de autoexperimentação executada pelo pesquisador em ambiente restrito de desenvolvimento, sem expor dados de terceiros.
 
     \item \textbf{Modelar} a orquestração das fontes de dados, definindo
     instruções claras (\textit{Tool Descriptions}) para a diferenciação
@@ -166,14 +166,14 @@ fechados ou à automação de APIs genéricas. O presente trabalho entra para
 preencher essa lacuna, investigando experimentalmente o comportamento
 decisório de um LLM ao atuar como ponte interpretativa entre um protocolo
 de dados restritos (MCP/SUAP) e um motor de busca normativo (RAG/ROD).
-Essa avaliação fornece insumos empíricos para o avanço das arquiteturas de
+Essa avaliação fornece dados empíricos para o avanço das arquiteturas de
 sistemas de informação inteligentes.
 
 No âmbito operacional e institucional, a pesquisa foca em gargalos reais.
 O recorte da pesquisa foi definido a partir de consultas exploratórias
-realizadas com especialistas do domínio --- o Coordenador do curso de
+realizadas com especialistas do domínio (o Coordenador do curso de
 Bacharelado em Sistemas de Informação e a Coordenadora da Coordenadoria
-de Registro Escolar (CRE) --- cujo objetivo foi compreender os fluxos
+de Registro Escolar -- CRE), cujo objetivo foi compreender os fluxos
 administrativos, identificar gargalos recorrentes e orientar a
 delimitação do problema de pesquisa. Essas consultas tiveram caráter
 exploratório e subsidiaram a contextualização do problema e a delimitação
@@ -184,7 +184,7 @@ requerimentos que chegam com falhas de dados e de prazos, devido à
 ausência de orientação estruturada no sistema SUAP.
 
 A escolha específica dos requerimentos de Trancamento de Matrícula e Exame
-de Proficiência como escopo experimental afasta qualquer viés de seleção
+de Proficiência como escopo experimental reduz a ocorrência de viés de seleção
 favorável à arquitetura, pois baseia-se em critérios rígidos: (1)~exigem
 consulta obrigatória ao regulamento institucional; (2)~exigem consulta aos
 dados individuais do aluno; (3)~possuem critérios objetivos de deferimento;

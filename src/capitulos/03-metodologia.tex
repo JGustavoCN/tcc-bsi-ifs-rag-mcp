@@ -5,7 +5,7 @@
 \chapter{Metodologia}
 \label{cap:metodologia}
 
-Este capítulo detalha o percurso metodológico adotado para o
+Este capítulo detalha os procedimentos metodológicos adotados para o
 desenvolvimento e a avaliação da arquitetura híbrida proposta. Para fins
 de clareza metodológica, é fundamental distinguir a totalidade da solução
 tecnológica desenvolvida e o recorte específico avaliado por este
@@ -137,6 +137,8 @@ entre o LLM e os dados reais. Essa etapa visa garantir que a extração
 via MCP ocorra sem falhas arquitetônicas antes da exposição a terceiros
 ou dados massivos.
 
+É fundamental destacar a separação metodológica entre as duas fontes de dados: a autoexperimentação com dados reais do SUAP destina-se estritamente à validação da conectividade técnica da infraestrutura na Fase 1. Por sua vez, a avaliação experimental quantitativa (Fase 3) será realizada de forma 100\% isolada com o conjunto de arquétipos simulados (personas fictícias), garantindo a proteção aos dados pessoais (LGPD), a reprodutibilidade dos cenários e a isenção científica do experimento. Os testes de conectividade preliminares foram concluídos nesta fase inicial, enquanto a execução sistemática do experimento computacional em lote e a mensuração das métricas de TCD estão programadas para a disciplina de TCC II, conforme detalhado no cronograma da Seção~\ref{sec:cronograma}.
+
 \subsection{Fase 2: Levantamento de Requisitos e Definição de Escopo}
 
 Para garantir que o artefato desenvolvido resolva gargalos reais, esta
@@ -163,8 +165,8 @@ individuais (SUAP); (3)~são recorrentes na rotina institucional da CRE;
 e (4)~permitem avaliação objetiva da conformidade. Esses critérios
 asseguram que o único fator diferenciador no experimento seja a
 arquitetura de injeção de contexto, eliminando variáveis de confusão como
-reconhecimento óptico de documentos digitalizados (OCR) --- motivo pelo
-qual requerimentos como Segunda Chamada (que exige atestado médico) e
+reconhecimento óptico de documentos digitalizados (OCR), razão pela qual
+requerimentos como Segunda Chamada (que exige atestado médico) e
 Equivalência de Disciplinas (que exige ementas externas) foram descartados
 do escopo.
 
@@ -294,7 +296,7 @@ realização de consultas com servidores públicos sobre fluxos de trabalho
 administrativos. Os dados coletados nas consultas exploratórias são de caráter
 institucional e administrativo, referindo-se exclusivamente a processos
 burocráticos e normativos, sem envolver dados pessoais sensíveis ou
-grupos vulneráveis. Não obstante, todas as medidas de proteção aplicáveis
+grupos vulneráveis. Ainda assim, todas as medidas de proteção aplicáveis
 serão adotadas.
 
 Devido às diferentes naturezas de interação ao longo das três fases, os
