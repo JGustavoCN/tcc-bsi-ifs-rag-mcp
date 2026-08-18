@@ -9,6 +9,9 @@
     "latex-workshop.latex.autoClean.run": "onBuilt",
     "latex-workshop.latex.rootFile.useSubFile": false,
     "latex-workshop.latex.rootFile.doNotPrompt": true,
+    "latex-workshop.latex.watch.files.ignore": [
+        "**/example/**"
+    ],
 
     // Ignorar avisos chatos e repetitivos no log do LaTeX Workshop
     "latex-workshop.message.latexlog.exclude": [
