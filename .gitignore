@@ -4,7 +4,9 @@
 # Pasta onde o build ou PDF é gerado pelo Makefile/make.bat
 src/build/
 build/
-cache/
+public/
+main.pdf
+src/main.pdf
 
 # Arquivos auxiliares comuns gerados na compilação LaTeX
 *.aux

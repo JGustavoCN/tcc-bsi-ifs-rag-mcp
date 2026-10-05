@@ -3,15 +3,15 @@
     // 1. CONFIGURAÇÕES DO LATEX WORKSHOP
     // ==========================================
     "latex-workshop.latex.recipe.default": "latexmk",
-    "latex-workshop.latex.autoBuild.run": "never",
+    "latex-workshop.latex.autoBuild.run": "onSave",
     "latex-workshop.view.pdf.viewer": "tab",
     "latex-workshop.latex.outDir": "%DIR%/build",
     "latex-workshop.latex.autoClean.run": "never",
     "latex-workshop.latex.rootFile.useSubFile": false,
     "latex-workshop.latex.rootFile.doNotPrompt": true,
     "latex-workshop.latex.watch.files.ignore": [
-        "**/example/**",
-        "**/build/**"
+        "**/build/**",
+        "**/example/**"
     ],
 
     // Ignorar avisos chatos e repetitivos no log do LaTeX Workshop
