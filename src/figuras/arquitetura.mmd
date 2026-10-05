@@ -1,18 +1,19 @@
-graph TD
-    A["Pergunta do aluno"] --> B("Modelo de Linguagem")
+flowchart LR
+    A["Solicitação<br>do Discente"] --> B["Modelo de<br>Linguagem"]
     
-    subgraph Contextos
-        C["Recuperação via RAG<br>(ROD, PPC, Calendário)"]
-        D["Consulta via MCP<br>(SUAP/API)"]
+    subgraph Contextos["Contextos Complementares"]
+        direction TB
+        C["Motor RAG<br>(Normas e Prazos)"]
+        D["Servidor MCP<br>(Dados do SUAP)"]
     end
     
     B --> C
     B --> D
     
-    C --> E["Integração dos Contextos"]
+    C --> E["Cruzamento e<br>Validação Normativa"]
     D --> E
     
-    E --> F["Validação Normativa da Solicitação"]
+    E -->|Impedido| F["Parecer Formal com<br>Amparo do ROD"]
+    E -->|Conforme| G["Painel MCP Apps<br>(Folha A4 / HITL)"]
     
-    F -->|Solicitação válida| G["Gerar PDF"]
-    F -->|Solicitação inválida| H["Informar impedimento"]
+    G --> H["Persistência Dupla<br>(PDF Oficial e JSON)"]

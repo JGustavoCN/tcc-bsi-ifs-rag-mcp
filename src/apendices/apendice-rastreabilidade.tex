@@ -1,0 +1,116 @@
+% ------------------------------------------------------------------
+% APÊNDICE B - Matrizes de Rastreabilidade e Priorização MoSCoW
+% ------------------------------------------------------------------
+
+\chapter{Matrizes de Rastreabilidade e Priorização de Escopo}
+\label{apendice:rastreabilidade}
+
+Este apêndice documenta a priorização MoSCoW detalhada dos requisitos de
+software e as matrizes de rastreabilidade que conectam necessidades do domínio,
+requisitos especificados, componentes de implementação e cenários de validação
+experimental.
+
+% ==================================================================
+\section{Distribuição Detalhada da Priorização MoSCoW}
+\label{sec:apendice_moscow}
+% ==================================================================
+
+A Tabela~\ref{tab:apendice_moscow} apresenta a distribuição quantitativa
+consolidada dos 49 requisitos de software pelo método MoSCoW \cite{clegg1994}.
+Conforme a metodologia de engenharia de software adotada, as Decisões
+Arquiteturais (ADRs) e as Restrições Experimentais não são submetidas à
+priorização MoSCoW, sendo catalogadas como elementos complementares de projeto e
+controle de bancada.
+
+\begin{table}[htb]
+\centering
+\caption{Distribuição quantitativa consolidada dos requisitos pelo método MoSCoW}
+\label{tab:apendice_moscow}
+\begin{tabular}{@{}l ccccc@{}}
+\toprule
+\textbf{Categoria de Elemento} & \textbf{Must} & \textbf{Should} & \textbf{Could} & \textbf{Won't} & \textbf{Total} \\
+\midrule
+Requisitos Funcionais (RF)          & 20 & 2 & 2 & 0 & \textbf{24} \\
+Requisitos Não Funcionais (RNF)      & 7  & 1 & 0 & 0 & \textbf{8} \\
+Regras de Negócio Normativas (RN)   & 15 & 0 & 0 & 2 & \textbf{17} \\
+\midrule
+\textbf{Subtotal: Requisitos de Software} & \textbf{42} & \textbf{3} & \textbf{2} & \textbf{2} & \textbf{49} \\
+\midrule
+Decisões Arquiteturais (DA / ADRs)  & \multicolumn{4}{c}{\textit{Catálogo de Engenharia}} & \textbf{27} \\
+Restrições Experimentais (RE)       & \multicolumn{4}{c}{\textit{Parâmetros de Controle Experimental}} & \textbf{6} \\
+\bottomrule
+\end{tabular}
+\legend{Fonte: Elaborado pelo autor com base em \textcite{clegg1994}.}
+\end{table}
+
+A distribuição justifica-se pelas seguintes premissas de projeto:
+
+\begin{itemize}
+    \item \textbf{Must have (42 requisitos essenciais):}
+    Reúne os elementos indispensáveis para o funcionamento de ponta a ponta da
+    arquitetura híbrida e a medição confiável da TCD no experimento: leitura de
+    dados cadastrais e matrículas do SUAP (RF-01 a RF-06), aplicação das regras
+    de trancamento e proficiência do ROD e do calendário (RF-07 a RF-11 e RN-01
+    a RN-12, RN-15 a RN-17), materialização da Folha Única A4 (RF-12 a RF-14) e
+    ciclo de conferência visual no Claude Desktop (RF-15 a RF-18, RF-20 e
+    RF-21), além dos atributos de qualidade RNF-01 a RNF-06 e RNF-08;
+    
+    \item \textbf{Should have (3 requisitos de software):} Compreende melhorias
+    que aumentam a tolerância a falhas e a usabilidade (seleção rápida de motivos
+    discentes no modal via chips, diálogo empático de qualificação de
+    justificativa e resiliência por cache local \textit{Stale-While-Revalidate}),
+    cuja ausência temporária não invalida o teste nuclear de bancada;
+    
+    \item \textbf{Could have (2 requisitos de software):} Envolve capacidades de
+    diálogo aberto do assistente (responder a dúvidas gerais sobre o PPC ou
+    consulta conversacional ampla de notas e histórico), mantidas no protótipo
+    para fins demonstrativos do produto tecnológico, porém delimitadas fora do
+    objeto de avaliação experimental deste trabalho;
+    
+    \item \textbf{Won't have (2 regras institucionais):} Abrange processos
+    normativos que demandam análise de documentos externos não estruturados (como
+    aproveitamento de equivalência com dispensa de disciplinas por cursos
+    externos, segundo os artigos 39, II, 'e' e 41 do ROD), formalmente
+    delimitados fora do recorte da bancada experimental para evitar variáveis de
+    confusão (como dependência de OCR de ementas externas).
+\end{itemize}
+
+% ==================================================================
+\section{Matriz de Rastreabilidade Resumida}
+\label{sec:apendice_rastreabilidade_resumida}
+% ==================================================================
+
+A Tabela~\ref{tab:apendice_rastreabilidade_resumida} apresenta a síntese da
+rastreabilidade vertical do projeto, conectando a necessidade do domínio, o
+requisito especificado, a ferramenta ou componente do servidor e o respectivo
+caso do conjunto de dados encarregado de sua validação.
+
+\begin{table}[htb]
+\centering
+\small
+\caption{Matriz resumida de rastreabilidade entre necessidades, requisitos e testes}
+\label{tab:apendice_rastreabilidade_resumida}
+\begin{tabularx}{\textwidth}{@{}l X c >{\raggedright\arraybackslash}p{4.2cm} l@{}}
+\toprule
+\textbf{ID} & \textbf{Requisito / Regra} & \textbf{Prioridade} & \textbf{Componente Oficial} & \textbf{Validação Experimental} \\
+\midrule
+RF-01 & Perfil cadastral discente & Must & Ferramenta discente & Identificação civil ($C_{\text{id}}$) \\
+RF-02 & Matrículas ativas do semestre & Must & Ferramenta discente & Caso 2 (Mariana) \\
+RF-07 & Consulta a normas do ROD & Must & Ferramenta de regras & Classificação ($C_{\text{class}}$) \\
+RF-08 & Consulta a marcos de calendário & Must & Ferramenta de calendário & Tempestividade ($C_{\text{restr}}$) \\
+RF-10 & Confronto prévio de impedimentos & Must & Ferramenta de validação & Caso 3 (Lucas) \\
+RF-12 & Emissão de Folha Única A4 & Must & View painel de auditoria & Justificativa ($C_{\text{just}}$) \\
+RF-15 & Visualização interativa no chat & Must & View painel de auditoria & Auditoria discente \\
+RF-18 & Modal HITL de retificação & Must & Modal de ajuste discente & Caso 2 (Ajuste discente) \\
+RF-21 & Triagem dialógica preliminar & Must & Instruções do LLM & Diálogo pré-geração \\
+\bottomrule
+\end{tabularx}
+\legend{Fonte: Elaborado pelo autor com base em \textcite{wiegers2013}.}
+\end{table}
+
+A cadeia lógica de rastreabilidade estabelecida conecta a fonte do domínio ao
+requisito ou regra, à decisão arquitetural, ao componente oficial e ao caso de
+teste, demonstrando metodologicamente como o escopo do experimento computacional
+foi derivado diretamente do levantamento de requisitos. O catálogo exaustivo
+contendo todas as especificações detalhadas encontra-se documentado no
+Apêndice~\ref{apendice:requisitos}.

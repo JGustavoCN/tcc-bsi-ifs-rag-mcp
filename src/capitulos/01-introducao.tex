@@ -13,7 +13,7 @@
 A administração de dados acadêmicos em Instituições Federais de Ensino (IFEs) envolve um
 ecossistema complexo de dados dinâmicos (históricos acadêmicos, notas,
 frequências) e dados estáticos ou semiestruturados (como o Regulamento de
-Organização Didática -- ROD, calendários acadêmicos e ementas). O cruzamento
+Organização Didática (ROD), calendários acadêmicos e ementas). O cruzamento
 dessas informações, essencial para processos rotineiros como submissão de
 requerimentos e análise de elegibilidade, historicamente tem gerado
 ambiguidades interpretativas e sobrecarga administrativa. Esse é um desafio
@@ -53,26 +53,27 @@ Recentemente, o \textit{Model Context Protocol} (MCP) emergiu como um
 padrão aberto para a integração segura entre LLMs e APIs de sistemas
 externos, permitindo a extração de dados estruturados em tempo real. A
 união do RAG (para o contexto normativo institucional) com o MCP (para os
-dados individuais do aluno) propõe uma arquitetura híbrida capaz de
+dados individuais do discente) propõe uma arquitetura híbrida capaz de
 subsidiar o processo decisório que antecede a geração de documentos
-acadêmicos --- como, por exemplo, verificar se o aluno cumpre os
+acadêmicos (como verificar se o aluno cumpre os
 pré-requisitos de prazo e situação acadêmica antes de gerar um
-requerimento de trancamento de matrícula.
+requerimento de trancamento de matrícula).
 
-Para investigar essa integração, esta pesquisa adota uma abordagem de
-métodos mistos (quali-quantitativa) e de natureza aplicada, caracterizada
-como um experimento computacional. A metodologia concentra-se na testagem
-controlada de diferentes arquiteturas para mensurar objetivamente a
-conformidade normativa das decisões tomadas pelo modelo, materializada nos
-documentos gerados. Estruturalmente, este trabalho está organizado em cinco
-capítulos: após esta introdução, o Capítulo~2 apresenta a fundamentação
-teórica e a revisão de trabalhos correlatos, traçando um panorama desde os
-assistentes de fluxos convencionais até as abordagens isoladas com RAG, o
-que justifica o avanço e a pertinência do protocolo MCP; o Capítulo~3
-detalha os procedimentos metodológicos e as métricas de avaliação; o
-Capítulo~4 expõe os resultados do experimento e a análise dos dados; e,
-por fim, o Capítulo~5 apresenta as considerações finais e sugere trabalhos
-futuros.
+Para investigar essa integração, a pesquisa assume natureza aplicada e adota
+uma abordagem predominantemente quantitativa para o planejamento da avaliação
+experimental. Na etapa correspondente ao TCC~I, o trabalho desenvolve o
+levantamento do domínio, a especificação dos requisitos e a implementação do
+protótipo funcional. O experimento computacional controlado, destinado a
+mensurar a conformidade normativa das decisões materializadas nos
+requerimentos, será executado no âmbito do TCC~II.
+
+Estruturalmente, este trabalho organiza-se em cinco capítulos: após esta
+introdução, o Capítulo~2 apresenta a fundamentação teórica e a revisão de
+trabalhos correlatos; o Capítulo~3 formaliza os procedimentos metodológicos, a
+especificação de requisitos e o planejamento da avaliação experimental; o
+Capítulo~4 apresenta os resultados de implementação e a validação técnica do
+protótipo no âmbito do TCC~I; e, por fim, o Capítulo~5 apresenta as
+considerações finais e os desdobramentos para a etapa experimental no TCC~II.
 
 % ------------------------------------------------------------------
 \section{Problema de Pesquisa}
@@ -118,6 +119,10 @@ abordagens isoladas, no contexto do curso de Sistemas de Informação do IFS
 
 \subsection{Objetivos Específicos}
 
+Para alcançar o objetivo geral, definem-se os seguintes objetivos
+específicos, estruturados de acordo com as etapas de execução da pesquisa:
+
+\textbf{Etapa de Fundamentação, Engenharia e Construção (TCC I):}
 \begin{enumerate}
     \item \textbf{Realizar} consultas exploratórias com especialistas de
     domínio (Coordenação do curso de Bacharelado em Sistemas de Informação
@@ -130,7 +135,7 @@ abordagens isoladas, no contexto do curso de Sistemas de Informação do IFS
     Didática (via técnica RAG).
 
     \item \textbf{Validar} tecnicamente a comunicação com a API do SUAP
-    por meio de autoexperimentação executada pelo pesquisador em ambiente restrito de desenvolvimento, sem expor dados de terceiros.
+    por meio de testes de integração executados pelo pesquisador em ambiente restrito de desenvolvimento, sem expor dados de terceiros.
 
     \item \textbf{Modelar} a orquestração das fontes de dados, definindo
     instruções claras (\textit{Tool Descriptions}) para a diferenciação
@@ -139,7 +144,10 @@ abordagens isoladas, no contexto do curso de Sistemas de Informação do IFS
     \item \textbf{Implementar} um módulo de geração de documentos em
     formato PDF capaz de transcrever as saídas estruturadas do LLM para o
     modelo de formulário oficial da instituição.
+\end{enumerate}
 
+\textbf{Etapa de Avaliação Experimental (TCC II):}
+\begin{enumerate}[resume]
     \item \textbf{Elaborar} um conjunto de dados de avaliação
     (\textit{dataset}) contendo cenários de teste simulados para
     solicitações de Trancamento de Matrícula e Exame de Proficiência.
@@ -173,7 +181,7 @@ No âmbito operacional e institucional, a pesquisa foca em gargalos reais.
 O recorte da pesquisa foi definido a partir de consultas exploratórias
 realizadas com especialistas do domínio (o Coordenador do curso de
 Bacharelado em Sistemas de Informação e a Coordenadora da Coordenadoria
-de Registro Escolar -- CRE), cujo objetivo foi compreender os fluxos
+de Registro Escolar, CRE), cujo objetivo foi compreender os fluxos
 administrativos, identificar gargalos recorrentes e orientar a
 delimitação do problema de pesquisa. Essas consultas tiveram caráter
 exploratório e subsidiaram a contextualização do problema e a delimitação
@@ -215,29 +223,29 @@ acadêmicos, por constituírem um cenário que exige simultaneamente
 interpretação de normas institucionais, acesso a dados individuais e
 produção de um artefato documental passível de verificação objetiva.
 
-A Figura~\ref{fig:escopo_funcional} ilustra visualmente o recorte adotado
-para a avaliação experimental em relação ao escopo total do protótipo.
+A Tabela~\ref{tab:escopo_recorte} sintetiza o recorte adotado para a avaliação
+experimental em relação ao escopo total do protótipo desenvolvido.
 
-\begin{figure}[htbp]
-    \centering
-    \begin{verbatim}
-    Protótipo desenvolvido
-    
-    |-- Consulta de informações
-    |-- Dúvidas institucionais
-    |-- Consulta de dados acadêmicos
-    `-- Geração de requerimentos
-              ^
-              |
-        objeto avaliado
-        neste trabalho
-    \end{verbatim}
-    \caption{Recorte experimental em relação ao protótipo desenvolvido.}
-    \label{fig:escopo_funcional}
-\end{figure}
+\begin{table}[htb]
+\centering
+\small
+\caption{Delimitação do escopo experimental em relação ao protótipo funcional}
+\label{tab:escopo_recorte}
+\begin{tabularx}{\textwidth}{@{}p{4.5cm} X c@{}}
+\toprule
+\textbf{Dimensão Funcional} & \textbf{Descrição do Escopo no Protótipo} & \textbf{Avaliação no TCC II} \\
+\midrule
+Dúvidas Institucionais      & Consultas abertas sobre o ROD e PPC do curso & Não avaliado experimentalmente \\
+Consulta Cadastral Discente & Recuperação de histórico, notas e situação acadêmica & Não avaliado experimentalmente \\
+Geração de Requerimentos    & Verificação de conformidade normativa e emissão da minuta de Trancamento e Proficiência & \textbf{Objeto Central de Investigação (TCD)} \\
+\bottomrule
+\end{tabularx}
+\legend{Fonte: Elaborado pelo autor (2026).}
+\end{table}
 
-Para garantir a reprodutibilidade e o isolamento do fenômeno investigado, o
-trabalho está delimitado nos seguintes eixos:
+Para mitigar variáveis de confusão, isolar o fenômeno investigado e favorecer
+a repetibilidade do procedimento experimental, o trabalho está delimitado nos
+seguintes eixos:
 
 \subsection{Escopo Funcional}
 \begin{itemize}

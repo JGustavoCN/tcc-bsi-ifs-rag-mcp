@@ -17,8 +17,8 @@ goto :eof
 :build
 echo Compilando diagramas Mermaid (se houver)...
 if exist %SRC_DIR%\figuras\arquitetura.mmd (
-    npx -y @mermaid-js/mermaid-cli -i %SRC_DIR%\figuras\arquitetura.mmd -o %SRC_DIR%\figuras\arquitetura.pdf
-    pdfcrop %SRC_DIR%\figuras\arquitetura.pdf %SRC_DIR%\figuras\arquitetura.pdf
+    call npx -y @mermaid-js/mermaid-cli -i %SRC_DIR%\figuras\arquitetura.mmd -o %SRC_DIR%\figuras\arquitetura.pdf
+    call pdfcrop %SRC_DIR%\figuras\arquitetura.pdf %SRC_DIR%\figuras\arquitetura.pdf
 )
 echo Compilando %MAIN_FILE%...
 latexmk -pdf -interaction=nonstopmode -outdir=%BUILD_DIR% -cd %SRC_DIR%\%MAIN_FILE%
