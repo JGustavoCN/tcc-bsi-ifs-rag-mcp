@@ -7,7 +7,7 @@ build/
 public/
 main.pdf
 src/main.pdf
-
+cache/
 # Arquivos auxiliares comuns gerados na compilação LaTeX
 *.aux
 *.fdb_latexmk

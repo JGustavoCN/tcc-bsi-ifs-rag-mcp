@@ -5,9 +5,10 @@
 \chapter{Metodologia}
 \label{cap:metodologia}
 
-Este capítulo detalha os procedimentos metodológicos adotados para a
-concepção, especificação, desenvolvimento e planejamento da avaliação da
-arquitetura híbrida proposta. Para assegurar clareza e rigor metodológico,
+Este capítulo apresenta os procedimentos metodológicos adotados para a
+caracterização do estudo, contextualização institucional, levantamento do domínio
+e especificação de requisitos, além do delineamento experimental concebido para
+avaliar a conformidade normativa da solução. Para assegurar clareza e rigor metodológico,
 estabelece-se preliminarmente a distinção entre a totalidade da solução
 tecnológica desenvolvida e o recorte específico delimitado para a investigação
 experimental deste trabalho, conforme sintetizado no
@@ -24,23 +25,20 @@ Quadro~\ref{quadro:escopo_metodologico}.
 Finalidade & Assistente acadêmico para orientação e apoio ao autoatendimento discente & Avaliar experimentalmente diferenças associadas a arquiteturas de contexto na conformidade normativa \\
 Escopo Funcional & Atendimento conversacional, consulta ao regulamento e emissão de requerimentos & Validação normativa restrita a processos de Trancamento e Proficiência \\
 Papel na Pesquisa & Produto tecnológico concebido como meio facilitador & Delineamento experimental com variáveis e fatores controlados \\
-Avaliação Prevista & Verificação funcional e usabilidade da interface visual (MCP Apps) & Mensuração comparativa da Taxa de Conformidade do Documento (TCD) \\
+Avaliação Prevista & Validação técnica da arquitetura e ferramentas (Capítulo~\ref{cap:desenvolvimento}) & Mensuração comparativa da Taxa de Conformidade do Documento (TCD) \\
 \bottomrule
 \end{tabularx}
-\legend{Fonte: Elaborado pelo autor (2026).}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 A partir desta delimitação, o capítulo organiza-se nas seguintes seções: a
 Seção~\ref{sec:caracterizacao} apresenta a caracterização da pesquisa; a
 Seção~\ref{sec:contexto} situa o contexto institucional do estudo; a
 Seção~\ref{sec:requisitos} detalha o levantamento do domínio, fontes,
-especificação e priorização dos requisitos de software; a
-Seção~\ref{sec:construcao} descreve a construção do protótipo, decisões
-arquiteturais e componentes desenvolvidos; a Seção~\ref{sec:experimento}
-apresenta o planejamento da avaliação experimental prevista para o TCC~II; a
-Seção~\ref{sec:etica} discute os aspectos éticos da pesquisa; a
-Seção~\ref{sec:ameacas} analisa as limitações e ameaças à validade; e a
-Seção~\ref{sec:tcc2} sistematiza o cronograma e as metas de continuidade.
+especificação e priorização dos requisitos de software; a Seção~\ref{sec:experimento}
+formaliza o delineamento experimental da pesquisa; a
+Seção~\ref{sec:etica} discute os aspectos éticos do estudo; e a
+Seção~\ref{sec:ameacas} analisa as limitações e ameaças à validade.
 
 % ------------------------------------------------------------------
 \section{Caracterização da Pesquisa}
@@ -171,8 +169,8 @@ requisitos, procedeu-se a uma revisão analítica dessa classificação, com o
 objetivo de distinguir requisitos de software de decisões arquiteturais e de
 condições específicas do procedimento experimental. Como resultado, o catálogo
 foi consolidado em \textbf{49 requisitos de software consolidados}, acompanhados
-por 27 Decisões Arquiteturais e 6 Restrições Experimentais, apresentadas em
-apêndice.
+por 27 Decisões Arquiteturais (detalhadas no Capítulo~\ref{cap:desenvolvimento}) e
+6 Restrições Experimentais (apresentadas na Seção~\ref{sec:variaveis_controle}).
 
 A Tabela~\ref{tab:distribuicao-requisitos} sintetiza a distribuição quantitativa
 dos requisitos de software consolidados.
@@ -193,7 +191,7 @@ Regras de Negócio (RN)          & 17 & Condições normativas derivadas do ROD 
 \textbf{Total de Requisitos}    & \textbf{49} & \textbf{Escopo oficial de software do sistema} \\
 \bottomrule
 \end{tabularx}
-\legend{Fonte: Elaborado pelo autor (2026).}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 A fim de exemplificar a relação entre a necessidade do domínio e a
@@ -212,9 +210,8 @@ especificação técnica, destacam-se três exemplos representativos:
     dispositivo legal correspondente do ROD.
 \end{enumerate}
 
-O catálogo exaustivo com o detalhamento dos 49 requisitos de software, das 27
-Decisões Arquiteturais e das 6 Restrições Experimentais é apresentado no
-Apêndice~\ref{apendice:requisitos}.
+A especificação detalhada de cada requisito funcional e sua materialização nos
+módulos da solução são apresentadas na Seção~\ref{sec:especificacao_requisitos}.
 
 \subsection{Priorização dos requisitos}
 \label{sec:priorizacao_req}
@@ -260,226 +257,28 @@ Won't have  & 2  & Fora do recorte experimental da bancada (análise de ementas)
 \textbf{Total} & \textbf{49} & \textbf{Requisitos de software priorizados} \\
 \bottomrule
 \end{tabularx}
-\legend{Fonte: Elaborado pelo autor (2026).}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 \subsection{Rastreabilidade dos requisitos}
 \label{sec:rastreabilidade_req}
 
-Para assegurar auditabilidade bidirecional, foi elaborada uma matriz de
-rastreabilidade conectando cada necessidade levantada à sua fonte, ao componente
-responsável no servidor e ao respectivo caso de validação. Essa cadeia assegura
-que nenhuma funcionalidade seja desenvolvida sem fundamentação e que nenhuma
-regra normativa do ROD deixe de ser contemplada. A matriz completa de
-rastreabilidade encontra-se documentada no Apêndice~\ref{apendice:rastreabilidade}.
-
-\subsection{Situação atual da implementação}
-\label{sec:status_implementacao}
-
-O levantamento de requisitos atua como diretriz de engenharia para o protótipo.
-Em consonância com a maturidade esperada para o TCC~I, registra-se a distinção
-entre os requisitos já implementados e aqueles planejados ou parciais:
-\begin{itemize}
-    \item \textbf{Implementados no Protótipo Funcional (41 requisitos):}
-    Compreendem as ferramentas de recuperação cadastral discente no SUAP, o
-    motor de regras em dupla camada do ROD, a verificação temporal do
-    calendário, o gerador da minuta em Folha Única A4 com persistência dupla
-    (PDF e JSON) e a interface interativa MCP Apps com modal acessível de
-    supervisão;
-    \item \textbf{Parciais ou Planejados (6 requisitos):} Compreendem os modos
-    de consulta conversacional aberta sobre o PPC e notas, o mecanismo de cache
-    para tolerância a quedas de rede e as baterias formais de tempo de resposta;
-    \item \textbf{Delimitados Fora do Escopo de Bancada (2 regras):} Regras de
-    equivalência e dispensa de disciplinas externas (RN-13 e RN-14).
-\end{itemize}
+Para assegurar auditabilidade bidirecional, foi estabelecida uma estratégia de
+rastreabilidade conectando cada necessidade levantada à sua fonte, à regra
+normativa correspondente e ao respectivo critério de validação. Essa cadeia assegura
+que nenhuma funcionalidade seja delimitada sem fundamentação e que nenhuma
+regra normativa do ROD deixe de ser contemplada. A matriz consolidada de
+rastreabilidade conectando os requisitos aos componentes implementados e aos
+mecanismos de validação é apresentada na Seção~\ref{sec:rastreabilidade_solucao}.
 
 % ------------------------------------------------------------------
-\section{Construção do Protótipo Tecnológico}
-\label{sec:construcao}
-% ------------------------------------------------------------------
-
-A construção do protótipo orienta-se pela arquitetura híbrida de injeção de
-contexto, integrando grandes modelos de linguagem ao ecossistema acadêmico do
-IFS por meio do protocolo MCP. O desenvolvimento estruturou-se em um processo
-iterativo de engenharia, fundamentado na exploração técnica preliminar, na
-elaboração de Provas de Conceito (PoCs) e em refatorações orientadas a tratar
-desafios identificados durante a exploração inicial.
-
-\subsection{Trajetória de desenvolvimento e dilemas de engenharia}
-\label{sec:trajetoria_engenharia}
-
-O percurso de desenvolvimento estruturou-se na seguinte progressão de atividades:
-\begin{center}
-\small
-\textbf{Problema Institucional} $\;\longrightarrow\;$ \textbf{Levantamento do Domínio} $\;\longrightarrow\;$ \textbf{Catálogo de Requisitos}\\
-$\;\longrightarrow\;$ \textbf{Priorização de Escopo} $\;\longrightarrow\;$ \textbf{Exploração de Alternativas} $\;\longrightarrow\;$ \textbf{Decisões Arquiteturais}\\
-$\;\longrightarrow\;$ \textbf{Construção do Servidor} $\;\longrightarrow\;$ \textbf{Testes de Conectividade} $\;\longrightarrow\;$ \textbf{Protótipo Integrado}
-\end{center}
-
-Durante a exploração técnica inicial, premissas preliminares de projeto foram
-revisadas para mitigar riscos de acoplamento e inconsistência. O
-Quadro~\ref{quadro:trajetoria_decisoes} sintetiza os principais dilemas
-técnicos enfrentados, as alternativas avaliadas e a decisão de engenharia
-resultante consolidada no protótipo.
-
-\begin{table}[htb]
-\centering
-\small
-\caption{Dilemas de engenharia, alternativas avaliadas e decisões consolidadas}
-\label{quadro:trajetoria_decisoes}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Momento / Eixo} & \textbf{Alternativa Considerada / Testada} & \textbf{Comportamento / Risco Identificado} & \textbf{Decisão Consolidada} \\
-\midrule
-Estado do Servidor (MCP) & Servidor com retenção de sessão persistente (\textit{stateful}). & Identificação de risco de compartilhamento indevido de estado entre requisições sucessivas e acoplamento temporal. & Adoção de arquitetura estritamente \textit{stateless} (DA-01), com cada chamada independente. \\
-\addlinespace
-Acesso a Dados Discentes & Comunicação direta com a API do SUAP em todas as rotinas de teste. & Necessidade de validação real da conectividade contraposta à conveniência de preservar dados em testes de bancada. & Criação da interface \texttt{IAluno\-Data\-Provider} (DA-14), permitindo alternância entre SUAP real e dados simulados (\textit{Golden Personas}). \\
-\addlinespace
-Representação Normativa & Injeção de trechos do regulamento (ROD) em formato de texto livre. & Maior dificuldade do modelo na aplicação consistente de prazos e restrições regimentais cumulativas. & Modelagem das normas em arquivo JSON tipado com dupla camada semântica (literal e regra operacional, DA-16). \\
-\addlinespace
-Interface e Supervisão & Resposta do sistema limitada a mensagens de texto no chat com link de download. & Ausência de ambiente propício para inspeção visual detalhada da minuta antes do encaminhamento a protocolo. & Implementação de interface reativa em Folha Única A4 (MCP Apps) com protocolo de supervisão HITL (DA-04 e DA-25). \\
-\addlinespace
-Gestão de Escopo & Tentativa inicial de abranger simultaneamente todo o catálogo de requisitos. & Dispersão de esforço em processos com requisitos de OCR e documentos externos (ex: dispensa de disciplinas). & Delimitação estrita do MVP funcional (41 requisitos de software), postergando fluxos secundários. \\
-\bottomrule
-\end{tabularx}
-\legend{Fonte: Elaborado pelo autor (2026).}
-\end{table}
-
-Essa abordagem permitiu consolidar o protótipo em um escopo compatível com o
-experimento computacional planejado, mantendo a separação entre as
-funcionalidades necessárias à demonstração técnica e os elementos reservados à
-avaliação experimental do TCC~II.
-
-\subsection{Escopo do Produto Mínimo Viável (MVP)}
-\label{sec:mvp_escopo}
-
-O protótipo construído no TCC~I constitui o Produto Mínimo Viável (MVP) definido
-para esta etapa do projeto, composto pelo conjunto de funcionalidades
-priorizadas para demonstrar o fluxo central da solução. No catálogo
-consolidado, esse escopo corresponde a 41 requisitos de software implementados,
-conforme sintetizado na Tabela~\ref{tab:resumo_situacao_mvp}.
-
-\begin{table}[htb]
-\centering
-\small
-\caption{Distribuição dos requisitos de software por situação no protótipo}
-\label{tab:resumo_situacao_mvp}
-\begin{tabular}{@{}l c c@{}}
-\toprule
-\textbf{Situação no Protótipo} & \textbf{Quantidade} & \textbf{Percentual} \\
-\midrule
-Requisitos de software implementados no MVP & 41 & 83,7\% \\
-Requisitos parciais ou planejados para etapas futuras & 6 & 12,2\% \\
-Requisitos delimitados fora da bancada experimental & 2 & 4,1\% \\
-\midrule
-\textbf{Total do Catálogo de Requisitos de Software} & \textbf{49} & \textbf{100,0\%} \\
-\bottomrule
-\end{tabular}
-\legend{Fonte: Elaborado pelo autor (2026).}
-\end{table}
-
-O fluxo central que materializa o MVP organiza-se em seis etapas operacionais:
-\begin{enumerate}
-    \item \textbf{Entrada da Demanda Discente:} Manifestação do estudante em
-    linguagem natural no cliente conversacional;
-    \item \textbf{Recuperação de Dados Cadastrais:} Agregação do prontuário,
-    matrículas e histórico discente por meio de ferramenta MCP dedicada;
-    \item \textbf{Recuperação Normativa e Temporal:} Consulta estruturada ao
-    conteúdo normativo do ROD e aos marcos do Calendário Acadêmico Oficial de 2026;
-    \item \textbf{Verificação de Restrições Institucionais:} Checagem das
-    condições normativas a partir dos dados recuperados e das regras tipadas;
-    \item \textbf{Emissão da Minuta Documental:} Geração automatizada do
-    requerimento estruturado em Folha Única A4 (PDF e JSON);
-    \item \textbf{Supervisão Humana Significativa (HITL):} Apresentação da
-    minuta no cliente visual para revisão e anuência expressa do discente.
-\end{enumerate}
-
-\subsection{Decisões arquiteturais estruturantes}
-\label{sec:adrs}
-
-As escolhas de tecnologia e engenharia foram formalizadas em 27 Decisões
-Arquiteturais (ADRs), registradas no catálogo de decisões do projeto. Destacam-se
-as seguintes decisões centrais para a pesquisa:
-\begin{itemize}
-    \item \textbf{Arquitetura Stateless (DA-01):} Operação em conformidade com a
-    especificação MCP oficial (2026-07-28), sem retenção de sessões persistentes
-    no servidor, garantindo isolamento experimental entre as chamadas;
-    \item \textbf{Interface Visual Inline via MCP Apps (DA-04 e DA-11):}
-    Renderização da minuta e painel de auditoria no corpo do chat através do
-    recurso \texttt{ui://}, empacotada em arquivo único (\textit{inline}) para
-    respeitar a Content Security Policy (CSP) do cliente hospedeiro;
-    \item \textbf{Desacoplamento de Provedores Discentes (DA-14):}
-    Implementação de interfaces abstratas (\texttt{IAlunoDataProvider}),
-    permitindo alternar de modo transparente entre a API real do SUAP e dados
-    simulados (\textit{Golden Personas}), reduzindo a exposição de dados reais
-    no experimento;
-    \item \textbf{Dupla Camada Semântica do ROD (DA-16):} Estruturação das
-    normas em arquivo JSON tipado contendo tanto o dispositivo literal quanto a
-    regra operacional de validação, fornecendo base determinística de auditoria;
-    \item \textbf{Minuta em Folha Única A4 Consolidada (DA-21):} Padronização da
-    saída documental em layout único estruturado, integrando identificação,
-    pedido, justificativa, parecer regimental e campo de despacho;
-    \item \textbf{Sincronização Cognitiva via \texttt{<ModelContext>} (DA-24):}
-    Canal declarativo que devolve o estado da interface gráfica ao contexto de
-    atenção do LLM, prevenindo divergências cognitivas na interação;
-    \item \textbf{Supervisão Humana Estruturada (HITL, DA-25):} Modal discente
-    baseado em Taxonomia de 3 Intenções (\textit{ajustar}, \textit{dúvida},
-    \textit{explicar}), padronizando o despacho de mensagens de retorno.
-\end{itemize}
-
-\subsection{Componentes implementados no servidor}
-\label{sec:componentes}
-
-O protótipo foi implementado em TypeScript sobre Node.js (versão 22) com o
-meta-framework \texttt{mcp-use v2}. A Tabela~\ref{tab:componentes} detalha a
-organização modular do servidor (\texttt{tcc-server/}).
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Módulos de software implementados no servidor oficial}
-\label{tab:componentes}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Componente Oficial} & \textbf{Implementação Técnica} & \textbf{Função Operacional no Sistema} \\
-\midrule
-Ferramenta Discente         & Tool \texttt{obter-dados-discente} & Recupera prontuário discente autenticado ou simulado \\
-Ferramenta Normativa        & Tool \texttt{consultar-regras-rod} & Recupera artigos e critérios da Resolução 35/2016 \\
-Ferramenta de Calendário    & Tool \texttt{consultar-calendario-}\allowbreak\texttt{academico} & Fornece datas oficiais e suporta simulação temporal \\
-Motor de Emissão            & Tool \texttt{gerar-requerimento} & Valida vedações, emite parecer e gera PDF/JSON \\
-View Interativa (MCP App)   & View \texttt{painel-auditoria} & Renderiza Folha A4, pan/zoom e modal HITL \\
-\bottomrule
-\end{tabularx}
-\legend{Fonte: Elaborado pelo autor (2026).}
-\end{table}
-
-\subsection{Demonstração do funcionamento e ciclo HITL}
-\label{sec:demonstracao}
-
-A interação entre o estudante, o cliente MCP (Claude Desktop), o orquestrador
-cognitivo e as ferramentas do servidor estrutura-se no fluxo sequencial
-integrado entre os contextos normativos e discentes, ilustrado na
-Figura~\ref{fig:diagrama_arquitetura}.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth,height=4.8cm,keepaspectratio]{figuras/arquitetura.pdf}
-    \caption{Fluxo de processamento e integração de contextos (RAG/MCP) para validação normativa.}
-    \label{fig:diagrama_arquitetura}
-    \legend{Fonte: Elaborado pelo autor (2026).}
-\end{figure}
-
-O fluxo assegura que nenhuma decisão automatizada seja encaminhada a protocolo
-sem a inspeção visual prévia e a anuência expressa do estudante solicitante.
-
-% ------------------------------------------------------------------
-\section{Planejamento da Avaliação Experimental (TCC II)}
+\section{Delineamento Experimental}
 \label{sec:experimento}
 % ------------------------------------------------------------------
 
-A presente seção formaliza o planejamento do experimento computacional que será
-executado no TCC~II, estabelecendo as variáveis, os tratamentos e a métrica
-objetiva de conformidade.
+A presente seção formaliza o delineamento do experimento computacional concebido
+para avaliar a hipótese da pesquisa, estabelecendo as variáveis, os tratamentos
+arquiteturais e a métrica objetiva de conformidade.
 
 Para proporcionar uma visão integrada do protocolo de pesquisa, o
 Quadro~\ref{quadro:delineamento_experimental} sintetiza o desenho experimental
@@ -506,7 +305,7 @@ Variáveis Controladas & Temperatura de decodificação fixada em 0.0, modelo fu
 Procedimento de Análise & Comparação estatística da TCD entre os tratamentos, incluindo estatísticas descritivas e, conforme as características dos dados e o protocolo definido no TCC~II, análise inferencial \\
 \bottomrule
 \end{tabularx}
-\legend{Fonte: Elaborado pelo autor (2026).}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 \subsection{Cenários de tratamento previstos (Variável Independente)}
@@ -597,6 +396,7 @@ falhas em cada configuração arquitetural:
 
 \subsection{Variáveis controladas e restrições experimentais}
 \label{sec:re_exp}
+\label{sec:variaveis_controle}
 
 Para mitigar variáveis de confusão e favorecer a repetibilidade, são
 estabelecidas seis Restrições Experimentais (RE-01 a RE-06):
@@ -654,23 +454,8 @@ Reconhecem-se as seguintes limitações no delineamento do estudo:
     a qualidade retórica subjetiva do texto redigido pelo aluno.
 \end{itemize}
 
-% ------------------------------------------------------------------
-\section{Planejamento do TCC II}
-\label{sec:tcc2}
-\label{sec:cronograma}
-% ------------------------------------------------------------------
+Delineados os procedimentos metodológicos, a caracterização da pesquisa e o
+protocolo experimental, o capítulo seguinte detalha o desenvolvimento da solução
+tecnológica, abordando as decisões de engenharia de software e a implementação
+dos componentes da arquitetura híbrida RAG-MCP.
 
-As atividades planejadas para a continuidade da pesquisa no TCC~II compreendem:
-\begin{enumerate}
-    \item \textbf{Execução da Bancada Experimental:} Execução em lote dos
-    cenários de teste com o \textit{Golden Dataset}, comparando estatisticamente
-    os três tratamentos arquiteturais;
-    \item \textbf{Análise Quantitativa dos Resultados:} Tabulação da TCD média,
-    desvio-padrão e testes de significância para confirmação ou refutação da
-    hipótese da pesquisa;
-    \item \textbf{Avaliação de Usabilidade Preliminar:} Aplicação do protocolo de
-    supervisão HITL com participantes convidados para verificar a ergonomia da
-    Folha A4 e a aceitabilidade do modal de intenções;
-    \item \textbf{Redação Final e Defesa:} Elaboração dos capítulos de
-    Resultados, Discussão e Conclusão para submissão à banca examinadora.
-\end{enumerate}

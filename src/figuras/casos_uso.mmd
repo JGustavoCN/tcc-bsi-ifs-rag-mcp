@@ -1,0 +1,33 @@
+flowchart LR
+    Discente(("Discente<br>(Estudante)"))
+    
+    subgraph Sistema["Assistente Acadêmico Inteligente (Sistema Proposto)"]
+        direction TB
+        UC01["UC01: Consultar Situação Acadêmica<br>e Prazos do Calendário"]
+        UC02["UC02: Solicitar Trancamento<br>de Matrícula (Parcial/Total)"]
+        UC03["UC03: Requerer Exame<br>de Proficiência"]
+        UC04["UC04: Inspecionar Minuta e<br>Parecer Normativo (HITL)"]
+        UC05["UC05: Confirmar e Exportar<br>Requerimento (PDF / JSON)"]
+        
+        subgraph Validacoes["Serviços de Verificação Determinística"]
+            UC_ROD["Validar Regras e Vedações<br>do ROD (Resolução 35/2016)"]
+            UC_SUAP["Recuperar Prontuário e<br>Histórico Escolar"]
+        end
+    end
+    
+    SUAP_API[("SUAP / API Acadêmica<br>(Ambiente Corporativo)")]
+
+    Discente --> UC01
+    Discente --> UC02
+    Discente --> UC03
+    Discente --> UC04
+    Discente --> UC05
+
+    UC02 -.->|include| UC_ROD
+    UC03 -.->|include| UC_ROD
+    UC02 -.->|include| UC_SUAP
+    UC03 -.->|include| UC_SUAP
+    UC04 -.->|extends| UC02
+    UC04 -.->|extends| UC03
+
+    UC_SUAP <--> SUAP_API

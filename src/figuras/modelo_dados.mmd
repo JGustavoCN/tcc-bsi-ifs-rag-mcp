@@ -1,0 +1,58 @@
+classDiagram
+    direction TB
+
+    class RequerimentoAcademico {
+        +string protocolo
+        +TipoProcesso tipo
+        +DateTime dataSolicitacao
+        +StatusProcesso status
+        +string hashDocumento
+        +gerarPDF()
+        +exportarJSON()
+    }
+
+    class Discente {
+        +string matricula
+        +string nomeCompleto
+        +string curso
+        +int periodoAtual
+        +string campus
+        +string emailInstitucional
+    }
+
+    class ComponenteCurricular {
+        +string codigo
+        +string nome
+        +int cargaHoraria
+        +SituacaoComponente situacao
+        +int semestreOferta
+    }
+
+    class RegraNormativa {
+        +string idRegra
+        +string artigoOrigem
+        +string descricaoLiteral
+        +boolean impedimentoDeterminante
+        +avaliarRestricao()
+    }
+
+    class ParecerTecnico {
+        +boolean tempestivo
+        +boolean requisitosAtendidos
+        +string fundamentacaoLegal
+        +string textoMinuta
+        +float indiceConformidade
+    }
+
+    class InspecaoHITL {
+        +DateTime timestampInspecao
+        +boolean aprovadoPeloDiscente
+        +string retificacaoSolicitada
+        +string hashAuditoria
+    }
+
+    RequerimentoAcademico "1" *-- "1" Discente : identifica
+    RequerimentoAcademico "1" *-- "1..*" ComponenteCurricular : vincula
+    RequerimentoAcademico "1" *-- "1" ParecerTecnico : fundamenta
+    ParecerTecnico "1" o-- "1..*" RegraNormativa : aplica
+    RequerimentoAcademico "1" *-- "1" InspecaoHITL : submete_a

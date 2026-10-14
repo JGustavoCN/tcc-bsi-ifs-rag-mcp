@@ -400,11 +400,11 @@ class TCCChecker {
 
         // B. Palavras duplicadas consecutivas
         const lines = content.split(/\r?\n/);
-        const dupPattern = /\b([a-zA-ZÀ-ÿ]{2,})\s+\1\b/gi;
         lines.forEach((line, index) => {
           const trimmed = line.trim();
           if (trimmed.startsWith('%')) return;
           const codePart = line.split('%')[0];
+          const dupPattern = /(?<![a-zA-ZÀ-ÿ])([a-zA-ZÀ-ÿ]{2,})\s+\1(?![a-zA-ZÀ-ÿ])/gi;
           let dMatch;
           while ((dMatch = dupPattern.exec(codePart)) !== null) {
             this.report.textAudit.repeatedWords.push({

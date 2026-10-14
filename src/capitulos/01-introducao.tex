@@ -10,70 +10,60 @@
 \label{sec:contextualizacao}
 % ------------------------------------------------------------------
 
-A administração de dados acadêmicos em Instituições Federais de Ensino (IFEs) envolve um
-ecossistema complexo de dados dinâmicos (históricos acadêmicos, notas,
-frequências) e dados estáticos ou semiestruturados (como o Regulamento de
-Organização Didática (ROD), calendários acadêmicos e ementas). O cruzamento
-dessas informações, essencial para processos rotineiros como submissão de
-requerimentos e análise de elegibilidade, historicamente tem gerado
-ambiguidades interpretativas e sobrecarga administrativa. Esse é um desafio
-que a comunidade acadêmica tenta resolver há anos com o uso de
-\textit{chatbots} clássicos baseados em árvores de decisão
-\cite{feitoza2021,silva2022}.
+A gestão acadêmica em Instituições Federais de Ensino (IFEs) envolve
+informações cadastrais e acadêmicas dos estudantes, como históricos e notas,
+além de documentos institucionais, como o Regulamento de Organização Didática
+(ROD) e os calendários acadêmicos. Em determinados requerimentos discentes, a
+análise da solicitação depende da relação entre as informações acadêmicas
+pertinentes e as normas institucionais aplicáveis. Nesse contexto, iniciativas
+anteriores no setor público educacional investigaram o uso de assistentes
+conversacionais para facilitar o acesso da comunidade acadêmica a informações
+institucionais \cite{feitoza2021,silva2022}.
 
-Essa sobrecarga é agravada pela interface dos sistemas acadêmicos
-utilizados nas IFEs. No caso do Sistema Unificado de Administração Pública
-(SUAP), a tela de requerimentos oferece ao discente apenas uma caixa de
-texto genérica, sem campos estruturados que o orientem sobre quais
-informações são obrigatórias para cada tipo de solicitação. Essa
-transferência de responsabilidade interpretativa para o aluno gera uma alta
-taxa de erros de preenchimento (como omissão do nome do professor ou da
-disciplina, confusão entre tipos de solicitação e pedidos realizados fora
-do prazo normativo). Como consequência, as Coordenadorias de Registro
-Escolar (CRE) e as Coordenações de Curso lidam com constante retrabalho de triagem e
-devolução de processos.
+No Instituto Federal de Sergipe (IFS), a tramitação de requerimentos acadêmicos
+envolve o uso do Sistema Unificado de Administração Pública (SUAP)
+\cite{ifs2026suap} e a observância das disposições do ROD \cite{ifs2016rod},
+bem como dos prazos estabelecidos nos calendários acadêmicos institucionais.
+Entre os procedimentos regulamentados estão o Trancamento de Matrícula e o Exame
+de Proficiência, cuja análise envolve critérios e prazos específicos. A
+observação do fluxo desses requerimentos e o levantamento exploratório de
+requisitos realizados durante a delimitação do tema motivaram a seleção desses
+procedimentos como objetos de estudo. Nesse cenário, a pesquisa investiga a
+conformidade normativa das saídas produzidas pelo protótipo na validação e
+geração de minutas relacionadas a esses requerimentos.
 
-O avanço dos Modelos de Linguagem de Grande Escala (LLMs) introduziu
-alternativas para a automação do atendimento por meio de interfaces
-conversacionais. Tradicionalmente, assistentes virtuais acadêmicos utilizam
-a técnica de \textit{Retrieval-Augmented Generation} (RAG) para buscar
-respostas em documentos institucionais, apresentando alta eficácia na
-resolução de dúvidas gerais sobre sistemas corporativos
-\cite{oliveira2025,cabral2025}. Contudo, essa abordagem revela-se
-insuficiente para demandas que exigem a integração de múltiplas fontes de
-contexto (como cruzar as regras gerais do Regulamento de Organização
-Didática com o histórico de notas específico do aluno), pois o modelo não
-possui acesso aos dados individuais e atualizados do usuário em tempo real
-\cite{honorato2026}. Tentativas de superar essa limitação geralmente
-envolvem a criação de integrações rígidas via APIs REST tradicionais
-\cite{neves2024}, o que engessa o desenvolvimento e dificulta a
-escalabilidade.
+O avanço dos Modelos de Linguagem de Grande Escala (LLMs) ampliou as
+possibilidades de automação do atendimento por meio de interfaces
+conversacionais. Entre as técnicas utilizadas para fundamentar respostas em
+fontes documentais destaca-se a Geração Aumentada por Recuperação
+(\textit{Retrieval-Augmented Generation}, RAG), que combina a recuperação de
+informações relevantes com a geração de texto \cite{lewis2020}. No contexto
+acadêmico, trabalhos recentes investigam o uso dessa abordagem para consultar
+documentos institucionais \cite{oliveira2025} e regulamentos acadêmicos
+\cite{cabral2025}. Entretanto, a consulta apenas a documentos normativos não
+garante acesso aos dados acadêmicos individuais e atualizados dos estudantes. A
+análise de requerimentos como Trancamento de Matrícula e Exame de Proficiência
+pode exigir o cruzamento entre as regras aplicáveis, os prazos institucionais e
+os dados acadêmicos pertinentes a cada caso, tornando necessária a integração de
+diferentes fontes de informação.
 
-Recentemente, o \textit{Model Context Protocol} (MCP) emergiu como um
-padrão aberto para a integração segura entre LLMs e APIs de sistemas
-externos, permitindo a extração de dados estruturados em tempo real. A
-união do RAG (para o contexto normativo institucional) com o MCP (para os
-dados individuais do discente) propõe uma arquitetura híbrida capaz de
-subsidiar o processo decisório que antecede a geração de documentos
-acadêmicos (como verificar se o aluno cumpre os
-pré-requisitos de prazo e situação acadêmica antes de gerar um
-requerimento de trancamento de matrícula).
-
-Para investigar essa integração, a pesquisa assume natureza aplicada e adota
-uma abordagem predominantemente quantitativa para o planejamento da avaliação
-experimental. Na etapa correspondente ao TCC~I, o trabalho desenvolve o
-levantamento do domínio, a especificação dos requisitos e a implementação do
-protótipo funcional. O experimento computacional controlado, destinado a
-mensurar a conformidade normativa das decisões materializadas nos
-requerimentos, será executado no âmbito do TCC~II.
-
-Estruturalmente, este trabalho organiza-se em cinco capítulos: após esta
-introdução, o Capítulo~2 apresenta a fundamentação teórica e a revisão de
-trabalhos correlatos; o Capítulo~3 formaliza os procedimentos metodológicos, a
-especificação de requisitos e o planejamento da avaliação experimental; o
-Capítulo~4 apresenta os resultados de implementação e a validação técnica do
-protótipo no âmbito do TCC~I; e, por fim, o Capítulo~5 apresenta as
-considerações finais e os desdobramentos para a etapa experimental no TCC~II.
+Para responder a esses desafios de integração e padronizar a comunicação entre
+modelos de linguagem e sistemas externos, emergiu a especificação aberta do
+\textit{Model Context Protocol} (MCP) \cite{mcp2024spec}, sob governança neutra
+da Linux Foundation. O protocolo estabelece uma arquitetura padronizada para a
+descoberta e a execução de ferramentas (\textit{tools}), viabilizando a consulta
+estruturada a fontes de dados corporativas de forma interoperável \cite{ray2025}.
+Neste trabalho, as ferramentas disponibilizadas pelo protótipo permitem consultar
+informações normativas do ROD e do calendário acadêmico, bem como acessar dados
+acadêmicos por meio de uma interface compatível com a API do SUAP. O mecanismo
+de recuperação estruturada das informações normativas é disponibilizado por meio
+de ferramentas MCP, assim como o mecanismo de consulta aos dados acadêmicos. A
+arquitetura investigada integra essas fontes para apoiar a validação normativa e
+a geração de minutas de requerimentos. A avaliação experimental compara três
+condições de disponibilização de informações: contexto normativo, contexto
+cadastral discente e contexto integrado. A conformidade das saídas produzidas é
+avaliada por meio da Taxa de Conformidade do Documento (TCD), sob condições
+experimentais controladas.
 
 % ------------------------------------------------------------------
 \section{Problema de Pesquisa}
@@ -240,7 +230,7 @@ Consulta Cadastral Discente & Recuperação de histórico, notas e situação ac
 Geração de Requerimentos    & Verificação de conformidade normativa e emissão da minuta de Trancamento e Proficiência & \textbf{Objeto Central de Investigação (TCD)} \\
 \bottomrule
 \end{tabularx}
-\legend{Fonte: Elaborado pelo autor (2026).}
+\fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 Para mitigar variáveis de confusão, isolar o fenômeno investigado e favorecer
@@ -271,3 +261,16 @@ seguintes eixos:
     assinatura final do documento, concentrando-se puramente na comparação de
     arquiteturas de injeção de contexto (RAG, MCP e Híbrida).
 \end{itemize}
+
+% ------------------------------------------------------------------
+\section{Estrutura do Trabalho}
+\label{sec:estrutura}
+% ------------------------------------------------------------------
+
+Estruturalmente, este trabalho organiza-se em seis capítulos: após esta
+introdução, o Capítulo~2 apresenta a fundamentação teórica e a revisão de
+trabalhos correlatos; o Capítulo~3 formaliza os procedimentos metodológicos, a
+caracterização da pesquisa e o delineamento experimental; o Capítulo~4 descreve
+o desenvolvimento da solução, decisões arquiteturais e componentes do protótipo;
+o Capítulo~5 reporta e discute os resultados empíricos da avaliação experimental;
+e, por fim, o Capítulo~6 apresenta as considerações finais.

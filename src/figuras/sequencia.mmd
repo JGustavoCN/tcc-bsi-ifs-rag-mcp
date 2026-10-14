@@ -1,0 +1,37 @@
+sequenceDiagram
+    autonumber
+    actor D as Discente
+    participant C as Interface Web (Chat/A4)
+    participant L as Orquestrador LLM
+    participant M as Servidor MCP
+    participant S as API SUAP
+    participant R as Motor de Regras ROD
+
+    D->>C: Solicita trancamento de disciplina
+    C->>L: Encaminha mensagem com catálogo de tools
+    
+    rect rgb(240, 248, 255)
+        Note over L,S: Fase 1: Recuperação Transacional de Prontuário
+        L->>M: Tool Call: obter-dados-discente(matricula)
+        M->>S: Consulta histórico e componentes ativos
+        S-->>M: Retorna dados acadêmicos estruturados
+        M-->>L: Prontuário discente validado
+    end
+
+    rect rgb(255, 250, 240)
+        Note over L,R: Fase 2: Auditoria Normativa Determinística
+        L->>M: Tool Call: consultar-regras-rod("trancamento_parcial")
+        M->>R: Verifica prazos do calendário e disciplinas mínimas (>=2)
+        R-->>M: Parecer favorável (Art. 24 cumprido)
+        M-->>L: Parecer normativo e fundamentação legal
+    end
+
+    rect rgb(240, 255, 240)
+        Note over L,C: Fase 3: Geração da Minuta e Supervisão HITL
+        L->>M: Tool Call: gerar-requerimento(dados, parecer)
+        M-->>L: Minuta estruturada e protocolo gerado
+        L-->>C: Resposta explicativa e renderização da Folha A4
+        C->>D: Exibição da minuta para inspeção discente
+        D->>C: Validação e confirmação humana (HITL)
+        C-->>D: Emissão final de protocolo e documento PDF
+    end
