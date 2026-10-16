@@ -152,12 +152,12 @@ Este documento consolida a auditoria rigorosa de fontes primárias realizada sob
   Apresentar o conceito de projeto e a arquitetura teórica da plataforma CampusHubAI para integrar alunos à universidade por meio de Inteligência Artificial Generativa, visando sanar dúvidas regulamentares e fornecer consultas a vínculos acadêmicos com o SIGAA.
 * **3. Tecnologia/Arquitetura Exata Proposta:**  
   *Conceito de Arquitetura Baseado em Microsserviços JS e Vertex AI.*  
-  O autor propõe o uso do ambiente de execução **Bun (JavaScript)**, framework de API **Elysia**, mensageria assíncrona com **RabbitMQ**, orquestração com **LangChain JS** e modelos de linguagem no **Google Vertex AI** (como Claude 3.5 Sonnet e Llama 3.1).
+  O autor propõe o uso do ambiente de execução **Bun (JavaScript)**, framework de API **Elysia**, mensageria assíncrona com **RabbitMQ**, orquestração com **LangChain JS** e modelos de linguagem no **Google Vertex AI** (como Claude 4.5 Haiku e Llama 3.1).
 * **4. Fontes de Dados Utilizadas:**  
   Regulamentos de Graduação da UFRN (Resolução nº 016/2023-CONSEPE) e proposta teórica de extração de dados do SIGAA.
 * **5. Tipo e Escopo da Avaliação:**  
   *Teste conceitual exploratório qualitativo com 1 questão.*  
-  O autor realizou um experimento preliminar comparando respostas do Claude 3.5 Sonnet com e sem o envio do PDF do Artigo 68 do regulamento para uma pergunta de estágio. **Não realizou testes de acurácia com dataset sistemático, nem métricas automatizadas (como RAGAS) e nem testes com comunidade discente.**
+  O autor realizou um experimento preliminar comparando respostas do Claude 4.5 Haiku com e sem o envio do PDF do Artigo 68 do regulamento para uma pergunta de estágio. **Não realizou testes de acurácia com dataset sistemático, nem métricas automatizadas (como RAGAS) e nem testes com comunidade discente.**
 * **6. Confirmação Factual no PDF (Páginas 48 a 50):**  
   A integração com dados privados do aluno no SIGAA (histórico de notas, bolsas e situação de matrícula) foi amplamente discutida como benefício conceitual, mas **permaneceu no plano de especificação teórica de requisitos**, sem implementação funcional de adaptadores de banco, APIs agênticas padronizadas ou testes de validação em produção.
 

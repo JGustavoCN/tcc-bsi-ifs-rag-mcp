@@ -49,50 +49,49 @@ diferentes fontes de informação.
 
 Para responder a esses desafios de integração e padronizar a comunicação entre
 modelos de linguagem e sistemas externos, emergiu a especificação aberta do
-\textit{Model Context Protocol} (MCP) \cite{mcp2024spec}, sob governança neutra
-da Linux Foundation. O protocolo estabelece uma arquitetura padronizada para a
-descoberta e a execução de ferramentas (\textit{tools}), viabilizando a consulta
-estruturada a fontes de dados corporativas de forma interoperável \cite{ray2025}.
-Neste trabalho, as ferramentas disponibilizadas pelo protótipo permitem consultar
+\textit{Model Context Protocol} (MCP) \cite{mcp2024spec}. O protocolo estabelece
+uma arquitetura padronizada para a descoberta e a execução de ferramentas
+(\textit{tools}), viabilizando a consulta estruturada a sistemas e fontes de
+informação externas ao modelo de forma interoperável \cite{ray2025}. Neste
+trabalho, as ferramentas disponibilizadas pelo protótipo permitem consultar
 informações normativas do ROD e do calendário acadêmico, bem como acessar dados
 acadêmicos por meio de uma interface compatível com a API do SUAP. O mecanismo
 de recuperação estruturada das informações normativas é disponibilizado por meio
 de ferramentas MCP, assim como o mecanismo de consulta aos dados acadêmicos. A
 arquitetura investigada integra essas fontes para apoiar a validação normativa e
 a geração de minutas de requerimentos. A avaliação experimental compara três
-condições de disponibilização de informações: contexto normativo, contexto
-cadastral discente e contexto integrado. A conformidade das saídas produzidas é
-avaliada por meio da Taxa de Conformidade do Documento (TCD), sob condições
-experimentais controladas.
+condições de disponibilização de informações: contexto normativo isolado (C1),
+contexto cadastral discente isolado (C2) e contexto integrado (C3). A
+conformidade das saídas produzidas é avaliada por meio da Taxa de Conformidade
+do Documento (TCD), sob condições experimentais controladas.
 
 % ------------------------------------------------------------------
 \section{Problema de Pesquisa}
 \label{sec:problema}
 % ------------------------------------------------------------------
 
-Como a integração de \textit{Retrieval-Augmented Generation} (RAG) e
-\textit{Model Context Protocol} (MCP) impacta a conformidade normativa
-do processo decisório para validação e geração automatizada de
-requerimentos acadêmicos (especificamente Trancamento de Matrícula e
-Exame de Proficiência) em comparação com abordagens isoladas, no
-contexto do curso de Sistemas de Informação do IFS \textit{Campus}
-Lagarto?
+Em que medida a disponibilização integrada de informações normativas e dados
+acadêmicos discentes influencia a conformidade documental das saídas geradas
+para requerimentos de Trancamento de Matrícula e Exame de Proficiência, em
+comparação com a disponibilização isolada dessas informações, no curso de
+Bacharelado em Sistemas de Informação do IFS, \textit{Campus} Lagarto?
 
 % ------------------------------------------------------------------
 \section{Hipótese}
 \label{sec:hipotese}
 % ------------------------------------------------------------------
 
-A integração simultânea de conhecimento normativo institucional (via RAG)
-e dados estruturados dinâmicos do discente (via MCP) em uma arquitetura
-híbrida potencializa a conformidade normativa do processo decisório que
-antecede a validação e geração de requerimentos acadêmicos.
-A hipótese desta pesquisa é de que essa integração resulta em decisões administrativas
-mais conformes ao Regulamento de Organização Didática (ROD) e aos dados
-do SUAP do que a aplicação isolada de RAG ou MCP, reduzindo
-quantitativamente a incidência de alucinações normativas e erros de dados
-do aluno nos documentos gerados (artefatos que materializam as decisões
-tomadas pela arquitetura).
+A condição experimental com disponibilização integrada de informações
+normativas e dados acadêmicos discentes apresentará Taxa de Conformidade do
+Documento (TCD) média superior à observada nas condições com disponibilização
+isolada do contexto normativo ou do contexto cadastral discente.
+
+A condição de disponibilização das informações constitui a variável
+independente da pesquisa, enquanto a conformidade documental das saídas
+representa a variável dependente, mensurada quantitativamente por meio da
+Taxa de Conformidade do Documento (TCD). Para permitir a comparação entre
+as condições experimentais, serão utilizados os mesmos casos de teste e
+uma rubrica de avaliação previamente definida.
 
 % ------------------------------------------------------------------
 \section{Objetivos}
@@ -101,51 +100,61 @@ tomadas pela arquitetura).
 
 \subsection{Objetivo Geral}
 
-Avaliar experimentalmente o impacto de uma arquitetura híbrida (RAG e MCP)
-sobre a conformidade normativa do processo decisório para validação e
-geração automatizada de requerimentos acadêmicos, em comparação com
-abordagens isoladas, no contexto do curso de Sistemas de Informação do IFS
-\textit{Campus} Lagarto.
+Avaliar experimentalmente a influência da disponibilização integrada de
+informações normativas e dados acadêmicos discentes sobre a conformidade
+documental das saídas geradas para requerimentos de Trancamento de
+Matrícula e Exame de Proficiência, em comparação com a disponibilização
+isolada dessas informações, no curso de Bacharelado em Sistemas de
+Informação do IFS, \textit{Campus} Lagarto.
 
 \subsection{Objetivos Específicos}
 
 Para alcançar o objetivo geral, definem-se os seguintes objetivos
-específicos, estruturados de acordo com as etapas de execução da pesquisa:
+específicos, organizados conforme as etapas de execução da pesquisa:
 
-\textbf{Etapa de Fundamentação, Engenharia e Construção (TCC I):}
+\textbf{Etapa de Engenharia e Construção do Protótipo:}
 \begin{enumerate}
-    \item \textbf{Realizar} consultas exploratórias com especialistas de
-    domínio (Coordenação do curso de Bacharelado em Sistemas de Informação
-    e Coordenadoria de Registro Escolar) para o levantamento de fluxos,
-    regras e gargalos na submissão de requerimentos acadêmicos, para a
-    contextualização e delimitação do escopo da pesquisa.
+    \item \textbf{Realizar} consultas exploratórias com representantes da
+    Coordenação do curso de Bacharelado em Sistemas de Informação e da
+    Coordenadoria de Registro Escolar, a fim de levantar fluxos, regras
+    e dificuldades relacionados à submissão de requerimentos acadêmicos,
+    subsidiando a contextualização e a delimitação do escopo da pesquisa.
 
-    \item \textbf{Implementar} um protótipo conversacional integrando um
-    LLM à API do SUAP (via protocolo MCP) e ao Regulamento de Organização
-    Didática (via técnica RAG).
+    \item \textbf{Implementar} um protótipo conversacional que integre um
+    modelo de linguagem a ferramentas de consulta às informações normativas
+    do Regulamento de Organização Didática (ROD) e do calendário acadêmico,
+    bem como a ferramentas de acesso a dados acadêmicos discentes,
+    disponibilizadas por meio do \textit{Model Context Protocol} (MCP).
 
     \item \textbf{Validar} tecnicamente a comunicação com a API do SUAP
-    por meio de testes de integração executados pelo pesquisador em ambiente restrito de desenvolvimento, sem expor dados de terceiros.
+    e o funcionamento das ferramentas MCP em ambiente controlado de
+    desenvolvimento, distinguindo os testes de integração com a API da
+    avaliação experimental realizada com dados sintéticos.
 
-    \item \textbf{Modelar} a orquestração das fontes de dados, definindo
-    instruções claras (\textit{Tool Descriptions}) para a diferenciação
-    entre o escopo normativo institucional e o escopo individual do aluno.
+    \item \textbf{Modelar} a orquestração das fontes de informação e as
+    descrições das ferramentas (\textit{tool descriptions}), de modo a
+    controlar a disponibilização do contexto normativo e do contexto
+    cadastral discente em cada condição experimental.
 
-    \item \textbf{Implementar} um módulo de geração de documentos em
-    formato PDF capaz de transcrever as saídas estruturadas do LLM para o
-    modelo de formulário oficial da instituição.
+    \item \textbf{Desenvolver} um módulo de geração documental capaz de
+    converter as saídas estruturadas do modelo em formulários acadêmicos
+    em formato PDF, com base no modelo institucional adotado.
 \end{enumerate}
 
-\textbf{Etapa de Avaliação Experimental (TCC II):}
+\textbf{Etapa de Avaliação Experimental:}
 \begin{enumerate}[resume]
-    \item \textbf{Elaborar} um conjunto de dados de avaliação
-    (\textit{dataset}) contendo cenários de teste simulados para
-    solicitações de Trancamento de Matrícula e Exame de Proficiência.
+    \item \textbf{Construir} um conjunto de dados de avaliação
+    (\textit{dataset}) composto por casos de teste sintéticos para
+    requerimentos de Trancamento de Matrícula e Exame de Proficiência,
+    contemplando situações relevantes para a aplicação das regras
+    institucionais e a verificação da consistência dos dados acadêmicos.
 
-    \item \textbf{Avaliar e comparar} a Taxa de Conformidade do
-    Documento (TCD) das decisões materializadas nos formulários PDF pelas
-    três arquiteturas de integração (RAG isolado, MCP isolado e
-    arquitetura híbrida) em ambiente controlado.
+    \item \textbf{Mensurar e comparar} a Taxa de Conformidade do Documento
+    (TCD) das saídas geradas nas três condições experimentais:
+    disponibilização isolada do contexto normativo, disponibilização
+    isolada do contexto cadastral discente e disponibilização integrada
+    de ambos os contextos, utilizando os mesmos casos de teste e uma
+    rubrica de avaliação previamente definida.
 \end{enumerate}
 
 % ------------------------------------------------------------------
@@ -153,51 +162,73 @@ específicos, estruturados de acordo com as etapas de execução da pesquisa:
 \label{sec:justificativa}
 % ------------------------------------------------------------------
 
-Do ponto de vista científico e tecnológico, a pesquisa justifica-se pela
-necessidade de mitigar lacunas na literatura sobre interoperabilidade
-entre modelos de linguagem e sistemas institucionais complexos. Trabalhos
-recentes, como o MINERVA, já comprovaram a utilidade de LLMs na gestão
-acadêmica, mas notaram a necessidade de cruzar os documentos normativos
-com os dados individuais dos alunos em tempo real \cite{honorato2026}.
-Assim, a maioria dos estudos restringe-se à aplicação do RAG em domínios
-fechados ou à automação de APIs genéricas. O presente trabalho entra para
-preencher essa lacuna, investigando experimentalmente o comportamento
-decisório de um LLM ao atuar como ponte interpretativa entre um protocolo
-de dados restritos (MCP/SUAP) e um motor de busca normativo (RAG/ROD).
-Essa avaliação fornece dados empíricos para o avanço das arquiteturas de
-sistemas de informação inteligentes.
+Do ponto de vista científico e tecnológico, esta pesquisa investiga a
+integração entre modelos de linguagem, informações normativas
+institucionais e dados acadêmicos estruturados. Trabalhos relacionados,
+como o MINERVA, exploraram o uso de modelos de linguagem no atendimento
+a dúvidas acadêmicas e apontaram como perspectiva futura a integração
+com sistemas de gestão acadêmica institucional \cite{honorato2026}.
+Nesse contexto, o presente trabalho contribui para a investigação de
+assistentes acadêmicos ao avaliar experimentalmente a conformidade
+documental das saídas geradas em diferentes condições de disponibilização
+de informações normativas e dados acadêmicos discentes, acessíveis por
+meio de ferramentas disponibilizadas via \textit{Model Context Protocol}
+(MCP). Os resultados poderão fornecer subsídios para estudos e
+desenvolvimentos futuros de assistentes acadêmicos no setor público
+educacional.
 
-No âmbito operacional e institucional, a pesquisa foca em gargalos reais.
-O recorte da pesquisa foi definido a partir de consultas exploratórias
-realizadas com especialistas do domínio (o Coordenador do curso de
-Bacharelado em Sistemas de Informação e a Coordenadora da Coordenadoria
-de Registro Escolar, CRE), cujo objetivo foi compreender os fluxos
-administrativos, identificar gargalos recorrentes e orientar a
-delimitação do problema de pesquisa. Essas consultas tiveram caráter
-exploratório e subsidiaram a contextualização do problema e a delimitação
-do escopo, não compondo o conjunto de dados utilizado na avaliação
-experimental. A CRE relatou que a maior dificuldade operacional atual não
-reside no processamento dos pedidos em si, mas na alta incidência de
-requerimentos que chegam com falhas de dados e de prazos, devido à
-ausência de orientação estruturada no sistema SUAP.
+No âmbito operacional e institucional, a pesquisa parte de dificuldades
+identificadas durante consultas exploratórias realizadas com representantes
+da Coordenação do curso de Bacharelado em Sistemas de Informação e da
+Coordenadoria de Registro Escolar (CRE). Essas consultas buscaram
+compreender os fluxos administrativos e orientar a delimitação do problema
+de pesquisa. Os relatos obtidos apontaram dificuldades relacionadas à
+submissão de requerimentos fora dos prazos do calendário acadêmico e ao
+não atendimento de condições regimentais aplicáveis à situação acadêmica
+do discente. Tais dificuldades foram associadas à ausência de validação
+normativa prévia no fluxo atual. Por seu caráter exploratório, essas
+consultas subsidiaram a contextualização do problema e a definição do
+escopo, mas não integram o conjunto de dados da avaliação experimental.
 
-A escolha específica dos requerimentos de Trancamento de Matrícula e Exame
-de Proficiência como escopo experimental reduz a ocorrência de viés de seleção
-favorável à arquitetura, pois baseia-se em critérios rígidos: (1)~exigem
-consulta obrigatória ao regulamento institucional; (2)~exigem consulta aos
-dados individuais do aluno; (3)~possuem critérios objetivos de deferimento;
-e (4)~não dependem da análise de documentos externos. Esses cenários
-representam, portanto, o ambiente ideal para investigar a necessidade de
-integração entre as arquiteturas RAG e MCP.
+Nesse cenário, a concepção de ferramentas de apoio no âmbito do curso de
+Sistemas de Informação do IFS \textit{Campus} Lagarto evidencia o papel
+da interoperabilidade entre diferentes fontes institucionais. A análise
+preliminar de conformidade exige articular documentos textuais, como o
+ROD e os calendários, com informações acadêmicas individuais mantidas em
+sistemas de gestão como o SUAP. Ao investigar a integração dessas fontes
+por meio de interfaces programáticas de aplicação (\textit{Application
+Programming Interfaces}, APIs) e de protocolos de contexto, o trabalho
+ilustra como a disponibilização estruturada de dados institucionais pode
+beneficiar o próprio corpo discente, favorecendo o desenvolvimento de
+soluções acadêmicas que auxiliem na compreensão das normas e na correta
+formalização de suas demandas. A comparação experimental entre condições
+isoladas e integrada busca, portanto, fornecer subsídios técnicos sobre
+o impacto dessa disponibilização na conformidade das minutas geradas.
 
-Ao investigar se a arquitetura híbrida é capaz de tomar decisões
-normativamente conformes e materializá-las em documentos prontos para o
-fluxo institucional, o trabalho estabelece bases metodológicas para
-ferramentas de automação acadêmica e avalia a viabilidade técnica dos
-modelos nesse domínio. A escolha dos requerimentos acadêmicos como cenário
-experimental não decorre de uma limitação do protótipo desenvolvido, mas de
-uma decisão metodológica destinada a isolar variáveis e permitir uma
-avaliação objetiva das arquiteturas de injeção de contexto.
+A seleção dos requerimentos de Trancamento de Matrícula e Exame de
+Proficiência foi orientada por critérios relacionados ao escopo
+experimental: a necessidade de observar os dispositivos do Regulamento
+da Organização Didática (ROD) e os prazos do calendário acadêmico, a
+relevância dos dados acadêmicos individuais para verificar as condições
+aplicáveis a cada solicitação e a possibilidade de avaliar esses casos
+sem depender da análise de documentos externos anexados pelo requerente.
+Essas características oferecem um cenário delimitado para comparar a
+conformidade documental das saídas geradas quando as informações
+normativas e os dados acadêmicos são disponibilizados isoladamente ou
+de forma integrada, concentrando a avaliação em regras previamente
+identificadas para a construção do conjunto de testes.
+
+Do ponto de vista metodológico, a pesquisa adota uma avaliação
+experimental baseada em casos de teste sintéticos e em uma rubrica
+previamente definida para mensurar a Taxa de Conformidade do Documento
+(TCD). A comparação entre as condições experimentais busca produzir
+evidências empíricas sobre a influência da disponibilização integrada
+de informações na conformidade documental das saídas geradas. A geração
+de minutas sob supervisão humana delimita o papel do protótipo como
+ferramenta de apoio, sem substituir a análise e a decisão dos responsáveis
+institucionais. A restrição aos dois tipos de requerimento constitui
+uma delimitação metodológica destinada a tornar a avaliação viável e
+a favorecer a comparação controlada entre as condições investigadas.
 
 % ------------------------------------------------------------------
 \section{Delimitação da Pesquisa}
@@ -221,27 +252,27 @@ experimental em relação ao escopo total do protótipo desenvolvido.
 \small
 \caption{Delimitação do escopo experimental em relação ao protótipo funcional}
 \label{tab:escopo_recorte}
-\begin{tabularx}{\textwidth}{@{}p{4.5cm} X c@{}}
+\begin{tabularx}{\textwidth}{@{}p{4.2cm} X >{\raggedright\arraybackslash}p{4.8cm}@{}}
 \toprule
-\textbf{Dimensão Funcional} & \textbf{Descrição do Escopo no Protótipo} & \textbf{Avaliação no TCC II} \\
+\textbf{Dimensão Funcional} & \textbf{Descrição do Escopo no Protótipo} & \textbf{Papel na Avaliação Experimental} \\
 \midrule
-Dúvidas Institucionais      & Consultas abertas sobre o ROD e PPC do curso & Não avaliado experimentalmente \\
-Consulta Cadastral Discente & Recuperação de histórico, notas e situação acadêmica & Não avaliado experimentalmente \\
-Geração de Requerimentos    & Verificação de conformidade normativa e emissão da minuta de Trancamento e Proficiência & \textbf{Objeto Central de Investigação (TCD)} \\
+Dúvidas Institucionais      & Consultas abertas sobre o ROD e o Calendário Acadêmico & Não avaliada isoladamente como funcionalidade \\
+Consulta Cadastral Discente & Recuperação de histórico, notas e situação acadêmica & Não avaliada isoladamente; integra as condições C2 e C3 \\
+Geração de Requerimentos    & Verificação normativa e emissão da minuta de Trancamento e Proficiência & \textbf{Objeto central da investigação (TCD)} \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-Para mitigar variáveis de confusão, isolar o fenômeno investigado e favorecer
-a repetibilidade do procedimento experimental, o trabalho está delimitado nos
+Para delimitar o fenômeno investigado e favorecer a comparabilidade e a
+repetibilidade do procedimento experimental, a pesquisa estrutura-se nos
 seguintes eixos:
 
 \subsection{Escopo Funcional}
 \begin{itemize}
     \item \textbf{Resolução de dúvidas institucionais:} O assistente é capaz
     de responder perguntas abertas sobre o Regulamento de Organização
-    Didática e o Projeto Pedagógico do Curso.
+    Didática e o Calendário Acadêmico institucional.
     \item \textbf{Consulta de dados acadêmicos:} Permite ao aluno verificar
     seu histórico de notas, integralização e situação de matrícula.
     \item \textbf{Geração de requerimentos:} Permite estruturar e
@@ -250,16 +281,20 @@ seguintes eixos:
 
 \subsection{Escopo Experimental}
 \begin{itemize}
-    \item A experimentação científica e a métrica de sucesso aplicam-se
-    \textbf{exclusivamente} à geração de requerimentos acadêmicos.
+    \item A avaliação quantitativa da pesquisa concentra-se
+    \textbf{exclusivamente} na geração de minutas de requerimentos acadêmicos,
+    mensurada por meio da Taxa de Conformidade do Documento (TCD).
     \item A avaliação abrange \textbf{apenas dois tipos} de requerimentos:
-    Trancamento de Matrícula e Exame de Proficiência, descartando pedidos que
-    exijam o processamento de documentos externos (como atestados médicos).
-    \item A pesquisa \textbf{não} compara LLMs base, \textbf{não} compara
-    modelos de \textit{embedding}, \textbf{não} avalia o reconhecimento óptico
-    de caracteres (OCR) em digitalizações e \textbf{não} automatiza a
-    assinatura final do documento, concentrando-se puramente na comparação de
-    arquiteturas de injeção de contexto (RAG, MCP e Híbrida).
+    Trancamento de Matrícula e Exame de Proficiência, descartando solicitações
+    que demandem a análise de documentos externos anexados pelo requerente
+    (como atestados médicos e laudos periciais).
+    \item A pesquisa \textbf{não} compara diferentes modelos de linguagem
+    fundacionais, \textbf{não} compara modelos de \textit{embedding},
+    \textbf{não} avalia o reconhecimento óptico de caracteres (OCR) em
+    digitalizações e \textbf{não} automatiza a assinatura final nem a
+    tramitação decisória do documento, concentrando-se na comparação empírica
+    entre as condições de disponibilização de informação (normativa isolada,
+    cadastral discente isolada e integrada).
 \end{itemize}
 
 % ------------------------------------------------------------------
