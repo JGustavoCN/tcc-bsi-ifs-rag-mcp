@@ -4,18 +4,19 @@ flowchart LR
     subgraph Sistema["Assistente Acadêmico Inteligente (Sistema Proposto)"]
         direction TB
         UC01["UC01: Consultar Situação Acadêmica<br>e Prazos do Calendário"]
-        UC02["UC02: Solicitar Trancamento<br>de Matrícula (Parcial/Total)"]
-        UC03["UC03: Requerer Exame<br>de Proficiência"]
+        UC02["UC02: Requerer Trancamento<br>de Matrícula (Parcial/Total)"]
+        UC03["UC03: Requerer Exame de Proficiência<br>ou Aproveitamento de Estudos"]
         UC04["UC04: Inspecionar Minuta e<br>Parecer Normativo (HITL)"]
-        UC05["UC05: Confirmar e Exportar<br>Requerimento (PDF / JSON)"]
+        UC05["UC05: Confirmar e Exportar<br>Requerimento Oficial (PDF / JSON)"]
         
-        subgraph Validacoes["Serviços de Verificação Determinística"]
+        subgraph Validacoes["Serviços de Verificação Determinística do Servidor"]
             UC_ROD["Validar Regras e Vedações<br>do ROD (Resolução 35/2016)"]
-            UC_SUAP["Recuperar Prontuário e<br>Histórico Escolar"]
+            UC_CAL["Verificar Prazos e Tempestividade<br>no Calendário Oficial"]
+            UC_SUAP["Recuperar Prontuário Escolar<br>via IAlunoDataProvider"]
         end
     end
     
-    SUAP_API[("SUAP / API Acadêmica<br>(Ambiente Corporativo)")]
+    SUAP_API[("Provedor de Dados Discentes<br>(Mock Sintético / SUAP Corporativo)")]
 
     Discente --> UC01
     Discente --> UC02
@@ -24,9 +25,13 @@ flowchart LR
     Discente --> UC05
 
     UC02 -.->|include| UC_ROD
-    UC03 -.->|include| UC_ROD
+    UC02 -.->|include| UC_CAL
     UC02 -.->|include| UC_SUAP
+
+    UC03 -.->|include| UC_ROD
+    UC03 -.->|include| UC_CAL
     UC03 -.->|include| UC_SUAP
+
     UC04 -.->|extends| UC02
     UC04 -.->|extends| UC03
 

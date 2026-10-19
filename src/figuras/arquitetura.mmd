@@ -1,19 +1,45 @@
-flowchart LR
-    A["Solicitação<br>do Discente"] --> B["Modelo de<br>Linguagem"]
-    
-    subgraph Contextos["Contextos Complementares"]
-        direction TB
-        C["Motor RAG<br>(Normas e Prazos)"]
-        D["Servidor MCP<br>(Dados do SUAP)"]
+flowchart TB
+    subgraph Host ["Cliente Hospedeiro / Orquestrador (ex: Claude Desktop)"]
+        direction LR
+        ChatUI["Interface Conversacional<br>(Chat do Cliente)"]
+        LLM["Modelo de Linguagem<br>(Orquestrador Cognitivo)"]
+        ViewFrame["View Reativa Sandboxed<br>(Folha Única A4 / MCP App)"]
+        ChatUI <--> LLM
+        LLM <--> ViewFrame
     end
-    
-    B --> C
-    B --> D
-    
-    C --> E["Cruzamento e<br>Validação Normativa"]
-    D --> E
-    
-    E -->|Impedido| F["Parecer Formal com<br>Amparo do ROD"]
-    E -->|Conforme| G["Painel MCP Apps<br>(Folha A4 / HITL)"]
-    
-    G --> H["Persistência Dupla<br>(PDF Oficial e JSON)"]
+
+    subgraph Server ["Servidor MCP Oficial: tcc-server (Arquitetura Stateless)"]
+        direction TB
+        subgraph Tools ["Inventário de Ferramentas Oficiais (Contratos Tipados Zod)"]
+            direction LR
+            T1["obter-dados-discente<br>(Sessão Ativa / Sem Parâmetros)"]
+            T4["gerar-requerimento<br>(Validação, Minuta e Folha A4)"]
+            T3["consultar-calendario-academico<br>(Semestre e Tipo de Processo)"]
+            T2["consultar-regras-rod<br>(Filtro por Categoria e Artigos)"]
+        end
+
+        subgraph Providers ["Provedores de Domínio e Serviços Desacoplados"]
+            direction LR
+            P1["IAlunoDataProvider<br>(Mock Sintético / SuapHttp)"]
+            P4["PdfBuilderService<br>(Persistência Dupla PDF + JSON)"]
+            P3["ICalendarioDataProvider<br>(Snapshot Oficial 2026)"]
+            P2["IRodKnowledgeService<br>(Regras em Dupla Camada)"]
+        end
+
+        T1 <--> P1
+        T4 <--> P4
+        T3 <--> P3
+        T2 <--> P2
+    end
+
+    subgraph GroundTruth ["Bases Institucionais de Referência (Ground Truth Sintético)"]
+        direction LR
+        D1[("fixtures-tcd-v0.2.json<br>Golden Personas Sintéticas")]
+        D3[("calendarioLagarto.json<br>Marcos 2026.1 / 2026.2")]
+        D2[("rodRegras.json<br>19 Regras em Dupla Camada")]
+        P1 <--> D1
+        P3 <--> D3
+        P2 <--> D2
+    end
+
+    LLM <--"Chamadas MCP (JSON-RPC sobre STDIO)"--> Tools

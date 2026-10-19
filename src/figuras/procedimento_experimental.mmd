@@ -1,0 +1,43 @@
+flowchart LR
+    subgraph Col1 ["Etapa Inicial: Planejamento e Calibração"]
+        direction TB
+        subgraph F1 ["1. Fase Preparatória e Modelagem"]
+            direction TB
+            A["Definição do protocolo experimental"]
+            B["Construção dos casos sintéticos e gabaritos"]
+            C["Revisão da rubrica TCD"]
+            D["Implementação e auditoria do executor"]
+            A --> B --> C --> D
+        end
+        subgraph F2 ["2. Fase de Calibração (Estudo Piloto)"]
+            direction TB
+            E["Execução do teste piloto"]
+            F{"Protocolo e<br>isolamento OK?"}
+            G["Ajustes no protocolo e no executor"]
+            H["Congelamento da versão do protocolo"]
+            E --> F
+            F -- "Não" --> G --> E
+            F -- "Sim" --> H
+        end
+        F1 --> F2
+    end
+
+    subgraph Col2 ["Etapa Final: Execução e Análise"]
+        direction TB
+        subgraph F3 ["3. Fase de Coleta Sistemática"]
+            direction TB
+            I["Execução controlada nas condições C1 a C4<br>(3 repetições por célula = 204 execuções)"]
+            J["Registro integral de chamadas, retornos e minutas"]
+            I --> J
+        end
+        subgraph F4 ["4. Fase Avaliativa e Analítica"]
+            direction TB
+            K["Aplicação cega da rubrica TCD nas minutas"]
+            L["Cálculo da TCD e análise inferencial"]
+            M["Discussão dos resultados e limitações"]
+            K --> L --> M
+        end
+        F3 --> F4
+    end
+
+    F2 ==> F3
