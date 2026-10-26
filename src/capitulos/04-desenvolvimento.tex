@@ -8,9 +8,10 @@
 
 Este capítulo descreve o processo de desenvolvimento e a engenharia de software
 da solução tecnológica proposta. A construção do artefato orienta-se pela
-arquitetura híbrida de injeção de contexto, integrando Modelos de Linguagem de
-Grande Escala (LLMs) ao ecossistema acadêmico do Instituto Federal de Sergipe (IFS)
-por meio do \textit{Model Context Protocol} (MCP). O desenvolvimento estruturou-se
+integração de Modelos de Linguagem de Grande Escala (LLMs) ao ecossistema acadêmico
+do Instituto Federal de Sergipe (IFS) por meio do \textit{Model Context Protocol} (MCP),
+viabilizando a injeção sob demanda de contexto normativo e discente na janela de atenção
+do modelo para a geração aumentada por recuperação (RAG). O desenvolvimento estruturou-se
 em um percurso iterativo, fundamentado na exploração técnica preliminar, na
 elaboração de Provas de Conceito (PoCs) e em refatorações orientadas a tratar os
 desafios identificados na validação normativa documental.
@@ -76,35 +77,42 @@ sistemáticas:
 \label{sec:arquitetura_sistema}
 % ------------------------------------------------------------------
 
-A arquitetura do sistema adota uma abordagem híbrida de injeção de contexto que
-combina recuperação estática via RAG e recuperação dinâmica de dados estruturados
-via MCP. A Figura~\ref{fig:diagrama_arquitetura} ilustra o fluxo de processamento
-e a articulação entre os componentes da solução.
+A arquitetura do sistema adota o \textit{Model Context Protocol} (MCP) como barramento
+padronizado de integração para viabilizar uma abordagem de Geração Aumentada por
+Recuperação (RAG), na qual o modelo de linguagem acessa sob demanda as informações
+necessárias à tarefa por meio de ferramentas estruturadas. Em vez de pipelines
+desconexos, o servidor MCP unificado (\texttt{tcc-server}) disponibiliza tanto a consulta
+a regras normativas e prazos acadêmicos quanto o acesso aos registros acadêmicos discentes.
+A Figura~\ref{fig:diagrama_arquitetura} ilustra o fluxo de processamento e a articulação
+entre os componentes da solução.
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.92\textwidth,height=14cm,keepaspectratio]{figuras/arquitetura.pdf}
-    \caption{Fluxo de processamento e integração de contextos (RAG/MCP) para validação normativa.}
+    \caption{Fluxo de processamento e recuperação de contexto via ferramentas MCP para validação normativa.}
     \label{fig:diagrama_arquitetura}
     \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 Nesse modelo, o Modelo de Linguagem de Grande Escala atua como orquestrador
-cognitivo. Em vez de depender de conhecimentos memorizados nos pesos neurais
-(sujeitos a alucinações e defasagem temporal), o modelo tem seu contexto
-suportado por duas vias complementares:
+cognitivo. Em vez de depender exclusivamente de conhecimentos memorizados nos pesos neurais
+(sujeitos a alucinações e defasagem temporal), o modelo recupera o contexto necessário
+invocando ferramentas padronizadas via protocolo MCP:
+{\sloppy
 \begin{itemize}
-    \item \textbf{Via Normativa (Estática / RAG):} Fornece fragmentos textuais
-    do regulamento institucional e as diretrizes do PPC, garantindo fundamentação
-    conceitual e citação literal dos artigos pertinentes;
-    \item \textbf{Via Transacional (Dinâmica / MCP):} Executa chamadas a ferramentas
-    especializadas do servidor para consultar o prontuário em tempo real, verificar
-    a tempestividade de prazos e invocar o motor de validação de regras de negócio.
-\end{itemize}
+    \item \textbf{Recuperação Normativa e Temporal:} Viabilizada pelas ferramentas
+    \texttt{consultar-}\allowbreak\texttt{regras-rod} e \texttt{consultar-}\allowbreak\texttt{calendario-}\allowbreak\texttt{academico}, fornecendo
+    artigos do regulamento, critérios operacionais e datas limite a partir de esquemas
+    JSON tipados, o que assegura fundamentação jurídica e citação literal dos dispositivos;
+    \item \textbf{Recuperação Cadastral e Validação Fática:} Viabilizada pelas ferramentas
+    \texttt{obter-}\allowbreak\texttt{dados-}\allowbreak\texttt{discente} e \texttt{gerar-}\allowbreak\texttt{requerimento}, permitindo agregar prontuário
+    e matrículas ativas, verificar impedimentos regimentais e produzir os artefatos
+    documentais oficiais (minuta em Folha Única A4, arquivo PDF e registro JSON).
+\end{itemize}\par}
 
-O cruzamento desses dois fluxos subsidia a geração da minuta do requerimento,
-assegurando que nenhuma peça documental seja formalizada sem conformidade
-com o regulamento institucional.
+O cruzamento das informações recuperadas por essas ferramentas subsidia a composição
+do contexto de atenção do modelo, assegurando que nenhuma peça documental seja formalizada
+sem conformidade fática e jurídica com o regulamento institucional.
 
 % ------------------------------------------------------------------
 \section{Especificação Consolidada de Requisitos de Software}
@@ -195,7 +203,7 @@ por permitir a simulação temporal controlada durante ensaios de teste.
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Requisitos funcionais de conhecimento normativo e calendário (RAG)}
+\caption{Requisitos funcionais de recuperação de conhecimento normativo e calendário}
 \label{tab:rf_normas}
 \begin{tabularx}{\textwidth}{@{}l X c c >{\raggedright\arraybackslash}p{3.8cm}@{}}
 \toprule
@@ -819,7 +827,7 @@ como ator secundário no fornecimento de dados corporativos ou sintéticos.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.95\textwidth,height=7.2cm,keepaspectratio]{figuras/casos_uso.pdf}
-    \caption{Diagrama de Casos de Uso do assistente acadêmico baseado em RAG-MCP.}
+    \caption{Diagrama de Casos de Uso do assistente acadêmico baseado em MCP e recuperação de contexto.}
     \label{fig:casos_uso}
     \fonte{Elaborado pelo autor (2026).}
 \end{figure}
@@ -839,7 +847,7 @@ exportação final do processo (UC05).
 
 O Diagrama de Sequência (Figura~\ref{fig:diagrama_sequencia}) detalha a ordem
 temporal das trocas de mensagens e invocações de ferramentas entre os atores
-e módulos da arquitetura híbrida.
+e módulos da arquitetura proposta.
 
 \begin{figure}[!htbp]
     \centering

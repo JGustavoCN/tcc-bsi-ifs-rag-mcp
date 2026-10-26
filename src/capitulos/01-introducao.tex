@@ -33,37 +33,40 @@ conformidade normativa das saídas produzidas pelo protótipo na validação e
 geração de minutas relacionadas a esses requerimentos.
 
 O avanço dos Modelos de Linguagem de Grande Escala (LLMs) ampliou as
-possibilidades de automação do atendimento por meio de interfaces
-conversacionais. Entre as técnicas utilizadas para fundamentar respostas em
-fontes documentais destaca-se a Geração Aumentada por Recuperação
-(\textit{Retrieval-Augmented Generation}, RAG), que combina a recuperação de
-informações relevantes com a geração de texto \cite{lewis2020}. No contexto
-acadêmico, trabalhos recentes investigam o uso dessa abordagem para consultar
-documentos institucionais \cite{oliveira2025} e regulamentos acadêmicos
-\cite{cabral2025}. Entretanto, a consulta apenas a documentos normativos não
-garante acesso aos dados acadêmicos individuais e atualizados dos estudantes. A
-análise de requerimentos como Trancamento de Matrícula e Exame de Proficiência
-pode exigir o cruzamento entre as regras aplicáveis, os prazos institucionais e
-os dados acadêmicos pertinentes a cada caso, tornando necessária a integração de
-diferentes fontes de informação.
+possibilidades de automação do atendimento no setor educacional por meio de
+interfaces conversacionais. Entre as abordagens empregadas para fundamentar as
+respostas do modelo em fontes externas, destaca-se a Geração Aumentada por
+Recuperação (\textit{Retrieval-Augmented Generation}, RAG), que combina a recuperação
+de informações relevantes com a geração de texto condicionado ao contexto
+recuperado \cite{lewis2020}. No ambiente acadêmico brasileiro, pesquisas recentes
+investigam a aplicação dessa abordagem para responder a dúvidas e consultar
+documentos institucionais \cite{oliveira2025} ou regulamentos didáticos
+\cite{cabral2025}. Entretanto, a consulta restrita a documentos normativos não
+assegura o acesso aos registros acadêmicos individuais e tempestivos dos estudantes.
+A análise e a formalização de requerimentos complexos, a exemplo do Trancamento de
+Matrícula e do Exame de Proficiência, exigem o cruzamento articulado entre os
+dispositivos do Regulamento da Organização Didática (ROD) \cite{ifs2016rod}, os prazos
+do calendário acadêmico e a situação cadastral do discente, demandando a recuperação
+e a integração coordenada dessas diferentes fontes de informação.
 
-Para responder a esses desafios de integração e padronizar a comunicação entre
-modelos de linguagem e sistemas externos, emergiu a especificação aberta do
-\textit{Model Context Protocol} (MCP) \cite{mcp2024spec}. O protocolo estabelece
-uma arquitetura padronizada para a descoberta e a execução de ferramentas
-(\textit{tools}), viabilizando a consulta estruturada a sistemas e fontes de
-informação externas ao modelo de forma interoperável \cite{ray2025}. Neste
-trabalho, as ferramentas disponibilizadas pelo protótipo permitem consultar
-informações normativas do ROD e do calendário acadêmico, bem como acessar dados
-acadêmicos por meio de uma interface compatível com a API do SUAP. O mecanismo
-de recuperação estruturada das informações normativas é disponibilizado por meio
-de ferramentas MCP, assim como o mecanismo de consulta aos dados acadêmicos. A
-arquitetura investigada integra essas fontes para apoiar a validação normativa e
-a geração de minutas de requerimentos. A avaliação experimental compara três
-condições de disponibilização de informações: contexto normativo isolado (C1),
-contexto cadastral discente isolado (C2) e contexto integrado (C3). A
-conformidade das saídas produzidas é avaliada por meio da Taxa de Conformidade
-do Documento (TCD), sob condições experimentais controladas.
+Para responder aos desafios de integração entre modelos neurais e sistemas
+corporativos, emergiu a especificação aberta do \textit{Model Context Protocol}
+(MCP) \cite{mcp2024spec}. O protocolo estabelece uma arquitetura padronizada para a
+descoberta e a execução de ferramentas (\textit{tools}), viabilizando a consulta
+estruturada a fontes de dados externas de forma interoperável \cite{ray2025}. Neste
+trabalho, o protocolo MCP é utilizado como a camada de mediação que disponibiliza
+ao modelo de linguagem um catálogo de ferramentas especializadas: ferramentas para
+recuperação de regras estruturadas do ROD e prazos do calendário acadêmico, bem como
+uma ferramenta para consulta a dados discentes por meio de uma interface compatível
+com a API do SUAP. Sob essa infraestrutura, o modelo pode invocar autonomamente as
+ferramentas necessárias para recuperar o contexto pertinente e subsidiar a geração
+de minutas documentais em conformidade regimental. Para mensurar o efeito dessa
+disponibilização informacional, a avaliação experimental compara quatro condições
+de execução sob um delineamento fatorial $2 \times 2$: linha de base sem ferramentas
+externas de consulta (C1), contexto normativo-temporal isolado (C2), contexto cadastral
+discente isolado (C3) e contexto integrado com ambos os conjuntos de ferramentas (C4),
+avaliando as saídas por meio da Taxa de Conformidade do Documento (TCD) sob condições
+controladas.
 
 % ------------------------------------------------------------------
 \section{Problema de Pesquisa}
@@ -150,11 +153,10 @@ específicos, organizados conforme as etapas de execução da pesquisa:
     institucionais e a verificação da consistência dos dados acadêmicos.
 
     \item \textbf{Mensurar e comparar} a Taxa de Conformidade do Documento
-    (TCD) das saídas geradas nas três condições experimentais:
-    disponibilização isolada do contexto normativo, disponibilização
-    isolada do contexto cadastral discente e disponibilização integrada
-    de ambos os contextos, utilizando os mesmos casos de teste e uma
-    rubrica de avaliação previamente definida.
+    (TCD) das saídas geradas nas quatro condições experimentais do desenho
+    fatorial $2 \times 2$ (linha de base, contexto normativo isolado, contexto
+    cadastral discente isolado e contexto integrado), utilizando os mesmos
+    casos de teste e uma rubrica de avaliação previamente definida.
 \end{enumerate}
 
 % ------------------------------------------------------------------
@@ -190,20 +192,24 @@ normativa prévia no fluxo atual. Por seu caráter exploratório, essas
 consultas subsidiaram a contextualização do problema e a definição do
 escopo, mas não integram o conjunto de dados da avaliação experimental.
 
-Nesse cenário, a concepção de ferramentas de apoio no âmbito do curso de
-Sistemas de Informação do IFS \textit{Campus} Lagarto evidencia o papel
-da interoperabilidade entre diferentes fontes institucionais. A análise
-preliminar de conformidade exige articular documentos textuais, como o
-ROD e os calendários, com informações acadêmicas individuais mantidas em
-sistemas de gestão como o SUAP. Ao investigar a integração dessas fontes
-por meio de interfaces programáticas de aplicação (\textit{Application
-Programming Interfaces}, APIs) e de protocolos de contexto, o trabalho
-ilustra como a disponibilização estruturada de dados institucionais pode
-beneficiar o próprio corpo discente, favorecendo o desenvolvimento de
-soluções acadêmicas que auxiliem na compreensão das normas e na correta
-formalização de suas demandas. A comparação experimental entre condições
-isoladas e integrada busca, portanto, fornecer subsídios técnicos sobre
-o impacto dessa disponibilização na conformidade das minutas geradas.
+A análise da conformidade dos requerimentos exige articular regras institucionais
+derivadas do Regulamento da Organização Didática (ROD), marcos temporais do calendário
+acadêmico e informações cadastrais individuais dos discentes. No protótipo
+desenvolvido, essas informações são disponibilizadas por ferramentas de consulta
+que retornam dados estruturados, permitindo ao modelo de linguagem recuperar os
+elementos pertinentes à solicitação e utilizá-los na elaboração do documento.
+Essa abordagem possibilita investigar como a ampliação do contexto informacional
+disponível ao modelo influencia a conformidade das minutas geradas.
+
+Além da aplicação específica à elaboração de requerimentos, a disponibilização
+estruturada de informações e funcionalidades institucionais pode favorecer o
+desenvolvimento de novas soluções digitais pela comunidade acadêmica. Quando
+regras, dados e serviços podem ser consultados por interfaces padronizadas,
+estudantes e pesquisadores dispõem de recursos para explorar aplicações que
+integrem inteligência artificial e informações institucionais. Essa possibilidade
+amplia a relevância da investigação para além da automatização de uma tarefa
+administrativa, embora a avaliação experimental deste trabalho permaneça
+delimitada à conformidade dos documentos gerados.
 
 A seleção dos requerimentos de Trancamento de Matrícula e Exame de
 Proficiência foi orientada por critérios relacionados ao escopo
@@ -257,7 +263,7 @@ experimental em relação ao escopo total do protótipo desenvolvido.
 \textbf{Dimensão Funcional} & \textbf{Descrição do Escopo no Protótipo} & \textbf{Papel na Avaliação Experimental} \\
 \midrule
 Dúvidas Institucionais      & Consultas abertas sobre o ROD e o Calendário Acadêmico & Não avaliada isoladamente como funcionalidade \\
-Consulta Cadastral Discente & Recuperação de histórico, notas e situação acadêmica & Não avaliada isoladamente; integra as condições C2 e C3 \\
+Consulta Cadastral Discente & Recuperação de histórico, notas e situação acadêmica & Não avaliada isoladamente; integra as condições C3 e C4 \\
 Geração de Requerimentos    & Verificação normativa e emissão da minuta de Trancamento e Proficiência & \textbf{Objeto central da investigação (TCD)} \\
 \bottomrule
 \end{tabularx}
@@ -289,12 +295,14 @@ seguintes eixos:
     que demandem a análise de documentos externos anexados pelo requerente
     (como atestados médicos e laudos periciais).
     \item A pesquisa \textbf{não} compara diferentes modelos de linguagem
-    fundacionais, \textbf{não} compara modelos de \textit{embedding},
-    \textbf{não} avalia o reconhecimento óptico de caracteres (OCR) em
-    digitalizações e \textbf{não} automatiza a assinatura final nem a
-    tramitação decisória do documento, concentrando-se na comparação empírica
-    entre as condições de disponibilização de informação (normativa isolada,
-    cadastral discente isolada e integrada).
+    fundacionais, \textbf{não} utiliza busca vetorial baseada em \textit{embeddings}
+    para recuperar as regras institucionais, \textbf{não} avalia técnicas de
+    reconhecimento óptico de caracteres (OCR) em digitalizações e \textbf{não}
+    automatiza a assinatura final nem a tramitação decisória do documento.
+    A recuperação das regras ocorre por meio de ferramentas que consultam
+    informações previamente estruturadas, conforme os parâmetros recebidos.
+    O estudo concentra-se no efeito da disponibilidade dessas ferramentas
+    sobre a conformidade normativa dos documentos gerados.
 \end{itemize}
 
 % ------------------------------------------------------------------
