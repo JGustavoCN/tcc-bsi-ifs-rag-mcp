@@ -64,12 +64,16 @@ Sempre utilize o Makefile (ou `make.bat` no Windows). **Nunca execute comandos m
 | :--- | :--- | :--- |
 | `.\make.bat build` | `make build` | Compilação enxuta do PDF (silencia ruídos de fontes e pacotes). |
 | `.\make.bat figures` | `make figures` | Converte diagramas `.mmd` em `src/figuras/` para PDF vetorial recortado. |
-| `.\make.bat check` | `make check` | Auditoria inteligente: detecta erros, `Underfull \vbox` (espaços verticais excessivos de tabelas/figuras), `Overfull \hbox` e linter ABNT. |
-| `.\make.bat check --json` | `make check --json` | Retorna o status de auditoria em JSON compacto (ideal para consumo por IAs). |
+| `.\make.bat check` | `make check` | Auditoria inteligente: detecta erros, `Underfull \vbox` (espaços verticais excessivos de tabelas/figuras), `Overfull \hbox`, represamento de flutuadores (*Float Drift*) e linter ABNT. |
+| `.\make.bat check --json` | `make check --json` | Retorna o status de auditoria em JSON compacto com a seção `layoutAudit` (ideal para consumo por IAs). |
+| `.\make.bat check --floats` | `make check-floats` | Exibe o catálogo completo de todas as tabelas e figuras e suas páginas reais no PDF. |
+| `.\make.bat preview [pags]` | `make preview ARGS="..."` | Converte páginas do PDF em imagens PNG (`cache/previews/`) para inspeção visual rápida via `view_file`. |
 | `.\make.bat portal` | `make portal` | Gera o portal web dinâmico com PDF embutido e sumário para o GitHub Pages. |
 | `.\make.bat all` | `make all` | Pipeline completo: `figures` -> `build` -> `clean`. |
 | `.\make.bat clean` | `make clean` | Remove arquivos intermediários (`.aux`, `.log`, etc.), preservando o PDF. |
 | `.\make.bat cleanall` | `make cleanall` | Remove todos os arquivos gerados (incluindo o PDF final). |
+
+> 📖 **Guia de Referência de Diagramação e Flutuadores:** Consulte [GUIA_MELHORIAS_TEMPLATE_E_DIAGNOSTICO_PDF.md](./resources/GUIA_MELHORIAS_TEMPLATE_E_DIAGNOSTICO_PDF.md) para diretrizes de proporção de diagramas Mermaid, parâmetros de `placeins` e prevenção de represamento de tabelas.
 
 ---
 

@@ -44,9 +44,15 @@ $(FIGURES_DIR)/%.pdf: $(FIGURES_DIR)/%.mmd
 	@-$(WHICH) pdfcrop $(DEVNUL) && pdfcrop "$@" "$@" $(DEVNUL) || true
 
 check:
-	@node scripts/check.js
+	@node scripts/check.js $(ARGS)
+
+check-floats:
+	@node scripts/check.js --floats
 
 verify: check
+
+preview:
+	@node scripts/preview_page.js $(ARGS)
 
 portal:
 	@node scripts/build_portal.js

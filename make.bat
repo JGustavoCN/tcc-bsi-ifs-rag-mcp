@@ -13,6 +13,7 @@ if "%1"=="check" goto check
 if "%1"=="verify" goto check
 if "%1"=="portal" goto portal
 if "%1"=="update" goto update
+if "%1"=="preview" goto preview
 if "%1"=="all" goto all
 if "%1"=="clean" goto clean
 if "%1"=="cleanall" goto cleanall
@@ -113,6 +114,15 @@ if %ERRORLEVEL% NEQ 0 (
 node scripts\update_template.js %2 %3 %4
 goto :eof
 
+:preview
+where node >nul 2>nul
+if %ERRORLEVEL% NEQ 0 (
+    echo [AVISO] Node.js nao foi encontrado no sistema.
+    exit /b 1
+)
+node scripts\preview_page.js %2 %3 %4 %5
+goto :eof
+
 :clean
 echo Limpando arquivos auxiliares...
 latexmk -c -outdir=%BUILD_DIR% -cd %SRC_DIR%\%MAIN_FILE%
@@ -132,6 +142,8 @@ echo ========================================================
 echo   .\make.bat build    - Compila o LaTeX gerando o PDF final de forma enxuta.
 echo   .\make.bat figures  - Compila os diagramas .mmd em PDF em src\figuras\
 echo   .\make.bat check    - Executa o diagnostico de build, layout, espacamento e ABNT.
+echo   .\make.bat check --floats - Exibe catalogo completo de tabelas e figuras no PDF.
+echo   .\make.bat preview [pags] - Converte paginas em PNG (cache\previews\) para inspecao visual.
 echo   .\make.bat portal   - Gera o portal web interativo em public\ (GitHub Pages).
 echo   .\make.bat update   - Verifica e sincroniza melhorias do template oficial.
 echo   .\make.bat all      - Executa figures -^> build -^> clean (pipeline completo)

@@ -41,6 +41,8 @@ const CYAN = isColorSupported ? '\x1b[36m' : '';
 const BOLD = isColorSupported ? '\x1b[1m' : '';
 const RESET = isColorSupported ? '\x1b[0m' : '';
 
+const LayoutInspector = require('./lib/layout_inspector');
+
 class TCCChecker {
   constructor(rootDir, options = {}) {
     this.rootDir = rootDir;
@@ -71,6 +73,15 @@ class TCCChecker {
         missingCitations: [],
         biberWarnings: [],
         generalWarnings: []
+      },
+      layoutAudit: {
+        hasAux: false,
+        preambleIssues: [],
+        figureAspectIssues: [],
+        floatDrifts: [],
+        floatCongestions: [],
+        specifierIssues: [],
+        floatsSummary: []
       },
       textAudit: {
         environmentIssues: [],
@@ -320,6 +331,70 @@ class TCCChecker {
     }
   }
 
+  checkLayoutAndFloats() {
+    const inspector = new LayoutInspector(this.rootDir);
+
+    // 1. Auditoria de Preâmbulo (src/config.tex)
+    const pIssues = inspector.inspectPreamble();
+    this.report.layoutAudit.preambleIssues = pIssues;
+    pIssues.forEach(iss => {
+      if (iss.severity === 'ERROR') {
+        this.report.summary.errorsCount++;
+        this.report.summary.status = 'ERROR';
+      } else if (iss.severity === 'WARNING') {
+        this.report.summary.warningsCount++;
+        if (this.report.summary.status !== 'ERROR') this.report.summary.status = 'WARNING';
+      } else {
+        this.report.summary.suggestionsCount++;
+      }
+    });
+
+    // 2. Auditoria Geométrica de Figuras (src/figuras/*.pdf e *.mmd)
+    const fIssues = inspector.inspectFigures();
+    this.report.layoutAudit.figureAspectIssues = fIssues;
+    fIssues.forEach(iss => {
+      if (iss.severity === 'WARNING') {
+        this.report.summary.warningsCount++;
+        if (this.report.summary.status !== 'ERROR') this.report.summary.status = 'WARNING';
+      } else {
+        this.report.summary.suggestionsCount++;
+      }
+    });
+
+    // 3. Auditoria Cruzada de Flutuadores (main.aux vs código .tex)
+    const flRes = inspector.inspectFloats();
+    this.report.layoutAudit.hasAux = flRes.hasAux;
+    this.report.layoutAudit.floatDrifts = flRes.drifts;
+    this.report.layoutAudit.floatCongestions = flRes.congestions;
+    this.report.layoutAudit.specifierIssues = flRes.specifierIssues;
+    this.report.layoutAudit.floatsSummary = flRes.floats.map(fl => ({
+      label: fl.label,
+      numero: fl.number,
+      tipo: fl.type,
+      pagina: fl.page,
+      secaoOrigem: fl.sectionTitle || 'Geral',
+      especificador: fl.specifier || ''
+    }));
+
+    flRes.drifts.forEach(d => {
+      if (d.severity === 'ERROR') {
+        this.report.summary.errorsCount++;
+        this.report.summary.status = 'ERROR';
+      } else {
+        this.report.summary.warningsCount++;
+        if (this.report.summary.status !== 'ERROR') this.report.summary.status = 'WARNING';
+      }
+    });
+
+    flRes.congestions.forEach(() => {
+      this.report.summary.suggestionsCount++;
+    });
+
+    flRes.specifierIssues.forEach(() => {
+      this.report.summary.suggestionsCount++;
+    });
+  }
+
   getTexFiles() {
     const searchDirs = ['capitulos', 'apendices', 'anexos'];
     const files = [];
@@ -553,6 +628,7 @@ class TCCChecker {
 
     if (doBuild) {
       this.checkBuildLog();
+      this.checkLayoutAndFloats();
     }
     if (doText) {
       this.checkTexFiles();
@@ -638,14 +714,66 @@ class TCCChecker {
         if (b.compilationErrors.length === 0 && b.missingReferences.length === 0 &&
             b.missingCitations.length === 0 && b.layoutIssues.underfullVbox.length === 0 &&
             b.layoutIssues.overfullHbox.length === 0 && b.biberWarnings.length === 0) {
-          console.log(`  ${GREEN}[OK]${RESET} Diagramação, referências e citações limpas, sem anomalias detectadas.`);
+          console.log(`  ${GREEN}[OK]${RESET} Compilação, referências e citações limpas, sem anomalias detectadas.`);
+        }
+      }
+
+      // Seção 2: Auditoria de Flutuadores & Diagramação do PDF
+      this.printSection('2. Auditoria de Flutuadores & Diagramação do PDF');
+      const la = this.report.layoutAudit;
+
+      if (!la.hasAux) {
+        console.log(`  ${YELLOW}[AVISO]${RESET} Arquivo src/build/main.aux não encontrado para mapear flutuadores.`);
+      } else {
+        if (la.preambleIssues.length > 0) {
+          la.preambleIssues.forEach(pi => {
+            const tag = pi.severity === 'ERROR' ? `${RED}[ERRO CONFIG]${RESET}` : `${YELLOW}[AVISO CONFIG]${RESET}`;
+            console.log(`  ${tag} ${pi.message}`);
+            if (pi.suggestion) console.log(`    ➔ Sugestão: ${pi.suggestion}`);
+          });
+        }
+
+        if (la.figureAspectIssues.length > 0) {
+          la.figureAspectIssues.forEach(fa => {
+            console.log(`  ${YELLOW}[DIAGRAMAÇÃO - PROPORÇÃO]${RESET} ${fa.file}: ${fa.message}`);
+            if (fa.suggestion) console.log(`    ➔ Sugestão: ${fa.suggestion}`);
+          });
+        }
+
+        if (la.floatDrifts.length > 0) {
+          la.floatDrifts.forEach(fd => {
+            const tag = fd.severity === 'ERROR' ? `${RED}[REPRESAMENTO CRÍTICO]${RESET}` : `${YELLOW}[FLUTUADOR DESLOCADO]${RESET}`;
+            console.log(`  ${tag} ${fd.message}`);
+            if (fd.suggestion) console.log(`    ➔ Sugestão: ${fd.suggestion}`);
+          });
+        }
+
+        if (la.floatCongestions.length > 0) {
+          la.floatCongestions.forEach(fc => {
+            console.log(`  ${CYAN}[CONGESTIONAMENTO]${RESET} ${fc.message}`);
+          });
+        }
+
+        if (this.options.showFloats && la.floatsSummary.length > 0) {
+          console.log(`\n  ${BOLD}Catálogo de Flutuadores Mapeados no PDF (${la.floatsSummary.length} elementos):${RESET}`);
+          console.log(`  ${'Pág.'.padEnd(6)} | ${'Tipo'.padEnd(8)} | ${'Nº'.padEnd(4)} | ${'Especificador'.padEnd(14)} | ${'Seção de Origem'}`);
+          console.log(`  ${'─'.repeat(6)}─┼─${'─'.repeat(8)}─┼─${'─'.repeat(4)}─┼─${'─'.repeat(14)}─┼─${'─'.repeat(30)}`);
+          la.floatsSummary.forEach(fl => {
+            const spec = fl.especificador ? `[${fl.especificador}]` : '(padrão)';
+            console.log(`  ${String(fl.pagina).padEnd(6)} | ${fl.tipo.padEnd(8)} | ${String(fl.numero).padEnd(4)} | ${spec.padEnd(14)} | ${fl.secaoOrigem}`);
+          });
+          console.log('');
+        }
+
+        if (la.preambleIssues.length === 0 && la.figureAspectIssues.length === 0 && la.floatDrifts.length === 0) {
+          console.log(`  ${GREEN}[OK]${RESET} Todos os ${la.floatsSummary.length} flutuadores (tabelas e figuras) estão sincronizados com suas seções no PDF, sem represamento.`);
         }
       }
     }
 
     // Seção de Auditoria Textual ABNT
     if (doText) {
-      this.printSection('2. Auditoria ABNT e Redação Científica (.tex)');
+      this.printSection('3. Auditoria ABNT e Redação Científica (.tex)');
       const t = this.report.textAudit;
 
       if (t.environmentIssues.length > 0) {
@@ -731,6 +859,8 @@ function parseArgs() {
     json: args.includes('--json'),
     buildOnly: args.includes('--build-only') || args.includes('-b'),
     textOnly: args.includes('--text-only') || args.includes('-t'),
+    showFloats: args.includes('--floats') || args.includes('-f'),
+    previewIssues: args.includes('--preview-issues'),
     help: args.includes('--help') || args.includes('-h')
   };
 
@@ -739,10 +869,12 @@ function parseArgs() {
 Uso: node scripts/check.js [opções]
 
 Opções:
-  --json          Emite o relatório estruturado em formato JSON (ótimo para IAs e automação)
-  --build-only    Executa apenas o diagnóstico de compilação, layout e log
-  --text-only     Executa apenas a auditoria ABNT nos arquivos .tex
-  --help          Exibe esta mensagem de ajuda
+  --json            Emite o relatório estruturado em formato JSON (ótimo para IAs e automação)
+  --floats, -f      Exibe o catálogo completo de flutuadores (tabelas e figuras) mapeados no PDF
+  --build-only, -b  Executa apenas o diagnóstico de compilação, layout e log
+  --text-only, -t   Executa apenas a auditoria ABNT nos arquivos .tex
+  --preview-issues  Renderiza automaticamente as páginas com alertas de layout em cache/previews/
+  --help, -h        Exibe esta mensagem de ajuda
     `);
     process.exit(0);
   }

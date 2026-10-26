@@ -789,22 +789,138 @@ Essa parametrização é essencial para viabilizar simulações temporais determ
 durante os testes de conformidade normativa, possibilitando avaliar com rigor a reação
 do sistema tanto em cenários tempestivos quanto intempestivos.\par}
 
-\subsection{Representação em Dupla Camada Semântica JSON}
+\subsection{Representação em Dupla Camada Semântica e Trade-offs da Modelagem em JSON}
+\label{sec:dupla_camada_json}
 
 Para viabilizar a auditoria determinística sem sobrecarregar o modelo de linguagem com
 inferências numéricas propensas a erro, as disposições normativas foram codificadas em
-uma estrutura JSON tipada com dupla camada semântica (DA-16):
+uma estrutura JSON tipada com dupla camada semântica (Decisão Arquitetural DA-16). Cada
+registro normativo presente na base canônica \texttt{rodRegras.json} articula quatro
+propriedades fundamentais:
 \begin{enumerate}
-    \item \textbf{Camada Literal (Texto Jurídico):} Armazena a transcrição fiel
-    do artigo, parágrafo e incisos do regulamento, permitindo a citação textual
-    exata na fundamentação jurídica do requerimento;
-    \item \textbf{Camada Operacional (Lógica Executável):} Formaliza as restrições
-    em expressões computacionais avaliáveis, contemplando prazos, número mínimo
-    de disciplinas remanescentes ($\ge 2$) e impedimentos prévios.
+    \item \textbf{Camada Literal (\texttt{dispositivo\_literal}):} Armazena a transcrição fiel
+    e \textit{verbatim} do artigo, parágrafo e incisos da Resolução nº~35/2016/CS/IFS.
+    Essa camada é indispensável para assegurar a fé pública administrativa dos pareceres
+    gerados pela Coordenadoria de Registro Escolar (CRE), permitindo a citação formal e
+    exata dos diplomas legais que sustentam o deferimento ou indeferimento, garantindo o
+    direito de ampla defesa ao discente;
+    \item \textbf{Camada Operacional (\texttt{regra\_operacional}):} Tradução pragmática
+    desprovida de arcaísmos jurídicos, formulada em linguagem direta para orientar a etapa
+    de cognição e raciocínio do modelo generativo sem ambiguidades interpretativas;
+    \item \textbf{Rastreabilidade Probatória (\texttt{pagina\_rod}):} Indicação da página
+    física impressa no regulamento oficial do IFS, viabilizando a conferência visual
+    imediata por servidores humanos em eventuais auditorias de conformidade;
+    \item \textbf{Condição Lógica Executável (\texttt{condicao\_logica}):} Dicionário de
+    parâmetros computacionais tipados que formaliza as restrições normativas em expressões
+    avaliáveis deterministicamente pelo servidor (como número mínimo de disciplinas
+    remanescentes $\ge 2$, teto de integralização $\le 50\%$ e prazos decadenciais).
 \end{enumerate}
 
-Essa modelagem impede que o modelo necessite deduzir vedações regulamentares puramente
-por probabilidade estatística, transferindo a checagem das regras para o motor do servidor.
+\subsubsection{Justificativa Arquitetural: Quantidade de Regras e Volatilidade}
+
+A opção de consolidar as normas regimentais em um arquivo canônico JSON desacoplado
+(\texttt{rodRegras.json}), consumido pelo serviço \texttt{RodEstruturadoService} sob
+o padrão \textit{Strategy} (Decisões DA-05 e DA-16), fundamentou-se em dois fatores
+centrais de engenharia de software: a dimensão do corpus regulamentar e o regime de
+volatilidade das informações.
+
+No tocante à \textbf{quantidade de regras}, o recorte metodológico do Produto Mínimo
+Viável (MVP) delimitou-se aos atos de Trancamento de Matrícula e Exame de Proficiência,
+totalizando 19 regras atômicas catalogadas (Tabelas~\ref{tab:rn_trancamento} e
+\ref{tab:rn_proficiencia}). Para um conjunto delimitado e compacto de dispositivos, a
+adoção de um banco de dados relacional dedicado ou de uma infraestrutura vetorial densa
+introduziria custos de manutenção e complexidade acidental desproporcionais, sem
+oferecer ganhos mensuráveis de desempenho.
+
+Em relação à \textbf{volatilidade da informação}, observa-se uma dinâmica assimétrica
+entre o ciclo de vida institucional das normas e o regime de execução do sistema:
+\begin{itemize}
+    \item \textbf{Baixa volatilidade normativa institucional:} As resoluções emanadas pelo
+    Conselho Superior do IFS possuem vigência plurianual e estabilidade jurídica estrita.
+    A Resolução nº~35/2016 vigora há quase uma década, sofrendo deliberações pontuais e
+    espaçadas (como as Resoluções nº~43/2017, 42/2019 e 67/2021). Essa cadência dispensa
+    mecanismos dispendiosos de ingestão contínua em tempo real;
+    \item \textbf{Alta volatilidade na troca de dados em tempo de execução:} Durante a
+    sessão de atendimento ao discente, o protocolo MCP realiza múltiplas trocas dinâmicas
+    de mensagens serializadas em JSON-RPC 2.0 entre o cliente, as ferramentas do servidor
+    e as interfaces visuais. O formato JSON constitui a representação canônica nativa
+    desse ambiente de execução em TypeScript, viabilizando transferência de dados com
+    latência submilissegundo e validação estrita em tempo de compilação e execução via Zod.
+\end{itemize}
+
+\subsubsection{Análise de Trade-offs: Vantagens e Complexidades da Modelagem}
+
+A Tabela~\ref{tab:tradeoffs_rod_json} sintetiza a matriz de vantagens e desvantagens
+decorrentes da modelagem das regras do ROD em formato JSON estruturado.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Matriz analítica de trade-offs da modelagem das regras do ROD em JSON estruturado}
+\label{tab:tradeoffs_rod_json}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Dimensão Analítica} & \textbf{Vantagens Determinísticas (Prós)} & \textbf{Desvantagens e Complexidades (Contras)} \\
+\midrule
+\textbf{Validação e Confiabilidade} &
+Validação booleana imediata em milissegundos ($< 1$~ms) no motor do servidor, sem latência de inferência neural ou de rede. &
+Custo elevado de curadoria humana e esforço inicial de transcrição, exigindo auditoria automatizada (PyMuPDF) contra o PDF oficial. \\
+\addlinespace
+\textbf{Aritmética e Limiares Estritos} &
+Eliminação absoluta de alucinações matemáticas em regras numéricas rígidas (prazos de 8 dias, carga mínima $\ge 2$ matérias, teto de 50\%). &
+Dificuldade em mapear regras condicionais cruzadas e exceções jurídicas encadeadas (ex.: vedação no 1º período versus transferências externas). \\
+\addlinespace
+\textbf{Eficiência de Recursos} &
+Economia drástica de tokens de contexto (300 a 600 tokens por consulta), prevenindo degradação por contexto saturado. &
+Rigidez estática perante alterações normativas do Conselho Superior, exigindo edição manual do código e testes de regressão a cada nova portaria. \\
+\addlinespace
+\textbf{Escalabilidade e Escopo} &
+Alta transparência acadêmica, permitindo inspeção integral da base como artefato de auditoria científica. &
+Escalabilidade restrita a domínios compactos; torna-se proibitivo manter manualmente centenas de resoluções institucionais. \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026).}
+\end{table}
+
+Entre as \textbf{vantagens determinísticas}, sobressai a eliminação de alucinações
+probabilísticas em regras de corte rígido. Conforme discutido no referencial teórico
+\cite{gao2024rag,soliman2025tabular}, modelos de linguagem frequentemente cometem desvios
+ao avaliar desigualdades aritméticas ou verificar cumulativamente requisitos múltiplos em
+texto corrido. Ao transferir a avaliação de predicados numéricos para o motor determinístico
+do servidor MCP, o sistema assegura conformidade estrita aos limites fixados nos Artigos 24,
+§2º e 39, caput do regulamento. Adicionalmente, a injeção sob demanda apenas dos registros
+pertinentes ao tipo de requerimento peticionado reduz drasticamente o consumo de tokens de
+entrada em comparação a abordagens que inserem capítulos inteiros do PDF, mitigando os
+riscos de degradação do raciocínio em contextos extensos relatados por \textcite{wu2025mcpmark}.
+
+Por outro lado, a abordagem impõe \textbf{desvantagens e desafios de engenharia} relevantes.
+O primeiro obstáculo reside no elevado custo de catalogação e codificação manual: a
+transformação de dispositivos legais redigidos em linguagem jurídica tradicional para
+esquemas formais de tipos exige minuciosa interpretação técnica e mecanismos de verificação
+lexical automatizada para evitar truncamentos ou interpretações espúrias.
+
+O segundo desafio concentra-se na \textbf{complexidade de modelar regras condicionais
+cruzadas e exceções interdependentes}. Normas administrativas raramente operam como
+predicados isolados. Como exemplo paradigmático, o Art.~25, §2º, I do ROD veda o trancamento
+ordinário de matrícula a estudantes do primeiro período letivo que não tenham concluído ao
+menos duas disciplinas com aproveitamento; contudo, discentes ingressantes por transferência
+facultativa ou contemplados com aproveitamento de estudos prévios podem possuir componentes
+curriculares já integralizados no curso de origem, demandando regras de exceção interdependentes
+que vinculam simultaneamente o histórico discente, a modalidade de ingresso e as certidões de
+dispensa. A estruturação dessas teias de precedência e exceções regimentais em árvores de
+decisão JSON estáticas torna-se exponencialmente complexa, ampliando o risco de lacunas em
+cenários atípicos.
+
+Por fim, a modelagem em JSON exibe \textbf{rigidez perante mutações normativas}: o arquivo
+atua como um instantâneo temporal estático (\textit{snapshot}) da regulamentação. Sempre
+que o Conselho Superior promulga nova resolução alterando prazos ou revogando incisos (a
+exemplo da Resolução nº~67/2021, que extinguiu a exigência de frequência da alínea 's'),
+a atualização da base exige intervenção direta do desenvolvedor e reexecução de testes de
+regressão, carecendo de mecanismos de autoatualização direta a partir da leitura de novos
+documentos em PDF. Essa característica confirma a adequação da solução para o escopo
+delimitado desta pesquisa, mas evidencia a necessidade de futuras pesquisas investigarem
+pipelines de extração semi-automatizada e arquiteturas baseadas em grafos de conhecimento
+para cobrir a totalidade do ecossistema regulatório institucional.
 
 % ------------------------------------------------------------------
 \section{Fluxos e Modelagem Dinâmica da Solução}
@@ -841,7 +957,7 @@ minuta e do parecer preliminar em Folha A4 (UC04) estende (\textit{extend}) os f
 de peticionamento, assegurando a supervisão humana antes da confirmação e
 exportação final do processo (UC05).
 
-\FloatBarrier
+\clearpage
 \subsection{Diagrama de Sequência}
 \label{sec:diagrama_sequencia}
 
