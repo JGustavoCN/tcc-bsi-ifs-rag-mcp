@@ -1,6 +1,6 @@
 # Ficha de Leitura Crítica e Analítica: Chatbot de Regulamentos (Cabral, 2025)
 
-> **Arquivo Original Auditado:** [`resources/references/trabalhos relacionados/Chatbot Inteligente para Acesso a Regulamentos Acadêmicos Um Sistema de Recuperação de Informações Baseado em RAG.pdf`](../references/trabalhos%20relacionados/Chatbot%20Inteligente%20para%20Acesso%20a%20Regulamentos%20Acadêmicos%20Um%20Sistema%20de%20Recuperação%20de%20Informações%20Baseado%20em%20RAG.pdf) (58 páginas).  
+> **Arquivo Original Auditado:** [`resources/references/correlatos/cabral2025-chatbot-regulamentos-rag-ufrn.pdf`](../references/correlatos/Chatbot%20Inteligente%20para%20Acesso%20a%20Regulamentos%20Acadêmicos%20Um%20Sistema%20de%20Recuperação%20de%20Informações%20Baseado%20em%20RAG.pdf) (58 páginas).  
 > **Grau Acadêmico:** Trabalho de Conclusão de Curso (Bacharelado em Engenharia de Computação) — Universidade Federal do Rio Grande do Norte (UFRN), Natal – RN, 21 de Janeiro de 2025.  
 > **Finalidade:** Auditoria analítica aprofundada para sustentação metodológica da Seção 2.5 do TCC, respondendo aos 38 critérios do checklist de leitura e confrontando com os 5 eixos de investigação (RAG + MCP + TCD).
 
@@ -15,7 +15,7 @@
 * **Data da Aprovação / Defesa:** 21 de Janeiro de 2025
 * **Tipo de Publicação:** Trabalho de Conclusão de Curso (Monografia de Graduação em Engenharia de Computação, 58 f.)
 * **Instituição:** Universidade Federal do Rio Grande do Norte (UFRN), Centro de Tecnologia (CT), Departamento de Engenharia de Computação e Automação (DCA), Natal – RN
-* **Localização no Acervo:** `resources/references/trabalhos relacionados/Chatbot Inteligente para Acesso a Regulamentos Acadêmicos Um Sistema de Recuperação de Informações Baseado em RAG.pdf`
+* **Localização no Acervo:** `resources/references/correlatos/cabral2025-chatbot-regulamentos-rag-ufrn.pdf`
 
 ---
 

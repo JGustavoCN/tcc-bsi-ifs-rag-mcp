@@ -1,6 +1,6 @@
 # Ficha de Leitura Crítica e Analítica: Chatbot Cecílio (Feitoza, 2021)
 
-> **Arquivo Original Auditado:** [`resources/references/trabalhos relacionados/CECÍLIO UM CHATBOT PARA AUTOMAÇÃO DO ATENDIMENTO AOS USUÁRIOS EM INSTITUIÇÕES FEDERAIS DE ENSINO SUPERIOR.pdf`](../references/trabalhos%20relacionados/CECÍLIO%20UM%20CHATBOT%20PARA%20AUTOMAÇÃO%20DO%20ATENDIMENTO%20AOS%20USUÁRIOS%20EM%20INSTITUIÇÕES%20FEDERAIS%20DE%20ENSINO%20SUPERIOR.pdf) (100 páginas).  
+> **Arquivo Original Auditado:** [`resources/references/correlatos/feitoza2021-cecilio-chatbot-ufpb.pdf`](../references/correlatos/CECÍLIO%20UM%20CHATBOT%20PARA%20AUTOMAÇÃO%20DO%20ATENDIMENTO%20AOS%20USUÁRIOS%20EM%20INSTITUIÇÕES%20FEDERAIS%20DE%20ENSINO%20SUPERIOR.pdf) (100 páginas).  
 > **Grau Acadêmico:** Dissertação de Mestrado Profissional em Gestão nas Organizações Aprendentes (MPGOA) — Universidade Federal da Paraíba (UFPB), Centro de Educação e Centro de Ciências Sociais Aplicadas, 10 de Agosto de 2021.  
 > **Finalidade:** Auditoria analítica aprofundada para sustentação metodológica da Seção 2.5 do TCC, respondendo aos 38 critérios do checklist de leitura e confrontando com os 5 eixos de investigação (RAG + MCP + TCD).
 
@@ -15,7 +15,7 @@
 * **Data da Sessão Pública de Defesa:** 10 de Agosto de 2021
 * **Tipo de Publicação:** Dissertação de Mestrado Profissional (Programa de Pós-Graduação em Gestão em Organizações Aprendentes, 100 f.)
 * **Instituição:** Universidade Federal da Paraíba (UFPB), Centro de Educação (CE) e Centro de Ciências Sociais e Aplicadas (CCSA), João Pessoa – PB
-* **Localização no Acervo:** `resources/references/trabalhos relacionados/CECÍLIO UM CHATBOT PARA AUTOMAÇÃO DO ATENDIMENTO AOS USUÁRIOS EM INSTITUIÇÕES FEDERAIS DE ENSINO SUPERIOR.pdf`
+* **Localização no Acervo:** `resources/references/correlatos/feitoza2021-cecilio-chatbot-ufpb.pdf`
 
 ---
 

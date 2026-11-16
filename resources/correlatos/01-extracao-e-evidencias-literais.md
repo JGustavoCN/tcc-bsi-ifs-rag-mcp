@@ -2,7 +2,7 @@
 
 > **Projeto:** TCC — Bacharelado em Sistemas de Informação (IFS *Campus* Lagarto)  
 > **Tema:** Assistente Conversacional Acadêmico Híbrido baseado em RAG e MCP para Suporte a Requerimentos Discentes e Integração ao SUAP  
-> **Origem dos Dados:** Extração direta e automatizada dos PDFs armazenados em [`resources/references/trabalhos relacionados/`](../references/trabalhos relacionados/)  
+> **Origem dos Dados:** Extração direta e automatizada dos PDFs armazenados em [`resources/references/correlatos/`](../references/correlatos/)  
 > **Rigor Metodológico:** Diretrizes de leitura analítica e fichamento de Lakatos & Marconi (2003) e Severino (2007)
 
 ---
@@ -31,7 +31,7 @@
 
 ### TR-01: Feitoza (2021) — Cecílio (UFPB)
 
-* **Arquivo Original:** `CECÍLIO UM CHATBOT PARA AUTOMAÇÃO DO ATENDIMENTO AOS USUÁRIOS EM INSTITUIÇÕES FEDERAIS DE ENSINO SUPERIOR.pdf` (100 páginas).
+* **Arquivo Original:** `feitoza2021-cecilio-chatbot-ufpb.pdf` (100 páginas).
 * **Referência ABNT:** FEITOZA, Felipe Ramos. *Cecílio: um chatbot para automação do atendimento aos usuários em Instituições Federais de Ensino Superior*. 2021. 100 f. Dissertação (Mestrado Profissional em Gestão nas Organizações Aprendentes) — Universidade Federal da Paraíba, João Pessoa, 10 de Agosto de 2021.
 * **Orientador:** Prof. Dr. Miguel Maurício Isoni. **Examinadores:** Prof. Dr. Wagner Junqueira de Araújo (UFPB), Prof. Dr. Guilherme Ataíde Dias (UFPB) e Prof. Dr. Cid Gonçalves Filho (FUMEC/MG).
 
@@ -72,7 +72,7 @@
 
 ### TR-02: Silva (2022) — Yuri (IFES Cachoeiro de Itapemirim)
 
-* **Arquivo Original:** `resources/references/trabalhos relacionados/CHATBOT COMO FERRAMENTA PARA FACILITAR O ACESSO A INFORMAÇÕES DAS INSTITUIÇÕES FEDERAIS DE ENSINO UM ESTUDO DE CASO NO INSTITUTO FEDERAL DO ESPÍRITO SANTO - CAMPUS CACHOEIRO DE ITAPEMIRIM.pdf` (58 páginas).
+* **Arquivo Original:** `resources/references/correlatos/silva2022-chatbot-ifes-cachoeiro.pdf` (58 páginas).
 * **Referência ABNT:** SILVA, Mario Henrique da. *Chatbot como ferramenta para facilitar o acesso a informações das Instituições Federais de Ensino: um estudo de caso no Instituto Federal do Espírito Santo – campus Cachoeiro de Itapemirim*. 2022. 56 f. Trabalho de Conclusão de Curso (Bacharelado em Sistemas de Informação) — Instituto Federal do Espírito Santo, Campus Cachoeiro de Itapemirim, Cachoeiro de Itapemirim, 2022.
 * **Orientador:** Prof. Dr. Eros Estevão de Moura. **Aprovação:** 14 de Dezembro de 2022 (Folha de Aprovação TCC nº 12/2022 - CAI-CCTI, Protocolo nº 23151.005117/2022-75).
 
@@ -125,7 +125,7 @@
 
 ### TR-03: Neves (2024) — CampusHubAI (UFRN)
 
-* **Arquivo Original:** `CampusHubAI Uma integração inovadora do aluno à universidade com GenAI.pdf` (51 páginas).
+* **Arquivo Original:** `neves2024-campushubai-ufrn.pdf` (51 páginas).
 * **Referência ABNT:** NEVES, Christopher Matheus Florencio Ramos. *CampusHubAI: uma integração inovadora do aluno à universidade com GenAI*. 2024. 51 f. Monografia (Bacharelado em Ciências e Tecnologia com Ênfase em Computação Aplicada) — Universidade Federal do Rio Grande do Norte, Natal, 08 de Agosto de 2024.
 * **Orientador:** Prof. Dr. Marcelo Borges Nogueira. **Examinadores:** Prof. Dr. Diego Rodrigo Cabral Silva (UFRN) e Prof. Dr. Marconi Camara Rodrigues (UFRN).
 
@@ -158,7 +158,7 @@
 
 ### TR-04: Oliveira (2025) — PLUTO (UFAL Arapiraca)
 
-* **Arquivo Original:** `PLUTO um sistema de chatbot que utiliza IA e a abordagem RAG para responder dúvidas sobre o SIGAA.pdf` (75 páginas).
+* **Arquivo Original:** `oliveira2025-pluto-chatbot-rag-sigaa-ufal.pdf` (75 páginas).
 * **Referência ABNT:** OLIVEIRA, Enrique Santos de. *PLUTO: um sistema de chatbot que utiliza IA e a abordagem RAG para responder dúvidas sobre o SIGAA*. 2025. 75 f. Trabalho de Conclusão de Curso (Bacharelado em Ciência da Computação) — Universidade Federal de Alagoas, Arapiraca, 14 de Maio de 2025.
 * **Orientador:** Prof. Dr. Rodolfo Carneiro Cavalcante. **Examinadores:** Prof. Dr. Tércio de Morais Sampaio Silva (UFAL) e Prof. Dr. Patrick Henrique da Silva Brito (UFAL).
 
@@ -199,7 +199,7 @@
 
 ### TR-05: Cabral (2025) — Chatbot de Regulamentos (UFRN)
 
-* **Arquivo Original:** `Chatbot Inteligente para Acesso a Regulamentos Acadêmicos Um Sistema de Recuperação de Informações Baseado em RAG.pdf` (58 páginas).
+* **Arquivo Original:** `cabral2025-chatbot-regulamentos-rag-ufrn.pdf` (58 páginas).
 * **Referência ABNT:** CABRAL, João Pedro Freire. *Chatbot inteligente para acesso a regulamentos acadêmicos: um sistema de recuperação de informações baseado em RAG*. 2025. 58 f. Trabalho de Conclusão de Curso (Bacharelado em Engenharia de Computação) — Universidade Federal do Rio Grande do Norte, Natal, 21 de Janeiro de 2025.
 * **Orientador:** Prof. Dr. Jean Mario Moreira de Lima. **Examinadores:** Prof. Dr. André Morais Gurgel (UFRN) e Prof. Dr. Sérgio Natan Silva (UFCG).
 
@@ -242,7 +242,7 @@
 
 ### TR-06: Honorato e Alves (2026) — MINERVA (IFPB Campina Grande)
 
-* **Arquivo Original:** `MINERVA ASSISTENTE VIRTUAL DE APOIO A COORDENAÇÕES DE CURSO.pdf` (66 páginas).
+* **Arquivo Original:** `honorato2026-minerva-apoio-coordenacoes-ifpb.pdf` (66 páginas).
 * **Referência ABNT:** HONORATO, Thiago Matheus; ALVES, Eduardo Nogueira. *MINERVA: assistente virtual de apoio a coordenações de curso*. 2026. 66 f. Trabalho de Conclusão de Curso (Bacharelado em Engenharia de Computação) — Instituto Federal da Paraíba, Campina Grande, 2026.
 * **Orientador:** Prof. Me. Igor Barbosa da Costa.
 
@@ -286,7 +286,7 @@
 ## 2. Trabalhos Nacionais Complementares em IFEs e Universidades
 
 ### TC-01: Artur Freire (2024) — IFPBBOT (IFPB Cajazeiras)
-* **Arquivo:** `IFPBbot um chatbot acadêmico.pdf` (54 páginas).
+* **Arquivo:** `freire2024ifpbbot-chatbot-academico-ifpb.pdf` (54 páginas).
 * **Citação Central sobre o SUAP (Pág. Doc. 12–13 / Pág. PDF 17–18):**
   > *"Ainda que o SUAP possua uma boa aceitação [...] o sistema pode se beneficiar de uma ferramenta suplementar para o acesso a informações mais simples de forma rápida e eficiente, sem a necessidade do uso de uma plataforma web para navegação, o que muitas vezes exige múltiplos passos dos estudantes."*
 * **Limitação:** Solução baseada em Dialogflow e WhatsApp que apenas envia fluxogramas estáticos em formato de imagem; não realiza requisições à API do SUAP.
@@ -297,17 +297,17 @@
 * **Resultados e Limitações (Pág. Doc. 63–65 / Pág. PDF 64–66):** Avaliou 20 questões automatizadas. O Llama-3.1-8B obteve acurácia média de 0,31. Limitação declarada: amostra reduzida (20 questões) e foco exclusivo em perguntas frequentes estáticas da coordenação, sem acesso ao banco da UFSC.
 
 ### TC-03: Wesley Souza et al. (2024/2025) — IFBot com RAG (IFFluminense)
-* **Arquivo:** `Assistente Virtual Inteligente para Instituições Educacionais Aplicação da Técnica RAG no IFBot.pdf` (8 páginas, Anais da SBC).
+* **Arquivo:** `complementar-souza-wfv2025-ifbot-rag-iff.pdf` (8 páginas, Anais da SBC).
 * **Relevância:** Propõe o uso de RAG (citando formalmente **Lewis et al., 2020**) sobre documentos públicos do IFF, discutindo os impactos da **LGPD** e o tratamento ético de dados discentes.
 
 ### TC-04: Jacione Borges de Souza (2024) — Gestão Documental e LGPD no SUAP (UFRN/IFRN)
-* **Arquivo:** `GESTÃO DA INFORMAÇÃO TRATAMENTO DE DOCUMENTOS.pdf` (143 páginas, Mestrado Profissional).
+* **Arquivo:** `souza2024suap-gestao-documentos-lai-lgpd-ifrn.pdf` (143 páginas, Mestrado Profissional).
 * **Diagnóstico Empírico no SUAP (Pág. Doc. Resumo, 8, 73–76 / Pág. PDF 8, 74–77):**
   > *"O Relatório Técnico analisa a aplicação da LGPD na produção de documentos no SUAP [...]. Constatou-se a presença de dados pessoais (CPF, nome, endereço) em documentos públicos, alternâncias indevidas na classificação de sigilo e ausência de padronização nas minutas criadas livremente pelos usuários."*
 * **Importância Capital:** Comprova com dados reais de 2019 a 2024 que a criação manual despadronizada de requerimentos e processos no SUAP gera riscos jurídicos severos, justificando a automação com validação de conformidade.
 
 ### TC-05: Raquel Gomes Welter et al. (2023) — Auxílio Estudantil (IFC Camboriú)
-* **Arquivo:** `DESENVOLVIMENTO E IMPLEMENTAÇÃO DE UMA FERRAMENTA AUTOMATIZADA PARA AUXILIAR NAS INSCRIÇÕES DO AUXÍLIO ESTUDANTIL.pdf` (5 páginas).
+* **Arquivo:** `welter2023auxilio-ferramenta-auxilio-estudantil-ifc.pdf` (5 páginas).
 * **Evidência Institucional (Pág. PDF 2):** Registra relatos empíricos de estudantes e servidores indicando que o principal motivo de indeferimento de pedidos estudantis em Institutos Federais é o preenchimento inadequado e a ausência da documentação comprobatória exigida em regulamento.
 
 ### TC-06: Paulo A. Sabaini et al. (2022/2025) — IFBot e Assistente Soberano (IFES/IFPA)
@@ -315,5 +315,5 @@
 * **Diagnóstico de Dados em IFEs (Pág. PDF 2):** Revela a dispersão massiva da informação em Institutos Federais: o campus Serra do IFES possui sozinho mais de 3.200 páginas web e 1.500 PDFs, totalizando 37.900 documentos em todo o IFES. Defende assistentes abertos e institucionais frente a ferramentas comerciais fechadas.
 
 ### TC-07: William Costa de Souza (2026) — Flaychat (IFRN Nova Cruz)
-* **Arquivo:** `TCC-WILLIAM COSTA DE SOUZA.pdf` (60 páginas).
+* **Arquivo:** `complementar-souza-wc2026-flaychat-ifrn.pdf` (60 páginas).
 * **Foco:** Avaliação dos desafios de interação, frustrações de usuários e falhas conversacionais no atendimento automatizado do IFRN.

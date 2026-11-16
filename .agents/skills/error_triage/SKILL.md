@@ -23,7 +23,7 @@ Diagnosticar a origem de qualquer erro de compilação do LaTeX e adotar a estra
    - *Sintoma:* `floatDrifts` no JSON ou tabelas acumuladas no final de capítulos.
    - *Ação:* Inserir `\FloatBarrier` ou `\clearpage` antes da seção subsequente e usar `[!htbp]`.
    - *Inspeção Visual Rápida:* Execute `node scripts/preview_page.js <pagina>` e utilize `view_file` para ver a página renderizada em PNG.
-   - *Diretriz Completa:* Consulte `resources/GUIA_MELHORIAS_TEMPLATE_E_DIAGNOSTICO_PDF.md`.
+   - *Diretriz Completa:* Consulte `resources/guias/guia-melhorias-template-e-diagnostico-pdf.md`.
 
 3. **Erro de Template (Core):**
    - *Sintoma:* Falhas em pacotes, conflitos de dependências ou problemas nas macros (ex: `abntex2`, `config.tex`).

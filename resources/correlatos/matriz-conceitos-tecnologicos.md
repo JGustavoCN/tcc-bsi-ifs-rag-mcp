@@ -3,7 +3,7 @@
 > **Projeto:** TCC — Bacharelado em Sistemas de Informação (IFS *Campus* Lagarto)  
 > **Tema:** Assistente Conversacional Acadêmico Híbrido baseado em RAG e MCP para Suporte a Requerimentos Discentes e Integração ao SUAP  
 > **Data de Atualização:** 15 de Outubro de 2026  
-> **Base Metodológica:** Lakatos e Marconi (2003, p. 30, 224–225) e Severino (2007, p. 60, 148–150) — Etapa 8.2 do [`GUIA_REFERENCIAL_TEORICO.md`](./GUIA_REFERENCIAL_TEORICO.md)  
+> **Base Metodológica:** Lakatos e Marconi (2003, p. 30, 224–225) e Severino (2007, p. 60, 148–150) — Etapa 8.2 do [`guia-referencial-teorico.md`](../guias/guia-referencial-teorico.md)  
 > **Escopo:** Mapeamento conceitual, fontes científicas auditadas, delimitação do protótipo e alinhamento com as três condições experimentais do TCC.
 
 ---

@@ -1,8 +1,8 @@
 # Planejamento Operacional: Seção de Trabalhos Relacionados (Seção 2.5)
 
 > **Status Atual:** Redigida, Fichada e 100% Compilada no LaTeX (`02-referencial.tex`).  
-> **Guia Metodológico Completo:** Consulte [`resources/GUIA_SECAO_TRABALHOS_RELACIONADOS.md`](./GUIA_SECAO_TRABALHOS_RELACIONADOS.md) para a fundamentação com citações diretas de Lakatos & Marconi (2003) e Severino (2007).  
-> **Matriz de Fichamento Analítico:** Consulte [`resources/MATRIZ_FICHAMENTO_TRABALHOS_RELACIONADOS.md`](./MATRIZ_FICHAMENTO_TRABALHOS_RELACIONADOS.md).
+> **Guia Metodológico Completo:** Consulte [`resources/guias/guia-secao-trabalhos-relacionados.md`](../guias/guia-secao-trabalhos-relacionados.md) para a fundamentação com citações diretas de Lakatos & Marconi (2003) e Severino (2007).  
+> **Matriz de Fichamento Analítico:** Consulte [`resources/correlatos/matriz-fichamento-trabalhos-relacionados.md`](./matriz-fichamento-trabalhos-relacionados.md).
 
 ---
 

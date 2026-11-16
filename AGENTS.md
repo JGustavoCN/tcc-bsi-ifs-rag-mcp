@@ -18,14 +18,14 @@ Seu papel é:
 
 ## 📚 Diretrizes de Pesquisa e Uso do `src/referencias.bib`
 
-O arquivo [`src/referencias.bib`](file:///c:/Projetos/latex/template-tcc-ifs-latex/src/referencias.bib) é a **fonte única de verdade bibliográfica** do projeto. Sempre que estiver realizando pesquisas, sugerindo melhorias de conteúdo ou escrevendo seções:
+O arquivo [`src/referencias.bib`](file:///c:/Projetos/latex/project-tcc/src/referencias.bib) é a **fonte única de verdade bibliográfica** do projeto. Sempre que estiver realizando pesquisas, sugerindo melhorias de conteúdo ou escrevendo seções:
 
 1. **Consulta Prévia Obrigatória:**
-   - Antes de sugerir citações, discutir autores ou propor conceitos teóricos, leia o [`src/referencias.bib`](file:///c:/Projetos/latex/template-tcc-ifs-latex/src/referencias.bib) para verificar as obras já cadastradas.
-   - Priorize fundamentar argumentos utilizando referências já presentes na base do projeto.
+   - Antes de sugerir citações, discutir autores ou propor conceitos teóricos, leia o [`src/referencias.bib`](file:///c:/Projetos/latex/project-tcc/src/referencias.bib) para verificar as obras já cadastradas.
+   - Priorize fundamentar argumentos utilizando referências já presentes na base do projeto (acervo PDF indexado em [`resources/references/README.md`](./resources/references/README.md)).
 2. **Adição de Novas Referências:**
    - Ao identificar a necessidade de novo embasamento científico, pesquise fontes conceituadas (artigos em periódicos, conferências da SBC, IEEE, ACM, livros didáticos ou documentações técnicas oficiais).
-   - Adicione o registro BibTeX correspondente diretamente em [`src/referencias.bib`](file:///c:/Projetos/latex/template-tcc-ifs-latex/src/referencias.bib), garantindo todos os campos exigidos pela ABNT:
+   - Adicione o registro BibTeX correspondente diretamente em [`src/referencias.bib`](file:///c:/Projetos/latex/project-tcc/src/referencias.bib), garantindo todos os campos exigidos pela ABNT:
      - `@article`: `author`, `title`, `journal`, `year`, `volume`, `number`, `pages`.
      - `@book`: `author`, `title`, `publisher`, `year`, `address`.
      - `@inproceedings`: `author`, `title`, `booktitle`, `year`, `pages`.
@@ -73,7 +73,21 @@ Sempre utilize o Makefile (ou `make.bat` no Windows). **Nunca execute comandos m
 | `.\make.bat clean` | `make clean` | Remove arquivos intermediários (`.aux`, `.log`, etc.), preservando o PDF. |
 | `.\make.bat cleanall` | `make cleanall` | Remove todos os arquivos gerados (incluindo o PDF final). |
 
-> 📖 **Guia de Referência de Diagramação e Flutuadores:** Consulte [GUIA_MELHORIAS_TEMPLATE_E_DIAGNOSTICO_PDF.md](./resources/GUIA_MELHORIAS_TEMPLATE_E_DIAGNOSTICO_PDF.md) para diretrizes de proporção de diagramas Mermaid, parâmetros de `placeins` e prevenção de represamento de tabelas.
+> 📖 **Guia de Referência de Diagramação e Flutuadores:** Consulte [guia-melhorias-template-e-diagnostico-pdf.md](./resources/guias/guia-melhorias-template-e-diagnostico-pdf.md) para diretrizes de proporção de diagramas Mermaid, parâmetros de `placeins` e prevenção de represamento de tabelas.
+
+---
+
+## 💻 Repositório da Implementação (`mcp-tcc` / `tcc-server`)
+
+O protótipo funcional, a bancada experimental e os dados primários concluídos residem no repositório irmão acessível diretamente em leitura:
+- **Repositório local:** `c:/Projetos/react/mcp-tcc/` (`branch main`, commit `082f5dc`; tags imutáveis `v1.0-piloto-n8`, `v1.0-coleta-n204-codigo`, `v1.0-coleta-n204-dossie`).
+- **Servidor MCP e bancada (`c:/Projetos/react/mcp-tcc/tcc-server/`):**
+  - [`index.ts`](file:///c:/Projetos/react/mcp-tcc/tcc-server/index.ts) — registra 4 *tools* MCP (`obter-dados-discente`, `consultar-calendario-academico`, `consultar-regras-rod`, `gerar-requerimento`), 1 View inline (`ui://views/painel-auditoria.html`), 1 prompt (`demonstracao-trancamento`) e rota `POST /output/sync-pdf`.
+  - `src/data/` — `alunosMock.json` (6 *Golden Personas*), `calendarioLagarto.json` (prazos `2026.1`/`2026.2`) e `rodRegras.json` (19 regras em Dupla Camada Semântica: 18 ativas + 1 revogada `ROD-PROF-07`).
+  - `src/services/` — `aluno/`, `calendario/`, `knowledge/RodEstruturadoService.ts`, `pdf/`, `scenario/ScenarioManagerService.ts`, `suap/SuapAuthClient.ts` (`JWTAuth`).
+  - `src/types/` — schemas Zod (`aluno.ts`, `calendario.ts`, `requerimento.ts`, `rod.ts`).
+  - `views/painel-auditoria/` — Folha Única A4 em React + WCAG 2.2 AA + ciclo HITL (`<ModelContext>` / `useSendFollowUp`).
+  - `scripts/` — `runner-tcd.ts`, `claude-stdio-bridge.mjs`, `gerar-painel-html-avaliacao.ts`, `testar-integracao-suap-real.ts`, `test-runner-pipeline.ts`.
 
 ---
 
@@ -88,20 +102,25 @@ Sempre que surgirem dúvidas arquiteturais ou necessidade de expansão da infrae
 
 ---
 
-## 📂 Estrutura de Diretórios e Escopo
+## 📂 Estrutura de Diretórios e Fontes Oficiais
 
+### Código LaTeX e Regras do Projeto
 - `src/capitulos/` – **Área Livre de Conteúdo.** Capítulos do TCC onde o texto é elaborado.
 - `src/figuras/` – **Diagramas e Ilustrações.** Contém arquivos Mermaid (`.mmd`), PDFs vetoriais e imagens.
-- `src/referencias.bib` – **Base Bibliográfica.** Catálogo de todas as referências citadas no trabalho.
+- `src/referencias.bib` – **Base Bibliográfica.** Catálogo único de referências citadas no trabalho.
 - `src/config.tex` e `src/pre-textuais.tex` – **Área Restrita (Template).** Configurações institucionais do IFS e ABNT.
 - `.agents/rules/` – Regras comportamentais persistentes carregadas automaticamente (`mode: always`).
-- `.agents/skills/` – Habilidades modulares ativadas sob demanda (*progressive disclosure*):
-  1. `bibliographic_research` – Workflow de pesquisa acadêmica, catalogação BibTeX e citações ABNT.
-  2. `academic_writing_style` – Diretrizes de tom impessoal, vocabulário e clareza científica.
-  3. `error_triage` – Diagnóstico rápido via `make check --json` e triagem de erros (template vs conteúdo).
-  4. `makefile_usage` – Padronização de compilação via Makefile e make.bat.
-  5. `architecture_guardian` – Bloqueio de edições indevidas na Área Restrita do template.
-  6. `autonomy_rules` – Travas de segurança para preservar a autoria intelectual do autor.
-  7. `tcc_bridge_workflow` – Pipeline de sincronização ponta a ponta com Google Docs e Drive via MCP.
-  8. `health_check` – Auditoria de ambiente e conectividade MCP antes de deploys.
-  9. `iteration_report` – Relatório executivo de fechamento de ciclos de revisão.
+- `.agents/skills/` – Habilidades modulares ativadas sob demanda (*progressive disclosure*): `bibliographic_research`, `academic_writing_style`, `error_triage`, `makefile_usage`, `architecture_guardian`, `autonomy_rules`, `tcc_bridge_workflow`, `health_check`, `iteration_report`.
+
+### Fontes Oficiais da Pesquisa em `resources/`
+> **Regra de Delineamento:** Adote exclusivamente **Pesquisa Aplicada, Documental e Experimental** (`wiegers2013` + `lakatos2003` + `severino2017`). **Não utilizar** *DSR*, *Hevner*, *MoSCoW*, *ISO/IEC 25010* ou *"Observação Participante"*.
+
+- [`resources/levantamentos/`](./resources/levantamentos/) – **Especificação de Requisitos `v3.0`** (`levantamento-de-requisitos.md`), `catalogo-regras-negocio.md`, `matriz-rastreabilidade-e-adrs.md` (**Seção 4** guia as edições de LaTeX) e estudos `L-001` a `L-009` (incluindo entrevista anonimizada sob LGPD em `L-009`).
+- [`resources/metodologia/`](./resources/metodologia/) – Instrumentos finais homologados: `protocolo-metodologico-experimental.md` (`v0.9`), `rubrica-operacional-tcd.md` (`v0.5`), `catalogo-casos-sinteticos-tcd.md` (`v0.3`), `casos/fixtures-tcd-v0.2.json`, relatório do piloto (`evidencias/`) e `decisoes-do-plan.md` (**Seção 10.3**).
+- [`resources/experimento/`](./resources/experimento/) – Dossiê completo dos **Testes 1, 2 e 3** + Auditoria Forense `N=204` (`01` a `04`) e `artefatos/`.
+- [`resources/decisoes/`](./resources/decisoes/) – **39 ADRs (`D-001` a `D-039`)** e índice `registro-decisoes.md`.
+- [`resources/arquitetura/`](./resources/arquitetura/) – Especificações e auditorias arquiteturais (`auditoria-fluxo-mcp-prototipo.md`, `comparativo-arquitetural.md`, `spec-poc-tcc.md`).
+- [`resources/institucional/`](./resources/institucional/) – Ativos oficiais do IFS (ROD Res. 35/2016 + modificativas, formulário CRE e identidade visual).
+- [`resources/correlatos/`](./resources/correlatos/) – Fichas de leitura crítica, evidências literais e matrizes comparativas do Cap. 2.
+- [`resources/guias/`](./resources/guias/) – Guias metodológicos de redação, diagnóstico de PDF/flutuadores e histórico de sincronização.
+- [`resources/references/`](./resources/references/) – Acervo bibliográfico em PDF padronizado como `<chave_bibtex>-<titulo-curto>.pdf` e indexado em [`resources/references/README.md`](./resources/references/README.md).

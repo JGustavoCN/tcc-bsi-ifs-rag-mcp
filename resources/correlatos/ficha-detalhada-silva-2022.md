@@ -1,6 +1,6 @@
 # Ficha de Leitura Crítica e Analítica: Chatbot Yuri (Silva, 2022)
 
-> **Arquivo Original Auditado:** [`resources/references/trabalhos relacionados/CHATBOT COMO FERRAMENTA PARA FACILITAR O ACESSO A INFORMAÇÕES DAS INSTITUIÇÕES FEDERAIS DE ENSINO UM ESTUDO DE CASO NO INSTITUTO FEDERAL DO ESPÍRITO SANTO - CAMPUS CACHOEIRO DE ITAPEMIRIM.pdf`](../references/trabalhos%20relacionados/CHATBOT%20COMO%20FERRAMENTA%20PARA%20FACILITAR%20O%20ACESSO%20A%20INFORMAÇÕES%20DAS%20INSTITUIÇÕES%20FEDERAIS%20DE%20ENSINO%20UM%20ESTUDO%20DE%20CASO%20NO%20INSTITUTO%20FEDERAL%20DO%20ESPÍRITO%20SANTO%20-%20CAMPUS%20CACHOEIRO%20DE%20ITAPEMIRIM.pdf) (58 páginas).  
+> **Arquivo Original Auditado:** [`resources/references/correlatos/silva2022-chatbot-ifes-cachoeiro.pdf`](../references/correlatos/CHATBOT%20COMO%20FERRAMENTA%20PARA%20FACILITAR%20O%20ACESSO%20A%20INFORMAÇÕES%20DAS%20INSTITUIÇÕES%20FEDERAIS%20DE%20ENSINO%20UM%20ESTUDO%20DE%20CASO%20NO%20INSTITUTO%20FEDERAL%20DO%20ESPÍRITO%20SANTO%20-%20CAMPUS%20CACHOEIRO%20DE%20ITAPEMIRIM.pdf) (58 páginas).  
 > **Grau Acadêmico:** Trabalho de Conclusão de Curso (Bacharelado em Sistemas de Informação) — Instituto Federal do Espírito Santo (IFES), Campus Cachoeiro de Itapemirim, Aprovado em 14 de Dezembro de 2022 (Folha de Aprovação Nº 12/2022 - CAI-CCTI).  
 > **Finalidade:** Auditoria analítica aprofundada para sustentação metodológica da Seção 2.5 do TCC, respondendo aos 38 critérios do checklist de leitura e confrontando com os 5 eixos de investigação (RAG + MCP + TCD).
 
@@ -16,7 +16,7 @@
 * **Tipo de Publicação:** Trabalho de Conclusão de Curso (TCC de Graduação, 56 f. / 58 páginas no PDF)
 * **Instituição:** Instituto Federal de Educação, Ciência e Tecnologia do Espírito Santo (IFES), Campus Cachoeiro de Itapemirim
 * **Código de Catalogação (Ficha Catalográfica da Biblioteca):** CDD: 005.1 | CRB-ES nº 640 | Classificação S586c
-* **Localização no Acervo:** `resources/references/trabalhos relacionados/CHATBOT COMO FERRAMENTA PARA FACILITAR O ACESSO A INFORMAÇÕES DAS INSTITUIÇÕES FEDERAIS DE ENSINO UM ESTUDO DE CASO NO INSTITUTO FEDERAL DO ESPÍRITO SANTO - CAMPUS CACHOEIRO DE ITAPEMIRIM.pdf`
+* **Localização no Acervo:** `resources/references/correlatos/silva2022-chatbot-ifes-cachoeiro.pdf`
 
 ---
 

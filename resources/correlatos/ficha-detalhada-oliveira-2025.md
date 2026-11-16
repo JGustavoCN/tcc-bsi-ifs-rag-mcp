@@ -1,6 +1,6 @@
 # Ficha de Leitura Crítica e Analítica: Sistema PLUTO (Oliveira, 2025)
 
-> **Arquivo Original Auditado:** [`resources/references/trabalhos relacionados/PLUTO um sistema de chatbot que utiliza IA e a abordagem RAG para responder dúvidas sobre o SIGAA.pdf`](../references/trabalhos%20relacionados/PLUTO%20um%20sistema%20de%20chatbot%20que%20utiliza%20IA%20e%20a%20abordagem%20RAG%20para%20responder%20dúvidas%20sobre%20o%20SIGAA.pdf) (75 páginas).  
+> **Arquivo Original Auditado:** [`resources/references/correlatos/oliveira2025-pluto-chatbot-rag-sigaa-ufal.pdf`](../references/correlatos/PLUTO%20um%20sistema%20de%20chatbot%20que%20utiliza%20IA%20e%20a%20abordagem%20RAG%20para%20responder%20dúvidas%20sobre%20o%20SIGAA.pdf) (75 páginas).  
 > **Grau Acadêmico:** Trabalho de Conclusão de Curso (Bacharelado em Ciência da Computação) — Universidade Federal de Alagoas (UFAL), *Campus* Arapiraca, 14 de Maio de 2025.  
 > **Finalidade:** Auditoria analítica aprofundada para sustentação metodológica da Seção 2.5 do TCC, respondendo aos 38 critérios do checklist de leitura e confrontando com os 5 eixos de investigação (RAG + MCP + TCD).
 
@@ -15,7 +15,7 @@
 * **Data da Aprovação / Defesa:** 14 de Maio de 2025
 * **Tipo de Publicação:** Trabalho de Conclusão de Curso (Monografia de Graduação em Ciência da Computação, 75 f.)
 * **Instituição:** Universidade Federal de Alagoas (UFAL), *Campus* Arapiraca, Curso de Ciência da Computação, Arapiraca – AL
-* **Localização no Acervo:** `resources/references/trabalhos relacionados/PLUTO um sistema de chatbot que utiliza IA e a abordagem RAG para responder dúvidas sobre o SIGAA.pdf`
+* **Localização no Acervo:** `resources/references/correlatos/oliveira2025-pluto-chatbot-rag-sigaa-ufal.pdf`
 
 ---
 

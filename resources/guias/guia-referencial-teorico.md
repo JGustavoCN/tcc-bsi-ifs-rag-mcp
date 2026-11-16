@@ -38,7 +38,7 @@
 
 | Obra | Arquivo | Chave no `.bib` | Tipo de PDF |
 | :--- | :--- | :--- | :--- |
-| LAKATOS, E. M.; MARCONI, M. A. *Fundamentos de metodologia científica*. 5. ed. São Paulo: Atlas, 2003. | [LAKATOS - MARCONI - FUNDAMENTOS DE METODOLOGIA CIENTIFICA.pdf](./LAKATOS%20-%20MARCONI%20-%20FUNDAMENTOS%20DE%20METODOLOGIA%20CIENTIFICA.pdf) | `lakatos2003` | Texto pesquisável (Ctrl+F funciona, com falhas de acentuação do OCR). |
+| LAKATOS, E. M.; MARCONI, M. A. *Fundamentos de metodologia científica*. 5. ed. São Paulo: Atlas, 2003. | [lakatos2003-fundamentos-metodologia-cientifica.pdf](./LAKATOS%20-%20MARCONI%20-%20FUNDAMENTOS%20DE%20METODOLOGIA%20CIENTIFICA.pdf) | `lakatos2003` | Texto pesquisável (Ctrl+F funciona, com falhas de acentuação do OCR). |
 | SEVERINO, A. J. *Metodologia do trabalho científico*. 23. ed. São Paulo: Cortez, 2007. | [SEVERINO_Metodologia_do_Trabalho_Cientifico_2007.pdf](./SEVERINO_Metodologia_do_Trabalho_Cientifico_2007.pdf) | `severino2007` | **Imagem escaneada** (Ctrl+F **não** funciona). Cada página do PDF contém **duas** páginas do livro. |
 
 ### Conversão entre página do livro e página do PDF

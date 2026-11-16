@@ -1,6 +1,6 @@
 # Ficha de Leitura Crítica e Analítica: CampusHubAI (Neves, 2024)
 
-> **Arquivo Original Auditado:** [`resources/references/trabalhos relacionados/CampusHubAI Uma integração inovadora do aluno à universidade com GenAI.pdf`](../references/trabalhos%20relacionados/CampusHubAI%20Uma%20integração%20inovadora%20do%20aluno%20à%20universidade%20com%20GenAI.pdf) (51 páginas).  
+> **Arquivo Original Auditado:** [`resources/references/correlatos/neves2024-campushubai-ufrn.pdf`](../references/correlatos/CampusHubAI%20Uma%20integração%20inovadora%20do%20aluno%20à%20universidade%20com%20GenAI.pdf) (51 páginas).  
 > **Grau Acadêmico:** Trabalho de Conclusão de Curso (Monografia de Bacharelado em Ciências e Tecnologia com Ênfase em Computação Aplicada) — Universidade Federal do Rio Grande do Norte (UFRN), Escola de Ciências e Tecnologia (ECT), 08 de Agosto de 2024.  
 > **Finalidade:** Auditoria analítica aprofundada para sustentação metodológica da Seção 2.5 do TCC, respondendo aos 38 critérios do checklist de leitura e confrontando com os 5 eixos de investigação (RAG + MCP + TCD).
 
@@ -15,7 +15,7 @@
 * **Data da Aprovação / Defesa:** 08 de Agosto de 2024
 * **Tipo de Publicação:** Trabalho de Conclusão de Curso (Monografia de Graduação, 51 páginas / 50 folhas catalogadas)
 * **Instituição:** Universidade Federal do Rio Grande do Norte (UFRN), Escola de Ciências e Tecnologia (ECT), Natal – RN
-* **Localização no Acervo:** `resources/references/trabalhos relacionados/CampusHubAI Uma integração inovadora do aluno à universidade com GenAI.pdf`
+* **Localização no Acervo:** `resources/references/correlatos/neves2024-campushubai-ufrn.pdf`
 
 ---
 

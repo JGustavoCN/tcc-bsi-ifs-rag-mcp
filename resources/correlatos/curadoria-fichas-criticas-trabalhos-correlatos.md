@@ -1,7 +1,7 @@
 # Curadoria Bibliográfica e Fichas de Leitura Crítica de Trabalhos Correlatos
 
 > **Documento gerado e atualizado em:** 14 de Outubro de 2026  
-> **Escopo da Análise:** 23 documentos primários (PDFs) armazenados em [`cache/references/`](file:///c:/Projetos/latex/project-tcc/cache/references) e entradas cadastradas em [`src/referencias.bib`](file:///c:/Projetos/latex/project-tcc/src/referencias.bib).  
+> **Escopo da Análise:** 23 documentos primários (PDFs) armazenados em [`resources/references/`](file:///c:/Projetos/latex/project-tcc/resources/references) e entradas cadastradas em [`src/referencias.bib`](file:///c:/Projetos/latex/project-tcc/src/referencias.bib).  
 > **Tema do TCC:** Assistente Conversacional Acadêmico Híbrido baseado em RAG e MCP (Model Context Protocol) para Suporte a Requerimentos Discentes e Integração ao SUAP no Instituto Federal de Sergipe (IFS).
 
 ---
@@ -13,7 +13,7 @@ Este documento consolida a auditoria rigorosa de fontes primárias realizada sob
 1. **Fichas de Leitura Crítica dos 6 Trabalhos Correlatos do `.bib`:** Análise empírica sem alucinações, com citações literais, seções e páginas extraídas diretamente dos textos completos dos PDFs.
 2. **Mapeamento das Referências de RAG Usadas nos Trabalhos:** Análise de quais obras de RAG os autores correlatos citaram (Gao, Ovadia, RAGAS) e por que a obra seminal de **Lewis et al. (2020)** é indispensável.
 3. **Matriz Comparativa Cruzada:** Síntese visual que comprova a **lacuna de pesquisa** que o seu TCC resolve.
-4. **Curadoria dos Outros 17 Documentos em `cache/references`:** Classificação por relevância (Alta, Média, Baixa) com destaque para artigos seminais de MCP e outros estudos em Institutos Federais.
+4. **Curadoria dos Outros 17 Documentos em `resources/references`:** Classificação por relevância (Alta, Média, Baixa) com destaque para artigos seminais de MCP e outros estudos em Institutos Federais.
 5. **Guia Prático de Pesquisa Bibliográfica ("Como Procurar Melhor"):** Estratégia de busca com operadores booleanos, mapeamento de repositórios institucionais (RIDI/Oasisbr) e uso do Harness do Antigravity/Python para extração automatizada.
 
 ---
@@ -165,7 +165,7 @@ Este documento consolida a auditoria rigorosa de fontes primárias realizada sob
 
 ## 🔬 Parte 2: Quais Referências de RAG os Trabalhos Correlatos Usaram?
 
-Ao inspecionar a seção de referências bibliográficas dos PDFs na pasta `cache/references/`, identificamos quais obras os autores correlatos citaram para fundamentar o RAG:
+Ao inspecionar a seção de referências bibliográficas dos PDFs na pasta `resources/references/`, identificamos quais obras os autores correlatos citaram para fundamentar o RAG:
 
 1. **No TCC de Oliveira (2025) — PLUTO (Página 74 do PDF):**
    * **Gao et al. (2024):** *Retrieval-Augmented Generation for Large Language Models: A Survey* (arXiv:2312.10997). É o survey mais citado da atualidade sobre a evolução do RAG.
@@ -202,41 +202,41 @@ Ao inspecionar a seção de referências bibliográficas dos PDFs na pasta `cach
 
 ---
 
-## 📚 Parte 4: Curadoria dos Outros 17 Documentos em `cache/references`
+## 📚 Parte 4: Curadoria dos Outros 17 Documentos em `resources/references`
 
 ### 🌟 Grupo A: Literatura Internacional sobre MCP (Para Fundamentar o MCP além da Anthropic)
 
-1. **Partha Pratim Ray (2025) — `techrxiv.174495492.22752319_v1.pdf`**  
+1. **Partha Pratim Ray (2025) — `ray2025-survey-model-context-protocol.pdf`**  
    *Título:* *A Survey on Model Context Protocol: Architecture, State-of-the-art, Challenges and Future Directions* (TechRxiv / IEEE Senior Member, 45 páginas).  
    *Citação Estratégica sobre RAG vs. MCP (Páginas 2 a 5):* Ray formaliza que o RAG tradicional recupera texto estático de bases vetoriais, mas tarefas institucionais e transacionais demandam interação dinâmica bidirecional e consulta a bancos em tempo real, papel desempenhado por protocolos agênticos abertos como o MCP.
-2. **Abul Ehtesham (2025) — `2505.02279v2.pdf`**  
+2. **Abul Ehtesham (2025) — `ehtesham2025protocols-survey-mcp-acp-a2a-anp.pdf`**  
    *Título:* *A Survey of Agent Interoperability Protocols: Model Context Protocol (MCP), Agent Communication Protocol (ACP), Agent-to-Agent Protocol (A2A)...* (arXiv:2505.02279v2, 21 páginas).
-3. **Herman Errico & Jiquan Ngiam (2025) — `2511.20920v1.pdf`**  
+3. **Herman Errico & Jiquan Ngiam (2025) — `errico2025security-securing-mcp.pdf`**  
    *Título:* *Securing the Model Context Protocol (MCP): Risks, Controls, and Governance* (Vanta, 17 páginas). Trata de segurança e LGPD em chamadas de ferramentas.
-4. **Mohammed Mehedi Hasan et al. (2026) — `2602.14878v2.pdf`**  
+4. **Mohammed Mehedi Hasan et al. (2026) — `hasan2026smelly-mcp-tool-descriptions.pdf`**  
    *Título:* *Model Context Protocol (MCP) Tool Descriptions Are Smelly! Towards Improving AI Agent Efficiency with Augmented MCP Tool Descriptions* (Queen's University, Canadá, 43 páginas). Fundamenta o rigor na descrição de *Tool Descriptions* para evitar chamadas errôneas no servidor SUAP.
-5. **Mina Taraghi et al. (2026) — `2603.05637v1.pdf`**  
+5. **Mina Taraghi et al. (2026) — `taraghi2026faults-real-faults-mcp.pdf`**  
    *Título:* *Real Faults in Model Context Protocol (MCP) Software: a Comprehensive Taxonomy* (Polytechnique Montreal, 40 páginas).
 
 ---
 
 ### 🏛️ Grupo B: Chatbots em Institutos Federais e Universidades
 
-6. **Artur Almeida de Araújo Freire (2021) — `IFPBbot um chatbot acadêmico.pdf` (54 pág., IFPB)**  
+6. **Artur Almeida de Araújo Freire (2021) — `freire2024ifpbbot-chatbot-academico-ifpb.pdf` (54 pág., IFPB)**  
 7. **Vinícius Facin da Silva (2024) — `Assistente virtual para coordenador de curso...` (71 pág., UFSC)**  
-8. **Virginia Elyzabeth Spricigo (2024) — `CHATBOT RAG PERSONALIZADO DE DADOS EM MODELOS DE LINGUAGEM NATURAL GENERATIVOS.pdf` (33 pág., IF Goiano)**  
-9. **Wesley Folly Volotão de Souza et al. (2024/2025) — `Assistente Virtual Inteligente para Instituições Educacionais Aplicação da Técnica RAG no IFBot.pdf` (IFFluminense / SBC WICS)**  
-10. **Larissa Souza do Nascimento & Ricardo M. S. Budaruiche (2024) — `Uso de Inteligencia Artificial no Desenvolvimento de um Chatbot para Auxilio Academico e Administrativo no IFPI.pdf` (6 pág., IFPI)**  
-11. **William Costa de Souza (2023) — `TCC-WILLIAM COSTA DE SOUZA.pdf` (60 pág., IFRN)**  
+8. **Virginia Elyzabeth Spricigo (2024) — `complementar-spricigo2026-chatbot-rag-ifgoiano.pdf` (33 pág., IF Goiano)**  
+9. **Wesley Folly Volotão de Souza et al. (2024/2025) — `complementar-souza-wfv2025-ifbot-rag-iff.pdf` (IFFluminense / SBC WICS)**  
+10. **Larissa Souza do Nascimento & Ricardo M. S. Budaruiche (2024) — `complementar-nascimento2025-chatbot-ifpi.pdf` (6 pág., IFPI)**  
+11. **William Costa de Souza (2023) — `complementar-souza-wc2026-flaychat-ifrn.pdf` (60 pág., IFRN)**  
 12. **Arla Figueiredo (2022) — `IFBot – Um Chatbot como ferramenta de apoio...` (20 pág., IFBA)**  
 13. **Paulo A. Sabaini et al. — `Proposta de assistente virtual inteligente para estudantes das instituições federais...` (8 pág.)**  
-14. **`DESENVOLVIMENTO E IMPLEMENTAÇÃO DE UMA FERRAMENTA AUTOMATIZADA PARA AUXILIAR NAS INSCRIÇÕES DO AUXÍLIO ESTUDANTIL.pdf` (5 pág.)**
+14. **`welter2023auxilio-ferramenta-auxilio-estudantil-ifc.pdf` (5 pág.)**
 
 ---
 
 ### 🛡️ Grupo C: Governança, Dados e o SUAP
 
-15. **Jacione Borges de Souza (2024) — `GESTÃO DA INFORMAÇÃO TRATAMENTO DE DOCUMENTOS.pdf` (143 pág., Mestrado Profissional UFRN/IFRN)**  
+15. **Jacione Borges de Souza (2024) — `souza2024suap-gestao-documentos-lai-lgpd-ifrn.pdf` (143 pág., Mestrado Profissional UFRN/IFRN)**  
     Analisa os processos no **SUAP** do IFRN à luz da **LGPD** e LAI, comprovando documentalmente que a submissão de processos livres gera retrabalho, inconsistências e erros de triagem para a equipe da secretaria.
 
 ---

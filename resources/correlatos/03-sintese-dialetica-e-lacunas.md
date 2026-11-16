@@ -2,7 +2,7 @@
 
 > **Projeto:** TCC — Bacharelado em Sistemas de Informação (IFS *Campus* Lagarto)  
 > **Tema:** Assistente Conversacional Acadêmico Híbrido baseado em RAG e MCP para Suporte a Requerimentos Discentes e Integração ao SUAP  
-> **Arquivos Associados:** [`01_EXTRACAO_E_EVIDENCIAS_LITERAIS.md`](./01_EXTRACAO_E_EVIDENCIAS_LITERAIS.md) e [`02_MATRIZ_DE_CLASSIFICACAO_E_COMPARACAO.md`](./02_MATRIZ_DE_CLASSIFICACAO_E_COMPARACAO.md)  
+> **Arquivos Associados:** [`01-extracao-e-evidencias-literais.md`](./01-extracao-e-evidencias-literais.md) e [`02-matriz-de-classificacao-e-comparacao.md`](./02-matriz-de-classificacao-e-comparacao.md)  
 > **Base Metodológica:** Lakatos & Marconi (2003, p. 118, 225) e Severino (2007, p. 148–150)
 
 ---

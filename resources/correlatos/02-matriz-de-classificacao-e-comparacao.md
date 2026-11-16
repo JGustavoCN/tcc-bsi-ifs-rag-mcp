@@ -2,7 +2,7 @@
 
 > **Projeto:** TCC — Bacharelado em Sistemas de Informação (IFS *Campus* Lagarto)  
 > **Tema:** Assistente Conversacional Acadêmico Híbrido baseado em RAG e MCP para Suporte a Requerimentos Discentes e Integração ao SUAP  
-> **Arquivo Associado:** [`resources/trabalhos_relacionados/01_EXTRACAO_E_EVIDENCIAS_LITERAIS.md`](./01_EXTRACAO_E_EVIDENCIAS_LITERAIS.md)  
+> **Arquivo Associado:** [`resources/correlatos/01-extracao-e-evidencias-literais.md`](./01-extracao-e-evidencias-literais.md)  
 > **Base Metodológica:** Lakatos & Marconi (2003) e Severino (2007)
 
 ---

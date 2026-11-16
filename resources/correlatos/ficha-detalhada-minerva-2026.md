@@ -1,6 +1,6 @@
 # Ficha de Leitura Crítica e Analítica: Assistente MINERVA (Honorato e Alves, 2026)
 
-> **Arquivo Original Auditado:** [`resources/references/trabalhos relacionados/MINERVA ASSISTENTE VIRTUAL DE APOIO A COORDENAÇÕES DE CURSO.pdf`](../references/trabalhos%20relacionados/MINERVA%20ASSISTENTE%20VIRTUAL%20DE%20APOIO%20A%20COORDENAÇÕES%20DE%20CURSO.pdf) (66 páginas).  
+> **Arquivo Original Auditado:** [`resources/references/correlatos/honorato2026-minerva-apoio-coordenacoes-ifpb.pdf`](../references/correlatos/MINERVA%20ASSISTENTE%20VIRTUAL%20DE%20APOIO%20A%20COORDENAÇÕES%20DE%20CURSO.pdf) (66 páginas).  
 > **Grau Acadêmico:** Trabalho de Conclusão de Curso (Bacharelado em Engenharia de Computação) — IFPB Campus Campina Grande, Fevereiro de 2026.  
 > **Finalidade:** Auditoria aprofundada para sustentação da Seção 2.5 do TCC, respondendo aos 38 critérios do checklist de leitura e confrontando com o desenho experimental (RAG + MCP + TCD).
 
@@ -14,7 +14,7 @@
 * **Ano de Publicação / Defesa:** Fevereiro de 2026 (Catalogação: 2025/2026)
 * **Tipo de Publicação:** Trabalho de Conclusão de Curso (Monografia de Graduação em Engenharia de Computação, 66 f.)
 * **Instituição:** Instituto Federal de Educação, Ciência e Tecnologia da Paraíba (IFPB), Unidade Acadêmica de Informática (UAI), *Campus* Campina Grande
-* **Localização no Acervo:** `resources/references/trabalhos relacionados/MINERVA ASSISTENTE VIRTUAL DE APOIO A COORDENAÇÕES DE CURSO.pdf`
+* **Localização no Acervo:** `resources/references/correlatos/honorato2026-minerva-apoio-coordenacoes-ifpb.pdf`
 
 ---
 

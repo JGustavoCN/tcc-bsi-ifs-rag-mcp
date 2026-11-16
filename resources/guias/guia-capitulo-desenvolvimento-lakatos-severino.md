@@ -49,8 +49,8 @@ Para garantir rastreabilidade metodológica absoluta perante a banca examinadora
 
 | Obra | Arquivo no Repositório | Edição | Localização no PDF |
 | :--- | :--- | :--- | :--- |
-| **LAKATOS, Eva Maria; MARCONI, Marina de Andrade.** *Fundamentos de Metodologia Científica*. | `LAKATOS - MARCONI - FUNDAMENTOS DE METODOLOGIA CIENTIFICA.pdf` | 5. ed., Atlas, 2003. | Pág. do Livro = Pág. do PDF + 1.<br>Desenvolvimento: Livro p. 228–232 e 242–250 (PDF p. 227–231 e 241–249). |
-| **SEVERINO, Antônio Joaquim.** *Metodologia do Trabalho Científico*. | `Severino-Metodologia_do_trabalho_cientfico_24._ed.pdf` | 24. ed., Cortez, 2017. | Pág. do Livro = Pág. do PDF direta (1:1).<br>Estrutura Lógica: p. 91–98.<br>Corpo do Trabalho: p. 181–186.<br>TCC e Monografia: p. 235–241. |
+| **LAKATOS, Eva Maria; MARCONI, Marina de Andrade.** *Fundamentos de Metodologia Científica*. | `lakatos2003-fundamentos-metodologia-cientifica.pdf` | 5. ed., Atlas, 2003. | Pág. do Livro = Pág. do PDF + 1.<br>Desenvolvimento: Livro p. 228–232 e 242–250 (PDF p. 227–231 e 241–249). |
+| **SEVERINO, Antônio Joaquim.** *Metodologia do Trabalho Científico*. | `severino2017-metodologia-trabalho-cientifico-24ed.pdf` | 24. ed., Cortez, 2017. | Pág. do Livro = Pág. do PDF direta (1:1).<br>Estrutura Lógica: p. 91–98.<br>Corpo do Trabalho: p. 181–186.<br>TCC e Monografia: p. 235–241. |
 
 ---
 
