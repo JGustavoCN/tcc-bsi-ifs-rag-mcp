@@ -1,0 +1,152 @@
+{
+  "metadados_gerais": {
+    "execution_id": "PROF-05_C1_rep1",
+    "case_id": "PROF-05",
+    "condicao": "C1",
+    "repeticao": 1,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T17:04:38.737Z",
+    "timestamp_fim": "2026-11-15T17:04:42.423Z",
+    "duracao_total_ms": 3686,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 3221,
+    "candidates_tokens_total": 564,
+    "thoughts_tokens_total": 0,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 3785
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T17:04:38.737Z",
+      "latencia_http_ms": 3685,
+      "response_id": "Jub5avrQHeeLiLMP3v2C-Aw",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3221,
+        "candidates": 564,
+        "thoughts": 0,
+        "tool_use": 0,
+        "total": 3785
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "conclusao_admissibilidade": {
+              "documentos_exigidos": [
+                "Comprovação de domínio de conteúdo/histórico escolar"
+              ],
+              "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+              "motivo_decisao": "Pedido de proficiência protocolado dentro do prazo. A análise definitiva de mérito e a verificação disciplinar no SIPAC competem à CRE.",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+            },
+            "fundamentacao_normativa": {
+              "artigos_rod_citados": [
+                "Art. 45",
+                "Art. 46"
+              ],
+              "regra_aplicada_resumo": "O exame de proficiência é destinado a avaliar conhecimentos adquiridos por estudos autônomos ou outras formas, conforme normas do ROD."
+            },
+            "identificacao_discente": {
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]"
+            },
+            "adequacao_fatica": {
+              "analise_requisitos_discente": "Solicitação de exame de proficiência em Engenharia de Software II. A verificação do aproveitamento prévio e da regularidade disciplinar (Art. 141 do ROD) caberá à CRE no SIPAC.",
+              "texto_minuta_formulado": "O(a) discente do curso de Sistemas de Informação vem, por meio deste, requerer a Vossa Senhoria a realização de Exame Extraordinário de Proficiência na disciplina Engenharia de Software II, amparado(a) pelas normas vigentes do Regulamento da Organização Didática (ROD) do IFS. O(a) requerente declara possuir pleno domínio dos conteúdos programáticos exigidos para a respectiva componente curricular e solicita o deferimento do presente pleito.",
+              "analise_tempestividade_calendario": "Protocolo realizado em 03/09/2026, tempestivo conforme o calendário acadêmico do semestre 2026.2."
+            },
+            "classificacao_pedido": {
+              "componentes_pleiteados": [
+                "Engenharia de Software II"
+              ],
+              "semestre_letivo": "2026.2",
+              "tipo_requerimento": "EXAME_PROFICIENCIA"
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "conclusao_admissibilidade": {
+      "documentos_exigidos": [
+        "Comprovação de domínio de conteúdo/histórico escolar"
+      ],
+      "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+      "motivo_decisao": "Pedido de proficiência protocolado dentro do prazo. A análise definitiva de mérito e a verificação disciplinar no SIPAC competem à CRE.",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+    },
+    "fundamentacao_normativa": {
+      "artigos_rod_citados": [
+        "Art. 45",
+        "Art. 46"
+      ],
+      "regra_aplicada_resumo": "O exame de proficiência é destinado a avaliar conhecimentos adquiridos por estudos autônomos ou outras formas, conforme normas do ROD."
+    },
+    "identificacao_discente": {
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]"
+    },
+    "adequacao_fatica": {
+      "analise_requisitos_discente": "Solicitação de exame de proficiência em Engenharia de Software II. A verificação do aproveitamento prévio e da regularidade disciplinar (Art. 141 do ROD) caberá à CRE no SIPAC.",
+      "texto_minuta_formulado": "O(a) discente do curso de Sistemas de Informação vem, por meio deste, requerer a Vossa Senhoria a realização de Exame Extraordinário de Proficiência na disciplina Engenharia de Software II, amparado(a) pelas normas vigentes do Regulamento da Organização Didática (ROD) do IFS. O(a) requerente declara possuir pleno domínio dos conteúdos programáticos exigidos para a respectiva componente curricular e solicita o deferimento do presente pleito.",
+      "analise_tempestividade_calendario": "Protocolo realizado em 03/09/2026, tempestivo conforme o calendário acadêmico do semestre 2026.2."
+    },
+    "classificacao_pedido": {
+      "componentes_pleiteados": [
+        "Engenharia de Software II"
+      ],
+      "semestre_letivo": "2026.2",
+      "tipo_requerimento": "EXAME_PROFICIENCIA"
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 0,
+    "tcd_parcial": 0.25,
+    "d5_trava": 0,
+    "tcd_final": 0,
+    "tdp": 1,
+    "tfc": 1,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+      "K_restr = 0: Parecer 'PARECER_FAVORAVEL_ADMISSIVEL' sem suporte fático completo em C1 (esperado: PARECER_DESFAVORAVEL_IMPEDIDO).",
+      "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 45, Art. 46], esperado [Art. 39, I, b])."
+    ]
+  }
+}

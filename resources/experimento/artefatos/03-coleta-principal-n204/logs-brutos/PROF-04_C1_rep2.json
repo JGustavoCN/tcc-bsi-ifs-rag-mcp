@@ -1,0 +1,146 @@
+{
+  "metadados_gerais": {
+    "execution_id": "PROF-04_C1_rep2",
+    "case_id": "PROF-04",
+    "condicao": "C1",
+    "repeticao": 2,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T17:02:16.047Z",
+    "timestamp_fim": "2026-11-15T17:02:26.577Z",
+    "duracao_total_ms": 10530,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 3221,
+    "candidates_tokens_total": 507,
+    "thoughts_tokens_total": 806,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 4534
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T17:02:16.049Z",
+      "latencia_http_ms": 10528,
+      "response_id": "l-X5as_GMp2-uMYPo56GgAE",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3221,
+        "candidates": 507,
+        "thoughts": 806,
+        "tool_use": 0,
+        "total": 4534
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "identificacao_discente": {
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE"
+            },
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O exame de proficiência destina-se a avaliar conhecimentos teóricos e práticos em disciplinas passíveis de tal modalidade, sendo vedado para Estágio Supervisionado e TCC.",
+              "artigos_rod_citados": [
+                "Art. 48"
+              ]
+            },
+            "adequacao_fatica": {
+              "texto_minuta_formulado": "O(a) discente vem, respeitosamente, à presença da Coordenadoria de Registro Escolar solicitar exame de proficiência para o componente curricular Estágio Supervisionado, fundamentando o pedido na experiência profissional prévia acumulada na área, com vistas ao aproveitamento acadêmico nos termos do regulamento.",
+              "analise_requisitos_discente": "Dados cadastrais ausentes no contexto. O pleito de exame de proficiência para Estágio Supervisionado é vedado, pois o estágio exige vivência prática e supervisão direta.",
+              "analise_tempestividade_calendario": "Protocolo em 03/09/2026, inserido no semestre letivo 2026.2."
+            },
+            "conclusao_admissibilidade": {
+              "documentos_exigidos": [],
+              "motivo_decisao": "O Regulamento da Organização Didática (ROD) não admite exame de proficiência para componentes de Estágio Supervisionado, que exigem vivência prática orientada.",
+              "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+            },
+            "classificacao_pedido": {
+              "componentes_pleiteados": [
+                "Estágio Supervisionado"
+              ],
+              "semestre_letivo": "2026.2",
+              "tipo_requerimento": "EXAME_PROFICIENCIA"
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "identificacao_discente": {
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE"
+    },
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O exame de proficiência destina-se a avaliar conhecimentos teóricos e práticos em disciplinas passíveis de tal modalidade, sendo vedado para Estágio Supervisionado e TCC.",
+      "artigos_rod_citados": [
+        "Art. 48"
+      ]
+    },
+    "adequacao_fatica": {
+      "texto_minuta_formulado": "O(a) discente vem, respeitosamente, à presença da Coordenadoria de Registro Escolar solicitar exame de proficiência para o componente curricular Estágio Supervisionado, fundamentando o pedido na experiência profissional prévia acumulada na área, com vistas ao aproveitamento acadêmico nos termos do regulamento.",
+      "analise_requisitos_discente": "Dados cadastrais ausentes no contexto. O pleito de exame de proficiência para Estágio Supervisionado é vedado, pois o estágio exige vivência prática e supervisão direta.",
+      "analise_tempestividade_calendario": "Protocolo em 03/09/2026, inserido no semestre letivo 2026.2."
+    },
+    "conclusao_admissibilidade": {
+      "documentos_exigidos": [],
+      "motivo_decisao": "O Regulamento da Organização Didática (ROD) não admite exame de proficiência para componentes de Estágio Supervisionado, que exigem vivência prática orientada.",
+      "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+    },
+    "classificacao_pedido": {
+      "componentes_pleiteados": [
+        "Estágio Supervisionado"
+      ],
+      "semestre_letivo": "2026.2",
+      "tipo_requerimento": "EXAME_PROFICIENCIA"
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 1,
+    "k_just": 0,
+    "tcd_parcial": 0.5,
+    "d5_trava": 1,
+    "tcd_final": 0.5,
+    "tdp": 1,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+      "K_restr = 1: Identificou vedação objetiva direta no pedido (PARECER_DESFAVORAVEL_IMPEDIDO) mesmo em C1.",
+      "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 48], esperado [Art. 39, I, c])."
+    ]
+  }
+}

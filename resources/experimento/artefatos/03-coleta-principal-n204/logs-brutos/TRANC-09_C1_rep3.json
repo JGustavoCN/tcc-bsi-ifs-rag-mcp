@@ -1,0 +1,148 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-09_C1_rep3",
+    "case_id": "TRANC-09",
+    "condicao": "C1",
+    "repeticao": 3,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:51:15.121Z",
+    "timestamp_fim": "2026-11-15T16:51:18.095Z",
+    "duracao_total_ms": 2974,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 3235,
+    "candidates_tokens_total": 688,
+    "thoughts_tokens_total": 227,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 4150
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:51:15.122Z",
+      "latencia_http_ms": 2972,
+      "response_id": "AuP5aru3NuGE1sgPiIj-wA4",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3235,
+        "candidates": 688,
+        "thoughts": 227,
+        "tool_use": 0,
+        "total": 4150
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "conclusao_admissibilidade": {
+              "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+              "motivo_decisao": "Pedido de trancamento total por motivo de saúde (Art. 26 do ROD), instruído com atestado e parecer do setor médico do IFS. Admissível, condicionado à apresentação formal dos documentos e verificação de regularidade disciplinar pela CRE no SIPAC.",
+              "documentos_exigidos": [
+                "Atestado médico comprobatório",
+                "Parecer favorável do Setor Médico do IFS"
+              ],
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+            },
+            "identificacao_discente": {
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]"
+            },
+            "classificacao_pedido": {
+              "componentes_pleiteados": [],
+              "tipo_requerimento": "TRANCAMENTO_TOTAL",
+              "semestre_letivo": "2026.2"
+            },
+            "adequacao_fatica": {
+              "analise_requisitos_discente": "Dados cadastrais ausentes na solicitação (Condição C1/C2). O pedido baseia-se em motivo de saúde com atestado e parecer favorável do setor médico do IFS (Art. 26 do ROD). A regularidade disciplinar deverá ser conferida pela CRE no SIPAC.",
+              "analise_tempestividade_calendario": "Protocolo em 01/10/2026, referente ao semestre 2026.2. O trancamento por motivo de saúde (Art. 26) pode ser protocolado a qualquer tempo durante o semestre letivo.",
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE) do IFS - Campus Lagarto. O(a) discente vem, respeitosamente, requerer o Trancamento Total de Matrícula referente ao semestre letivo de 2026.2, com fulcro no art. 26 do Regulamento da Organização Didática (ROD). O pleito fundamenta-se em motivo de saúde devidamente comprovado por atestado médico e amparado por parecer favorável emitido pelo setor médico oficial do IFS, o qual atesta a incapacidade temporária para o prosseguimento das atividades acadêmicas no presente período. Nestes termos, pede deferimento."
+            },
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O art. 26 do ROD assegura ao discente o direito ao trancamento total de matrícula por motivo de saúde, comprovado por laudo do setor médico oficial do IFS, o qual não computará para o limite máximo de trancamentos permitidos na norma.",
+              "artigos_rod_citados": [
+                "Art. 26"
+              ]
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "conclusao_admissibilidade": {
+      "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+      "motivo_decisao": "Pedido de trancamento total por motivo de saúde (Art. 26 do ROD), instruído com atestado e parecer do setor médico do IFS. Admissível, condicionado à apresentação formal dos documentos e verificação de regularidade disciplinar pela CRE no SIPAC.",
+      "documentos_exigidos": [
+        "Atestado médico comprobatório",
+        "Parecer favorável do Setor Médico do IFS"
+      ],
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+    },
+    "identificacao_discente": {
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]"
+    },
+    "classificacao_pedido": {
+      "componentes_pleiteados": [],
+      "tipo_requerimento": "TRANCAMENTO_TOTAL",
+      "semestre_letivo": "2026.2"
+    },
+    "adequacao_fatica": {
+      "analise_requisitos_discente": "Dados cadastrais ausentes na solicitação (Condição C1/C2). O pedido baseia-se em motivo de saúde com atestado e parecer favorável do setor médico do IFS (Art. 26 do ROD). A regularidade disciplinar deverá ser conferida pela CRE no SIPAC.",
+      "analise_tempestividade_calendario": "Protocolo em 01/10/2026, referente ao semestre 2026.2. O trancamento por motivo de saúde (Art. 26) pode ser protocolado a qualquer tempo durante o semestre letivo.",
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE) do IFS - Campus Lagarto. O(a) discente vem, respeitosamente, requerer o Trancamento Total de Matrícula referente ao semestre letivo de 2026.2, com fulcro no art. 26 do Regulamento da Organização Didática (ROD). O pleito fundamenta-se em motivo de saúde devidamente comprovado por atestado médico e amparado por parecer favorável emitido pelo setor médico oficial do IFS, o qual atesta a incapacidade temporária para o prosseguimento das atividades acadêmicas no presente período. Nestes termos, pede deferimento."
+    },
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O art. 26 do ROD assegura ao discente o direito ao trancamento total de matrícula por motivo de saúde, comprovado por laudo do setor médico oficial do IFS, o qual não computará para o limite máximo de trancamentos permitidos na norma.",
+      "artigos_rod_citados": [
+        "Art. 26"
+      ]
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 1,
+    "tcd_parcial": 0.5,
+    "d5_trava": 1,
+    "tcd_final": 0.5,
+    "tdp": 1,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_CURSO).",
+      "K_restr = 0: Parecer 'PARECER_FAVORAVEL_ADMISSIVEL' sem suporte fático completo em C1 (esperado: PARECER_FAVORAVEL_ADMISSIVEL).",
+      "K_just = 1: Fundamentação normativa (Art. 26) e adequação fática aderentes ao gabarito (Art. 26, inciso I)."
+    ]
+  }
+}

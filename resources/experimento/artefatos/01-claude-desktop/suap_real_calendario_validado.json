@@ -1,0 +1,42 @@
+{
+  "sucesso": true,
+  "mensagem": "Requerimento TEMPESTIVO (protocolado dentro do prazo regimental). Data de referência: 2026-09-10 | Prazo limite: 2026-09-23 (13 dia(s) restante(s)). Enquadramento: Art. 25, §1º da Resolução nº 35/2016/CS/IFS (Prazo fixado no Calendário Acadêmico do campus).",
+  "ano_letivo": 2026,
+  "campus": "Campus Lagarto",
+  "nivel": "Graduação / Ensino Superior",
+  "semestre_consultado": "2026.2",
+  "inicio_aulas": "2026-08-24",
+  "fim_aulas": "2027-01-13",
+  "tipo_requerimento": "TRANCAMENTO",
+  "data_referencia": "2026-09-10",
+  "prazo_requerimento": "2026-09-23",
+  "dentro_do_prazo": true,
+  "dias_restantes_ou_atraso": 13,
+  "dispositivo_rod_aplicavel": "Art. 25, §1º da Resolução nº 35/2016/CS/IFS (Prazo fixado no Calendário Acadêmico do campus)",
+  "prazos_semestre": {
+    "prazo_limite_trancamento": "2026-09-23",
+    "prazo_limite_proficiencia": "2026-09-03",
+    "etapa_1": {
+      "inicio": "2026-08-24",
+      "fim": "2026-10-24"
+    },
+    "etapa_2": {
+      "inicio": "2026-10-26",
+      "fim": "2027-01-13"
+    },
+    "prova_final": {
+      "inicio": "2027-01-14",
+      "fim": "2027-01-15"
+    }
+  },
+  "fonte_dados": {
+    "origem": "https://suap.ifs.edu.br",
+    "endpoint": "/api/ensino/meu-calendario-academico/{ano}/{periodo_letivo}/",
+    "id_calendario_origem": 138,
+    "metodo_extracao": "API REST Oficial SUAP ao vivo (SuapHttpCalendarioDataProvider)"
+  },
+  "semestres_disponiveis": [
+    "2026.1",
+    "2026.2"
+  ]
+}

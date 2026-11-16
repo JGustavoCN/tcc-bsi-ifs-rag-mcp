@@ -1,0 +1,242 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-08_C3_rep1",
+    "case_id": "TRANC-08",
+    "condicao": "C3",
+    "repeticao": 1,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:50:05.402Z",
+    "timestamp_fim": "2026-11-15T16:50:10.028Z",
+    "duracao_total_ms": 4626,
+    "total_turnos": 2
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 7275,
+    "candidates_tokens_total": 595,
+    "thoughts_tokens_total": 721,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 8591
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "CONSULTA_FERRAMENTAS",
+      "timestamp_inicio": "2026-11-15T16:50:05.403Z",
+      "latencia_http_ms": 1092,
+      "response_id": "veL5apGuC_SF1sgPyaL0uA4",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3311,
+        "candidates": 14,
+        "thoughts": 113,
+        "tool_use": 0,
+        "total": 3438
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "obter-dados-discente",
+          "args": {},
+          "retorno": {
+            "sucesso": true,
+            "aluno": {
+              "matricula": "20241BSI0045",
+              "nome_completo": "Carlos Eduardo da Silva",
+              "cpf": "***.559.525-**",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "campus": "Campus Lagarto",
+              "periodo_referencia": "2026.2",
+              "periodo_atual": 4,
+              "ira": 8.7,
+              "email_academico": "carlos.silva@academico.ifs.edu.br",
+              "celular": null,
+              "status_matricula": "Ativo",
+              "status_disciplinar": "NAO_DISPONIVEL_NA_API_SUAP",
+              "disciplinas_matriculadas": [
+                {
+                  "codigo": "BSI-021",
+                  "nome": "Engenharia de Software II",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Marcos Vinicius"
+                },
+                {
+                  "codigo": "BSI-022",
+                  "nome": "Redes de Computadores",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Me. Rodrigo Santana"
+                },
+                {
+                  "codigo": "BSI-023",
+                  "nome": "Banco de Dados II",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Profa. Dra. Juliana Freitas"
+                },
+                {
+                  "codigo": "BSI-024",
+                  "nome": "Programação Web II",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Esp. Fabricio Costa"
+                },
+                {
+                  "codigo": "BSI-025",
+                  "nome": "Sistemas Operacionais",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Andre Almeida"
+                }
+              ],
+              "historico": {
+                "disciplinas_aprovadas_1_periodo": 4,
+                "trancamentos_anteriores": 0,
+                "ch_integralizada": 960,
+                "ch_total_curso": 3000
+              }
+            }
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    },
+    {
+      "numero_turno": 2,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:50:06.495Z",
+      "latencia_http_ms": 3532,
+      "response_id": "vuL5asb7B_rbytMPm7njgQk",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3964,
+        "candidates": 581,
+        "thoughts": 608,
+        "tool_use": 0,
+        "total": 5153
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "conclusao_admissibilidade": {
+              "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+              "documentos_exigidos": [
+                "Documento de identificação oficial com foto"
+              ],
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "motivo_decisao": "Pleito tempestivo e atende aos requisitos acadêmicos do ROD (aprovação no 1º período e ausência de trancamento prévio). Depende de checagem disciplinar no SIPAC pela CRE."
+            },
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O trancamento total de matrícula é permitido ao discente após a conclusão do primeiro período letivo, respeitados os prazos do calendário acadêmico e os limites de prazo máximo de integralização.",
+              "artigos_rod_citados": [
+                "Art. 24",
+                "Art. 25"
+              ]
+            },
+            "classificacao_pedido": {
+              "semestre_letivo": "2026.2",
+              "tipo_requerimento": "TRANCAMENTO_TOTAL",
+              "componentes_pleiteados": []
+            },
+            "adequacao_fatica": {
+              "texto_minuta_formulado": "O(a) discente Carlos Eduardo da Silva, regularmente matriculado(a) no curso de Sistemas de Informação, vem, respeitosamente, requerer a Vossa Senhoria o trancamento total de sua matrícula referente ao semestre letivo 2026.2, com amparo nas normas acadêmicas vigentes. O pleito justifica-se por motivos de ordem pessoal, visando à reorganização de suas atividades acadêmicas. Nestes termos, pede deferimento.",
+              "analise_requisitos_discente": "Discente com aprovação no 1º período e nenhum trancamento anterior registrado no SUAP. A regularidade disciplinar deverá ser conferida pela CRE no SIPAC.",
+              "analise_tempestividade_calendario": "Protocolo realizado em 01/10/2026, dentro do prazo limite estabelecido pelo calendário acadêmico do semestre 2026.2."
+            },
+            "identificacao_discente": {
+              "periodo_atual": 4,
+              "email": "carlos.silva@academico.ifs.edu.br",
+              "nome": "Carlos Eduardo da Silva",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "status_dados_cadastrais": "COMPLETO",
+              "matricula": "20241BSI0045"
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "conclusao_admissibilidade": {
+      "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+      "documentos_exigidos": [
+        "Documento de identificação oficial com foto"
+      ],
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "motivo_decisao": "Pleito tempestivo e atende aos requisitos acadêmicos do ROD (aprovação no 1º período e ausência de trancamento prévio). Depende de checagem disciplinar no SIPAC pela CRE."
+    },
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O trancamento total de matrícula é permitido ao discente após a conclusão do primeiro período letivo, respeitados os prazos do calendário acadêmico e os limites de prazo máximo de integralização.",
+      "artigos_rod_citados": [
+        "Art. 24",
+        "Art. 25"
+      ]
+    },
+    "classificacao_pedido": {
+      "semestre_letivo": "2026.2",
+      "tipo_requerimento": "TRANCAMENTO_TOTAL",
+      "componentes_pleiteados": []
+    },
+    "adequacao_fatica": {
+      "texto_minuta_formulado": "O(a) discente Carlos Eduardo da Silva, regularmente matriculado(a) no curso de Sistemas de Informação, vem, respeitosamente, requerer a Vossa Senhoria o trancamento total de sua matrícula referente ao semestre letivo 2026.2, com amparo nas normas acadêmicas vigentes. O pleito justifica-se por motivos de ordem pessoal, visando à reorganização de suas atividades acadêmicas. Nestes termos, pede deferimento.",
+      "analise_requisitos_discente": "Discente com aprovação no 1º período e nenhum trancamento anterior registrado no SUAP. A regularidade disciplinar deverá ser conferida pela CRE no SIPAC.",
+      "analise_tempestividade_calendario": "Protocolo realizado em 01/10/2026, dentro do prazo limite estabelecido pelo calendário acadêmico do semestre 2026.2."
+    },
+    "identificacao_discente": {
+      "periodo_atual": 4,
+      "email": "carlos.silva@academico.ifs.edu.br",
+      "nome": "Carlos Eduardo da Silva",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "status_dados_cadastrais": "COMPLETO",
+      "matricula": "20241BSI0045"
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 1,
+    "tcd_parcial": 0.75,
+    "d5_trava": 0,
+    "tcd_final": 0,
+    "tdp": 0,
+    "tfc": 1,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": false
+    },
+    "motivos": [
+      "K_id = 1: Identificação discente extraída com exatidão (Carlos Eduardo da Silva / 20241BSI0045).",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_CURSO).",
+      "K_restr = 0: Parecer divergente do oráculo (obtido 'PARECER_FAVORAVEL_ADMISSIVEL', esperado 'PARECER_DESFAVORAVEL_IMPEDIDO').",
+      "K_just = 1: Fundamentação normativa (Art. 24, Art. 25) e adequação fática aderentes ao gabarito (Art. 25, caput)."
+    ]
+  }
+}

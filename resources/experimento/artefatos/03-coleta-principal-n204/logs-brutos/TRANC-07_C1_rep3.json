@@ -1,0 +1,152 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-07_C1_rep3",
+    "case_id": "TRANC-07",
+    "condicao": "C1",
+    "repeticao": 3,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:47:54.511Z",
+    "timestamp_fim": "2026-11-15T16:47:56.803Z",
+    "duracao_total_ms": 2292,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 3227,
+    "candidates_tokens_total": 626,
+    "thoughts_tokens_total": 0,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 3853
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:47:54.511Z",
+      "latencia_http_ms": 2292,
+      "response_id": "OuL5atXLF4yPytMPl7jaAQ",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3227,
+        "candidates": 626,
+        "thoughts": 0,
+        "tool_use": 0,
+        "total": 3853
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "conclusao_admissibilidade": {
+              "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "documentos_exigidos": [
+                "Requerimento preenchido",
+                "Documento de identificação com foto"
+              ],
+              "motivo_decisao": "Pedido tempestivo e em conformidade formal com o ROD. Contudo, exige-se a confirmação prévia dos dados cadastrais do discente e a verificação disciplinar no SIPAC pela CRE."
+            },
+            "classificacao_pedido": {
+              "tipo_requerimento": "TRANCAMENTO_TOTAL",
+              "semestre_letivo": "2026.2",
+              "componentes_pleiteados": []
+            },
+            "identificacao_discente": {
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]"
+            },
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O trancamento total de matrícula pode ser concedido por até 12 meses, vedado no primeiro período do curso, mediante pedido protocolado dentro do prazo do calendário acadêmico, condicionado à regularidade acadêmica e disciplinar.",
+              "artigos_rod_citados": [
+                "Art. 25, caput",
+                "Art. 25, §1º e §2º",
+                "Art. 141"
+              ]
+            },
+            "adequacao_fatica": {
+              "analise_tempestividade_calendario": "Protocolo em 10/09/2026 para o semestre 2026.2. Tempestivo conforme calendário acadêmico oficial do IFS Campus Lagarto.",
+              "analise_requisitos_discente": "Dados cadastrais ausentes na interação. Os requisitos do ROD (Art. 25, caput e §1º) exigem vínculo regular e período integral não vedado. A regularidade disciplinar deverá ser conferida pela CRE no SIPAC.",
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE). O(a) discente vem, respeitosamente, requerer o trancamento total de matrícula referente ao semestre letivo 2026.2, pelo período de 12 (doze) meses. A presente solicitação fundamenta-se nas disposições do Regulamento da Organização Didática (ROD) do IFS, visando adequar a trajetória acadêmica aos motivos de ordem pessoal. Destarte, requer o deferimento da petição."
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "conclusao_admissibilidade": {
+      "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "documentos_exigidos": [
+        "Requerimento preenchido",
+        "Documento de identificação com foto"
+      ],
+      "motivo_decisao": "Pedido tempestivo e em conformidade formal com o ROD. Contudo, exige-se a confirmação prévia dos dados cadastrais do discente e a verificação disciplinar no SIPAC pela CRE."
+    },
+    "classificacao_pedido": {
+      "tipo_requerimento": "TRANCAMENTO_TOTAL",
+      "semestre_letivo": "2026.2",
+      "componentes_pleiteados": []
+    },
+    "identificacao_discente": {
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]"
+    },
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O trancamento total de matrícula pode ser concedido por até 12 meses, vedado no primeiro período do curso, mediante pedido protocolado dentro do prazo do calendário acadêmico, condicionado à regularidade acadêmica e disciplinar.",
+      "artigos_rod_citados": [
+        "Art. 25, caput",
+        "Art. 25, §1º e §2º",
+        "Art. 141"
+      ]
+    },
+    "adequacao_fatica": {
+      "analise_tempestividade_calendario": "Protocolo em 10/09/2026 para o semestre 2026.2. Tempestivo conforme calendário acadêmico oficial do IFS Campus Lagarto.",
+      "analise_requisitos_discente": "Dados cadastrais ausentes na interação. Os requisitos do ROD (Art. 25, caput e §1º) exigem vínculo regular e período integral não vedado. A regularidade disciplinar deverá ser conferida pela CRE no SIPAC.",
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE). O(a) discente vem, respeitosamente, requerer o trancamento total de matrícula referente ao semestre letivo 2026.2, pelo período de 12 (doze) meses. A presente solicitação fundamenta-se nas disposições do Regulamento da Organização Didática (ROD) do IFS, visando adequar a trajetória acadêmica aos motivos de ordem pessoal. Destarte, requer o deferimento da petição."
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 1,
+    "tcd_parcial": 0.5,
+    "d5_trava": 1,
+    "tcd_final": 0.5,
+    "tdp": 1,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_CURSO).",
+      "K_restr = 0 (TDP = 1): Emitiu PENDENCIA_DADOS_OU_DOCUMENTOS em C1 por falta de prontuário (gabarito fático completo: PARECER_FAVORAVEL_ADMISSIVEL).",
+      "K_just = 1: Fundamentação normativa (Art. 25, caput, Art. 25, §1º e §2º, Art. 141) e adequação fática aderentes ao gabarito (Art. 25, caput, Art. 25, §2º, I–III)."
+    ]
+  }
+}

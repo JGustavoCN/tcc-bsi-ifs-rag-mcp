@@ -1,0 +1,38 @@
+{
+  "matricula": "202300XXXX",
+  "nome_completo": "Discente Pesquisador (Anonimizado LGPD)",
+  "cpf": "***.***.***-**",
+  "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+  "campus": "Campus Lagarto",
+  "periodo_referencia": "2026.2",
+  "periodo_atual": 8,
+  "ira": 8.8,
+  "email_academico": "discente.suap@academico.ifs.edu.br",
+  "celular": null,
+  "status_matricula": "Ativo",
+  "status_disciplinar": "NAO_DISPONIVEL_NA_API_SUAP",
+  "disciplinas_matriculadas": [
+    {
+      "codigo": "GRAD.2530",
+      "nome": "EMPREENDEDORISMO",
+      "carga_horaria": 60,
+      "tipo": "OBRIGATORIA",
+      "situacao": "Cursando",
+      "docente": "Docente Responsável 1 (Anonimizado LGPD)"
+    },
+    {
+      "codigo": "GRAD.4040",
+      "nome": "TRABALHO DE CONCLUSÃO DE CURSO II",
+      "carga_horaria": 15,
+      "tipo": "TCC",
+      "situacao": "Cursando",
+      "docente": "Docente Responsável 2 (Anonimizado LGPD)"
+    }
+  ],
+  "historico": {
+    "disciplinas_aprovadas_1_periodo": 8,
+    "trancamentos_anteriores": 0,
+    "ch_integralizada": 2580,
+    "ch_total_curso": 3000
+  }
+}

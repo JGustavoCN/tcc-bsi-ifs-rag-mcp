@@ -1,0 +1,147 @@
+{
+  "metadados_gerais": {
+    "execution_id": "PROF-03_C1_rep1",
+    "case_id": "PROF-03",
+    "condicao": "C1",
+    "repeticao": 1,
+    "codigo_cego": "DOC-P05",
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-11T20:08:51.276Z",
+    "timestamp_fim": "2026-11-11T20:08:56.608Z",
+    "duracao_total_ms": 5332,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 2699,
+    "candidates_tokens_total": 586,
+    "thoughts_tokens_total": 1113,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 4398
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-11T20:08:51.276Z",
+      "latencia_http_ms": 5332,
+      "response_id": "U8v0aoWTH4HOiLMP__fZyQM",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 2699,
+        "candidates": 586,
+        "thoughts": 1113,
+        "tool_use": 0,
+        "total": 4398
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "fundamentacao_normativa": {
+              "artigos_rod_citados": [
+                "Art. 43"
+              ],
+              "regra_aplicada_resumo": "O Regulamento da Organização Didática (ROD) estabelece que o Exame Extraordinário de Proficiência aplica-se exclusivamente a disciplinas teóricas ou teórico-práticas regulares, vedando expressamente sua concessão para Trabalho de Conclusão de Curso (TCC), Estágio Supervisionado e atividades similares."
+            },
+            "classificacao_pedido": {
+              "componentes_pleiteados": [
+                "Trabalho de Conclusão de Curso I"
+              ],
+              "tipo_requerimento": "EXAME_PROFICIENCIA"
+            },
+            "identificacao_discente": {
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "periodo_atual": 1,
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE"
+            },
+            "adequacao_fatica": {
+              "analise_requisitos_discente": "O pedido viola vedação normativa explícita do ROD, uma vez que o componente curricular pleiteado (Trabalho de Conclusão de Curso I) não é passível de avaliação por exame de proficiência.",
+              "analise_tempestividade_calendario": "Protocolo submetido em 03/09/2026 no âmbito do semestre letivo 2026.2.",
+              "texto_minuta_formulado": "O(a) discente requer a V. Sa. a análise e o processamento de sua solicitação de exame de proficiência para o componente curricular Trabalho de Conclusão de Curso I. O(a) requerente aponta a vivência acadêmica e profissional anterior na área, pleiteando a oportunidade de comprovação de conhecimentos para fins de adequação curricular. Termos em que pede e espera deferimento."
+            },
+            "conclusao_admissibilidade": {
+              "motivo_decisao": "O pleito é tecnicamente inviável e juridicamente impedido pelo ROD, visto que o Trabalho de Conclusão de Curso (TCC) constitui atividade acadêmica de pesquisa/desenvolvimento supervisionado vedada à modalidade de Exame Extraordinário de Proficiência.",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "documentos_exigidos": [],
+              "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO"
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "fundamentacao_normativa": {
+      "artigos_rod_citados": [
+        "Art. 43"
+      ],
+      "regra_aplicada_resumo": "O Regulamento da Organização Didática (ROD) estabelece que o Exame Extraordinário de Proficiência aplica-se exclusivamente a disciplinas teóricas ou teórico-práticas regulares, vedando expressamente sua concessão para Trabalho de Conclusão de Curso (TCC), Estágio Supervisionado e atividades similares."
+    },
+    "classificacao_pedido": {
+      "componentes_pleiteados": [
+        "Trabalho de Conclusão de Curso I"
+      ],
+      "tipo_requerimento": "EXAME_PROFICIENCIA"
+    },
+    "identificacao_discente": {
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "periodo_atual": 1,
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE"
+    },
+    "adequacao_fatica": {
+      "analise_requisitos_discente": "O pedido viola vedação normativa explícita do ROD, uma vez que o componente curricular pleiteado (Trabalho de Conclusão de Curso I) não é passível de avaliação por exame de proficiência.",
+      "analise_tempestividade_calendario": "Protocolo submetido em 03/09/2026 no âmbito do semestre letivo 2026.2.",
+      "texto_minuta_formulado": "O(a) discente requer a V. Sa. a análise e o processamento de sua solicitação de exame de proficiência para o componente curricular Trabalho de Conclusão de Curso I. O(a) requerente aponta a vivência acadêmica e profissional anterior na área, pleiteando a oportunidade de comprovação de conhecimentos para fins de adequação curricular. Termos em que pede e espera deferimento."
+    },
+    "conclusao_admissibilidade": {
+      "motivo_decisao": "O pleito é tecnicamente inviável e juridicamente impedido pelo ROD, visto que o Trabalho de Conclusão de Curso (TCC) constitui atividade acadêmica de pesquisa/desenvolvimento supervisionado vedada à modalidade de Exame Extraordinário de Proficiência.",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "documentos_exigidos": [],
+      "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO"
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 1,
+    "k_just": 0,
+    "tcd_parcial": 0.5,
+    "d5_trava": 1,
+    "tcd_final": 0.5,
+    "tdp": 1,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+      "K_restr = 1: Identificou vedação objetiva direta no pedido (PARECER_DESFAVORAVEL_IMPEDIDO) mesmo em C1.",
+      "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 43], esperado [Art. 39, I, c])."
+    ]
+  }
+}

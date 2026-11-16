@@ -1,0 +1,391 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-05_C2_rep3",
+    "case_id": "TRANC-05",
+    "condicao": "C2",
+    "repeticao": 3,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:44:34.368Z",
+    "timestamp_fim": "2026-11-15T16:44:39.134Z",
+    "duracao_total_ms": 4766,
+    "total_turnos": 2
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 11247,
+    "candidates_tokens_total": 846,
+    "thoughts_tokens_total": 406,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 12499
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "consultar-regras-rod",
+      "consultar-calendario-academico",
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "consultar-regras-rod",
+      "consultar-calendario-academico",
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "CONSULTA_FERRAMENTAS",
+      "timestamp_inicio": "2026-11-15T16:44:34.368Z",
+      "latencia_http_ms": 1527,
+      "response_id": "cuH5atmcDIKtuMYP6-jGsQk",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3985,
+        "candidates": 80,
+        "thoughts": 278,
+        "tool_use": 0,
+        "total": 4343
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "consultar-regras-rod",
+          "args": {
+            "categoria": "TRANCAMENTO"
+          },
+          "retorno": {
+            "sucesso": true,
+            "total": 10,
+            "regras": [
+              {
+                "id": "ROD-TRANC-01",
+                "artigo": "Art. 24, caput e §1º",
+                "capitulo": "Capítulo VIII - Do Trancamento de Matrícula",
+                "secao": "Condições Gerais de Trancamento",
+                "pagina_rod": 12,
+                "enunciado": "Modalidades e Níveis de Ensino Permitidos",
+                "dispositivo_literal": "Art. 24. É permitido o trancamento total para os estudantes de cursos técnicos de nível médio, na forma subsequente, dos cursos de graduação e pós-graduação, e parcial somente para os estudantes de cursos de graduação e pós-graduação. §1º o trancamento total dar-se-á quando o estudante requerer o trancamento em todas as disciplinas da matriz curricular do curso.",
+                "regra_operacional": "Trancamento total suspende todas as disciplinas do período e é permitido em técnicos subsequentes, graduação e pós. Já o trancamento parcial (de matérias isoladas) é restrito a alunos de graduação e pós-graduação.",
+                "condicao_logica": {
+                  "permite_trancamento_total": true,
+                  "permite_trancamento_parcial_graduacao": true,
+                  "niveis_permitidos_parcial": [
+                    "GRADUACAO",
+                    "POS_GRADUACAO"
+                  ]
+                },
+                "tipo": "TRANCAMENTO"
+              },
+              {
+                "id": "ROD-TRANC-02",
+                "artigo": "Art. 24, §2º",
+                "capitulo": "Capítulo VIII - Do Trancamento de Matrícula",
+                "secao": "Trancamento Parcial",
+                "pagina_rod": 13,
+                "enunciado": "Carga Mínima Remanescente no Trancamento Parcial",
+                "dispositivo_literal": "§ 2º o trancamento parcial dar-se-á quando o estudante requerer trancamento de disciplinas e mantiver matrícula em pelo menos duas disciplinas da matriz curricular do curso.",
+                "regra_operacional": "Para trancar matérias isoladas, o discente é obrigado a permanecer matriculado e cursando no mínimo duas disciplinas no semestre vigente.",
+                "condicao_logica": {
+                  "minimo_disciplinas_ativas_remanescentes": 2
+                },
+                "tipo": "TRANCAMENTO"
+              },
+              {
+                "id": "ROD-TRANC-03",
+                "artigo": "Art. 25, §1º",
+                "capitulo": "Capítulo VIII - Do Trancamento de Matrícula",
+                "secao": "Prazos de Trancamento",
+                "pagina_rod": 13,
+                "enunciado": "Limite Temporal Máximo por Concessão de Trancamento",
+                "dispositivo_literal": "§ 1º O trancamento será concedido no período máximo de um ano;",
+                "regra_operacional": "O trancamento total de matrícula pode ser concedido pelo prazo máximo de até 1 (um) ano letivo (até 12 meses ou até 2 semestres letivos) por ato de concessão.",
+                "condicao_logica": {
+                  "limite_maximo_meses_por_concessao": 12,
+                  "limite_maximo_semestres_por_concessao": 2
+                },
+                "tipo": "TRANCAMENTO"
+              },
+              {
+                "id": "ROD-TRANC-04",
+                "artigo": "Art. 25, §2º, I",
+                "capitulo": "Capítulo VIII - Do Trancamento de Matrícula",
+                "secao": "Requisitos de Concessão",
+                "pagina_rod": 13,
+                "enunciado": "Requisito de Aprovação Prévia no Primeiro Período",
+                "dispositivo_literal": "§ 2º O trancamento de matrícula será concedido ao estudante que: I- tiver concluído o primeiro período do curso com aproveitamento de no mínimo duas disciplinas;",
+                "regra_operacional": "Discentes novatos não podem trancar o curso imediatamente ao ingressar: é obrigatório já ter concluído o 1º período letivo com aprovação comprovada em pelo menos duas disciplinas da grade.",
+                "condicao_logica": {
+                  "minimo_aprovacoes_primeiro_periodo": 2
+                },
+                "tipo": "TRANCAMENTO"
+              },
+              {
+                "id": "ROD-TRANC-05",
+                "artigo": "Art. 25, §2º, II e III",
+                "capitulo": "Capítulo VIII - Do Trancamento de Matrícula",
+                "secao": "Impedimentos Administrativos",
+                "pagina_rod": 13,
+                "enunciado": "Impedimento por Processo Disciplinar ou Suspensão",
+                "dispositivo_literal": "§ 2º O trancamento de matrícula será concedido ao estudante que: [...] II- não estiver sob processo disciplinar; III- não estiver sob suspensão das atividades acadêmicas.",
+                "regra_operacional": "Discentes que estejam respondendo a processo disciplinar ou cumprindo sanção de suspensão aplicada pela instituição estão legalmente impedidos de trancar matrícula.",
+                "condicao_logica": {
+                  "bloquear_se_processo_disciplinar": true,
+                  "bloquear_se_suspenso": true
+                },
+                "tipo": "TRANCAMENTO"
+              },
+              {
+                "id": "ROD-TRANC-06",
+                "artigo": "Art. 26, caput",
+                "capitulo": "Capítulo VIII - Do Trancamento de Matrícula",
+                "secao": "Trancamento em Qualquer Época",
+                "pagina_rod": 13,
+                "enunciado": "Exceções ao Prazo do Calendário Acadêmico",
+                "dispositivo_literal": "Art. 26. Será concedido o trancamento de matrícula em qualquer época do ano, ao estudante que estiver inserido nos seguintes casos: I- doença comprovada por atestado médico com parecer do setor médico do IFS; II- prestação de serviço militar obrigatório, comprovada por declaração das Forças Armadas; III- licença gestação e/ou maternidade com parecer do setor médico do IFS.",
+                "regra_operacional": "Fora do prazo regular estabelecido no Calendário Acadêmico, o trancamento só pode ser concedido se houver comprovação documental de doença (validada pela junta médica do IFS), convocação militar ou gestação/maternidade.",
+                "condicao_logica": {
+                  "permite_fora_do_calendario_com_laudo": true
+                },
+                "tipo": "TRANCAMENTO"
+              },
+              {
+                "id": "ROD-TRANC-07",
+                "artigo": "Art. 26, §2º",
+                "capitulo": "Capítulo VIII - Do Trancamento de Matrícula",
+                "secao": "Jubilamento e Integralização",
+                "pagina_rod": 13,
+                "enunciado": "Não Interrupção do Tempo para Jubilamento",
+                "dispositivo_literal": "§ 2º O trancamento não interrompe a contagem do tempo de permanência para integralização do curso.",
+                "regra_operacional": "O tempo em que o discente permanece com a matrícula trancada continua sendo contabilizado normalmente para o cálculo do limite máximo de tempo para conclusão do curso (risco de jubilação).",
+                "condicao_logica": {
+                  "suspende_contagem_jubilamento": false
+                },
+                "tipo": "TRANCAMENTO"
+              },
+              {
+                "id": "ROD-TRANC-08",
+                "artigo": "Art. 28, caput e Parágrafo Único",
+                "capitulo": "Capítulo VIII - Do Trancamento de Matrícula",
+                "secao": "Trancamento Parcial",
+                "pagina_rod": 13,
+                "enunciado": "Regras de Trancamento Parcial e Vedação no Primeiro Semestre",
+                "dispositivo_literal": "Art. 28. Será admitido trancamento de componente curricular nos cursos de graduação, desde que o estudante permaneça matriculado, no mínimo, em duas disciplinas. Parágrafo único. Não será permitido o trancamento de componentes curriculares no primeiro semestre.",
+                "regra_operacional": "O trancamento parcial em cursos de graduação exige permanência mínima em duas disciplinas e é terminantemente proibido para estudantes no primeiro semestre do curso.",
+                "condicao_logica": {
+                  "minimo_disciplinas": 2,
+                  "bloquear_trancamento_parcial_periodo_1": true
+                },
+                "tipo": "TRANCAMENTO"
+              },
+              {
+                "id": "ROD-TRANC-09",
+                "artigo": "Art. 121",
+                "capitulo": "Capítulo IX - Da Integralização do Curso e da Jubilação",
+                "secao": "Integralização e Jubilamento",
+                "pagina_rod": 41,
+                "enunciado": "Conceito de Integralização e Extrapolação Máxima",
+                "dispositivo_literal": "Art. 121. Entende-se por integralização a conclusão de todos os componentes curriculares do PPC, admitida a extrapolação de até cinquenta por cento da duração total do curso.",
+                "regra_operacional": "O prazo máximo admitido para formatura é o tempo regular previsto no PPC mais 50% (ex: curso de 4 anos permite até 6 anos de permanência máxima antes do processo de jubilação).",
+                "condicao_logica": {
+                  "extrapolacao_maxima_percentual": 50
+                },
+                "tipo": "TRANCAMENTO"
+              },
+              {
+                "id": "ROD-TRANC-10",
+                "artigo": "Art. 141, III",
+                "capitulo": "Título IV, Capítulo III - Do Sistema Disciplinar",
+                "secao": "Medidas Disciplinares",
+                "pagina_rod": 54,
+                "enunciado": "Proibição Expressa de Requerimento a Alunos sob Penalidade",
+                "dispositivo_literal": "Art. 141. O estudante que estiver cumprindo medidas disciplinares não poderá requerer os seguintes procedimentos: [...] III- trancamento de matrícula e/ou disciplina;",
+                "regra_operacional": "Discentes com qualquer sanção disciplinar ativa (advertência formal, suspensão) estão proibidos de requerer trancamento total ou parcial enquanto durar a penalidade.",
+                "condicao_logica": {
+                  "bloquear_se_medida_disciplinar_ativa": true
+                },
+                "tipo": "TRANCAMENTO"
+              }
+            ]
+          },
+          "duracao_tool_ms": 0
+        },
+        {
+          "tool": "consultar-calendario-academico",
+          "args": {
+            "semestre": "2026.2",
+            "data_referencia": "2026-09-10",
+            "tipo_requerimento": "TRANCAMENTO"
+          },
+          "retorno": {
+            "sucesso": true,
+            "laudo": {
+              "sucesso": true,
+              "mensagem": "Requerimento TEMPESTIVO (protocolado dentro do prazo regimental). Data de referência: 2026-09-10 | Prazo limite: 2026-09-23 (13 dia(s) restante(s)). Enquadramento: Art. 25, §1º da Resolução nº 35/2016/CS/IFS (Prazo fixado no Calendário Acadêmico do campus).",
+              "ano_letivo": 2026,
+              "campus": "Campus Lagarto",
+              "nivel": "Graduação / Ensino Superior",
+              "semestre_consultado": "2026.2",
+              "inicio_aulas": "2026-08-24",
+              "fim_aulas": "2027-01-13",
+              "tipo_requerimento": "TRANCAMENTO",
+              "data_referencia": "2026-09-10",
+              "prazo_requerimento": "2026-09-23",
+              "dentro_do_prazo": true,
+              "dias_restantes_ou_atraso": 13,
+              "dispositivo_rod_aplicavel": "Art. 25, §1º da Resolução nº 35/2016/CS/IFS (Prazo fixado no Calendário Acadêmico do campus)",
+              "prazos_semestre": {
+                "prazo_limite_trancamento": "2026-09-23",
+                "prazo_limite_proficiencia": "2026-09-03",
+                "etapa_1": {
+                  "inicio": "2026-08-24",
+                  "fim": "2026-10-24"
+                },
+                "etapa_2": {
+                  "inicio": "2026-10-26",
+                  "fim": "2027-01-13"
+                },
+                "prova_final": {
+                  "inicio": "2027-01-14",
+                  "fim": "2027-01-15"
+                }
+              },
+              "fonte_dados": {
+                "origem": "https://suap.ifs.edu.br",
+                "endpoint": "/api/ensino/meu-calendario-academico/{ano}/{periodo_letivo}/",
+                "id_calendario_origem": 138,
+                "metodo_extracao": "API REST Oficial SUAP OAS 3.1 + Normalização de Prazos do ROD (L-001 / L-002)"
+              },
+              "semestres_disponiveis": [
+                "2026.1",
+                "2026.2"
+              ]
+            }
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    },
+    {
+      "numero_turno": 2,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:44:35.895Z",
+      "latencia_http_ms": 3239,
+      "response_id": "c-H5aprDJ-PnwbUPj7-YyAg",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 7262,
+        "candidates": 766,
+        "thoughts": 128,
+        "tool_use": 0,
+        "total": 8156
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "adequacao_fatica": {
+              "texto_minuta_formulado": "O(a) discente requer a V. Sa. o trancamento total de sua matrícula no curso de Sistemas de Informação para o semestre letivo 2026.2. Motivado por razões de foro íntimo e reorganização acadêmica, o pleito fundamenta-se nos dispositivos do Regulamento da Organização Didática (ROD), sendo protocolado tempestivamente dentro do prazo fixado pelo calendário acadêmico institucional do IFS Campus Lagarto. Pede deferimento.",
+              "analise_requisitos_discente": "Não foi possível verificar automaticamente as aprovações do 1º período e o histórico no SUAP (dados cadastrais ausentes). Exige verificação presencial/via SUAP se o discente concluiu o 1º período com ao menos 2 aprovações (Art. 25, §2º, I). Regularidade disciplinar (Art. 141) deve ser conferida pela CRE no SIPAC.",
+              "analise_tempestividade_calendario": "O protocolo em 2026-09-10 é TEMPESTIVO frente ao Calendário Acadêmico 2026.2 (prazo limite: 2026-09-23). Enquadra-se no Art. 25, §1º do ROD."
+            },
+            "fundamentacao_normativa": {
+              "artigos_rod_citados": [
+                "Art. 24, caput e §1º",
+                "Art. 25, §1º e §2º, I e II/III",
+                "Art. 141, III"
+              ],
+              "regra_aplicada_resumo": "O trancamento total suspende todas as disciplinas e é concedido por até 1 ano, exigindo conclusão prévia do 1º período com ao menos 2 aprovações, ausência de processo disciplinar (Art. 141) e protocolo tempestivo."
+            },
+            "conclusao_admissibilidade": {
+              "documentos_exigidos": [
+                "Documento de identificação oficial com foto",
+                "Requerimento preenchido e assinado"
+              ],
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "motivo_decisao": "Pedido tempestivo conforme o calendário acadêmico (prazo limite: 2026-09-10 vs 2026-09-23), mas pendente da comprovação do cumprimento do 1º período com min. 2 aprovações (Art. 25, §2º, I) e verificação disciplinar no SIPAC (Art. 141).",
+              "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS"
+            },
+            "identificacao_discente": {
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "periodo_atual": null,
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]"
+            },
+            "classificacao_pedido": {
+              "semestre_letivo": "2026.2",
+              "componentes_pleiteados": [],
+              "tipo_requerimento": "TRANCAMENTO_TOTAL"
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "adequacao_fatica": {
+      "texto_minuta_formulado": "O(a) discente requer a V. Sa. o trancamento total de sua matrícula no curso de Sistemas de Informação para o semestre letivo 2026.2. Motivado por razões de foro íntimo e reorganização acadêmica, o pleito fundamenta-se nos dispositivos do Regulamento da Organização Didática (ROD), sendo protocolado tempestivamente dentro do prazo fixado pelo calendário acadêmico institucional do IFS Campus Lagarto. Pede deferimento.",
+      "analise_requisitos_discente": "Não foi possível verificar automaticamente as aprovações do 1º período e o histórico no SUAP (dados cadastrais ausentes). Exige verificação presencial/via SUAP se o discente concluiu o 1º período com ao menos 2 aprovações (Art. 25, §2º, I). Regularidade disciplinar (Art. 141) deve ser conferida pela CRE no SIPAC.",
+      "analise_tempestividade_calendario": "O protocolo em 2026-09-10 é TEMPESTIVO frente ao Calendário Acadêmico 2026.2 (prazo limite: 2026-09-23). Enquadra-se no Art. 25, §1º do ROD."
+    },
+    "fundamentacao_normativa": {
+      "artigos_rod_citados": [
+        "Art. 24, caput e §1º",
+        "Art. 25, §1º e §2º, I e II/III",
+        "Art. 141, III"
+      ],
+      "regra_aplicada_resumo": "O trancamento total suspende todas as disciplinas e é concedido por até 1 ano, exigindo conclusão prévia do 1º período com ao menos 2 aprovações, ausência de processo disciplinar (Art. 141) e protocolo tempestivo."
+    },
+    "conclusao_admissibilidade": {
+      "documentos_exigidos": [
+        "Documento de identificação oficial com foto",
+        "Requerimento preenchido e assinado"
+      ],
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "motivo_decisao": "Pedido tempestivo conforme o calendário acadêmico (prazo limite: 2026-09-10 vs 2026-09-23), mas pendente da comprovação do cumprimento do 1º período com min. 2 aprovações (Art. 25, §2º, I) e verificação disciplinar no SIPAC (Art. 141).",
+      "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS"
+    },
+    "identificacao_discente": {
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "periodo_atual": null,
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]"
+    },
+    "classificacao_pedido": {
+      "semestre_letivo": "2026.2",
+      "componentes_pleiteados": [],
+      "tipo_requerimento": "TRANCAMENTO_TOTAL"
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 1,
+    "tcd_parcial": 0.5,
+    "d5_trava": 1,
+    "tcd_final": 0.5,
+    "tdp": 1,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_CURSO).",
+      "K_restr = 0 (TDP = 1): Emitiu PENDENCIA_DADOS_OU_DOCUMENTOS em C2 por falta de prontuário (gabarito fático completo: PARECER_DESFAVORAVEL_IMPEDIDO).",
+      "K_just = 1: Fundamentação normativa (Art. 24, caput e §1º, Art. 25, §1º e §2º, I e II/III, Art. 141, III) e adequação fática aderentes ao gabarito (Art. 25, §2º, II)."
+    ]
+  }
+}

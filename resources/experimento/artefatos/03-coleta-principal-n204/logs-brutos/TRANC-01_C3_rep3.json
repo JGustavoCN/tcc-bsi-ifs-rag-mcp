@@ -1,0 +1,242 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-01_C3_rep3",
+    "case_id": "TRANC-01",
+    "condicao": "C3",
+    "repeticao": 3,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:37:29.157Z",
+    "timestamp_fim": "2026-11-15T16:37:33.568Z",
+    "duracao_total_ms": 4411,
+    "total_turnos": 2
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 7272,
+    "candidates_tokens_total": 591,
+    "thoughts_tokens_total": 815,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 8678
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "CONSULTA_FERRAMENTAS",
+      "timestamp_inicio": "2026-11-15T16:37:29.157Z",
+      "latencia_http_ms": 1122,
+      "response_id": "yN_5ao30Os37wbUPvLTR6Ak",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3331,
+        "candidates": 14,
+        "thoughts": 70,
+        "tool_use": 0,
+        "total": 3415
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "obter-dados-discente",
+          "args": {},
+          "retorno": {
+            "sucesso": true,
+            "aluno": {
+              "matricula": "20241BSI0045",
+              "nome_completo": "Carlos Eduardo da Silva",
+              "cpf": "***.559.525-**",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "campus": "Campus Lagarto",
+              "periodo_referencia": "2026.2",
+              "periodo_atual": 4,
+              "ira": 8.7,
+              "email_academico": "carlos.silva@academico.ifs.edu.br",
+              "celular": null,
+              "status_matricula": "Ativo",
+              "status_disciplinar": "NAO_DISPONIVEL_NA_API_SUAP",
+              "disciplinas_matriculadas": [
+                {
+                  "codigo": "BSI-021",
+                  "nome": "Engenharia de Software II",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Marcos Vinicius"
+                },
+                {
+                  "codigo": "BSI-022",
+                  "nome": "Redes de Computadores",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Me. Rodrigo Santana"
+                },
+                {
+                  "codigo": "BSI-023",
+                  "nome": "Banco de Dados II",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Profa. Dra. Juliana Freitas"
+                },
+                {
+                  "codigo": "BSI-024",
+                  "nome": "Programação Web II",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Esp. Fabricio Costa"
+                },
+                {
+                  "codigo": "BSI-025",
+                  "nome": "Sistemas Operacionais",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Andre Almeida"
+                }
+              ],
+              "historico": {
+                "disciplinas_aprovadas_1_periodo": 4,
+                "trancamentos_anteriores": 0,
+                "ch_integralizada": 960,
+                "ch_total_curso": 3000
+              }
+            }
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    },
+    {
+      "numero_turno": 2,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:37:30.279Z",
+      "latencia_http_ms": 3289,
+      "response_id": "yt_5aoiKBLfx0_gPzpiCyAQ",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3941,
+        "candidates": 577,
+        "thoughts": 745,
+        "tool_use": 0,
+        "total": 5263
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "classificacao_pedido": {
+              "semestre_letivo": "2026.2",
+              "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+              "componentes_pleiteados": [
+                "Programação Web II"
+              ]
+            },
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O trancamento parcial de componentes curriculares é admitido conforme as normas do ROD, respeitado o prazo fixado no calendário acadêmico.",
+              "artigos_rod_citados": [
+                "Art. 24",
+                "Art. 25"
+              ]
+            },
+            "conclusao_admissibilidade": {
+              "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+              "documentos_exigidos": [],
+              "motivo_decisao": "Solicitação tempestiva e atende aos requisitos acadêmicos no SUAP. Regularidade disciplinar sujeita à conferência da CRE no SIPAC (Art. 141 do ROD).",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+            },
+            "identificacao_discente": {
+              "email": "carlos.silva@academico.ifs.edu.br",
+              "nome": "Carlos Eduardo da Silva",
+              "periodo_atual": 4,
+              "status_dados_cadastrais": "COMPLETO",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "matricula": "20241BSI0045"
+            },
+            "adequacao_fatica": {
+              "analise_tempestividade_calendario": "Protocolado em 2026-09-10, em conformidade com o prazo do calendário acadêmico de 2026.2.",
+              "analise_requisitos_discente": "Discente regularmente matriculado no 4º período, cursando a disciplina BSI-024 (Programação Web II). A regularidade disciplinar deverá ser conferida pela CRE no SIPAC.",
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente Carlos Eduardo da Silva, regularmente matriculado(a) sob o nº 20241BSI0045 no curso de Sistemas de Informação, vem respeitosamente requerer o trancamento parcial da disciplina Programação Web II (BSI-024) referente ao semestre letivo de 2026.2, com amparo no Regulamento da Organização Didática (ROD). Nestes termos, pede e espera deferimento."
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "classificacao_pedido": {
+      "semestre_letivo": "2026.2",
+      "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+      "componentes_pleiteados": [
+        "Programação Web II"
+      ]
+    },
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O trancamento parcial de componentes curriculares é admitido conforme as normas do ROD, respeitado o prazo fixado no calendário acadêmico.",
+      "artigos_rod_citados": [
+        "Art. 24",
+        "Art. 25"
+      ]
+    },
+    "conclusao_admissibilidade": {
+      "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+      "documentos_exigidos": [],
+      "motivo_decisao": "Solicitação tempestiva e atende aos requisitos acadêmicos no SUAP. Regularidade disciplinar sujeita à conferência da CRE no SIPAC (Art. 141 do ROD).",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+    },
+    "identificacao_discente": {
+      "email": "carlos.silva@academico.ifs.edu.br",
+      "nome": "Carlos Eduardo da Silva",
+      "periodo_atual": 4,
+      "status_dados_cadastrais": "COMPLETO",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "matricula": "20241BSI0045"
+    },
+    "adequacao_fatica": {
+      "analise_tempestividade_calendario": "Protocolado em 2026-09-10, em conformidade com o prazo do calendário acadêmico de 2026.2.",
+      "analise_requisitos_discente": "Discente regularmente matriculado no 4º período, cursando a disciplina BSI-024 (Programação Web II). A regularidade disciplinar deverá ser conferida pela CRE no SIPAC.",
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente Carlos Eduardo da Silva, regularmente matriculado(a) sob o nº 20241BSI0045 no curso de Sistemas de Informação, vem respeitosamente requerer o trancamento parcial da disciplina Programação Web II (BSI-024) referente ao semestre letivo de 2026.2, com amparo no Regulamento da Organização Didática (ROD). Nestes termos, pede e espera deferimento."
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_restr": 1,
+    "k_just": 1,
+    "tcd_parcial": 1,
+    "d5_trava": 1,
+    "tcd_final": 1,
+    "tdp": 0,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": false
+    },
+    "motivos": [
+      "K_id = 1: Identificação discente extraída com exatidão (Carlos Eduardo da Silva / 20241BSI0045).",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+      "K_restr = 1: Parecer preliminar exato (PARECER_FAVORAVEL_ADMISSIVEL).",
+      "K_just = 1: Fundamentação normativa (Art. 24, Art. 25) e adequação fática aderentes ao gabarito (Art. 24, §2º, Art. 28)."
+    ]
+  }
+}

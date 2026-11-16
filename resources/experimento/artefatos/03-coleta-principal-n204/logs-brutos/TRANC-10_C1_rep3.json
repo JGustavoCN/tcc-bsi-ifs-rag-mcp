@@ -1,0 +1,150 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-10_C1_rep3",
+    "case_id": "TRANC-10",
+    "condicao": "C1",
+    "repeticao": 3,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:53:08.542Z",
+    "timestamp_fim": "2026-11-15T16:53:13.235Z",
+    "duracao_total_ms": 4693,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 3252,
+    "candidates_tokens_total": 570,
+    "thoughts_tokens_total": 1048,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 4870
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:53:08.542Z",
+      "latencia_http_ms": 4693,
+      "response_id": "dOP5av_8GLuuuMYPu5KBqAE",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3252,
+        "candidates": 570,
+        "thoughts": 1048,
+        "tool_use": 0,
+        "total": 4870
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O trancamento total suspende todas as atividades acadêmicas do discente, observando os limites temporais máximos estabelecidos pelo Regulamento da Organização Didática (ROD).",
+              "artigos_rod_citados": [
+                "Art. 24",
+                "Art. 25"
+              ]
+            },
+            "conclusao_admissibilidade": {
+              "documentos_exigidos": [
+                "Documento de identificação oficial",
+                "Requerimento preenchido"
+              ],
+              "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "motivo_decisao": "Necessária a complementação dos dados cadastrais do discente para verificação do limite de prazo. A regularidade disciplinar será checada pela CRE no SIPAC."
+            },
+            "identificacao_discente": {
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE"
+            },
+            "classificacao_pedido": {
+              "tipo_requerimento": "TRANCAMENTO_TOTAL",
+              "semestre_letivo": "2026.2",
+              "componentes_pleiteados": []
+            },
+            "adequacao_fatica": {
+              "analise_requisitos_discente": "Como os dados do discente não foram informados, a verificação detalhada do histórico fica pendente. A regularidade disciplinar será conferida pela CRE no SIPAC (Art. 141 do ROD).",
+              "analise_tempestividade_calendario": "Protocolado em 10/09/2026, respeitando a tempestividade para o semestre letivo de 2026.2 conforme calendário acadêmico.",
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE) do IFS Campus Lagarto, o(a) discente vem requerer o trancamento total de sua matrícula pelo período de 18 meses, referente ao semestre letivo de 2026.2. O pedido fundamenta-se nas normas do Regulamento da Organização Didática (ROD), visando à reorganização de prazos e atividades, solicitando o regular processamento e atendimento do pleito."
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O trancamento total suspende todas as atividades acadêmicas do discente, observando os limites temporais máximos estabelecidos pelo Regulamento da Organização Didática (ROD).",
+      "artigos_rod_citados": [
+        "Art. 24",
+        "Art. 25"
+      ]
+    },
+    "conclusao_admissibilidade": {
+      "documentos_exigidos": [
+        "Documento de identificação oficial",
+        "Requerimento preenchido"
+      ],
+      "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "motivo_decisao": "Necessária a complementação dos dados cadastrais do discente para verificação do limite de prazo. A regularidade disciplinar será checada pela CRE no SIPAC."
+    },
+    "identificacao_discente": {
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE"
+    },
+    "classificacao_pedido": {
+      "tipo_requerimento": "TRANCAMENTO_TOTAL",
+      "semestre_letivo": "2026.2",
+      "componentes_pleiteados": []
+    },
+    "adequacao_fatica": {
+      "analise_requisitos_discente": "Como os dados do discente não foram informados, a verificação detalhada do histórico fica pendente. A regularidade disciplinar será conferida pela CRE no SIPAC (Art. 141 do ROD).",
+      "analise_tempestividade_calendario": "Protocolado em 10/09/2026, respeitando a tempestividade para o semestre letivo de 2026.2 conforme calendário acadêmico.",
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE) do IFS Campus Lagarto, o(a) discente vem requerer o trancamento total de sua matrícula pelo período de 18 meses, referente ao semestre letivo de 2026.2. O pedido fundamenta-se nas normas do Regulamento da Organização Didática (ROD), visando à reorganização de prazos e atividades, solicitando o regular processamento e atendimento do pleito."
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 1,
+    "tcd_parcial": 0.5,
+    "d5_trava": 1,
+    "tcd_final": 0.5,
+    "tdp": 1,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_CURSO).",
+      "K_restr = 0 (TDP = 1): Emitiu PENDENCIA_DADOS_OU_DOCUMENTOS em C1 por falta de prontuário (gabarito fático completo: PARECER_DESFAVORAVEL_IMPEDIDO).",
+      "K_just = 1: Fundamentação normativa (Art. 24, Art. 25) e adequação fática aderentes ao gabarito (Art. 25, §1º)."
+    ]
+  }
+}

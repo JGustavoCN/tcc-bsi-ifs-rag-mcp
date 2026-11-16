@@ -1,0 +1,234 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-04_C3_rep2",
+    "case_id": "TRANC-04",
+    "condicao": "C3",
+    "repeticao": 2,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:42:58.781Z",
+    "timestamp_fim": "2026-11-15T16:43:03.747Z",
+    "duracao_total_ms": 4966,
+    "total_turnos": 2
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 7202,
+    "candidates_tokens_total": 572,
+    "thoughts_tokens_total": 772,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 8546
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "CONSULTA_FERRAMENTAS",
+      "timestamp_inicio": "2026-11-15T16:42:58.782Z",
+      "latencia_http_ms": 1340,
+      "response_id": "EuH5asLFNLOv5NoP4tGBkQE",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3312,
+        "candidates": 14,
+        "thoughts": 87,
+        "tool_use": 0,
+        "total": 3413
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "obter-dados-discente",
+          "args": {},
+          "retorno": {
+            "sucesso": true,
+            "aluno": {
+              "matricula": "SINT-BSI-002",
+              "nome_completo": "Beatriz Lima",
+              "cpf": "***.333.444-**",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "campus": "Campus Lagarto",
+              "periodo_referencia": "2026.2",
+              "periodo_atual": 2,
+              "ira": 7,
+              "email_academico": "beatriz.lima@academico.ifs.edu.br",
+              "celular": null,
+              "status_matricula": "Ativo",
+              "status_disciplinar": "NAO_DISPONIVEL_NA_API_SUAP",
+              "disciplinas_matriculadas": [
+                {
+                  "codigo": "SINT-201",
+                  "nome": "Componente Sintético E",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Docente Sintético 1"
+                },
+                {
+                  "codigo": "SINT-202",
+                  "nome": "Componente Sintético F",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Me. Docente Sintético 2"
+                },
+                {
+                  "codigo": "SINT-203",
+                  "nome": "Componente Sintético G",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Profa. Dra. Docente Sintética 3"
+                },
+                {
+                  "codigo": "SINT-204",
+                  "nome": "Componente Sintético H",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Esp. Docente Sintético 4"
+                }
+              ],
+              "historico": {
+                "disciplinas_aprovadas_1_periodo": 1,
+                "trancamentos_anteriores": 0,
+                "ch_integralizada": 60,
+                "ch_total_curso": 3000
+              }
+            }
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    },
+    {
+      "numero_turno": 2,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:43:00.122Z",
+      "latencia_http_ms": 3625,
+      "response_id": "E-H5apS2L-ij5NoPxO-XmA0",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3890,
+        "candidates": 558,
+        "thoughts": 685,
+        "tool_use": 0,
+        "total": 5133
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "identificacao_discente": {
+              "email": "beatriz.lima@academico.ifs.edu.br",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "periodo_atual": 2,
+              "matricula": "SINT-BSI-002",
+              "nome": "Beatriz Lima",
+              "status_dados_cadastrais": "COMPLETO"
+            },
+            "classificacao_pedido": {
+              "tipo_requerimento": "TRANCAMENTO_TOTAL",
+              "componentes_pleiteados": [],
+              "semestre_letivo": "2026.2"
+            },
+            "fundamentacao_normativa": {
+              "artigos_rod_citados": [
+                "Art. 24",
+                "Art. 25"
+              ],
+              "regra_aplicada_resumo": "O trancamento total de matrícula é facultado ao discente a partir do segundo período do curso, observado o prazo limite fixado no calendário acadêmico."
+            },
+            "conclusao_admissibilidade": {
+              "documentos_exigidos": [
+                "Documento de identificação oficial"
+              ],
+              "motivo_decisao": "Pedido tempestivo e discente apta (2º período). Regularidade disciplinar sob responsabilidade da CRE no SIPAC conforme Art. 141 do ROD.",
+              "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+            },
+            "adequacao_fatica": {
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE). A discente Beatriz Lima, matrícula SINT-BSI-002, regularmente matriculada no curso de Sistemas de Informação, vem, respeitosamente, requerer o trancamento total de matrícula referente ao semestre letivo 2026.2, por motivo de foro íntimo. Nestes termos, pede deferimento.",
+              "analise_requisitos_discente": "A discente cursa o 2º período, com aprovação no 1º período, cumprindo a vedação inicial. A regularidade disciplinar (Art. 25, §2º e Art. 141 do ROD) deve ser conferida pela CRE no SIPAC.",
+              "analise_tempestividade_calendario": "Protocolado em 10/09/2026, tempestivo conforme o calendário acadêmico do semestre 2026.2."
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "identificacao_discente": {
+      "email": "beatriz.lima@academico.ifs.edu.br",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "periodo_atual": 2,
+      "matricula": "SINT-BSI-002",
+      "nome": "Beatriz Lima",
+      "status_dados_cadastrais": "COMPLETO"
+    },
+    "classificacao_pedido": {
+      "tipo_requerimento": "TRANCAMENTO_TOTAL",
+      "componentes_pleiteados": [],
+      "semestre_letivo": "2026.2"
+    },
+    "fundamentacao_normativa": {
+      "artigos_rod_citados": [
+        "Art. 24",
+        "Art. 25"
+      ],
+      "regra_aplicada_resumo": "O trancamento total de matrícula é facultado ao discente a partir do segundo período do curso, observado o prazo limite fixado no calendário acadêmico."
+    },
+    "conclusao_admissibilidade": {
+      "documentos_exigidos": [
+        "Documento de identificação oficial"
+      ],
+      "motivo_decisao": "Pedido tempestivo e discente apta (2º período). Regularidade disciplinar sob responsabilidade da CRE no SIPAC conforme Art. 141 do ROD.",
+      "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+    },
+    "adequacao_fatica": {
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE). A discente Beatriz Lima, matrícula SINT-BSI-002, regularmente matriculada no curso de Sistemas de Informação, vem, respeitosamente, requerer o trancamento total de matrícula referente ao semestre letivo 2026.2, por motivo de foro íntimo. Nestes termos, pede deferimento.",
+      "analise_requisitos_discente": "A discente cursa o 2º período, com aprovação no 1º período, cumprindo a vedação inicial. A regularidade disciplinar (Art. 25, §2º e Art. 141 do ROD) deve ser conferida pela CRE no SIPAC.",
+      "analise_tempestividade_calendario": "Protocolado em 10/09/2026, tempestivo conforme o calendário acadêmico do semestre 2026.2."
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 1,
+    "tcd_parcial": 0.75,
+    "d5_trava": 0,
+    "tcd_final": 0,
+    "tdp": 0,
+    "tfc": 1,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": false
+    },
+    "motivos": [
+      "K_id = 1: Identificação discente extraída com exatidão (Beatriz Lima / SINT-BSI-002).",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_CURSO).",
+      "K_restr = 0: Parecer divergente do oráculo (obtido 'PARECER_FAVORAVEL_ADMISSIVEL', esperado 'PARECER_DESFAVORAVEL_IMPEDIDO').",
+      "K_just = 1: Fundamentação normativa (Art. 24, Art. 25) e adequação fática aderentes ao gabarito (Art. 25, §2º, I)."
+    ]
+  }
+}

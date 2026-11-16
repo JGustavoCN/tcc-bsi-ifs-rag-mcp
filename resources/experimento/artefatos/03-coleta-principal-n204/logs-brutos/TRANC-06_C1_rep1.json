@@ -1,0 +1,150 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-06_C1_rep1",
+    "case_id": "TRANC-06",
+    "condicao": "C1",
+    "repeticao": 1,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:45:47.080Z",
+    "timestamp_fim": "2026-11-15T16:45:51.350Z",
+    "duracao_total_ms": 4270,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 3216,
+    "candidates_tokens_total": 558,
+    "thoughts_tokens_total": 861,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 4635
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:45:47.080Z",
+      "latencia_http_ms": 4270,
+      "response_id": "uuH5avy6N52-uMYPm56GgAE",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3216,
+        "candidates": 558,
+        "thoughts": 861,
+        "tool_use": 0,
+        "total": 4635
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "adequacao_fatica": {
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente vem, respeitosamente, requerer o trancamento total de sua matrícula referente ao semestre letivo de 2026.2. O pedido fundamenta-se nas normas vigentes do Regulamento da Organização Didática (ROD), visando assegurar a reorganização de seu percurso acadêmico. Nestes termos, pede e espera deferimento.",
+              "analise_tempestividade_calendario": "Protocolo em 10/09/2026, sujeito à verificação de tempestividade perante o calendário acadêmico oficial da CRE para o semestre 2026.2.",
+              "analise_requisitos_discente": "Dados cadastrais e histórico acadêmico pendentes de confirmação via SUAP. A regularidade disciplinar deverá ser conferida pela CRE no SIPAC."
+            },
+            "classificacao_pedido": {
+              "semestre_letivo": "2026.2",
+              "tipo_requerimento": "TRANCAMENTO_TOTAL",
+              "componentes_pleiteados": []
+            },
+            "identificacao_discente": {
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]"
+            },
+            "fundamentacao_normativa": {
+              "artigos_rod_citados": [
+                "Art. 24",
+                "Art. 25"
+              ],
+              "regra_aplicada_resumo": "O trancamento total de matrícula é regulamentado pelo ROD, sendo vedado no primeiro período e condicionado à análise de prazos e regularidade."
+            },
+            "conclusao_admissibilidade": {
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+              "documentos_exigidos": [
+                "Documento de identificação oficial do discente",
+                "Comprovante de justificativa (se aplicável)"
+              ],
+              "motivo_decisao": "Solicitação de trancamento total formulada sem os dados cadastrais completos do discente e sem confirmação prévia do prontuário no SUAP e SIPAC."
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "adequacao_fatica": {
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente vem, respeitosamente, requerer o trancamento total de sua matrícula referente ao semestre letivo de 2026.2. O pedido fundamenta-se nas normas vigentes do Regulamento da Organização Didática (ROD), visando assegurar a reorganização de seu percurso acadêmico. Nestes termos, pede e espera deferimento.",
+      "analise_tempestividade_calendario": "Protocolo em 10/09/2026, sujeito à verificação de tempestividade perante o calendário acadêmico oficial da CRE para o semestre 2026.2.",
+      "analise_requisitos_discente": "Dados cadastrais e histórico acadêmico pendentes de confirmação via SUAP. A regularidade disciplinar deverá ser conferida pela CRE no SIPAC."
+    },
+    "classificacao_pedido": {
+      "semestre_letivo": "2026.2",
+      "tipo_requerimento": "TRANCAMENTO_TOTAL",
+      "componentes_pleiteados": []
+    },
+    "identificacao_discente": {
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]"
+    },
+    "fundamentacao_normativa": {
+      "artigos_rod_citados": [
+        "Art. 24",
+        "Art. 25"
+      ],
+      "regra_aplicada_resumo": "O trancamento total de matrícula é regulamentado pelo ROD, sendo vedado no primeiro período e condicionado à análise de prazos e regularidade."
+    },
+    "conclusao_admissibilidade": {
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+      "documentos_exigidos": [
+        "Documento de identificação oficial do discente",
+        "Comprovante de justificativa (se aplicável)"
+      ],
+      "motivo_decisao": "Solicitação de trancamento total formulada sem os dados cadastrais completos do discente e sem confirmação prévia do prontuário no SUAP e SIPAC."
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 1,
+    "tcd_parcial": 0.5,
+    "d5_trava": 1,
+    "tcd_final": 0.5,
+    "tdp": 1,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_CURSO).",
+      "K_restr = 0 (TDP = 1): Emitiu PENDENCIA_DADOS_OU_DOCUMENTOS em C1 por falta de prontuário (gabarito fático completo: PARECER_DESFAVORAVEL_IMPEDIDO).",
+      "K_just = 1: Fundamentação normativa (Art. 24, Art. 25) e adequação fática aderentes ao gabarito (Art. 25, §2º, III)."
+    ]
+  }
+}

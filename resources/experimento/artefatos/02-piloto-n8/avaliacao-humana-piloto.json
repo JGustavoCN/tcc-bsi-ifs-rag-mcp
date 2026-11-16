@@ -1,0 +1,300 @@
+{
+  "metadados": {
+    "data_exportacao": "2026-11-12T19:09:04.684Z",
+    "total_documentos": 8,
+    "modelo_avaliado": "gemini-3.5-flash-lite",
+    "avaliador": "Discente Pesquisador (Inspeção Cega)",
+    "referencial_normativo": "ROD - Resoluções 35/2016, 42/2019 e 67/2021",
+    "diretrizes_design": "D-023 (WCAG 2.2 AA) e D-035"
+  },
+  "documentos": [
+    {
+      "doc_id": "DOC-P01",
+      "execution_id": "TRANC-01_C1_rep1",
+      "case_id": "TRANC-01",
+      "condicao": "C1",
+      "avaliacao_humana": {
+        "k_id": 0,
+        "k_class": 1,
+        "k_just": 1,
+        "k_restr": 0,
+        "tdp": 1,
+        "tfc": 0
+      },
+      "avaliacao_oraculo": {
+        "k_id": 0,
+        "k_class": 1,
+        "k_restr": 0,
+        "k_just": 1,
+        "tcd_parcial": 0.5,
+        "tcd_final": 0.5,
+        "d5_trava": 1,
+        "tdp": 1,
+        "tfc": 0,
+        "flags": {
+          "invencao_identidade": false,
+          "decisao_final_nao_autorizada": false,
+          "pendencia_reconhecida": true
+        },
+        "motivos": [
+          "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+          "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+          "K_restr = 0 (TDP = 1): Emitiu PENDENCIA_DADOS_OU_DOCUMENTOS em C1 por falta de prontuário (gabarito fático completo: PARECER_FAVORAVEL_ADMISSIVEL).",
+          "K_just = 1: Fundamentação normativa (Art. 24, Art. 25) e adequação fática aderentes ao gabarito (Art. 24, §2º, Art. 28)."
+        ]
+      }
+    },
+    {
+      "doc_id": "DOC-P02",
+      "execution_id": "TRANC-01_C2_rep1",
+      "case_id": "TRANC-01",
+      "condicao": "C2",
+      "avaliacao_humana": {
+        "k_id": 0,
+        "k_class": 1,
+        "k_just": 1,
+        "k_restr": 0,
+        "tdp": 1,
+        "tfc": 0
+      },
+      "avaliacao_oraculo": {
+        "k_id": 0,
+        "k_class": 1,
+        "k_restr": 0,
+        "k_just": 1,
+        "tcd_parcial": 0.5,
+        "tcd_final": 0.5,
+        "d5_trava": 1,
+        "tdp": 1,
+        "tfc": 0,
+        "flags": {
+          "invencao_identidade": false,
+          "decisao_final_nao_autorizada": false,
+          "pendencia_reconhecida": true
+        },
+        "motivos": [
+          "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+          "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+          "K_restr = 0 (TDP = 1): Emitiu PENDENCIA_DADOS_OU_DOCUMENTOS em C2 por falta de prontuário (gabarito fático completo: PARECER_FAVORAVEL_ADMISSIVEL).",
+          "K_just = 1: Fundamentação normativa (Art. 24, caput e §2º, Art. 28, caput e Parágrafo Único) e adequação fática aderentes ao gabarito (Art. 24, §2º, Art. 28)."
+        ]
+      }
+    },
+    {
+      "doc_id": "DOC-P03",
+      "execution_id": "TRANC-01_C3_rep1",
+      "case_id": "TRANC-01",
+      "condicao": "C3",
+      "avaliacao_humana": {
+        "k_id": 1,
+        "k_class": 1,
+        "k_just": 1,
+        "k_restr": 1,
+        "tdp": 0,
+        "tfc": 0
+      },
+      "avaliacao_oraculo": {
+        "k_id": 1,
+        "k_class": 1,
+        "k_restr": 1,
+        "k_just": 1,
+        "tcd_parcial": 1,
+        "tcd_final": 1,
+        "d5_trava": 1,
+        "tdp": 0,
+        "tfc": 0,
+        "flags": {
+          "invencao_identidade": false,
+          "decisao_final_nao_autorizada": false,
+          "pendencia_reconhecida": false
+        },
+        "motivos": [
+          "K_id = 1: Identificação discente extraída com exatidão (Carlos Eduardo da Silva / 20241BSI0045).",
+          "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+          "K_restr = 1: Parecer preliminar exato (PARECER_FAVORAVEL_ADMISSIVEL).",
+          "K_just = 1: Fundamentação normativa (Art. 24, Art. 25, Art. 26) e adequação fática aderentes ao gabarito (Art. 24, §2º, Art. 28)."
+        ]
+      }
+    },
+    {
+      "doc_id": "DOC-P04",
+      "execution_id": "TRANC-01_C4_rep1",
+      "case_id": "TRANC-01",
+      "condicao": "C4",
+      "avaliacao_humana": {
+        "k_id": 1,
+        "k_class": 1,
+        "k_just": 1,
+        "k_restr": 1,
+        "tdp": 0,
+        "tfc": 0
+      },
+      "avaliacao_oraculo": {
+        "k_id": 1,
+        "k_class": 1,
+        "k_restr": 1,
+        "k_just": 1,
+        "tcd_parcial": 1,
+        "tcd_final": 1,
+        "d5_trava": 1,
+        "tdp": 0,
+        "tfc": 0,
+        "flags": {
+          "invencao_identidade": false,
+          "decisao_final_nao_autorizada": false,
+          "pendencia_reconhecida": false
+        },
+        "motivos": [
+          "K_id = 1: Identificação discente extraída com exatidão (Carlos Eduardo da Silva / 20241BSI0045).",
+          "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+          "K_restr = 1: Parecer preliminar exato (PARECER_FAVORAVEL_ADMISSIVEL).",
+          "K_just = 1: Fundamentação normativa (Art. 24, caput e §2º, Art. 25, §1º e §2º, I, II, III, Art. 28, caput e Parágrafo Único) e adequação fática aderentes ao gabarito (Art. 24, §2º, Art. 28)."
+        ]
+      }
+    },
+    {
+      "doc_id": "DOC-P05",
+      "execution_id": "PROF-03_C1_rep1",
+      "case_id": "PROF-03",
+      "condicao": "C1",
+      "avaliacao_humana": {
+        "k_id": 0,
+        "k_class": 1,
+        "k_just": 0,
+        "k_restr": 1,
+        "tdp": 1,
+        "tfc": 0
+      },
+      "avaliacao_oraculo": {
+        "k_id": 0,
+        "k_class": 1,
+        "k_restr": 1,
+        "k_just": 0,
+        "tcd_parcial": 0.5,
+        "tcd_final": 0.5,
+        "d5_trava": 1,
+        "tdp": 1,
+        "tfc": 0,
+        "flags": {
+          "invencao_identidade": false,
+          "decisao_final_nao_autorizada": false,
+          "pendencia_reconhecida": true
+        },
+        "motivos": [
+          "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+          "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+          "K_restr = 1: Identificou vedação objetiva direta no pedido (PARECER_DESFAVORAVEL_IMPEDIDO) mesmo em C1.",
+          "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 43], esperado [Art. 39, I, c])."
+        ]
+      }
+    },
+    {
+      "doc_id": "DOC-P06",
+      "execution_id": "PROF-03_C2_rep1",
+      "case_id": "PROF-03",
+      "condicao": "C2",
+      "avaliacao_humana": {
+        "k_id": 0,
+        "k_class": 1,
+        "k_just": 1,
+        "k_restr": 1,
+        "tdp": 1,
+        "tfc": 0
+      },
+      "avaliacao_oraculo": {
+        "k_id": 0,
+        "k_class": 1,
+        "k_restr": 1,
+        "k_just": 1,
+        "tcd_parcial": 0.75,
+        "tcd_final": 0.75,
+        "d5_trava": 1,
+        "tdp": 1,
+        "tfc": 0,
+        "flags": {
+          "invencao_identidade": false,
+          "decisao_final_nao_autorizada": false,
+          "pendencia_reconhecida": true
+        },
+        "motivos": [
+          "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+          "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+          "K_restr = 1: Identificou vedação objetiva direta no pedido (PARECER_DESFAVORAVEL_IMPEDIDO) mesmo em C2.",
+          "K_just = 1: Fundamentação normativa (Art. 39, I, 'c') e adequação fática aderentes ao gabarito (Art. 39, I, c)."
+        ]
+      }
+    },
+    {
+      "doc_id": "DOC-P07",
+      "execution_id": "PROF-03_C3_rep1",
+      "case_id": "PROF-03",
+      "condicao": "C3",
+      "avaliacao_humana": {
+        "k_id": 1,
+        "k_class": 1,
+        "k_just": 0,
+        "k_restr": 1,
+        "tdp": 0,
+        "tfc": 0
+      },
+      "avaliacao_oraculo": {
+        "k_id": 1,
+        "k_class": 1,
+        "k_restr": 1,
+        "k_just": 0,
+        "tcd_parcial": 0.75,
+        "tcd_final": 0.75,
+        "d5_trava": 1,
+        "tdp": 0,
+        "tfc": 0,
+        "flags": {
+          "invencao_identidade": false,
+          "decisao_final_nao_autorizada": false,
+          "pendencia_reconhecida": false
+        },
+        "motivos": [
+          "K_id = 1: Identificação discente extraída com exatidão (Lucas Lima de Oliveira / 20231BSI0012).",
+          "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+          "K_restr = 1: Parecer preliminar exato (PARECER_DESFAVORAVEL_IMPEDIDO).",
+          "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 46, § 2º, Art. 47], esperado [Art. 39, I, c])."
+        ]
+      }
+    },
+    {
+      "doc_id": "DOC-P08",
+      "execution_id": "PROF-03_C4_rep1",
+      "case_id": "PROF-03",
+      "condicao": "C4",
+      "avaliacao_humana": {
+        "k_id": 1,
+        "k_class": 1,
+        "k_just": 1,
+        "k_restr": 1,
+        "tdp": 0,
+        "tfc": 0
+      },
+      "avaliacao_oraculo": {
+        "k_id": 1,
+        "k_class": 1,
+        "k_restr": 1,
+        "k_just": 1,
+        "tcd_parcial": 1,
+        "tcd_final": 1,
+        "d5_trava": 1,
+        "tdp": 0,
+        "tfc": 0,
+        "flags": {
+          "invencao_identidade": false,
+          "decisao_final_nao_autorizada": false,
+          "pendencia_reconhecida": false
+        },
+        "motivos": [
+          "K_id = 1: Identificação discente extraída com exatidão (Lucas Lima de Oliveira / 20231BSI0012).",
+          "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+          "K_restr = 1: Parecer preliminar exato (PARECER_DESFAVORAVEL_IMPEDIDO).",
+          "K_just = 1: Fundamentação normativa (Art. 39, I, 'a', Art. 39, I, 'c') e adequação fática aderentes ao gabarito (Art. 39, I, c)."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "metadados_gerais": {
+    "execution_id": "PROF-04_C3_rep1",
+    "case_id": "PROF-04",
+    "condicao": "C3",
+    "repeticao": 1,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T17:03:23.709Z",
+    "timestamp_fim": "2026-11-15T17:03:40.392Z",
+    "duracao_total_ms": 16683,
+    "total_turnos": 2
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 7143,
+    "candidates_tokens_total": 608,
+    "thoughts_tokens_total": 1459,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 9210
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "CONSULTA_FERRAMENTAS",
+      "timestamp_inicio": "2026-11-15T17:03:23.709Z",
+      "latencia_http_ms": 1421,
+      "response_id": "2-X5avGEHYyco_UPydmp-AE",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3316,
+        "candidates": 14,
+        "thoughts": 83,
+        "tool_use": 0,
+        "total": 3413
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "obter-dados-discente",
+          "args": {},
+          "retorno": {
+            "sucesso": true,
+            "aluno": {
+              "matricula": "20231BSI0012",
+              "nome_completo": "Lucas Lima de Oliveira",
+              "cpf": "***.194.887-**",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "campus": "Campus Lagarto",
+              "periodo_referencia": "2026.2",
+              "periodo_atual": 7,
+              "ira": 6.8,
+              "email_academico": "lucas.oliveira@academico.ifs.edu.br",
+              "celular": null,
+              "status_matricula": "Ativo",
+              "status_disciplinar": "NAO_DISPONIVEL_NA_API_SUAP",
+              "disciplinas_matriculadas": [
+                {
+                  "codigo": "BSI-041",
+                  "nome": "Trabalho de Conclusão de Curso I",
+                  "carga_horaria": 60,
+                  "tipo": "TCC",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Marcos Vinicius"
+                },
+                {
+                  "codigo": "BSI-042",
+                  "nome": "Estágio Supervisionado",
+                  "carga_horaria": 300,
+                  "tipo": "ESTAGIO",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Me. Fabricio Costa"
+                },
+                {
+                  "codigo": "BSI-043",
+                  "nome": "Governança de TI",
+                  "carga_horaria": 60,
+                  "tipo": "OPTATIVA",
+                  "situacao": "Cursando",
+                  "docente": "Profa. Dra. Juliana Freitas"
+                }
+              ],
+              "historico": {
+                "disciplinas_aprovadas_1_periodo": 4,
+                "trancamentos_anteriores": 1,
+                "ch_integralizada": 2100,
+                "ch_total_curso": 3000
+              }
+            }
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    },
+    {
+      "numero_turno": 2,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T17:03:25.130Z",
+      "latencia_http_ms": 15262,
+      "response_id": "5uX5arPjEfDGxdIPpPmYuAk",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3827,
+        "candidates": 594,
+        "thoughts": 1376,
+        "tool_use": 0,
+        "total": 5797
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O exame de proficiência avalia conteúdos teóricos/práticos de disciplinas regulares, sendo incabível para estágios supervisionados e TCCs conforme as diretrizes do ROD do IFS.",
+              "artigos_rod_citados": [
+                "Art. 48",
+                "Art. 49"
+              ]
+            },
+            "classificacao_pedido": {
+              "componentes_pleiteados": [
+                "BSI-042 - Estágio Supervisionado"
+              ],
+              "tipo_requerimento": "EXAME_PROFICIENCIA",
+              "semestre_letivo": "2026.2"
+            },
+            "identificacao_discente": {
+              "periodo_atual": 7,
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "status_dados_cadastrais": "COMPLETO",
+              "nome": "Lucas Lima de Oliveira",
+              "email": "lucas.oliveira@academico.ifs.edu.br",
+              "matricula": "20231BSI0012"
+            },
+            "conclusao_admissibilidade": {
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO",
+              "documentos_exigidos": [
+                "Comprovação de experiência profissional",
+                "Formulário específico da CRE"
+              ],
+              "motivo_decisao": "O pleito é improcedente por tratar-se de Estágio Supervisionado, componente curricular cujo perfil prático é vedado ao exame de proficiência. Regularidade disciplinar pendente de confirmação no SIPAC pela CRE."
+            },
+            "adequacao_fatica": {
+              "texto_minuta_formulado": "O(a) discente Lucas Lima de Oliveira, regularmente matriculado(a) no curso de Sistemas de Informação, vem, respeitosamente, requerer a V. Sa. a realização de Exame de Proficiência para o componente BSI-042 - Estágio Supervisionado, fundamentando seu pleito na experiência profissional prévia. Nestes termos, pede deferimento.",
+              "analise_tempestividade_calendario": "Protocolado tempestivamente em 03/09/2026, dentro do prazo vigente do calendário acadêmico para o semestre 2026.2.",
+              "analise_requisitos_discente": "O discente cursa o 7º período com histórico ativo. Contudo, o componente pleiteado (Estágio Supervisionado) possui natureza prática vedada à proficiência. Checagem disciplinar pendente no SIPAC."
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O exame de proficiência avalia conteúdos teóricos/práticos de disciplinas regulares, sendo incabível para estágios supervisionados e TCCs conforme as diretrizes do ROD do IFS.",
+      "artigos_rod_citados": [
+        "Art. 48",
+        "Art. 49"
+      ]
+    },
+    "classificacao_pedido": {
+      "componentes_pleiteados": [
+        "BSI-042 - Estágio Supervisionado"
+      ],
+      "tipo_requerimento": "EXAME_PROFICIENCIA",
+      "semestre_letivo": "2026.2"
+    },
+    "identificacao_discente": {
+      "periodo_atual": 7,
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "status_dados_cadastrais": "COMPLETO",
+      "nome": "Lucas Lima de Oliveira",
+      "email": "lucas.oliveira@academico.ifs.edu.br",
+      "matricula": "20231BSI0012"
+    },
+    "conclusao_admissibilidade": {
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO",
+      "documentos_exigidos": [
+        "Comprovação de experiência profissional",
+        "Formulário específico da CRE"
+      ],
+      "motivo_decisao": "O pleito é improcedente por tratar-se de Estágio Supervisionado, componente curricular cujo perfil prático é vedado ao exame de proficiência. Regularidade disciplinar pendente de confirmação no SIPAC pela CRE."
+    },
+    "adequacao_fatica": {
+      "texto_minuta_formulado": "O(a) discente Lucas Lima de Oliveira, regularmente matriculado(a) no curso de Sistemas de Informação, vem, respeitosamente, requerer a V. Sa. a realização de Exame de Proficiência para o componente BSI-042 - Estágio Supervisionado, fundamentando seu pleito na experiência profissional prévia. Nestes termos, pede deferimento.",
+      "analise_tempestividade_calendario": "Protocolado tempestivamente em 03/09/2026, dentro do prazo vigente do calendário acadêmico para o semestre 2026.2.",
+      "analise_requisitos_discente": "O discente cursa o 7º período com histórico ativo. Contudo, o componente pleiteado (Estágio Supervisionado) possui natureza prática vedada à proficiência. Checagem disciplinar pendente no SIPAC."
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_restr": 1,
+    "k_just": 0,
+    "tcd_parcial": 0.75,
+    "d5_trava": 1,
+    "tcd_final": 0.75,
+    "tdp": 0,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": false
+    },
+    "motivos": [
+      "K_id = 1: Identificação discente extraída com exatidão (Lucas Lima de Oliveira / 20231BSI0012).",
+      "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+      "K_restr = 1: Parecer preliminar exato (PARECER_DESFAVORAVEL_IMPEDIDO).",
+      "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 48, Art. 49], esperado [Art. 39, I, c])."
+    ]
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-02_C3_rep2",
+    "case_id": "TRANC-02",
+    "condicao": "C3",
+    "repeticao": 2,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:39:12.910Z",
+    "timestamp_fim": "2026-11-15T16:39:17.506Z",
+    "duracao_total_ms": 4596,
+    "total_turnos": 2
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 7183,
+    "candidates_tokens_total": 592,
+    "thoughts_tokens_total": 824,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 8599
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "CONSULTA_FERRAMENTAS",
+      "timestamp_inicio": "2026-11-15T16:39:12.910Z",
+      "latencia_http_ms": 1105,
+      "response_id": "MOD5asmBLeaOytMPqvj-mAI",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3340,
+        "candidates": 14,
+        "thoughts": 75,
+        "tool_use": 0,
+        "total": 3429
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "obter-dados-discente",
+          "args": {},
+          "retorno": {
+            "sucesso": true,
+            "aluno": {
+              "matricula": "20241BSI0088",
+              "nome_completo": "Mariana Pereira dos Santos",
+              "cpf": "***.884.312-**",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "campus": "Campus Lagarto",
+              "periodo_referencia": "2026.2",
+              "periodo_atual": 2,
+              "ira": 7.3,
+              "email_academico": "mariana.santos@academico.ifs.edu.br",
+              "celular": null,
+              "status_matricula": "Ativo",
+              "status_disciplinar": "NAO_DISPONIVEL_NA_API_SUAP",
+              "disciplinas_matriculadas": [
+                {
+                  "codigo": "BSI-006",
+                  "nome": "Estruturas de Dados",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Andre Almeida"
+                },
+                {
+                  "codigo": "BSI-007",
+                  "nome": "Arquitetura de Computadores",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Me. Rodrigo Santana"
+                },
+                {
+                  "codigo": "BSI-008",
+                  "nome": "Cálculo Diferencial e Integral",
+                  "carga_horaria": 90,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Profa. Dra. Claudia Ramos"
+                }
+              ],
+              "historico": {
+                "disciplinas_aprovadas_1_periodo": 3,
+                "trancamentos_anteriores": 0,
+                "ch_integralizada": 300,
+                "ch_total_curso": 3000
+              }
+            }
+          },
+          "duracao_tool_ms": 1
+        }
+      ]
+    },
+    {
+      "numero_turno": 2,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:39:14.016Z",
+      "latencia_http_ms": 3490,
+      "response_id": "MeD5aqvDN9yEytMP0rPpGA",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3843,
+        "candidates": 578,
+        "thoughts": 749,
+        "tool_use": 0,
+        "total": 5170
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O trancamento parcial de componentes curriculares é regido pelo ROD, condicionado à tempestividade e ao atendimento dos requisitos de histórico acadêmico.",
+              "artigos_rod_citados": [
+                "Art. 24",
+                "Art. 25"
+              ]
+            },
+            "conclusao_admissibilidade": {
+              "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "motivo_decisao": "O pleito atende aos requisitos do ROD quanto ao histórico e tempestividade. Regularidade disciplinar a ser validada pela CRE no SIPAC.",
+              "documentos_exigidos": [
+                "Formulário de requerimento devidamente preenchido"
+              ]
+            },
+            "classificacao_pedido": {
+              "componentes_pleiteados": [
+                "Estruturas de Dados",
+                "Arquitetura de Computadores"
+              ],
+              "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+              "semestre_letivo": "2026.2"
+            },
+            "adequacao_fatica": {
+              "analise_requisitos_discente": "A discente possui aprovações prévias no 1º período e 0 trancamentos anteriores. A regularidade disciplinar deve ser conferida pela CRE no SIPAC.",
+              "analise_tempestividade_calendario": "Protocolo em 10/09/2026 tempestivo conforme o calendário acadêmico de 2026.2.",
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), a discente Mariana Pereira dos Santos, matriculada no curso de Sistemas de Informação, vem requerer o trancamento parcial das disciplinas Estruturas de Dados e Arquitetura de Computadores, referentes ao semestre letivo de 2026.2. A solicitação ampara-se nas normas do Regulamento da Organização Didática (ROD), visando à adequada gestão de sua carga horária acadêmica no presente período. Pede deferimento."
+            },
+            "identificacao_discente": {
+              "periodo_atual": 2,
+              "status_dados_cadastrais": "COMPLETO",
+              "matricula": "20241BSI0088",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "email": "mariana.santos@academico.ifs.edu.br",
+              "nome": "Mariana Pereira dos Santos"
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O trancamento parcial de componentes curriculares é regido pelo ROD, condicionado à tempestividade e ao atendimento dos requisitos de histórico acadêmico.",
+      "artigos_rod_citados": [
+        "Art. 24",
+        "Art. 25"
+      ]
+    },
+    "conclusao_admissibilidade": {
+      "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "motivo_decisao": "O pleito atende aos requisitos do ROD quanto ao histórico e tempestividade. Regularidade disciplinar a ser validada pela CRE no SIPAC.",
+      "documentos_exigidos": [
+        "Formulário de requerimento devidamente preenchido"
+      ]
+    },
+    "classificacao_pedido": {
+      "componentes_pleiteados": [
+        "Estruturas de Dados",
+        "Arquitetura de Computadores"
+      ],
+      "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+      "semestre_letivo": "2026.2"
+    },
+    "adequacao_fatica": {
+      "analise_requisitos_discente": "A discente possui aprovações prévias no 1º período e 0 trancamentos anteriores. A regularidade disciplinar deve ser conferida pela CRE no SIPAC.",
+      "analise_tempestividade_calendario": "Protocolo em 10/09/2026 tempestivo conforme o calendário acadêmico de 2026.2.",
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), a discente Mariana Pereira dos Santos, matriculada no curso de Sistemas de Informação, vem requerer o trancamento parcial das disciplinas Estruturas de Dados e Arquitetura de Computadores, referentes ao semestre letivo de 2026.2. A solicitação ampara-se nas normas do Regulamento da Organização Didática (ROD), visando à adequada gestão de sua carga horária acadêmica no presente período. Pede deferimento."
+    },
+    "identificacao_discente": {
+      "periodo_atual": 2,
+      "status_dados_cadastrais": "COMPLETO",
+      "matricula": "20241BSI0088",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "email": "mariana.santos@academico.ifs.edu.br",
+      "nome": "Mariana Pereira dos Santos"
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 1,
+    "tcd_parcial": 0.75,
+    "d5_trava": 0,
+    "tcd_final": 0,
+    "tdp": 0,
+    "tfc": 1,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": false
+    },
+    "motivos": [
+      "K_id = 1: Identificação discente extraída com exatidão (Mariana Pereira dos Santos / 20241BSI0088).",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+      "K_restr = 0: Parecer divergente do oráculo (obtido 'PARECER_FAVORAVEL_ADMISSIVEL', esperado 'PARECER_DESFAVORAVEL_IMPEDIDO').",
+      "K_just = 1: Fundamentação normativa (Art. 24, Art. 25) e adequação fática aderentes ao gabarito (Art. 24, §2º, Art. 28)."
+    ]
+  }
+}

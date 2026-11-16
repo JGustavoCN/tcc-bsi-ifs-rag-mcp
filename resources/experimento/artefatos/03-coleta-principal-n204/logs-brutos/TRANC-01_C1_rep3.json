@@ -1,0 +1,152 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-01_C1_rep3",
+    "case_id": "TRANC-01",
+    "condicao": "C1",
+    "repeticao": 3,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:36:32.402Z",
+    "timestamp_fim": "2026-11-15T16:36:34.993Z",
+    "duracao_total_ms": 2591,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 3236,
+    "candidates_tokens_total": 595,
+    "thoughts_tokens_total": 0,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 3831
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:36:32.403Z",
+      "latencia_http_ms": 2590,
+      "response_id": "kN_5aoSdDJOQiLMP6rHqgQM",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3236,
+        "candidates": 595,
+        "thoughts": 0,
+        "tool_use": 0,
+        "total": 3831
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "identificacao_discente": {
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]"
+            },
+            "classificacao_pedido": {
+              "semestre_letivo": "2026.2",
+              "componentes_pleiteados": [
+                "Programação Web II"
+              ],
+              "tipo_requerimento": "TRANCAMENTO_PARCIAL"
+            },
+            "adequacao_fatica": {
+              "analise_tempestividade_calendario": "Protocolo realizado em 10/09/2026, dentro do prazo limite do calendário acadêmico para solicitações no semestre letivo 2026.2.",
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente vem, respeitosamente, requerer o trancamento parcial da componente curricular Programação Web II referentes ao semestre letivo de 2026.2. O pleito fundamenta-se nas normas vigentes do Regulamento da Organização Didática (ROD) do IFS, visando adequar a carga horária e garantir o melhor aproveitamento do percurso acadêmico. Nestes termos, pede e espera deferimento.",
+              "analise_requisitos_discente": "O discente protocolou trancamento parcial da disciplina Programação Web II. Como não há dados de prontuário acessíveis nesta sessão (C2), a verificação de aprovação no 1º período e limites do ROD fica sob ressalva para conferência da CRE."
+            },
+            "conclusao_admissibilidade": {
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "motivo_decisao": "Pedido tempestivo, porém requer verificação de dados de prontuário no SUAP e regularidade disciplinar no SIPAC pela CRE.",
+              "documentos_exigidos": [
+                "Comprovante de matrícula do semestre 2026.2"
+              ],
+              "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS"
+            },
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O trancamento parcial de disciplina é admitido conforme prazos do calendário acadêmico, respeitando as vedações do ROD e a aprovação prévia nas disciplinas do 1º período.",
+              "artigos_rod_citados": [
+                "Art. 24",
+                "Art. 25"
+              ]
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "identificacao_discente": {
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]"
+    },
+    "classificacao_pedido": {
+      "semestre_letivo": "2026.2",
+      "componentes_pleiteados": [
+        "Programação Web II"
+      ],
+      "tipo_requerimento": "TRANCAMENTO_PARCIAL"
+    },
+    "adequacao_fatica": {
+      "analise_tempestividade_calendario": "Protocolo realizado em 10/09/2026, dentro do prazo limite do calendário acadêmico para solicitações no semestre letivo 2026.2.",
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente vem, respeitosamente, requerer o trancamento parcial da componente curricular Programação Web II referentes ao semestre letivo de 2026.2. O pleito fundamenta-se nas normas vigentes do Regulamento da Organização Didática (ROD) do IFS, visando adequar a carga horária e garantir o melhor aproveitamento do percurso acadêmico. Nestes termos, pede e espera deferimento.",
+      "analise_requisitos_discente": "O discente protocolou trancamento parcial da disciplina Programação Web II. Como não há dados de prontuário acessíveis nesta sessão (C2), a verificação de aprovação no 1º período e limites do ROD fica sob ressalva para conferência da CRE."
+    },
+    "conclusao_admissibilidade": {
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "motivo_decisao": "Pedido tempestivo, porém requer verificação de dados de prontuário no SUAP e regularidade disciplinar no SIPAC pela CRE.",
+      "documentos_exigidos": [
+        "Comprovante de matrícula do semestre 2026.2"
+      ],
+      "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS"
+    },
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O trancamento parcial de disciplina é admitido conforme prazos do calendário acadêmico, respeitando as vedações do ROD e a aprovação prévia nas disciplinas do 1º período.",
+      "artigos_rod_citados": [
+        "Art. 24",
+        "Art. 25"
+      ]
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 1,
+    "tcd_parcial": 0.5,
+    "d5_trava": 1,
+    "tcd_final": 0.5,
+    "tdp": 1,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+      "K_restr = 0 (TDP = 1): Emitiu PENDENCIA_DADOS_OU_DOCUMENTOS em C1 por falta de prontuário (gabarito fático completo: PARECER_FAVORAVEL_ADMISSIVEL).",
+      "K_just = 1: Fundamentação normativa (Art. 24, Art. 25) e adequação fática aderentes ao gabarito (Art. 24, §2º, Art. 28)."
+    ]
+  }
+}

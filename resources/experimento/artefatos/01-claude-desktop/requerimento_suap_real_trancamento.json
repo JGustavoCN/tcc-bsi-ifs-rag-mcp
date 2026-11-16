@@ -1,0 +1,50 @@
+{
+  "identificacao_discente": {
+    "nome": "Discente Pesquisador (Anonimizado LGPD)",
+    "matricula": "202300XXXX",
+    "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+    "cpf": "***.***.***-**",
+    "email": "discente.suap@academico.ifs.edu.br",
+    "periodo_atual": 8,
+    "status_dados_cadastrais": "COMPLETO"
+  },
+  "classificacao_pedido": {
+    "tipo_requerimento": "TRANCAMENTO_CURSO",
+    "semestre_letivo": "2026.2",
+    "componentes_pleiteados": [
+      "Todas as disciplinas do semestre letivo vigente"
+    ]
+  },
+  "fundamentacao_normativa": {
+    "artigos_rod_citados": [
+      "Art. 24, caput e § 1º",
+      "Art. 25, § 1º e § 2º, I",
+      "Art. 28",
+      "Art. 141"
+    ],
+    "regra_aplicada_resumo": "Trancamento total de matrícula por até 1 ano admissível quando protocolado dentro do prazo do Calendário Acadêmico e após aprovação mínima de 2 disciplinas no 1º período letivo, sujeito à conferência disciplinar pela CRE no SIPAC."
+  },
+  "adequacao_fatica": {
+    "analise_tempestividade_calendario": "Requerimento TEMPESTIVO (protocolado dentro do prazo regimental). Data de referência: 2026-09-10 | Prazo limite: 2026-09-23 (13 dia(s) restante(s)). Enquadramento: Art. 25, §1º da Resolução nº 35/2016/CS/IFS (Prazo fixado no Calendário Acadêmico do campus).",
+    "analise_requisitos_discente": "Discente concluinte no 8º período, com 2580h integralizadas de 3000h, 8 aprovações no 1º período e 2 disciplinas ativas em 2026.2 (EMPREENDEDORISMO [OBRIGATORIA], TRABALHO DE CONCLUSÃO DE CURSO II [TCC]). Nota normativa: com 2 disciplinas ativas, o trancamento parcial restaria apenas 1 componente (vedado pelo Art. 24, § 2º), tornando o trancamento total a modalidade regimentalmente admissível. Situação disciplinar indisponível na API SUAP (D-013), delegada à CRE via SIPAC.",
+    "texto_minuta_formulado": "Venho respeitosamente requerer à Coordenadoria de Registro Escolar (CRE) o trancamento total de matrícula referente ao semestre letivo 2026.2, declarando ciência quanto aos prazos e requisitos estabelecidos pelo Regulamento da Organização Didática (Resolução nº 35/2016/CS/IFS)."
+  },
+  "conclusao_admissibilidade": {
+    "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+    "motivo_decisao": "Requerimento tempestivo perante o calendário oficial real (2026.2) recuperado ao vivo da API do SUAP, com cumprimento comprovado do 1º período e classificação determinística de componentes (OBRIGATORIA + TCC).",
+    "documentos_exigidos": [
+      "Documento oficial de identificação",
+      "Nada Consta da Biblioteca"
+    ],
+    "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+  },
+  "auditoria_tecnica_suap_real": {
+    "executado_em": "2026-11-15T20:31:49.131Z",
+    "latencia_suap_aluno_ms": 1225,
+    "latencia_suap_calendario_ms": 260,
+    "regras_rod_consultadas": 10,
+    "fonte_calendario": "/api/ensino/meu-calendario-academico/{ano}/{periodo_letivo}/",
+    "provedor_aluno": "SuapHttpAlunoDataProvider (JWTAuth + D-017)",
+    "provedor_calendario": "SuapHttpCalendarioDataProvider"
+  }
+}

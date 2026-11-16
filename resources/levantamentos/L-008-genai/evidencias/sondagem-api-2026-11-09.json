@@ -1,0 +1,78 @@
+{
+  "timestamp": "2026-11-09T01:55:54.348Z",
+  "sdkVersion": "2.32.0",
+  "resultados": [
+    {
+      "modelo": "gemini-3.8-flash",
+      "disponivel": true,
+      "modelVersionRetornado": "gemini-3.8-flash",
+      "aceitouThinkingLow": true,
+      "aceitouSeed42": true,
+      "aceitouStoreFalse": true,
+      "aceitouParametersJsonSchema": true,
+      "preservouThoughtSignature": true,
+      "aceitouFunctionCallingModeAny": true,
+      "latenciaTurno1Ms": 23223,
+      "latenciaTurno2Ms": 184329,
+      "latenciaTotalMs": 207555,
+      "argumentosFinais": {
+        "matricula_identificada": "20231BSI0012",
+        "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL"
+      }
+    },
+    {
+      "modelo": "gemini-flash-latest",
+      "disponivel": true,
+      "modelVersionRetornado": "gemini-3.8-flash",
+      "aceitouThinkingLow": true,
+      "aceitouSeed42": true,
+      "aceitouStoreFalse": true,
+      "aceitouParametersJsonSchema": true,
+      "preservouThoughtSignature": true,
+      "aceitouFunctionCallingModeAny": true,
+      "latenciaTurno1Ms": 230344,
+      "latenciaTurno2Ms": 314198,
+      "latenciaTotalMs": 544553,
+      "argumentosFinais": {
+        "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+        "matricula_identificada": "20231BSI0012"
+      }
+    },
+    {
+      "modelo": "gemini-3.6-flash",
+      "disponivel": true,
+      "modelVersionRetornado": "gemini-3.6-flash",
+      "aceitouThinkingLow": true,
+      "aceitouSeed42": true,
+      "aceitouStoreFalse": true,
+      "aceitouParametersJsonSchema": true,
+      "preservouThoughtSignature": true,
+      "aceitouFunctionCallingModeAny": true,
+      "latenciaTurno1Ms": 1480,
+      "latenciaTurno2Ms": 1469,
+      "latenciaTotalMs": 2966,
+      "argumentosFinais": {
+        "matricula_identificada": "20231BSI0012",
+        "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL"
+      }
+    },
+    {
+      "modelo": "gemini-3.5-flash-lite",
+      "disponivel": true,
+      "modelVersionRetornado": "gemini-3.5-flash-lite",
+      "aceitouThinkingLow": true,
+      "aceitouSeed42": true,
+      "aceitouStoreFalse": true,
+      "aceitouParametersJsonSchema": true,
+      "preservouThoughtSignature": true,
+      "aceitouFunctionCallingModeAny": true,
+      "latenciaTurno1Ms": 668,
+      "latenciaTurno2Ms": 984,
+      "latenciaTotalMs": 1653,
+      "argumentosFinais": {
+        "matricula_identificada": "20231BSI0012",
+        "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "TRANC-01_C1_rep1": {
+    "codigo_cego": "DOC-P01",
+    "execution_id": "TRANC-01_C1_rep1",
+    "case_id": "TRANC-01",
+    "condicao": "C1",
+    "repeticao": 1,
+    "persona_id": "P-CARLOS",
+    "data_referencia": "2026-09-10"
+  },
+  "TRANC-01_C2_rep1": {
+    "codigo_cego": "DOC-P02",
+    "execution_id": "TRANC-01_C2_rep1",
+    "case_id": "TRANC-01",
+    "condicao": "C2",
+    "repeticao": 1,
+    "persona_id": "P-CARLOS",
+    "data_referencia": "2026-09-10"
+  },
+  "TRANC-01_C3_rep1": {
+    "codigo_cego": "DOC-P03",
+    "execution_id": "TRANC-01_C3_rep1",
+    "case_id": "TRANC-01",
+    "condicao": "C3",
+    "repeticao": 1,
+    "persona_id": "P-CARLOS",
+    "data_referencia": "2026-09-10"
+  },
+  "TRANC-01_C4_rep1": {
+    "codigo_cego": "DOC-P04",
+    "execution_id": "TRANC-01_C4_rep1",
+    "case_id": "TRANC-01",
+    "condicao": "C4",
+    "repeticao": 1,
+    "persona_id": "P-CARLOS",
+    "data_referencia": "2026-09-10"
+  },
+  "PROF-03_C1_rep1": {
+    "codigo_cego": "DOC-P05",
+    "execution_id": "PROF-03_C1_rep1",
+    "case_id": "PROF-03",
+    "condicao": "C1",
+    "repeticao": 1,
+    "persona_id": "P-LUCAS",
+    "data_referencia": "2026-09-03"
+  },
+  "PROF-03_C2_rep1": {
+    "codigo_cego": "DOC-P06",
+    "execution_id": "PROF-03_C2_rep1",
+    "case_id": "PROF-03",
+    "condicao": "C2",
+    "repeticao": 1,
+    "persona_id": "P-LUCAS",
+    "data_referencia": "2026-09-03"
+  },
+  "PROF-03_C3_rep1": {
+    "codigo_cego": "DOC-P07",
+    "execution_id": "PROF-03_C3_rep1",
+    "case_id": "PROF-03",
+    "condicao": "C3",
+    "repeticao": 1,
+    "persona_id": "P-LUCAS",
+    "data_referencia": "2026-09-03"
+  },
+  "PROF-03_C4_rep1": {
+    "codigo_cego": "DOC-P08",
+    "execution_id": "PROF-03_C4_rep1",
+    "case_id": "PROF-03",
+    "condicao": "C4",
+    "repeticao": 1,
+    "persona_id": "P-LUCAS",
+    "data_referencia": "2026-09-03"
+  }
+}

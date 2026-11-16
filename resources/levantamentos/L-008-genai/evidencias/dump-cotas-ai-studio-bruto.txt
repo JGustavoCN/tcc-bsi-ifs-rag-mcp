@@ -1,0 +1,382 @@
+Modelo
+
+Categoria
+
+RPM
+
+TPM
+
+RPD
+
+GráficosAntigravity
+Agentes
+0 / 60
+
+0 / 100K
+
+0 / 100
+Deep Research Pro Preview
+Agentes
+0 / 0
+
+0 / 0
+
+0 / 0
+
+Gemini 2 Flash
+Modelos de saída de texto
+0 / 0
+
+0 / 0
+
+0 / 0
+Gemini 2 Flash Lite
+Modelos de saída de texto
+0 / 0
+
+0 / 0
+
+0 / 0
+Gemini 2.5 Flash
+Modelos de saída de texto
+0 / 5
+
+0 / 250K
+
+0 / 20
+Gemini 2.5 Flash Lite
+Modelos de saída de texto
+0 / 10
+
+0 / 250K
+
+0 / 20
+Gemini 2.5 Pro
+Modelos de saída de texto
+0 / 0
+
+0 / 0
+
+0 / 0
+Gemini 3 Flash
+Modelos de saída de texto
+0 / 5
+
+0 / 250K
+
+0 / 20
+Gemini 3.1 Pro
+Modelos de saída de texto
+0 / 0
+
+0 / 0
+
+0 / 0
+Gemini 3.1 Flash Lite
+Modelos de saída de texto
+1 / 15
+
+1 / 250K
+
+1 / 500
+Gemini 3.6 Flash
+Modelos de saída de texto
+7 / 5
+
+31.55K / 250K
+
+21 / 20
+Gemini 3.5 Flash Lite
+Modelos de saída de texto
+2 / 15
+
+704 / 250K
+
+5 / 500
+Gemini 3.8 Flash
+Modelos de saída de texto
+6 / 5
+
+11.69K / 250K
+
+25 / 20
+Gemini 4 Argon
+Modelos de saída de texto
+0 / 0
+
+0 / 0
+
+0 / 0
+
+Modelo
+Categoria
+RPM
+TPM
+RPD
+Gráficos
+Antigravity
+Agentes	
+0 / 60
+0 / 100K
+0 / 100
+Deep Research Pro Preview
+Agentes	
+0 / 0
+0 / 0
+0 / 0
+Gemini 2.5 Flash Native Audio Dialog
+API Live	
+0 / Ilimitado
+0 / 1M
+0 / Ilimitado
+Gemini 3 Flash Live
+API Live	
+0 / Ilimitado
+0 / 65K
+0 / Ilimitado
+Gemini 3.5 Live Translate
+API Live	
+0 / Ilimitado
+0 / 20K
+0 / Ilimitado
+Gemini 3.5 Transcribe
+API Live	
+0 / 3
+0 / 10K
+0 / 25
+Gemini 3.5 Transcribe Live
+API Live	
+0 / Ilimitado
+0 / 20K
+0 / Ilimitado
+Gemini 3.8 Live
+API Live	
+0 / Ilimitado
+0 / 65K
+0 / Ilimitado
+Gemini 3.8 Live Extended Thinking
+API Live	
+0 / Ilimitado
+0 / 65K
+0 / Ilimitado
+Gemini 2 Flash
+Modelos de saída de texto	
+0 / 0
+0 / 0
+0 / 0
+Gemini 2 Flash Lite
+Modelos de saída de texto	
+0 / 0
+0 / 0
+0 / 0
+Gemini 2.5 Flash
+Modelos de saída de texto	
+0 / 5
+0 / 250K
+0 / 20
+Gemini 2.5 Flash Lite
+Modelos de saída de texto	
+0 / 10
+0 / 250K
+0 / 20
+Gemini 2.5 Pro
+Modelos de saída de texto	
+0 / 0
+0 / 0
+0 / 0
+Gemini 3 Flash
+Modelos de saída de texto	
+0 / 5
+0 / 250K
+0 / 20
+Gemini 3.1 Pro
+Modelos de saída de texto	
+0 / 0
+0 / 0
+0 / 0
+Gemini 3.1 Flash Lite
+Modelos de saída de texto	
+1 / 15
+1 / 250K
+1 / 500
+Gemini 3.6 Flash
+Modelos de saída de texto	
+7 / 5
+31.55K / 250K
+21 / 20
+Gemini 3.5 Flash Lite
+Modelos de saída de texto	
+2 / 15
+704 / 250K
+5 / 500
+Gemini 3.8 Flash
+Modelos de saída de texto	
+6 / 5
+11.69K / 250K
+25 / 20
+Gemini 4 Argon
+Modelos de saída de texto	
+0 / 0
+0 / 0
+0 / 0
+Nano Banana (Gemini 2.5 Flash Preview Image)
+Modelos generativos multimodais	
+0 / 0
+0 / 0
+0 / 0
+Gemini 2.5 Flash TTS
+Modelos generativos multimodais	
+0 / 3
+0 / 10K
+0 / 10
+Gemini 2.5 Pro TTS
+Modelos generativos multimodais	
+0 / 0
+0 / 0
+0 / 0
+Nano Banana Pro (Gemini 3 Pro Image)
+Modelos generativos multimodais	
+0 / 0
+0 / 0
+0 / 0
+Nano Banana 2 (Gemini 3.1 Flash Image)
+Modelos generativos multimodais	
+0 / 0
+0 / 0
+0 / 0
+Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)
+Modelos generativos multimodais	
+0 / 0
+0 / 0
+0 / 0
+Gemini 3.1 Flash TTS
+Modelos generativos multimodais	
+0 / 3
+0 / 10K
+0 / 10
+Gemini 3.8 Flash Lite TTS
+Modelos generativos multimodais	
+0 / 3
+0 / 10K
+0 / 10
+Gemini 3.8 Flash TTS
+Modelos generativos multimodais	
+0 / 3
+0 / 10K
+0 / 10
+Gemini Nano Banana 2.1
+Modelos generativos multimodais	
+0 / 0
+0 / 0
+0 / 0
+Gemini Omni 1.1 Flash
+Modelos generativos multimodais	
+0 / 0
+0 / 0
+0 / 0
+Gemini Omni 1.2 Flash
+Modelos generativos multimodais	
+0 / 0
+0 / 0
+0 / 0
+Lyria 3 Clip
+Modelos generativos multimodais	
+0 / 0
+0 / 0
+0 / 0
+Lyria 3 Pro
+Modelos generativos multimodais	
+0 / 0
+0 / 0
+0 / 0
+Computer Use Preview
+Outros modelos	
+0 / 0
+0 / 0
+0 / 0
+Gemini Embedding 1
+Outros modelos	
+0 / 100
+0 / 30K
+0 / 1K
+Gemini Embedding 2
+Outros modelos	
+0 / 100
+0 / 30K
+0 / 1K
+Gemini Robotics ER 2 Preview
+Outros modelos	
+0 / 5
+0 / 250K
+0 / 20
+Gemma 4 26B
+Outros modelos	
+0 / 30
+0 / 16K
+0 / 14.4K
+Gemma 4 31B
+Outros modelos	
+0 / 30
+0 / 16K
+0 / 14.4K
+Ferramentas
+Deep Research Pro Preview
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 2 Flash
+Fundamentação do mapa	-	-	
+0 / 0
+Computer Use Preview
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 2.5 Flash
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 2.5 Flash Lite
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 2.5 Pro
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 3 Flash
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 3.1 Pro
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 3.1 Flash Lite
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 3.1 Flash TTS
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 3.6 Flash
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 3.5 Flash Lite
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 3.5 Transcribe
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 3.8 Flash
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 4 Argon
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini Robotics ER 2 Preview
+Fundamentação do mapa	-	-	
+0 / 0
+Gemini 2
+Pesquisar conteúdo de embasamento	-	-	
+0 / 1.5K
+Gemini 2.5
+Pesquisar conteúdo de embasamento	-	-	
+0 / 1.5K
+Gemini 3 and newer
+Pesquisar conteúdo de embasamento	-	-	
+0 / 0
+Default
+Pesquisar conteúdo de embasamento	-	-	
+0 / 1.5K

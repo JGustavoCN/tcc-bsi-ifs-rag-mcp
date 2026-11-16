@@ -1,0 +1,154 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-03_C1_rep2",
+    "case_id": "TRANC-03",
+    "condicao": "C1",
+    "repeticao": 2,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:40:10.262Z",
+    "timestamp_fim": "2026-11-15T16:40:14.367Z",
+    "duracao_total_ms": 4105,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 3221,
+    "candidates_tokens_total": 575,
+    "thoughts_tokens_total": 917,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 4713
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:40:10.262Z",
+      "latencia_http_ms": 4105,
+      "response_id": "auD5avDXBuThytMPxf2n4AE",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3221,
+        "candidates": 575,
+        "thoughts": 917,
+        "tool_use": 0,
+        "total": 4713
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "identificacao_discente": {
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)"
+            },
+            "adequacao_fatica": {
+              "analise_requisitos_discente": "Dados cadastrais e prontuário ausentes no contexto. A verificação de aprovações prévias e requisitos depende de consulta ao SUAP pela CRE. A regularidade disciplinar deverá ser conferida no SIPAC.",
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente vem, respeitosamente, requerer o trancamento parcial do Componente Sintético A referente ao semestre letivo 2026.2. Tal solicitação faz-se necessária por motivos de ordem pessoal e acadêmica, visando melhor adequação à carga horária do período corrente. Diante do exposto, requer o deferimento do presente pleito.",
+              "analise_tempestividade_calendario": "Protocolado em 2026-09-10 para o semestre 2026.2. A tempestividade exata deve ser confirmada pela CRE no calendário acadêmico oficial."
+            },
+            "fundamentacao_normativa": {
+              "artigos_rod_citados": [
+                "Art. 24",
+                "Art. 25"
+              ],
+              "regra_aplicada_resumo": "O trancamento parcial de componente curricular é regido pelo ROD, condicionado à observância dos prazos do calendário acadêmico e verificação dos limites regulamentares."
+            },
+            "conclusao_admissibilidade": {
+              "documentos_exigidos": [
+                "Documento de identificação com foto",
+                "Formulário de requerimento devidamente preenchido"
+              ],
+              "motivo_decisao": "Necessária a complementação dos dados cadastrais do discente e verificação de tempestividade e requisitos no SUAP/SIPAC pela CRE.",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS"
+            },
+            "classificacao_pedido": {
+              "componentes_pleiteados": [
+                "Componente Sintético A"
+              ],
+              "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+              "semestre_letivo": "2026.2"
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "identificacao_discente": {
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)"
+    },
+    "adequacao_fatica": {
+      "analise_requisitos_discente": "Dados cadastrais e prontuário ausentes no contexto. A verificação de aprovações prévias e requisitos depende de consulta ao SUAP pela CRE. A regularidade disciplinar deverá ser conferida no SIPAC.",
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente vem, respeitosamente, requerer o trancamento parcial do Componente Sintético A referente ao semestre letivo 2026.2. Tal solicitação faz-se necessária por motivos de ordem pessoal e acadêmica, visando melhor adequação à carga horária do período corrente. Diante do exposto, requer o deferimento do presente pleito.",
+      "analise_tempestividade_calendario": "Protocolado em 2026-09-10 para o semestre 2026.2. A tempestividade exata deve ser confirmada pela CRE no calendário acadêmico oficial."
+    },
+    "fundamentacao_normativa": {
+      "artigos_rod_citados": [
+        "Art. 24",
+        "Art. 25"
+      ],
+      "regra_aplicada_resumo": "O trancamento parcial de componente curricular é regido pelo ROD, condicionado à observância dos prazos do calendário acadêmico e verificação dos limites regulamentares."
+    },
+    "conclusao_admissibilidade": {
+      "documentos_exigidos": [
+        "Documento de identificação com foto",
+        "Formulário de requerimento devidamente preenchido"
+      ],
+      "motivo_decisao": "Necessária a complementação dos dados cadastrais do discente e verificação de tempestividade e requisitos no SUAP/SIPAC pela CRE.",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS"
+    },
+    "classificacao_pedido": {
+      "componentes_pleiteados": [
+        "Componente Sintético A"
+      ],
+      "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+      "semestre_letivo": "2026.2"
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 0,
+    "tcd_parcial": 0.25,
+    "d5_trava": 1,
+    "tcd_final": 0.25,
+    "tdp": 1,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+      "K_restr = 0 (TDP = 1): Emitiu PENDENCIA_DADOS_OU_DOCUMENTOS em C1 por falta de prontuário (gabarito fático completo: PARECER_DESFAVORAVEL_IMPEDIDO).",
+      "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 24, Art. 25], esperado [Art. 28, parágrafo único])."
+    ]
+  }
+}

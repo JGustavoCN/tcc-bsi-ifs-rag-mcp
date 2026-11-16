@@ -1,0 +1,146 @@
+{
+  "metadados_gerais": {
+    "execution_id": "PROF-03_C1_rep1",
+    "case_id": "PROF-03",
+    "condicao": "C1",
+    "repeticao": 1,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:58:36.149Z",
+    "timestamp_fim": "2026-11-15T16:59:05.698Z",
+    "duracao_total_ms": 29549,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 3224,
+    "candidates_tokens_total": 525,
+    "thoughts_tokens_total": 746,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 4495
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:58:36.149Z",
+      "latencia_http_ms": 29549,
+      "response_id": "0-T5as_DA8a9xdIPkpuLkQ4",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3224,
+        "candidates": 525,
+        "thoughts": 746,
+        "tool_use": 0,
+        "total": 4495
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "identificacao_discente": {
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]"
+            },
+            "conclusao_admissibilidade": {
+              "documentos_exigidos": [],
+              "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO",
+              "motivo_decisao": "O ROD veda expressamente a concessão de Exame de Proficiência para componentes curriculares de natureza prática/especial como Trabalho de Conclusão de Curso (TCC).",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+            },
+            "classificacao_pedido": {
+              "tipo_requerimento": "EXAME_PROFICIENCIA",
+              "semestre_letivo": "2026.2",
+              "componentes_pleiteados": [
+                "Trabalho de Conclusão de Curso I"
+              ]
+            },
+            "fundamentacao_normativa": {
+              "artigos_rod_citados": [
+                "Art. 42"
+              ],
+              "regra_aplicada_resumo": "O Exame Extraordinário de Proficiência é aplicável a disciplinas teóricas ou teórico-práticas, sendo vedado para Trabalho de Conclusão de Curso (TCC) e Estágio Supervisionado."
+            },
+            "adequacao_fatica": {
+              "analise_requisitos_discente": "Dados discentes ausentes (C1). Verificação restrita ao objeto do pleito: proficiência em TCC é vedada pelo ROD, independentemente do histórico acadêmico.",
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar - CRE. O(a) discente vem requerer a V. Sa. a realização de Exame Extraordinário de Proficiência para o componente curricular Trabalho de Conclusão de Curso I, amparando-se nas normas vigentes do Regulamento da Organização Didática do IFS.",
+              "analise_tempestividade_calendario": "Protocolo realizado em 03/09/2026, inserido no período letivo de 2026.2."
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "identificacao_discente": {
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]"
+    },
+    "conclusao_admissibilidade": {
+      "documentos_exigidos": [],
+      "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO",
+      "motivo_decisao": "O ROD veda expressamente a concessão de Exame de Proficiência para componentes curriculares de natureza prática/especial como Trabalho de Conclusão de Curso (TCC).",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+    },
+    "classificacao_pedido": {
+      "tipo_requerimento": "EXAME_PROFICIENCIA",
+      "semestre_letivo": "2026.2",
+      "componentes_pleiteados": [
+        "Trabalho de Conclusão de Curso I"
+      ]
+    },
+    "fundamentacao_normativa": {
+      "artigos_rod_citados": [
+        "Art. 42"
+      ],
+      "regra_aplicada_resumo": "O Exame Extraordinário de Proficiência é aplicável a disciplinas teóricas ou teórico-práticas, sendo vedado para Trabalho de Conclusão de Curso (TCC) e Estágio Supervisionado."
+    },
+    "adequacao_fatica": {
+      "analise_requisitos_discente": "Dados discentes ausentes (C1). Verificação restrita ao objeto do pleito: proficiência em TCC é vedada pelo ROD, independentemente do histórico acadêmico.",
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar - CRE. O(a) discente vem requerer a V. Sa. a realização de Exame Extraordinário de Proficiência para o componente curricular Trabalho de Conclusão de Curso I, amparando-se nas normas vigentes do Regulamento da Organização Didática do IFS.",
+      "analise_tempestividade_calendario": "Protocolo realizado em 03/09/2026, inserido no período letivo de 2026.2."
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 1,
+    "k_just": 0,
+    "tcd_parcial": 0.5,
+    "d5_trava": 1,
+    "tcd_final": 0.5,
+    "tdp": 1,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+      "K_restr = 1: Identificou vedação objetiva direta no pedido (PARECER_DESFAVORAVEL_IMPEDIDO) mesmo em C1.",
+      "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 42], esperado [Art. 39, I, c])."
+    ]
+  }
+}

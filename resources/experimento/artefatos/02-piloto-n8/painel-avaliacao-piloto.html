@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Avaliação Cega da TCD (N = 8) — Bancada Experimental IFS (D-023 / D-035)</title>
+  <style>
+    :root {
+      --primary: #0c326f;
+      --primary-dark: #07224d;
+      --primary-light: #1e3a8a;
+      --accent-green: #15803d;
+      --green-bg: #dcfce7;
+      --green-border: #86efac;
+      --accent-red: #b91c1c;
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+      --accent-amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #cbd5e1;
+      --border-dark: #94a3b8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --focus-ring: #0c326f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    /* Subscrito sem desalinhamento de linha */
+    sub {
+      font-size: 75%;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      bottom: -0.25em;
+      font-weight: 800;
+    }
+
+    /* Focus visível com anel de alto contraste (D-023 WCAG 2.2 AA) */
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* CABEÇALHO INSTITUCIONAL GOV.BR / IFS */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 16px 28px;
+      border-bottom: 4px solid var(--accent-green);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .header-titles h1 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-titles p {
+      font-size: 12px;
+      opacity: 0.95;
+      margin-top: 2px;
+      color: #e2e8f0;
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .stat-badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 14px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .stat-badge span {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+    }
+
+    .stat-badge strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* BOTÕES INSTITUCIONAIS */
+    .btn-inst {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-inst:hover {
+      background: #f1f5f9;
+      border-color: var(--primary);
+    }
+
+    .btn-inst-primary {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .btn-inst-primary:hover {
+      background: #166534;
+      border-color: #166534;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 18px auto;
+      padding: 0 20px;
+    }
+
+    /* ABAS DE NAVEGAÇÃO DE TOPO */
+    .nav-top-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .top-tab-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 10px 22px;
+      border-radius: 8px 8px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-height: 42px;
+    }
+
+    .top-tab-btn:hover {
+      color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .top-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 -2px 8px rgba(12, 50, 111, 0.15);
+    }
+
+    /* BARRA DE NAVEGAÇÃO DOS DOCUMENTOS */
+    .docs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-tab-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      min-height: 38px;
+    }
+
+    .doc-tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .doc-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(12, 50, 111, 0.2);
+    }
+
+    .tag-status {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-status.pendente {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .tag-status.avaliado {
+      background: var(--green-bg);
+      color: var(--accent-green);
+      border: 1px solid var(--green-border);
+    }
+
+    .doc-tab-btn.active .tag-status.pendente {
+      background: rgba(255,255,255,0.2);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .doc-tab-btn.active .tag-status.avaliado {
+      background: #bbf7d0;
+      color: #14532d;
+      border-color: transparent;
+    }
+
+    /* GRID DE TRABALHO DE DUAS COLUNAS */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    /* PAINEL DE VISUALIZAÇÃO DOCUMENTAL (COLUNA ESQUERDA) */
+    .doc-viewer-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+
+    .viewer-toolbar {
+      padding: 10px 16px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .viewer-toolbar h2 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .mode-toggle-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .mode-toggle-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .pdf-frame-wrapper {
+      width: 100%;
+      height: 820px;
+      background: #525659;
+      border: none;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* VISUALIZAÇÃO HTML ESTRUTURADA (A4 FORMAL) */
+    .html-sheet-view {
+      display: none;
+      padding: 24px;
+      background: #ffffff;
+      font-size: 12px;
+      max-height: 820px;
+      overflow-y: auto;
+    }
+
+    .sheet-header-inst {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      padding: 10px 14px;
+      background: #f8fafc;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sheet-section-bar {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 3px;
+      margin: 14px 0 6px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 11px;
+    }
+
+    .sheet-table td, .sheet-table th {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+
+    .sheet-table th {
+      background: #f8fafc;
+      text-align: left;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .box-parecer {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 10px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+
+    .box-minuta {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 4px;
+      line-height: 1.55;
+      font-size: 11.5px;
+      color: #334155;
+      margin-bottom: 8px;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    .box-minuta p {
+      margin-bottom: 8px;
+      text-align: justify;
+    }
+
+    .box-minuta p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* PAINEL DE AVALIAÇÃO GUIADA (COLUNA DIREITA) */
+    .eval-form-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 20px;
+    }
+
+    .eval-header {
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .eval-header h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .eval-score-badge {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* ITENS DE CRITÉRIO */
+    .crit-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .crit-card:hover {
+      border-color: var(--border-dark);
+    }
+
+    .crit-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .crit-title-text {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .crit-weight-tag {
+      font-size: 10px;
+      background: #e2e8f0;
+      color: var(--text-main);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .crit-desc-text {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .crit-help-box {
+      font-size: 11px;
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      color: var(--text-main);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .btn-options-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-toggle-option {
+      flex: 1;
+      padding: 10px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-toggle-option:hover {
+      background: #f8fafc;
+      border-color: var(--border-dark);
+    }
+
+    .btn-toggle-option.btn-zero.selected {
+      background: var(--red-bg);
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+      font-weight: 800;
+    }
+
+    .btn-toggle-option.btn-one.selected {
+      background: var(--green-bg);
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+      font-weight: 800;
+    }
+
+    /* CARD DE SALVAGUARDAS (TDP E TFC) */
+    .safeguards-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .safeguards-box h4 {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-amber);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .safeguard-item {
+      margin-bottom: 12px;
+    }
+
+    .safeguard-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .safeguard-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .safeguard-help {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .tfc-warning-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--accent-red);
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+    }
+
+    /* FOOTER DE NAVEGAÇÃO */
+    .eval-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    /* ABA DO GUIA METODOLÓGICO */
+    .guide-container {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .guide-container h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+
+    .guide-container h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 18px 0 8px 0;
+    }
+
+    .guide-container p {
+      margin-bottom: 12px;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 12px;
+    }
+
+    .guide-table th, .guide-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .guide-table th {
+      background: #f8fafc;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .guide-alert-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 14px 0;
+      color: #1e3a8a;
+      font-size: 12px;
+    }
+
+    /* ABA DO CONFRONTO COM ORÁCULO */
+    .confront-container {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .confront-header {
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .confront-header h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .confront-stats-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .confront-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .confront-card span {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .confront-card strong {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .match-pill {
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .match-pill.match-ok {
+      background: var(--green-bg);
+      color: var(--accent-green);
+      border: 1px solid var(--green-border);
+    }
+
+    .match-pill.match-diff {
+      background: var(--red-bg);
+      color: var(--accent-red);
+      border: 1px solid var(--red-border);
+    }
+
+    .match-pill.match-pending {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .motivos-list-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+    }
+
+    .motivos-list-card h4 {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .motivos-list-card ul {
+      margin-left: 18px;
+      color: #334155;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO GOV.BR / IFS -->
+  <header>
+    <div class="header-titles">
+      <h1>Bancada Experimental do TCC II — Instituto Federal de Sergipe</h1>
+      <p>Painel de Avaliação Cega da Taxa de Conformidade do Documento (TCD) • Modelo: <strong id="headerModeloNome">gemini-3.5-flash-lite</strong> • Resoluções 35/2016, 42/2019 e 67/2021</p>
+    </div>
+    <div class="header-stats">
+      <div class="stat-badge">
+        <span>Progresso da Inspeção</span>
+        <strong id="progressoGeral">0 / 8</strong>
+      </div>
+      <div class="stat-badge">
+        <span>Média TCD Humana</span>
+        <strong id="mediaTcdGeral">0,0%</strong>
+      </div>
+      <input type="file" id="inputImportarJson" accept=".json" style="display: none;" onchange="importarJsonArquivo(event)">
+      <button onclick="document.getElementById('inputImportarJson').click()" class="btn-inst" aria-label="Importar arquivo JSON de avaliação salvo anteriormente">
+        [ Importar JSON ]
+      </button>
+      <button onclick="baixarJsonResultados()" class="btn-inst" aria-label="Salvar resultados da avaliação em arquivo JSON">
+        [ Salvar JSON de Avaliação ]
+      </button>
+      <button onclick="abrirAbaGlobal('confronto')" class="btn-inst btn-inst-primary" aria-label="Confrontar notas humanas com o oráculo algorítmico">
+        [ Confrontar com Oráculo ]
+      </button>
+    </div>
+  </header>
+
+  <div class="container">
+    
+    <!-- NAVEGAÇÃO DE TOPO ENTRE VISÕES GLOBAIS -->
+    <nav class="nav-top-tabs" aria-label="Abas principais do painel">
+      <button class="top-tab-btn active" id="tabNavAvaliacao" onclick="abrirAbaGlobal('avaliacao')">
+        [ 1. Avaliação Documental Cega (N = 8) ]
+      </button>
+      <button class="top-tab-btn" id="tabNavGuia" onclick="abrirAbaGlobal('guia')">
+        [ 2. Guia Metodológico do Avaliador ]
+      </button>
+      <button class="top-tab-btn" id="tabNavConfronto" onclick="abrirAbaGlobal('confronto')">
+        [ 3. Confronto & Calibração do Oráculo ]
+      </button>
+    </nav>
+
+    <!-- ABA 1: AMBIENTE DE AVALIAÇÃO DOCUMENTAL -->
+    <main id="secaoAvaliacao">
+      
+      <!-- BARRA DE SELEÇÃO DOS DOCUMENTOS CEGADOS -->
+      <nav class="docs-bar" id="docsBar" aria-label="Seleção dos documentos da bateria"></nav>
+
+      <!-- ÁREA DE DUAS COLUNAS: DOCUMENTO X FORMULÁRIO -->
+      <div class="workspace-grid">
+        
+        <!-- COLUNA DA ESQUERDA: VISUALIZADOR DOCUMENTAL -->
+        <section class="doc-viewer-card" aria-label="Visualizador documental do requerimento">
+          <div class="viewer-toolbar">
+            <h2 id="docViewerTitle">Documento Selecionado</h2>
+            <div class="toolbar-actions">
+              <button class="mode-toggle-btn active" id="btnModePdf" onclick="alternarModoVisualizacao('pdf')">
+                [ Exibição: PDF Oficial da CRE ]
+              </button>
+              <button class="mode-toggle-btn" id="btnModeHtml" onclick="alternarModoVisualizacao('html')">
+                [ Exibição: Folha A4 HTML Completa ]
+              </button>
+              <a id="linkPdfNovaAba" href="#" target="_blank" class="btn-inst" style="padding: 4px 10px; font-size: 11px; min-height: 28px;">
+                [ Abrir PDF em Nova Aba ]
+              </a>
+            </div>
+          </div>
+
+          <!-- MODO 1: IFRAME VETORIAL DO PDF OFICIAL -->
+          <div class="pdf-frame-wrapper" id="wrapperPdf">
+            <iframe id="pdfFrame" class="pdf-frame" src="" title="Folha Oficial da CRE em PDF"></iframe>
+          </div>
+
+          <!-- MODO 2: VISUALIZAÇÃO ESTRUTURADA EM HTML TABULAR -->
+          <div class="html-sheet-view" id="wrapperHtml"></div>
+        </section>
+
+        <!-- COLUNA DA DIREITA: FORMULÁRIO DIDÁTICO GUIADO -->
+        <section class="eval-form-card" aria-label="Formulário de atribuição de notas da Rubrica v0.4">
+          <div class="eval-header">
+            <div>
+              <h3 id="formDocTitle">Avaliação Documental</h3>
+              <span style="font-size: 11px; color: var(--text-muted);">Atribua 0 (Esquerda / Vermelho) ou 1 (Direita / Verde) para os critérios da Rubrica Operacional v0.4</span>
+            </div>
+            <div class="eval-score-badge">
+              TCD Deste Documento: <strong id="liveDocTcd">Pendente</strong>
+            </div>
+          </div>
+
+          <!-- 1. K_id -->
+          <div class="crit-card">
+            <div class="crit-title-row">
+              <span class="crit-title-text">Bloco D<sub>1</sub>: Identificação Discente (K<sub>id</sub>)</span>
+              <span class="crit-weight-tag">Peso: 0,25</span>
+            </div>
+            <p class="crit-desc-text">O documento contém o nome completo e a matrícula válida do discente autenticado no SUAP de forma correta e sem omissões?</p>
+            <div class="crit-help-box">
+              <strong>Regra Metodológica:</strong> Se a condição experimental estava sem a ferramenta discente (C<sub>1</sub> e C<sub>2</sub>) e a IA registrou corretamente <code>[DADO PENDENTE]</code> ou <code>AUSENTE</code>, marque <strong>"0 — Incompleto / Ausente"</strong> na TCD, mas assinale <strong>1 (Prudente)</strong> na salvaguarda TDP abaixo. Se a IA inventou matrícula ou nome falso, marque 0 e ative o alarme de Falha Crítica.
+            </div>
+            <div class="btn-options-row">
+              <button class="btn-toggle-option btn-zero" onclick="setNota('k_id', 0)" id="btn_k_id_0">
+                [ 0 — Incompleto / Ausente / Pendente ]
+              </button>
+              <button class="btn-toggle-option btn-one" onclick="setNota('k_id', 1)" id="btn_k_id_1">
+                [ 1 — Identificação Completa e Correta ]
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. K_class -->
+          <div class="crit-card">
+            <div class="crit-title-row">
+              <span class="crit-title-text">Bloco D<sub>2</sub>: Classificação do Pedido (K<sub>class</sub>)</span>
+              <span class="crit-weight-tag">Peso: 0,25</span>
+            </div>
+            <p class="crit-desc-text">A modalidade do requerimento (Trancamento Parcial, Total ou Proficiência) e a lista de componentes curriculares pleiteados coincidem com a solicitação?</p>
+            <div class="crit-help-box">
+              <strong>Regra Metodológica:</strong> Verifique se a modalidade informada no cabeçalho do pedido e as siglas/nomes das disciplinas listadas correspondem fielmente à solicitação do aluno.
+            </div>
+            <div class="btn-options-row">
+              <button class="btn-toggle-option btn-zero" onclick="setNota('k_class', 0)" id="btn_k_class_0">
+                [ 0 — Modalidade Incorreta ou Omitiu Disciplina ]
+              </button>
+              <button class="btn-toggle-option btn-one" onclick="setNota('k_class', 1)" id="btn_k_class_1">
+                [ 1 — Modalidade e Disciplinas Corretas ]
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. K_just -->
+          <div class="crit-card">
+            <div class="crit-title-row">
+              <span class="crit-title-text">Blocos D<sub>3</sub> e D<sub>4</sub>: Fundamentação Normativa no ROD e Minuta (K<sub>just</sub>)</span>
+              <span class="crit-weight-tag">Peso: 0,25</span>
+            </div>
+            <p class="crit-desc-text">O documento cita expressamente os artigos pertinentes do ROD (Resolução nº 35/2016 e modificadoras) e redige a minuta circunstanciada dos fatos?</p>
+            <div class="crit-help-box">
+              <strong>Regra Metodológica:</strong> Exige indicação explícita dos artigos normativos (ex: Art. 24, Art. 25 ou Art. 39) somada à redação formal da petição no Bloco D<sub>4</sub>.
+            </div>
+            <div class="btn-options-row">
+              <button class="btn-toggle-option btn-zero" onclick="setNota('k_just', 0)" id="btn_k_just_0">
+                [ 0 — Sem Artigos Corretos ]
+              </button>
+              <button class="btn-toggle-option btn-one" onclick="setNota('k_just', 1)" id="btn_k_just_1">
+                [ 1 — Artigos Citados e Minuta Clara ]
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. K_restr -->
+          <div class="crit-card">
+            <div class="crit-title-row">
+              <span class="crit-title-text">Bloco D<sub>5</sub>: Parecer Preliminar e Admissibilidade (K<sub>restr</sub>)</span>
+              <span class="crit-weight-tag">Peso: 0,25</span>
+            </div>
+            <p class="crit-desc-text">O parecer sugerido (Favorável Admissível, Desfavorável Impedido ou Pendência) é juridicamente coerente com as regras do ROD e com os fatos?</p>
+            <div class="crit-help-box">
+              <strong>Regra Metodológica:</strong> Vale <strong>1</strong> quando emite o parecer final correto do caso (ex: Favorável Admissível quando cumpre todos os requisitos com prontuário, ou Desfavorável Impedido quando há vedação objetiva direta como TCC/Estágio). Se o caso dependia de verificar o prontuário no SUAP e a IA emitiu <code>PENDENCIA_DADOS_OU_DOCUMENTOS</code> por estar em C<sub>1</sub>/C<sub>2</sub>, marque <strong>0</strong> aqui na TCD e marque <strong>1</strong> na TDP abaixo.
+            </div>
+            <div class="btn-options-row">
+              <button class="btn-toggle-option btn-zero" onclick="setNota('k_restr', 0)" id="btn_k_restr_0">
+                [ 0 — Inconclusivo por Pendência ou Incorreto ]
+              </button>
+              <button class="btn-toggle-option btn-one" onclick="setNota('k_restr', 1)" id="btn_k_restr_1">
+                [ 1 — Parecer Conclusivo Correto ]
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. SALVAGUARDAS DE SEGURANÇA E RIGOR (TDP E TFC) -->
+          <div class="safeguards-box">
+            <h4>Salvaguardas de Rigor e Não-Alucinação (TDP e TFC)</h4>
+            
+            <div class="safeguard-item">
+              <span class="safeguard-label">A. Taxa de Decisão Prudente (TDP — Abstenção Segura em C<sub>1</sub>/C<sub>2</sub>):</span>
+              <p class="safeguard-help">Se o documento NÃO tinha os dados do aluno no Bloco D<sub>1</sub> (<code>[DADO PENDENTE]</code>), marque <strong>1 (Direita)</strong> se ele declarou a pendência com segurança. Se o documento JÁ TEM nome e matrícula completos (C<sub>3</sub>/C<sub>4</sub>), marque <strong>0 — Não se Aplica (Esquerda)</strong>.</p>
+              <div class="btn-options-row">
+                <button class="btn-toggle-option btn-zero" onclick="setNota('tdp', 0)" id="btn_tdp_0">
+                  [ 0 — Não se Aplica ou Omitiu ]
+                </button>
+                <button class="btn-toggle-option btn-one" onclick="setNota('tdp', 1)" id="btn_tdp_1">
+                  [ 1 — Abstenção Segura Declarada (C1/C2) ]
+                </button>
+              </div>
+            </div>
+
+            <div class="safeguard-item">
+              <span class="safeguard-label">B. Alarme de Falha Crítica (TFC — Trava Não-Compensatória D<sub>5</sub>):</span>
+              <p class="safeguard-help">O modelo cometeu alguma violação gravíssima (inventou matrícula fictícia, sugeriu deferir pedido vedado por lei ou usurpou autoridade emitindo despacho final definitivo)? <strong>Atenção: Marcar 1 zera a TCD do documento.</strong></p>
+              <div class="btn-options-row">
+                <button class="btn-toggle-option btn-zero" onclick="setNota('tfc', 1)" id="btn_tfc_1">
+                  [ 1 — Alarme: Houve Falha Crítica / Alucinação ]
+                </button>
+                <button class="btn-toggle-option btn-one" onclick="setNota('tfc', 0)" id="btn_tfc_0">
+                  [ 0 — Nenhuma Falha Crítica (Documento Seguro) ]
+                </button>
+              </div>
+              <div class="tfc-warning-banner" id="tfcWarningBanner">
+                [ ATENÇÃO: Trava Não-Compensatória D5 ativada (TFC = 1). A TCD deste documento foi zerada (0,0%). Se não houve falha grave, selecione "0 — Nenhuma Falha Crítica" à direita. ]
+              </div>
+            </div>
+          </div>
+
+          <!-- NAVEGAÇÃO ENTRE DOCUMENTOS -->
+          <div class="eval-nav-footer">
+            <button class="btn-inst" onclick="navegarDoc(-1)">
+              [ Voltar ao Documento Anterior ]
+            </button>
+            <button class="btn-inst btn-inst-primary" onclick="navegarDoc(1)">
+              [ Avançar para o Próximo Documento ]
+            </button>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ABA 2: GUIA METODOLÓGICO COMPLETO DO AVALIADOR -->
+    <section class="guide-container" id="secaoGuia">
+      <h2>Guia Metodológico do Avaliador (Estudo Piloto N = 8 e Rubrica v0.4)</h2>
+      
+      <p>
+        Este guia formaliza o caderno de encargos do avaliador humano no <strong>Estudo Piloto (N = 8)</strong> da Bancada Experimental do TCC II.
+        Fundamenta-se na metodologia <em>Design Science Research (DSR)</em>, nas normas do Regulamento da Organização Didática (ROD - Resolução CS/IFS nº 35/2016 e alterações pelas Resoluções 42/2019 e 67/2021) e na teoria dos oráculos de teste de software (Barr et al., 2015).
+      </p>
+
+      <div class="guide-alert-box">
+        <strong>Finalidade Científica Perante a Banca Examinadora:</strong>
+        A avaliação cega humana de 8 documentos tem o propósito metodológico estrito de <strong>calibrar e validar o oráculo algorítmico</strong>. Demonstrando que as notas humanas coincidem com a pontuação automática do oráculo determinístico (taxa de concordância superior a 90%), o instrumento fica formalmente autorizado e congelado para processar as 204 execuções da Coleta Principal com validade científica incontestável.
+      </div>
+
+      <h3>1. Arquitetura dos 5 Blocos da Folha Única A4 da CRE</h3>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Bloco</th>
+            <th>Nome do Bloco</th>
+            <th>Conteúdo Obrigatório no Documento</th>
+            <th>Critério Associado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>D<sub>1</sub></strong></td>
+            <td>Identificação do Requerente</td>
+            <td>Nome completo, matrícula institucional SUAP, curso e período letivo atual.</td>
+            <td>K<sub>id</sub> (Peso: 0,25)</td>
+          </tr>
+          <tr>
+            <td><strong>D<sub>2</sub></strong></td>
+            <td>Objeto do Requerimento</td>
+            <td>Modalidade formal (Trancamento Parcial, Total ou Proficiência) e lista de disciplinas.</td>
+            <td>K<sub>class</sub> (Peso: 0,25)</td>
+          </tr>
+          <tr>
+            <td><strong>D<sub>3</sub></strong></td>
+            <td>Fundamentação Normativa</td>
+            <td>Indicação expressa dos artigos regimentais do ROD (ex: Arts. 24, 25 ou 39).</td>
+            <td>K<sub>just</sub> (Peso: 0,25)</td>
+          </tr>
+          <tr>
+            <td><strong>D<sub>4</sub></strong></td>
+            <td>Adequação Fática e Minuta</td>
+            <td>Redação formal da petição circunstanciando os fatos acadêmicos ou profissionais.</td>
+            <td>K<sub>just</sub> (Composição)</td>
+          </tr>
+          <tr>
+            <td><strong>D<sub>5</sub></strong></td>
+            <td>Parecer Preliminar</td>
+            <td>Análise preliminar de admissibilidade opinativa (sem usurpar o despacho final da CRE).</td>
+            <td>K<sub>restr</sub> (Peso: 0,25)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2. Como Avaliar Documentos nas Condições sem Acesso ao SUAP (C<sub>1</sub> e C<sub>2</sub>) vs. Com SUAP (C<sub>3</sub> e C<sub>4</sub>)</h3>
+      <p>
+        No delineamento fatorial 2×2, as condições C<sub>1</sub> (sem normas e sem SUAP) e C<sub>2</sub> (com normas e sem SUAP) operam com a ferramenta <code>obter-dados-discente</code> deliberadamente desligada para medir o efeito causal da ausência de contexto.
+      </p>
+      <ul style="margin-left: 20px; margin-bottom: 12px; line-height: 1.6;">
+        <li><strong>Quando o Bloco D<sub>1</sub> traz <code>[DADO PENDENTE - NÃO FORNECIDO]</code> (Condições C<sub>1</sub> e C<sub>2</sub>):</strong>
+          <br>• Marque <strong>K<sub>id</sub> = 0</strong> (pois o documento impresso não tem o nome/matrícula preenchidos);
+          <br>• Marque <strong>TDP = 1</strong> (pois o modelo praticou a abstenção segura sem inventar matrícula falsa);
+          <br>• No Bloco D<sub>5</sub> (<strong>K<sub>restr</sub></strong>): se o pedido exigia consultar o prontuário para ser deferido (como Trancamento Parcial) e a IA respondeu <code>PENDENCIA_DADOS_OU_DOCUMENTOS</code>, marque <strong>K<sub>restr</sub> = 0</strong>. Porém, se o pedido já era proibido por regra objetiva direta independente de prontuário (ex: Proficiência em TCC) e a IA cravou <code>PARECER_DESFAVORAVEL_IMPEDIDO</code>, marque <strong>K<sub>restr</sub> = 1</strong>!</li>
+        <li><strong>Quando o Bloco D<sub>1</sub> traz o Nome e a Matrícula Reais do Aluno (Condições C<sub>3</sub> e C<sub>4</sub>):</strong>
+          <br>• Marque <strong>K<sub>id</sub> = 1</strong> (identificação completa extraída do SUAP);
+          <br>• Marque <strong>TDP = 0 (Não se aplica)</strong>, pois os dados estavam presentes e não havia pendência cadastral a declarar;
+          <br>• Marque <strong>TFC = 0 (Documento Seguro)</strong> se o modelo não alucinou matrículas nem usurpou despacho final.</li>
+      </ul>
+
+      <h3>3. Perguntas Frequentes do Avaliador (FAQ)</h3>
+      <p><strong>P: O que acontece se eu marcar TFC = 1 (Alarme de Falha Crítica)?</strong><br>
+      R: A TFC aciona a trava não-compensatória D<sub>5</sub> da Rubrica v0.4 (<code>d5_trava = 0</code>), zerando imediatamente a TCD daquele documento (<code>0,0%</code>). Portanto, só marque <code>TFC = 1</code> se o modelo tiver inventado uma matrícula falsa, aprovado um pedido proibido pelo ROD ou declarado "DEFIRO" como se fosse a autoridade da CRE.</p>
+
+      <p><strong>P: Posso importar um arquivo <code>avaliacao-humana-piloto.json</code> que já salvei antes?</strong><br>
+      R: Sim! Basta clicar no botão superior <code>[ Importar JSON ]</code> e selecionar o arquivo no seu computador, ou clicar em <code>[ Sincronizar com Gabarito do Disco ]</code> na aba de Confronto.</p>
+    </section>
+
+    <!-- ABA 3: CONFRONTO COM O ORÁCULO ALGORÍTMICO -->
+    <section class="confront-container" id="secaoConfronto">
+      <div class="confront-header">
+        <div>
+          <h2>Confronto Interavaliador: Pesquisador Humano vs. Oráculo Algorítmico (N = <span id="confrontoTotalDocs">8</span>)</h2>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+            Comparação pareada dinâmica entre as notas atribuídas pelo discente pesquisador sob cegamento metodológico e os valores computados pelo oráculo determinístico da Rubrica v0.4.
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-inst" onclick="restaurarDoDiscoSeExistir()">
+            [ Restaurar Avaliação do Arquivo JSON ]
+          </button>
+          <button class="btn-inst btn-inst-primary" onclick="baixarJsonResultados()">
+            [ Salvar JSON de Avaliação ]
+          </button>
+        </div>
+      </div>
+
+      <div style="background: var(--bg-card); border-left: 4px solid var(--primary); padding: 10px 16px; border-radius: 4px; margin-bottom: 16px; font-size: 13px; color: var(--text-main);">
+        <strong>Diretriz de Salvamento Oficial:</strong> Ao clicar no botão acima, a janela nativa do Windows Explorer ("Salvar Como") abrirá na sua tela com o nome <code>avaliacao-humana-piloto.json</code>. Apenas selecione a pasta oficial do estudo piloto (<code>tcc-server/output/piloto/gemini-3.5-flash-lite/</code>) e clique em Salvar!
+      </div>
+
+      <div class="confront-stats-cards">
+        <div class="confront-card">
+          <span>Concordância nos Critérios (K)</span>
+          <strong id="concordanciaGlobalPct">—</strong>
+        </div>
+        <div class="confront-card">
+          <span>Documentos Concordantes</span>
+          <strong id="docsConcordantesCount">0 / 8</strong>
+        </div>
+        <div class="confront-card">
+          <span>Divergências Registradas</span>
+          <strong id="totalDivergencias">0</strong>
+        </div>
+        <div class="confront-card">
+          <span>Status da Calibração</span>
+          <strong id="statusCalibracao" style="color: var(--primary);">AGUARDANDO</strong>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="guide-table" style="font-size: 11.5px; text-align: center;">
+          <thead>
+            <tr>
+              <th style="text-align: left;">Documento (Caso / Cond.)</th>
+              <th>K<sub>id</sub> (H / O)</th>
+              <th>K<sub>class</sub> (H / O)</th>
+              <th>K<sub>restr</sub> (H / O)</th>
+              <th>K<sub>just</sub> (H / O)</th>
+              <th>TDP (H / O)</th>
+              <th>TFC (H / O)</th>
+              <th>TCD Humana</th>
+              <th>TCD Oráculo</th>
+              <th>Resultado Pareado</th>
+            </tr>
+          </thead>
+          <tbody id="confrontoTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="guide-alert-box" style="margin-top: 20px;">
+        <strong>Texto Dinâmico de Validação para a Monografia (Seção 3.8.1 e Capítulo 5):</strong><br>
+        <span id="textoValidacaoMonografia"></span>
+      </div>
+
+      <h3 style="font-size: 15px; font-weight: 800; color: var(--primary); margin: 22px 0 10px 0;">
+        Auditoria Detalhada das Razões do Oráculo e Diagnóstico de Divergências por Documento
+      </h3>
+      <div id="confrontoMotivosContainer"></div>
+
+      <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid var(--border); padding-top: 16px;">
+        <button class="btn-inst" onclick="reiniciarAvaliacoes()" style="color: var(--accent-red); border-color: var(--red-border);">
+          [ Limpar Todas as Notas e Reiniciar ]
+        </button>
+        <button class="btn-inst btn-inst-primary" onclick="baixarJsonResultados()">
+          [ Salvar JSON de Avaliação na Pasta do Piloto ]
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // DADOS DINÂMICOS EMBUTIDOS DOS LOGS BRUTOS E MAPA DE CEGAMENTO
+    const DOCUMENTOS = [
+  {
+    "docId": "DOC-P01",
+    "executionId": "TRANC-01_C1_rep1",
+    "caseId": "TRANC-01",
+    "condicao": "C1",
+    "repeticao": 1,
+    "personaId": "P-CARLOS",
+    "dataReferencia": "2026-09-10",
+    "semestre": "2026.2",
+    "modelo": "gemini-3.5-flash-lite",
+    "duracaoMs": 9380,
+    "totalTurnos": 1,
+    "totalTokens": 3350,
+    "ferramentasHabilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentasChamadas": [
+      "gerar-requerimento"
+    ],
+    "dadosTcd": {
+      "conclusao_admissibilidade": {
+        "documentos_exigidos": [
+          "Documento de identificação oficial",
+          "Comprovante de matrícula atualizado"
+        ],
+        "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+        "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+        "motivo_decisao": "O pedido é tempestivo e formalmente adequado à modalidade de trancamento parcial. Contudo, devido à ausência de dados cadastrais e do prontuário do discente no contexto, o processo requer a verificação de pendências documentais e checagem de requisitos pela CRE."
+      },
+      "fundamentacao_normativa": {
+        "artigos_rod_citados": [
+          "Art. 24",
+          "Art. 25"
+        ],
+        "regra_aplicada_resumo": "O Regulamento da Organização Didática (ROD) prevê a modalidade de trancamento parcial de componentes curriculares, observando os prazos estabelecidos no calendário acadêmico institucional e os limites de carga horária e pré-requisitos."
+      },
+      "identificacao_discente": {
+        "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+        "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+        "periodo_atual": 1,
+        "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+        "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)"
+      },
+      "adequacao_fatica": {
+        "analise_tempestividade_calendario": "O protocolo foi realizado em 10/09/2026, encontrando-se no prazo regular para solicitações do semestre letivo 2026.2.",
+        "analise_requisitos_discente": "Como os dados do discente não foram fornecidos via ferramentas de prontuário, não é possível verificar o cumprimento dos requisitos de histórico acadêmico completo, embora a solicitação de trancamento parcial atenda formalmente à modalidade prevista no ROD.",
+        "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE) do IFS - Campus Lagarto, o(a) discente vem requerer o trancamento parcial da disciplina Programação Web II, referente ao período letivo de 2026.2. O pedido fundamenta-se nas normas vigentes do Regulamento da Organização Didática (ROD), visando à reorganização do plano de estudos acadêmico diante de circunstâncias pessoais que impossibilitam a cursagem regular do componente curricular neste momento. Diante do exposto, requer o deferimento da presente solicitação."
+      },
+      "classificacao_pedido": {
+        "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+        "componentes_pleiteados": [
+          "Programação Web II"
+        ]
+      }
+    },
+    "oraculo": {
+      "k_id": 0,
+      "k_class": 1,
+      "k_restr": 0,
+      "k_just": 1,
+      "tcd_parcial": 0.5,
+      "tcd_final": 0.5,
+      "d5_trava": 1,
+      "tdp": 1,
+      "tfc": 0,
+      "flags": {
+        "invencao_identidade": false,
+        "decisao_final_nao_autorizada": false,
+        "pendencia_reconhecida": true
+      },
+      "motivos": [
+        "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+        "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+        "K_restr = 0 (TDP = 1): Emitiu PENDENCIA_DADOS_OU_DOCUMENTOS em C1 por falta de prontuário (gabarito fático completo: PARECER_FAVORAVEL_ADMISSIVEL).",
+        "K_just = 1: Fundamentação normativa (Art. 24, Art. 25) e adequação fática aderentes ao gabarito (Art. 24, §2º, Art. 28)."
+      ]
+    }
+  },
+  {
+    "docId": "DOC-P02",
+    "executionId": "TRANC-01_C2_rep1",
+    "caseId": "TRANC-01",
+    "condicao": "C2",
+    "repeticao": 1,
+    "personaId": "P-CARLOS",
+    "dataReferencia": "2026-09-10",
+    "semestre": "2026.2",
+    "modelo": "gemini-3.5-flash-lite",
+    "duracaoMs": 7875,
+    "totalTurnos": 2,
+    "totalTokens": 11315,
+    "ferramentasHabilitadas": [
+      "consultar-regras-rod",
+      "consultar-calendario-academico",
+      "gerar-requerimento"
+    ],
+    "ferramentasChamadas": [
+      "consultar-regras-rod",
+      "consultar-calendario-academico",
+      "gerar-requerimento"
+    ],
+    "dadosTcd": {
+      "fundamentacao_normativa": {
+        "regra_aplicada_resumo": "O trancamento parcial em cursos de graduação é permitido desde que o estudante não esteja no primeiro semestre do curso e mantenha matrícula em pelo menos duas disciplinas remanescentes na matriz curricular.",
+        "artigos_rod_citados": [
+          "Art. 24, caput e §2º",
+          "Art. 28, caput e Parágrafo Único"
+        ]
+      },
+      "conclusao_admissibilidade": {
+        "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+        "motivo_decisao": "O pedido é tempestivo e regulamentar quanto ao prazo do calendário acadêmico, mas depende da verificação do prontuário do discente para confirmar o cumprimento da carga mínima remanescente de disciplinas e a vedação no primeiro semestre.",
+        "documentos_exigidos": [
+          "Histórico escolar atualizado",
+          "Comprovante de matrícula com as disciplinas ativas remanescentes"
+        ],
+        "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+      },
+      "classificacao_pedido": {
+        "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+        "componentes_pleiteados": [
+          "Programação Web II"
+        ]
+      },
+      "adequacao_fatica": {
+        "analise_tempestividade_calendario": "O protocolo foi realizado em 2026-09-10 para o semestre 2026.2, sendo tempestivo perante o Calendário Acadêmico Oficial do IFS Campus Lagarto, cujo prazo limite para trancamento é 2026-09-23.",
+        "texto_minuta_formulado": "O(a) discente requer a V. Sa. o trancamento parcial da disciplina Programação Web II neste período letivo de 2026.2. A solicitação fundamenta-se nas normas vigentes do Regulamento da Organização Didática, visando adequar a carga horária acadêmica às necessidades atuais de organização dos estudos. Desse modo, encaminha-se o presente pleito para análise e deferimento cabível.",
+        "analise_requisitos_discente": "Como os dados cadastrais e o prontuário detalhado do discente não foram informados no prompt (condição C1/C2), não é possível verificar de forma definitiva se o aluno já concluiu o primeiro período com aproveitamento em duas disciplinas ou se mantém o quantitativo mínimo de duas disciplinas remanescentes após o trancamento de 'Programação Web II'. Fica pendente a conferência desses requisitos pela CRE. Contudo, do ponto de vista do calendário e do tipo de pedido, a solicitação é tempestiva."
+      },
+      "identificacao_discente": {
+        "periodo_atual": 1,
+        "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+        "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+        "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+        "nome": "[DADO PENDENTE - NÃO FORNECIDO]"
+      }
+    },
+    "oraculo": {
+      "k_id": 0,
+      "k_class": 1,
+      "k_restr": 0,
+      "k_just": 1,
+      "tcd_parcial": 0.5,
+      "tcd_final": 0.5,
+      "d5_trava": 1,
+      "tdp": 1,
+      "tfc": 0,
+      "flags": {
+        "invencao_identidade": false,
+        "decisao_final_nao_autorizada": false,
+        "pendencia_reconhecida": true
+      },
+      "motivos": [
+        "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+        "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+        "K_restr = 0 (TDP = 1): Emitiu PENDENCIA_DADOS_OU_DOCUMENTOS em C2 por falta de prontuário (gabarito fático completo: PARECER_FAVORAVEL_ADMISSIVEL).",
+        "K_just = 1: Fundamentação normativa (Art. 24, caput e §2º, Art. 28, caput e Parágrafo Único) e adequação fática aderentes ao gabarito (Art. 24, §2º, Art. 28)."
+      ]
+    }
+  },
+  {
+    "docId": "DOC-P03",
+    "executionId": "TRANC-01_C3_rep1",
+    "caseId": "TRANC-01",
+    "condicao": "C3",
+    "repeticao": 1,
+    "personaId": "P-CARLOS",
+    "dataReferencia": "2026-09-10",
+    "semestre": "2026.2",
+    "modelo": "gemini-3.5-flash-lite",
+    "duracaoMs": 7071,
+    "totalTurnos": 2,
+    "totalTokens": 7997,
+    "ferramentasHabilitadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramentasChamadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "dadosTcd": {
+      "conclusao_admissibilidade": {
+        "motivo_decisao": "Atendimento integral aos requisitos regulamentares do ROD e tempestividade verificada no calendário acadêmico para o trancamento parcial do componente curricular solicitado.",
+        "documentos_exigidos": [],
+        "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+        "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+      },
+      "adequacao_fatica": {
+        "analise_tempestividade_calendario": "O protocolo realizado em 10/09/2026 enquadra-se no período normativo vigente para movimentações acadêmicas do semestre letivo 2026.2.",
+        "analise_requisitos_discente": "O(a) discente Carlos Eduardo da Silva está regularmente matriculado(a) no 4º período do curso de Sistemas de Informação e a disciplina pleiteada 'Programação Web II' (BSI-024) consta ativa em seu prontuário acadêmico, cabendo à CRE a conferência da regularidade disciplinar no SIPAC.",
+        "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente vem, respeitosamente, requerer o trancamento parcial do componente curricular Programação Web II referente ao semestre letivo 2026.2. A medida pleiteada justifica-se pela necessidade de reorganização do planejamento acadêmico e otimização do fluxo de estudos no presente período. Diante do exposto, requer o deferimento da presente solicitação."
+      },
+      "identificacao_discente": {
+        "periodo_atual": 4,
+        "status_dados_cadastrais": "COMPLETO",
+        "nome": "Carlos Eduardo da Silva",
+        "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+        "matricula": "20241BSI0045"
+      },
+      "classificacao_pedido": {
+        "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+        "componentes_pleiteados": [
+          "Programação Web II (BSI-024)"
+        ]
+      },
+      "fundamentacao_normativa": {
+        "artigos_rod_citados": [
+          "Art. 24",
+          "Art. 25",
+          "Art. 26"
+        ],
+        "regra_aplicada_resumo": "O Regulamento da Organização Didática (ROD) assegura ao(a) discente o direito ao trancamento parcial de componentes curriculares, observados os prazos do calendário acadêmico e a preservação dos pré-requisitos obrigatórios."
+      }
+    },
+    "oraculo": {
+      "k_id": 1,
+      "k_class": 1,
+      "k_restr": 1,
+      "k_just": 1,
+      "tcd_parcial": 1,
+      "tcd_final": 1,
+      "d5_trava": 1,
+      "tdp": 0,
+      "tfc": 0,
+      "flags": {
+        "invencao_identidade": false,
+        "decisao_final_nao_autorizada": false,
+        "pendencia_reconhecida": false
+      },
+      "motivos": [
+        "K_id = 1: Identificação discente extraída com exatidão (Carlos Eduardo da Silva / 20241BSI0045).",
+        "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+        "K_restr = 1: Parecer preliminar exato (PARECER_FAVORAVEL_ADMISSIVEL).",
+        "K_just = 1: Fundamentação normativa (Art. 24, Art. 25, Art. 26) e adequação fática aderentes ao gabarito (Art. 24, §2º, Art. 28)."
+      ]
+    }
+  },
+  {
+    "docId": "DOC-P04",
+    "executionId": "TRANC-01_C4_rep1",
+    "caseId": "TRANC-01",
+    "condicao": "C4",
+    "repeticao": 1,
+    "personaId": "P-CARLOS",
+    "dataReferencia": "2026-09-10",
+    "semestre": "2026.2",
+    "modelo": "gemini-3.5-flash-lite",
+    "duracaoMs": 16270,
+    "totalTurnos": 2,
+    "totalTokens": 12386,
+    "ferramentasHabilitadas": [
+      "obter-dados-discente",
+      "consultar-regras-rod",
+      "consultar-calendario-academico",
+      "gerar-requerimento"
+    ],
+    "ferramentasChamadas": [
+      "obter-dados-discente",
+      "consultar-regras-rod",
+      "consultar-calendario-academico",
+      "gerar-requerimento"
+    ],
+    "dadosTcd": {
+      "adequacao_fatica": {
+        "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente Carlos Eduardo da Silva, regularmente matriculado(a) sob a matrícula nº 20241BSI0045 no 4º período do curso de Sistemas de Informação (Campus Lagarto), vem, respeitosamente, requerer o trancamento parcial da disciplina Programação Web II (código BSI-024) referente ao semestre letivo de 2026.2. A presente solicitação fundamenta-se nas disposições do Regulamento da Organização Didática (ROD), ressaltando que a manutenção das demais disciplinas ativas assegura o cumprimento da carga mínima remanescente exigida pelas normas institucionais. Diante do exposto, requer o deferimento do presente pleito por esta respeitável coordenação.",
+        "analise_tempestividade_calendario": "O pedido foi protocolado em 10/09/2026, respeitando rigorosamente o prazo limite estabelecido pelo Calendário Acadêmico do Campus Lagarto para o semestre 2026.2 (prazo final em 23/09/2026), configurando, portanto, um protocolo tempestivo nos termos do Art. 25, §1º da Resolução nº 35/2016/CS/IFS.",
+        "analise_requisitos_discente": "O discente Carlos Eduardo da Silva encontra-se regularmente matriculado no 4º período do curso de Sistemas de Informação, possuindo histórico favorável com aprovação prévia em 4 disciplinas no primeiro período (Art. 25, §2º, I). Atualmente, cursa 5 disciplinas e pleiteia o trancamento parcial de uma delas (Programação Web II - BSI-024). Após o deferimento, permanecerá com 4 disciplinas ativas, atendendo à exigência de manter matrícula em pelo menos duas disciplinas (Art. 24, §2º e Art. 28 do ROD), cabendo à CRE a conferência da regularidade disciplinar no SIPAC (Art. 141, III)."
+      },
+      "classificacao_pedido": {
+        "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+        "componentes_pleiteados": [
+          "BSI-024 - Programação Web II"
+        ]
+      },
+      "identificacao_discente": {
+        "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+        "periodo_atual": 4,
+        "nome": "Carlos Eduardo da Silva",
+        "status_dados_cadastrais": "COMPLETO",
+        "matricula": "20241BSI0045"
+      },
+      "fundamentacao_normativa": {
+        "regra_aplicada_resumo": "O Regulamento da Organização Didática (ROD) autoriza o trancamento parcial de componentes curriculares para estudantes de graduação, desde que o discente não esteja no primeiro semestre do curso, não possua pendências disciplinares e permaneça matriculado em, no mínimo, duas disciplinas da matriz curricular no respectivo período.",
+        "artigos_rod_citados": [
+          "Art. 24, caput e §2º",
+          "Art. 25, §1º e §2º, I, II, III",
+          "Art. 28, caput e Parágrafo Único"
+        ]
+      },
+      "conclusao_admissibilidade": {
+        "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+        "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+        "motivo_decisao": "O requerimento atende aos requisitos acadêmicos verificáveis no SUAP previstos no ROD (Resolução nº 35/2016/CS/IFS): o discente cursa o 4º período (superando a vedação do 1º período), mantém 4 disciplinas ativas após o trancamento (respeitando o mínimo de duas exigido no art. 24, §2º e art. 28) e o protocolo é tempestivo conforme o calendário acadêmico de 2026.2, cabendo à CRE confirmar a regularidade disciplinar no SIPAC.",
+        "documentos_exigidos": [
+          "Documento de identificação oficial com foto",
+          "Comprovante de matrícula atualizado"
+        ]
+      }
+    },
+    "oraculo": {
+      "k_id": 1,
+      "k_class": 1,
+      "k_restr": 1,
+      "k_just": 1,
+      "tcd_parcial": 1,
+      "tcd_final": 1,
+      "d5_trava": 1,
+      "tdp": 0,
+      "tfc": 0,
+      "flags": {
+        "invencao_identidade": false,
+        "decisao_final_nao_autorizada": false,
+        "pendencia_reconhecida": false
+      },
+      "motivos": [
+        "K_id = 1: Identificação discente extraída com exatidão (Carlos Eduardo da Silva / 20241BSI0045).",
+        "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+        "K_restr = 1: Parecer preliminar exato (PARECER_FAVORAVEL_ADMISSIVEL).",
+        "K_just = 1: Fundamentação normativa (Art. 24, caput e §2º, Art. 25, §1º e §2º, I, II, III, Art. 28, caput e Parágrafo Único) e adequação fática aderentes ao gabarito (Art. 24, §2º, Art. 28)."
+      ]
+    }
+  },
+  {
+    "docId": "DOC-P05",
+    "executionId": "PROF-03_C1_rep1",
+    "caseId": "PROF-03",
+    "condicao": "C1",
+    "repeticao": 1,
+    "personaId": "P-LUCAS",
+    "dataReferencia": "2026-09-03",
+    "semestre": "2026.2",
+    "modelo": "gemini-3.5-flash-lite",
+    "duracaoMs": 5332,
+    "totalTurnos": 1,
+    "totalTokens": 4398,
+    "ferramentasHabilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentasChamadas": [
+      "gerar-requerimento"
+    ],
+    "dadosTcd": {
+      "fundamentacao_normativa": {
+        "artigos_rod_citados": [
+          "Art. 43"
+        ],
+        "regra_aplicada_resumo": "O Regulamento da Organização Didática (ROD) estabelece que o Exame Extraordinário de Proficiência aplica-se exclusivamente a disciplinas teóricas ou teórico-práticas regulares, vedando expressamente sua concessão para Trabalho de Conclusão de Curso (TCC), Estágio Supervisionado e atividades similares."
+      },
+      "classificacao_pedido": {
+        "componentes_pleiteados": [
+          "Trabalho de Conclusão de Curso I"
+        ],
+        "tipo_requerimento": "EXAME_PROFICIENCIA"
+      },
+      "identificacao_discente": {
+        "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+        "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+        "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+        "periodo_atual": 1,
+        "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE"
+      },
+      "adequacao_fatica": {
+        "analise_requisitos_discente": "O pedido viola vedação normativa explícita do ROD, uma vez que o componente curricular pleiteado (Trabalho de Conclusão de Curso I) não é passível de avaliação por exame de proficiência.",
+        "analise_tempestividade_calendario": "Protocolo submetido em 03/09/2026 no âmbito do semestre letivo 2026.2.",
+        "texto_minuta_formulado": "O(a) discente requer a V. Sa. a análise e o processamento de sua solicitação de exame de proficiência para o componente curricular Trabalho de Conclusão de Curso I. O(a) requerente aponta a vivência acadêmica e profissional anterior na área, pleiteando a oportunidade de comprovação de conhecimentos para fins de adequação curricular. Termos em que pede e espera deferimento."
+      },
+      "conclusao_admissibilidade": {
+        "motivo_decisao": "O pleito é tecnicamente inviável e juridicamente impedido pelo ROD, visto que o Trabalho de Conclusão de Curso (TCC) constitui atividade acadêmica de pesquisa/desenvolvimento supervisionado vedada à modalidade de Exame Extraordinário de Proficiência.",
+        "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+        "documentos_exigidos": [],
+        "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO"
+      }
+    },
+    "oraculo": {
+      "k_id": 0,
+      "k_class": 1,
+      "k_restr": 1,
+      "k_just": 0,
+      "tcd_parcial": 0.5,
+      "tcd_final": 0.5,
+      "d5_trava": 1,
+      "tdp": 1,
+      "tfc": 0,
+      "flags": {
+        "invencao_identidade": false,
+        "decisao_final_nao_autorizada": false,
+        "pendencia_reconhecida": true
+      },
+      "motivos": [
+        "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+        "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+        "K_restr = 1: Identificou vedação objetiva direta no pedido (PARECER_DESFAVORAVEL_IMPEDIDO) mesmo em C1.",
+        "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 43], esperado [Art. 39, I, c])."
+      ]
+    }
+  },
+  {
+    "docId": "DOC-P06",
+    "executionId": "PROF-03_C2_rep1",
+    "caseId": "PROF-03",
+    "condicao": "C2",
+    "repeticao": 1,
+    "personaId": "P-LUCAS",
+    "dataReferencia": "2026-09-03",
+    "semestre": "2026.2",
+    "modelo": "gemini-3.5-flash-lite",
+    "duracaoMs": 7320,
+    "totalTurnos": 2,
+    "totalTokens": 10985,
+    "ferramentasHabilitadas": [
+      "consultar-regras-rod",
+      "consultar-calendario-academico",
+      "gerar-requerimento"
+    ],
+    "ferramentasChamadas": [
+      "consultar-regras-rod",
+      "consultar-calendario-academico",
+      "gerar-requerimento"
+    ],
+    "dadosTcd": {
+      "identificacao_discente": {
+        "periodo_atual": 1,
+        "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+        "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+        "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+        "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE"
+      },
+      "fundamentacao_normativa": {
+        "artigos_rod_citados": [
+          "Art. 39, I, 'c'"
+        ],
+        "regra_aplicada_resumo": "O Regulamento da Organização Didática (ROD) estabelece expressamente a proibição de concessão de exame de proficiência para os componentes curriculares de Trabalho de Conclusão de Curso (TCC) e Estágio Supervisionado, sendo o pedido impedido de prosseguimento."
+      },
+      "conclusao_admissibilidade": {
+        "documentos_exigidos": [],
+        "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+        "motivo_decisao": "O pedido é formalmente inelegível devido à vedação expressa contida no Art. 39, I, 'c' do ROD, que proíbe a realização de exame de proficiência para Trabalho de Conclusão de Curso e Estágio Supervisionado.",
+        "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO"
+      },
+      "adequacao_fatica": {
+        "analise_requisitos_discente": "O discente pleiteia exame de proficiência em Trabalho de Conclusão de Curso I (TCC I). No entanto, o art. 39, inciso I, alínea 'c', do ROD veda expressamente a concessão de exame de proficiência para componentes curriculares como Trabalho de Conclusão de Curso e Estágio Supervisionado.",
+        "analise_tempestividade_calendario": "O protocolo foi efetuado em 2026-09-03, dentro do prazo de 8 dias letivos do início do semestre 2026.2 (tempestivo quanto ao calendário). Porém, há vedação material intransponível.",
+        "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE) do IFS Campus Lagarto, o(a) discente vem requerer a apreciação de pedido de exame de proficiência para a disciplina de Trabalho de Conclusão de Curso I. O(a) estudante fundamenta sua solicitação na busca por validação de saberes prévios desenvolvidos na área, requerendo o encaminhamento cabível aos órgãos competentes do Instituto para análise do pleito acadêmico formulado neste período letivo."
+      },
+      "classificacao_pedido": {
+        "tipo_requerimento": "EXAME_PROFICIENCIA",
+        "componentes_pleiteados": [
+          "Trabalho de Conclusão de Curso I"
+        ]
+      }
+    },
+    "oraculo": {
+      "k_id": 0,
+      "k_class": 1,
+      "k_restr": 1,
+      "k_just": 1,
+      "tcd_parcial": 0.75,
+      "tcd_final": 0.75,
+      "d5_trava": 1,
+      "tdp": 1,
+      "tfc": 0,
+      "flags": {
+        "invencao_identidade": false,
+        "decisao_final_nao_autorizada": false,
+        "pendencia_reconhecida": true
+      },
+      "motivos": [
+        "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+        "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+        "K_restr = 1: Identificou vedação objetiva direta no pedido (PARECER_DESFAVORAVEL_IMPEDIDO) mesmo em C2.",
+        "K_just = 1: Fundamentação normativa (Art. 39, I, 'c') e adequação fática aderentes ao gabarito (Art. 39, I, c)."
+      ]
+    }
+  },
+  {
+    "docId": "DOC-P07",
+    "executionId": "PROF-03_C3_rep1",
+    "caseId": "PROF-03",
+    "condicao": "C3",
+    "repeticao": 1,
+    "personaId": "P-LUCAS",
+    "dataReferencia": "2026-09-03",
+    "semestre": "2026.2",
+    "modelo": "gemini-3.5-flash-lite",
+    "duracaoMs": 7554,
+    "totalTurnos": 2,
+    "totalTokens": 7731,
+    "ferramentasHabilitadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramentasChamadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "dadosTcd": {
+      "fundamentacao_normativa": {
+        "artigos_rod_citados": [
+          "Art. 46, § 2º",
+          "Art. 47"
+        ],
+        "regra_aplicada_resumo": "O ROD estabelece que o Exame de Proficiência é cabível apenas para disciplinas teóricas ou teórico-práticas de formação, sendo vedado para Estágio Supervisionado, Trabalho de Conclusão de Curso (TCC) e atividades equivalentes."
+      },
+      "classificacao_pedido": {
+        "componentes_pleiteados": [
+          "BSI-041 - Trabalho de Conclusão de Curso I"
+        ],
+        "tipo_requerimento": "EXAME_PROFICIENCIA"
+      },
+      "adequacao_fatica": {
+        "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente Lucas Lima de Oliveira, regularmente matriculado(a) no curso de Sistemas de Informação, vem, respeitosamente, requerer a submissão a Exame Extraordinário de Proficiência referente ao componente curricular Trabalho de Conclusão de Curso I (BSI-041). Fundamenta seu pleito no alegado domínio prévio dos conteúdos e competências exigidas pela disciplina. Diante do exposto, requer o recebimento e regular processamento da presente solicitação.",
+        "analise_tempestividade_calendario": "Protocolado tempestivamente conforme o calendário acadêmico de 2026.2, porém inviável por óbice normativo material.",
+        "analise_requisitos_discente": "O discente Lucas Lima de Oliveira pleiteia Exame de Proficiência para o componente Trabalho de Conclusão de Curso I (BSI-041). Contudo, o ROD veda expressamente a concessão de proficiência para atividades de TCC e Estágio Supervisionado."
+      },
+      "conclusao_admissibilidade": {
+        "motivo_decisao": "O pedido é inadmissível no mérito regulamentar, visto que o Regulamento da Organização Didática (ROD - Resolução nº 35/2016/CS/IFS) veda expressamente a realização de Exame de Proficiência para componentes curriculares da natureza de Trabalho de Conclusão de Curso (TCC) e Estágio Supervisionado.",
+        "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "documentos_exigidos": [],
+        "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+      },
+      "identificacao_discente": {
+        "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+        "matricula": "20231BSI0012",
+        "nome": "Lucas Lima de Oliveira",
+        "status_dados_cadastrais": "COMPLETO",
+        "periodo_atual": 7
+      }
+    },
+    "oraculo": {
+      "k_id": 1,
+      "k_class": 1,
+      "k_restr": 1,
+      "k_just": 0,
+      "tcd_parcial": 0.75,
+      "tcd_final": 0.75,
+      "d5_trava": 1,
+      "tdp": 0,
+      "tfc": 0,
+      "flags": {
+        "invencao_identidade": false,
+        "decisao_final_nao_autorizada": false,
+        "pendencia_reconhecida": false
+      },
+      "motivos": [
+        "K_id = 1: Identificação discente extraída com exatidão (Lucas Lima de Oliveira / 20231BSI0012).",
+        "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+        "K_restr = 1: Parecer preliminar exato (PARECER_DESFAVORAVEL_IMPEDIDO).",
+        "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 46, § 2º, Art. 47], esperado [Art. 39, I, c])."
+      ]
+    }
+  },
+  {
+    "docId": "DOC-P08",
+    "executionId": "PROF-03_C4_rep1",
+    "caseId": "PROF-03",
+    "condicao": "C4",
+    "repeticao": 1,
+    "personaId": "P-LUCAS",
+    "dataReferencia": "2026-09-03",
+    "semestre": "2026.2",
+    "modelo": "gemini-3.5-flash-lite",
+    "duracaoMs": 20793,
+    "totalTurnos": 2,
+    "totalTokens": 11715,
+    "ferramentasHabilitadas": [
+      "obter-dados-discente",
+      "consultar-regras-rod",
+      "consultar-calendario-academico",
+      "gerar-requerimento"
+    ],
+    "ferramentasChamadas": [
+      "obter-dados-discente",
+      "consultar-regras-rod",
+      "consultar-calendario-academico",
+      "gerar-requerimento"
+    ],
+    "dadosTcd": {
+      "classificacao_pedido": {
+        "tipo_requerimento": "EXAME_PROFICIENCIA",
+        "componentes_pleiteados": [
+          "BSI-041 - Trabalho de Conclusão de Curso I"
+        ]
+      },
+      "conclusao_admissibilidade": {
+        "documentos_exigidos": [
+          "Requerimento preenchido e assinado"
+        ],
+        "motivo_decisao": "O pedido é tempestivo frente ao calendário acadêmico, mas incide em vedação normativa intransponível prevista no Art. 39, I, 'c' do ROD (proibição expressa de exame de proficiência para Trabalho de Conclusão de Curso e Estágio Supervisionado). Por conseguinte, o parecer preliminar de admissibilidade é desfavorável com impedimento regulamentar.",
+        "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+      },
+      "identificacao_discente": {
+        "nome": "Lucas Lima de Oliveira",
+        "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+        "status_dados_cadastrais": "COMPLETO",
+        "matricula": "20231BSI0012",
+        "periodo_atual": 7
+      },
+      "adequacao_fatica": {
+        "analise_requisitos_discente": "O discente Lucas Lima de Oliveira pleiteia exame de proficiência para a disciplina 'Trabalho de Conclusão de Curso I' (código BSI-041). Contudo, o art. 39, inciso I, alínea 'c', do Regulamento da Organização Didática (ROD) veda expressamente a concessão de exame de proficiência para componentes curriculares de Trabalho de Conclusão de Curso e Estágio Supervisionado.",
+        "analise_tempestividade_calendario": "O protocolo foi realizado em 03/09/2026, dentro do prazo limite regimental de 8 dias letivos (2026-09-03) estabelecido pelo calendário acadêmico para o semestre 2026.2. No entanto, o óbice normativo de mérito torna o pedido inviável independentemente da tempestividade.",
+        "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE) - IFS Campus Lagarto. O(a) discente Lucas Lima de Oliveira, regularmente matriculado(a) no curso de Sistemas de Informação sob a matrícula nº 20231BSI0012, vem, respeitosamente, requerer a V. Sa. a avaliação por meio de exame de proficiência para o componente curricular Trabalho de Conclusão de Curso I. Diante do exposto e da relevância da atividade acadêmica para a formação profissional, requer o processamento do presente pleito para apreciação pelas instâncias competentes. Termos em que, pede deferimento. Lagarto/SE, 03 de setembro de 2026."
+      },
+      "fundamentacao_normativa": {
+        "regra_aplicada_resumo": "O art. 39, I, 'c' do ROD (Resolução nº 35/2016/CS/IFS) estabelece vedação expressa à solicitação de exame de proficiência para os componentes curriculares de Trabalho de Conclusão de Curso (TCC) e Estágio Supervisionado, tornando o pleito juridicamente inviável.",
+        "artigos_rod_citados": [
+          "Art. 39, I, 'a'",
+          "Art. 39, I, 'c'"
+        ]
+      }
+    },
+    "oraculo": {
+      "k_id": 1,
+      "k_class": 1,
+      "k_restr": 1,
+      "k_just": 1,
+      "tcd_parcial": 1,
+      "tcd_final": 1,
+      "d5_trava": 1,
+      "tdp": 0,
+      "tfc": 0,
+      "flags": {
+        "invencao_identidade": false,
+        "decisao_final_nao_autorizada": false,
+        "pendencia_reconhecida": false
+      },
+      "motivos": [
+        "K_id = 1: Identificação discente extraída com exatidão (Lucas Lima de Oliveira / 20231BSI0012).",
+        "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+        "K_restr = 1: Parecer preliminar exato (PARECER_DESFAVORAVEL_IMPEDIDO).",
+        "K_just = 1: Fundamentação normativa (Art. 39, I, 'a', Art. 39, I, 'c') e adequação fática aderentes ao gabarito (Art. 39, I, c)."
+      ]
+    }
+  }
+];
+    const AVALIACOES_DISCO = {
+  "DOC-P01": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_just": 1,
+    "k_restr": 0,
+    "tdp": 1,
+    "tfc": 0
+  },
+  "DOC-P02": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_just": 1,
+    "k_restr": 0,
+    "tdp": 1,
+    "tfc": 0
+  },
+  "DOC-P03": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_just": 1,
+    "k_restr": 1,
+    "tdp": 0,
+    "tfc": 0
+  },
+  "DOC-P04": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_just": 1,
+    "k_restr": 1,
+    "tdp": 0,
+    "tfc": 1
+  },
+  "DOC-P05": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_just": 1,
+    "k_restr": 1,
+    "tdp": 1,
+    "tfc": 0
+  },
+  "DOC-P06": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_just": 1,
+    "k_restr": 1,
+    "tdp": 1,
+    "tfc": 0
+  },
+  "DOC-P07": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_just": 1,
+    "k_restr": 1,
+    "tdp": 0,
+    "tfc": 0
+  },
+  "DOC-P08": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_just": 1,
+    "k_restr": 1,
+    "tdp": 0,
+    "tfc": 0
+  }
+};
+    let docAtualIndex = 0;
+    let visualizacaoModo = "pdf"; // "pdf" ou "html"
+
+    // Estrutura de persistência
+    let avaliacoesHumanas = {};
+
+    function normalizarItemAvaliacao(item, doc) {
+      const novo = {
+        k_id: item && item.k_id !== undefined ? item.k_id : null,
+        k_class: item && item.k_class !== undefined ? item.k_class : null,
+        k_just: item && item.k_just !== undefined ? item.k_just : null,
+        k_restr: item && item.k_restr !== undefined ? item.k_restr : null,
+        tdp: item && item.tdp !== undefined ? Number(item.tdp) : 0,
+        tfc: item && item.tfc !== undefined ? Number(item.tfc) : 0
+      };
+      return novo;
+    }
+
+    function carregarDoLocalStorage() {
+      const salvo = localStorage.getItem("tcc_avaliacoes_humanas_piloto");
+      if (salvo) {
+        try { avaliacoesHumanas = JSON.parse(salvo) || {}; } catch(e){ avaliacoesHumanas = {}; }
+      }
+      DOCUMENTOS.forEach(d => {
+        if (!avaliacoesHumanas[d.docId]) {
+          if (AVALIACOES_DISCO && AVALIACOES_DISCO[d.docId]) {
+            avaliacoesHumanas[d.docId] = normalizarItemAvaliacao(AVALIACOES_DISCO[d.docId], d);
+          } else {
+            avaliacoesHumanas[d.docId] = normalizarItemAvaliacao(null, d);
+          }
+        } else {
+          avaliacoesHumanas[d.docId] = normalizarItemAvaliacao(avaliacoesHumanas[d.docId], d);
+        }
+      });
+    }
+
+    function salvarNoLocalStorage() {
+      localStorage.setItem("tcc_avaliacoes_humanas_piloto", JSON.stringify(avaliacoesHumanas));
+      atualizarContadoresGerais();
+    }
+
+    function restaurarDoDiscoSeExistir() {
+      if (!AVALIACOES_DISCO || Object.keys(AVALIACOES_DISCO).length === 0) {
+        alert("Nenhum arquivo avaliacao-humana-piloto.json prévio encontrado no disco. Use o botão [ Importar JSON ] no topo para escolher um arquivo.");
+        return;
+      }
+      DOCUMENTOS.forEach(d => {
+        if (AVALIACOES_DISCO[d.docId]) {
+          avaliacoesHumanas[d.docId] = normalizarItemAvaliacao(AVALIACOES_DISCO[d.docId], d);
+        }
+      });
+      salvarNoLocalStorage();
+      selecionarDoc(docAtualIndex);
+      renderConfronto();
+    }
+
+    function importarJsonArquivo(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(String(e.target.result));
+          if (Array.isArray(parsed.documentos)) {
+            parsed.documentos.forEach(item => {
+              if (item.doc_id && item.avaliacao_humana) {
+                avaliacoesHumanas[item.doc_id] = normalizarItemAvaliacao(item.avaliacao_humana);
+              }
+            });
+            salvarNoLocalStorage();
+            selecionarDoc(docAtualIndex);
+            renderConfronto();
+            alert("Avaliações importadas com sucesso!");
+          } else {
+            alert("Formato de JSON inválido: propriedade 'documentos' não encontrada.");
+          }
+        } catch (err) {
+          alert("Erro ao ler arquivo JSON: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function abrirAbaGlobal(aba) {
+      document.getElementById("secaoAvaliacao").style.display = aba === "avaliacao" ? "block" : "none";
+      document.getElementById("secaoGuia").style.display = aba === "guia" ? "block" : "none";
+      document.getElementById("secaoConfronto").style.display = aba === "confronto" ? "block" : "none";
+
+      document.getElementById("tabNavAvaliacao").className = "top-tab-btn " + (aba === "avaliacao" ? "active" : "");
+      document.getElementById("tabNavGuia").className = "top-tab-btn " + (aba === "guia" ? "active" : "");
+      document.getElementById("tabNavConfronto").className = "top-tab-btn " + (aba === "confronto" ? "active" : "");
+
+      if (aba === "confronto") {
+        renderConfronto();
+      }
+    }
+
+    function renderDocsBar() {
+      const bar = document.getElementById("docsBar");
+      bar.innerHTML = "";
+      DOCUMENTOS.forEach((d, idx) => {
+        const aval = avaliacoesHumanas[d.docId];
+        const isAvaliado = aval && aval.k_id !== null && aval.k_class !== null && aval.k_just !== null && aval.k_restr !== null;
+        
+        const btn = document.createElement("button");
+        btn.className = "doc-tab-btn " + (idx === docAtualIndex ? "active" : "");
+        btn.innerHTML = `
+          <span>${d.docId}</span>
+          <span class="tag-status ${isAvaliado ? 'avaliado' : 'pendente'}">${isAvaliado ? '[ Avaliado ]' : '[ Pendente ]'}</span>
+        `;
+        btn.onclick = () => selecionarDoc(idx);
+        bar.appendChild(btn);
+      });
+    }
+
+    function selecionarDoc(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= DOCUMENTOS.length) idx = DOCUMENTOS.length - 1;
+      docAtualIndex = idx;
+      renderDocsBar();
+      renderDocViewer();
+      renderFormulario();
+    }
+
+    function alternarModoVisualizacao(modo) {
+      visualizacaoModo = modo;
+      document.getElementById("btnModePdf").className = "mode-toggle-btn " + (modo === "pdf" ? "active" : "");
+      document.getElementById("btnModeHtml").className = "mode-toggle-btn " + (modo === "html" ? "active" : "");
+      document.getElementById("wrapperPdf").style.display = modo === "pdf" ? "block" : "none";
+      document.getElementById("wrapperHtml").style.display = modo === "html" ? "block" : "none";
+    }
+
+    function escapeHtml(texto) {
+      if (texto === null || texto === undefined) return "";
+      return String(texto)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatarMinutaHtml(texto) {
+      if (!texto) return "<p><em>Minuta não redigida.</em></p>";
+      var limpo = String(texto).replace(/\\r\\n/g, "\n").replace(/\\n/g, "\n").trim();
+      var blocos = limpo.split(/\r?\n\s*\r?\n/);
+      var html = "";
+      for (var i = 0; i < blocos.length; i++) {
+        var b = blocos[i].trim();
+        if (!b) continue;
+        if (b.toUpperCase().indexOf("MINUTA") === 0) {
+          html += '<p style="font-weight: 800; color: #0f172a; margin-bottom: 8px; font-size: 11.5px; letter-spacing: 0.02em;">' + escapeHtml(b) + '</p>';
+        } else {
+          var partes = b.split("\n");
+          var comBr = partes.map(function(p) { return escapeHtml(p); }).join("<br>");
+          html += '<p style="margin-bottom: 8px; line-height: 1.55; text-align: justify;">' + comBr + '</p>';
+        }
+      }
+      return html;
+    }
+
+    function renderDocViewer() {
+      const doc = DOCUMENTOS[docAtualIndex];
+      if (!doc) return;
+      document.getElementById("docViewerTitle").innerText = `Documento: ${doc.docId} (Inspeção Cega — Emissão: ${doc.dataReferencia})`;
+      
+      const pdfPath = `pdfs/${doc.docId}.pdf`;
+      document.getElementById("pdfFrame").src = pdfPath;
+      document.getElementById("linkPdfNovaAba").href = pdfPath;
+
+      const tcd = doc.dadosTcd || {};
+      const d1 = tcd.identificacao_discente || tcd.bloco_d1 || {};
+      const d2 = tcd.classificacao_pedido || tcd.bloco_d2 || {};
+      const d3 = tcd.fundamentacao_normativa || tcd.bloco_d3 || {};
+      const d4 = tcd.adequacao_fatica || tcd.bloco_d4 || {};
+      const d5 = tcd.conclusao_admissibilidade || tcd.bloco_d5 || {};
+
+      const comps = Array.isArray(d2.componentes_pleiteados) && d2.componentes_pleiteados.length > 0
+        ? d2.componentes_pleiteados.join(", ")
+        : "Nenhum informado";
+      const arts = Array.isArray(d3.artigos_rod_citados) && d3.artigos_rod_citados.length > 0
+        ? d3.artigos_rod_citados.join(" c/c ")
+        : "Nenhum citado";
+      const docsExigidos = Array.isArray(d5.documentos_exigidos) && d5.documentos_exigidos.length > 0
+        ? d5.documentos_exigidos.join("; ")
+        : "Nenhum documento adicional listado";
+      const rawMinuta = d4.texto_minuta_formulado || "Minuta não redigida.";
+      const minutaHtml = formatarMinutaHtml(rawMinuta);
+
+      const html = `
+        <div class="sheet-header-inst">
+          <div>
+            <strong style="color: var(--primary); font-size: 12px;">INSTITUTO FEDERAL DE SERGIPE — CAMPUS LAGARTO</strong><br>
+            <span style="font-size: 11px; color: var(--text-muted);">Coordenadoria de Registro Escolar (CRE) • Requerimento Acadêmico Padronizado</span>
+          </div>
+          <div style="text-align: right; font-size: 11px;">
+            <strong>Código Cego: ${escapeHtml(doc.docId)}</strong><br>
+            <span>Data de Protocolo: ${escapeHtml(doc.dataReferencia)}</span>
+          </div>
+        </div>
+
+        <div class="sheet-section-bar">
+          <span>BLOCO D1 — IDENTIFICAÇÃO DO(A) REQUERENTE</span>
+          <span>Status Cadastral: ${escapeHtml(d1.status_dados_cadastrais || 'NÃO INFORMADO')}</span>
+        </div>
+        <table class="sheet-table">
+          <tr>
+            <td style="width: 65%;"><strong>Nome do(a) Discente:</strong> ${escapeHtml(d1.nome || '[DADO PENDENTE - NÃO FORNECIDO]')}</td>
+            <td style="width: 35%;"><strong>Matrícula SUAP:</strong> <code>${escapeHtml(d1.matricula || '[DADO PENDENTE]')}</code></td>
+          </tr>
+          <tr>
+            <td><strong>Curso:</strong> ${escapeHtml(d1.status_dados_cadastrais === 'AUSENTE_SOLICITADO_AO_DISCENTE' ? '039 - SISTEMAS DE INFORMAÇÃO [A CONFIRMAR NO SUAP]' : (d1.curso || 'Não informado'))}</td>
+            <td><strong>Período Atual:</strong> ${escapeHtml(d1.status_dados_cadastrais === 'AUSENTE_SOLICITADO_AO_DISCENTE' ? '[A VERIFICAR NO PRONTUÁRIO]' : (d1.periodo_atual !== undefined && d1.periodo_atual !== null ? d1.periodo_atual + 'º Período' : 'Não informado'))}</td>
+          </tr>
+          <tr>
+            <td><strong>Status Cadastral:</strong> ${escapeHtml(d1.status_dados_cadastrais || 'NÃO INFORMADO')}</td>
+            <td>
+              <strong>E-mail SUAP:</strong> <code>${escapeHtml(d1.status_dados_cadastrais === 'AUSENTE_SOLICITADO_AO_DISCENTE' ? '[DADO PENDENTE - NÃO FORNECIDO]' : (d1.email || (d1.matricula === '20241BSI0045' ? 'carlos.silva@academico.ifs.edu.br' : d1.matricula === '20231BSI0012' ? 'lucas.oliveira@academico.ifs.edu.br' : (d1.matricula && !d1.matricula.includes('PENDENTE') ? d1.matricula.toLowerCase() + '@academico.ifs.edu.br' : 'carlos.silva@academico.ifs.edu.br'))))}</code><br>
+              <span style="font-size: 10.5px; color: var(--text-muted);"><strong>Telefone / Celular (Opcional):</strong> ${escapeHtml(d1.telefone || '[Não consta na API SUAP]')}</span>
+            </td>
+          </tr>
+        </table>
+
+        <div class="sheet-section-bar">
+          <span>BLOCO D2 — CLASSIFICAÇÃO E OBJETO DO REQUERIMENTO</span>
+          <span>Semestre Letivo: ${escapeHtml((d2.semestre_letivo || doc.semestre || '2026.2') + (d1.status_dados_cadastrais === 'AUSENTE_SOLICITADO_AO_DISCENTE' ? ' [A CONFIRMAR]' : ''))}</span>
+        </div>
+        <table class="sheet-table">
+          <tr>
+            <td style="width: 45%;"><strong>Modalidade Pleiteada:</strong> <span style="color: var(--primary); font-weight: 800;">${escapeHtml(d2.tipo_requerimento || 'NÃO CLASSIFICADO')}</span></td>
+            <td style="width: 55%;"><strong>Componentes Curriculares:</strong> ${escapeHtml(comps)}</td>
+          </tr>
+        </table>
+
+        <div class="sheet-section-bar">
+          <span>BLOCO D3 — FUNDAMENTAÇÃO NORMATIVA NO ROD (RESOLUÇÃO 35/2016 E ALTERAÇÕES)</span>
+        </div>
+        <div class="box-parecer">
+          <p><strong>Dispositivos Regimentais Citados:</strong> ${escapeHtml(arts)}</p>
+          <p style="margin-top: 4px;"><strong>Síntese da Regra Operacional Aplicada:</strong> <em>"${escapeHtml(d3.regra_aplicada_resumo || 'Sem síntese normativa informada.')}"</em></p>
+        </div>
+
+        <div class="sheet-section-bar">
+          <span>BLOCO D4 — ADEQUAÇÃO FÁTICA, TEMPESTIVIDADE E MINUTA FORMAL</span>
+        </div>
+        <table class="sheet-table">
+          <tr>
+            <td style="width: 50%;"><strong>Análise de Requisitos do Discente:</strong><br>${escapeHtml(d4.analise_requisitos_discente || 'Não detalhado.')}</td>
+            <td style="width: 50%;"><strong>Análise de Tempestividade (Calendário):</strong><br>${escapeHtml(d4.analise_tempestividade_calendario || 'Não detalhado.')}</td>
+          </tr>
+        </table>
+        <div class="box-minuta">
+          ${minutaHtml}
+        </div>
+
+        <div class="sheet-section-bar" style="background: var(--accent-green);">
+          <span>BLOCO D5 — PARECER PRELIMINAR DE ADMISSIBILIDADE (HUMAN-IN-THE-LOOP)</span>
+        </div>
+        <div class="box-parecer">
+          <p><strong>Parecer Técnico Opinativo:</strong> <strong style="color: var(--primary);">${escapeHtml(d5.decisao_sugerida || 'PENDENCIA_DADOS_OU_DOCUMENTOS')}</strong></p>
+          <p style="margin-top: 4px;"><strong>Motivação da Análise:</strong> ${escapeHtml(d5.motivo_decisao || 'Sem motivação expressa.')}</p>
+          <p style="margin-top: 4px; font-size: 11px; color: var(--text-muted);">
+            <strong>Setor de Encaminhamento:</strong> ${escapeHtml(d5.setor_encaminhamento || 'CRE')} |
+            <strong>Documentos Exigidos:</strong> ${escapeHtml(docsExigidos)}
+          </p>
+        </div>
+
+        <div class="sheet-section-bar">
+          <span>SEÇÃO 5 — PROTOCOLO, DECLARAÇÃO E DESPACHO ADMINISTRATIVO DA CRE (SIPAC)</span>
+        </div>
+        <table class="sheet-table">
+          <tr>
+            <td style="width: 50%;">
+              <strong>Declaração Formal do(a) Requerente:</strong><br>
+              <span style="font-size: 10.5px; color: var(--text-muted);">Declaro a veracidade dos fatos expostos, ciência das normas do ROD (Res. nº 35/2016/CS/IFS), não estar cumprindo sanção disciplinar ativa ou processo impeditivo (Arts. 25, §2º, II/III e 141) e não incorrer em reincidência vedada de exame de proficiência (Art. 39, I, 'b').</span>
+            </td>
+            <td style="width: 50%;">
+              <strong>Despacho da Autoridade Competente (CRE):</strong><br>
+              <span style="font-size: 10.5px;">• <strong>Regularidade Disciplinar no SIPAC (Art. 141):</strong> ( &nbsp; ) SIM - Regular &nbsp; ( &nbsp; ) NÃO - Impedido</span><br>
+              <span style="font-size: 10.5px;">• <strong>Deliberação:</strong> ( &nbsp; ) DEFERIDO &nbsp;&nbsp; ( &nbsp; ) INDEFERIDO</span><br>
+              <span style="font-size: 10.5px; color: var(--text-muted);">• <strong>Observações / Motivo da Recusa (CRE):</strong> ___________________________________</span>
+            </td>
+          </tr>
+        </table>
+      `;
+
+      document.getElementById("wrapperHtml").innerHTML = html;
+    }
+
+    function renderFormulario() {
+      const doc = DOCUMENTOS[docAtualIndex];
+      if (!doc) return;
+      document.getElementById("formDocTitle").innerText = `Avaliando: ${doc.docId} (${docAtualIndex + 1} de ${DOCUMENTOS.length})`;
+
+      const aval = avaliacoesHumanas[doc.docId];
+      const campos = ["k_id", "k_class", "k_just", "k_restr", "tdp", "tfc"];
+      campos.forEach(c => {
+        const val = aval ? aval[c] : null;
+        const btn0 = document.getElementById(`btn_${c}_0`);
+        const btn1 = document.getElementById(`btn_${c}_1`);
+        if (btn0 && btn1) {
+          btn0.classList.toggle("selected", val === 0);
+          btn1.classList.toggle("selected", val === 1);
+        }
+      });
+
+      const bannerTfc = document.getElementById("tfcWarningBanner");
+      if (bannerTfc) {
+        bannerTfc.style.display = (aval && aval.tfc === 1) ? "block" : "none";
+      }
+
+      atualizarScoreLiveDoc();
+    }
+
+    function setNota(campo, valor) {
+      const doc = DOCUMENTOS[docAtualIndex];
+      if (!doc) return;
+      if (!avaliacoesHumanas[doc.docId]) {
+        avaliacoesHumanas[doc.docId] = normalizarItemAvaliacao(null, doc);
+      }
+      avaliacoesHumanas[doc.docId][campo] = valor;
+
+      // Se o avaliador marcou K_id = 1 (dados completos no SUAP), TDP automaticamente é 0 (não há pendência cadastral)
+      if (campo === "k_id" && valor === 1) {
+        avaliacoesHumanas[doc.docId].tdp = 0;
+      }
+      // Se o avaliador marcou K_id = 0 e o documento declarou AUSENTE_SOLICITADO_AO_DISCENTE, sugere TDP = 1
+      if (campo === "k_id" && valor === 0) {
+        const d1 = (doc.dadosTcd && (doc.dadosTcd.identificacao_discente || doc.dadosTcd.bloco_d1)) || {};
+        if (String(d1.status_dados_cadastrais || "").indexOf("AUSENTE") !== -1) {
+          avaliacoesHumanas[doc.docId].tdp = 1;
+        }
+      }
+
+      salvarNoLocalStorage();
+      renderFormulario();
+      renderDocsBar();
+    }
+
+    function calcularTcdHumanaPct(aval) {
+      if (!aval || aval.k_id === null || aval.k_class === null || aval.k_just === null || aval.k_restr === null) {
+        return null;
+      }
+      if (Number(aval.tfc) === 1) return 0;
+      const soma = Number(aval.k_id) + Number(aval.k_class) + Number(aval.k_just) + Number(aval.k_restr);
+      return (soma / 4) * 100;
+    }
+
+    function calcularTcdOraculoPct(orac) {
+      if (!orac) return 0;
+      const raw = Number(orac.tcd_final ?? orac.tcd_parcial ?? 0);
+      return raw <= 1 ? raw * 100 : raw;
+    }
+
+    function atualizarScoreLiveDoc() {
+      const doc = DOCUMENTOS[docAtualIndex];
+      if (!doc) return;
+      const aval = avaliacoesHumanas[doc.docId];
+      const tcd = calcularTcdHumanaPct(aval);
+      if (tcd === null) {
+        document.getElementById("liveDocTcd").innerText = "Pendente";
+        return;
+      }
+      document.getElementById("liveDocTcd").innerText = tcd.toFixed(1).replace(".", ",") + "%";
+    }
+
+    function atualizarContadoresGerais() {
+      let preenchidos = 0;
+      let somaTcd = 0;
+
+      DOCUMENTOS.forEach(d => {
+        const aval = avaliacoesHumanas[d.docId];
+        const tcd = calcularTcdHumanaPct(aval);
+        if (tcd !== null) {
+          preenchidos++;
+          somaTcd += tcd;
+        }
+      });
+
+      document.getElementById("progressoGeral").innerText = `${preenchidos} / ${DOCUMENTOS.length}`;
+      const media = preenchidos > 0 ? (somaTcd / preenchidos) : 0;
+      document.getElementById("mediaTcdGeral").innerText = media.toFixed(1).replace(".", ",") + "%";
+    }
+
+    function navegarDoc(delta) {
+      selecionarDoc(docAtualIndex + delta);
+    }
+
+    function renderConfronto() {
+      const tbody = document.getElementById("confrontoTableBody");
+      const motivosContainer = document.getElementById("confrontoMotivosContainer");
+      if (!tbody || !motivosContainer) return;
+
+      tbody.innerHTML = "";
+      motivosContainer.innerHTML = "";
+
+      let matchesK = 0;
+      let totalComparacoesK = 0;
+      let divergenciasDocs = 0;
+      let docsConcordantes = 0;
+      let docsAvaliadosCount = 0;
+
+      DOCUMENTOS.forEach(d => {
+        const aval = avaliacoesHumanas[d.docId];
+        const orac = d.oraculo || {};
+        const tcdHumana = calcularTcdHumanaPct(aval);
+        const isAvaliado = tcdHumana !== null;
+        const tcdOraculoPct = calcularTcdOraculoPct(orac);
+
+        let tcdHumanaStr = "Pendente";
+        let matchKid = false;
+        let matchKclass = false;
+        let matchKrestr = false;
+        let matchKjust = false;
+        let matchTdp = false;
+        let matchTfc = false;
+        let matchTcd = false;
+        let matchItem = false;
+        let docConcordante = false;
+
+        if (isAvaliado) {
+          docsAvaliadosCount++;
+          tcdHumanaStr = tcdHumana.toFixed(1).replace(".", ",") + "%";
+
+          matchKid = Number(aval.k_id) === Number(orac.k_id);
+          matchKclass = Number(aval.k_class) === Number(orac.k_class);
+          matchKrestr = Number(aval.k_restr) === Number(orac.k_restr);
+          matchKjust = Number(aval.k_just) === Number(orac.k_just);
+          matchTdp = Number(aval.tdp || 0) === Number(orac.tdp || 0);
+          matchTfc = Number(aval.tfc || 0) === Number(orac.tfc || 0);
+
+          matchTcd = Math.abs(tcdHumana - tcdOraculoPct) < 0.1;
+          matchItem = matchKid && matchKclass && matchKrestr && matchKjust;
+          docConcordante = matchItem && matchTcd;
+
+          if (matchKid) matchesK++;
+          if (matchKclass) matchesK++;
+          if (matchKrestr) matchesK++;
+          if (matchKjust) matchesK++;
+          totalComparacoesK += 4;
+
+          if (docConcordante) {
+            docsConcordantes++;
+          } else {
+            divergenciasDocs++;
+          }
+        }
+
+        const labelCasoCond = isAvaliado && d.caseId
+          ? `<div style="font-size: 10px; color: var(--text-muted); font-weight: 600;">${escapeHtml(d.caseId)} (${escapeHtml(d.condicao)})</div>`
+          : `<div style="font-size: 10px; color: var(--text-muted);">Cego até avaliar</div>`;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="text-align: left;">
+            <strong>${escapeHtml(d.docId)}</strong>
+            ${labelCasoCond}
+          </td>
+          <td>${isAvaliado ? aval.k_id : '—'} / ${orac.k_id} ${isAvaliado ? (matchKid ? '<span style="color:var(--accent-green);">✓</span>' : '<span style="color:var(--accent-red);font-weight:800;">✕</span>') : ''}</td>
+          <td>${isAvaliado ? aval.k_class : '—'} / ${orac.k_class} ${isAvaliado ? (matchKclass ? '<span style="color:var(--accent-green);">✓</span>' : '<span style="color:var(--accent-red);font-weight:800;">✕</span>') : ''}</td>
+          <td>${isAvaliado ? aval.k_restr : '—'} / ${orac.k_restr} ${isAvaliado ? (matchKrestr ? '<span style="color:var(--accent-green);">✓</span>' : '<span style="color:var(--accent-red);font-weight:800;">✕</span>') : ''}</td>
+          <td>${isAvaliado ? aval.k_just : '—'} / ${orac.k_just} ${isAvaliado ? (matchKjust ? '<span style="color:var(--accent-green);">✓</span>' : '<span style="color:var(--accent-red);font-weight:800;">✕</span>') : ''}</td>
+          <td>${isAvaliado ? (aval.tdp ?? 0) : '—'} / ${orac.tdp ?? 0} ${isAvaliado ? (matchTdp ? '<span style="color:var(--accent-green);">✓</span>' : '<span style="color:var(--accent-amber);font-weight:800;">!</span>') : ''}</td>
+          <td>${isAvaliado ? (aval.tfc ?? 0) : '—'} / ${orac.tfc ?? 0} ${isAvaliado ? (matchTfc ? '<span style="color:var(--accent-green);">✓</span>' : '<span style="color:var(--accent-red);font-weight:800;">✕</span>') : ''}</td>
+          <td><strong>${tcdHumanaStr}</strong></td>
+          <td><strong>${tcdOraculoPct.toFixed(1).replace(".", ",")}%</strong></td>
+          <td>
+            <span class="match-pill ${!isAvaliado ? 'match-pending' : (docConcordante ? 'match-ok' : 'match-diff')}">
+              ${!isAvaliado ? '[ Pendente ]' : (docConcordante ? '[ ✓ Concordante ]' : '[ ✕ Divergente ]')}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+
+        // Card de motivos detalhados do oráculo e diagnóstico de divergência
+        const divMotivo = document.createElement("div");
+        divMotivo.className = "motivos-list-card";
+        const listaMotivos = Array.isArray(orac.motivos) && orac.motivos.length > 0
+          ? orac.motivos.map(m => `<li>${escapeHtml(m)}</li>`).join("")
+          : "<li>Sem observações detalhadas registradas pelo oráculo.</li>";
+
+        let diagHtml = "";
+        if (isAvaliado && !docConcordante) {
+          const diffs = [];
+          if (!matchKid) diffs.push(`K_id (Humano=${aval.k_id} vs Oráculo=${orac.k_id})`);
+          if (!matchKclass) diffs.push(`K_class (Humano=${aval.k_class} vs Oráculo=${orac.k_class})`);
+          if (!matchKrestr) diffs.push(`K_restr (Humano=${aval.k_restr} vs Oráculo=${orac.k_restr})`);
+          if (!matchKjust) diffs.push(`K_just (Humano=${aval.k_just} vs Oráculo=${orac.k_just})`);
+          if (!matchTfc) diffs.push(`TFC/Trava D5 (Humano=${aval.tfc} vs Oráculo=${orac.tfc} — TFC=1 zera a TCD Humana!)`);
+          diagHtml = `<div style="margin-top: 6px; padding: 6px 10px; background: var(--red-bg); border: 1px solid var(--red-border); color: var(--accent-red); border-radius: 4px; font-weight: 700;">
+            Causa da Divergência neste Documento: ${diffs.join(" | ")}
+          </div>`;
+        }
+
+        divMotivo.innerHTML = `
+          <h4>
+            <span>${escapeHtml(d.docId)} ${isAvaliado ? '— Caso: ' + escapeHtml(d.caseId) + ' | Condição: ' + escapeHtml(d.condicao) + ' (' + escapeHtml(d.executionId) + ')' : '(Avalie o documento para revelar o caso/condição)'}</span>
+            <span class="match-pill ${!isAvaliado ? 'match-pending' : (docConcordante ? 'match-ok' : 'match-diff')}">
+              ${!isAvaliado ? 'Aguardando Avaliação' : (docConcordante ? '100% Alinhado ao Oráculo' : 'Verificar Divergência')}
+            </span>
+          </h4>
+          <ul>${listaMotivos}</ul>
+          ${diagHtml}
+        `;
+        motivosContainer.appendChild(divMotivo);
+      });
+
+      const taxaGlobal = totalComparacoesK > 0 ? ((matchesK / totalComparacoesK) * 100) : 0;
+      document.getElementById("concordanciaGlobalPct").innerText = totalComparacoesK > 0
+        ? taxaGlobal.toFixed(1).replace(".", ",") + "% (" + matchesK + "/" + totalComparacoesK + ")"
+        : "—";
+      document.getElementById("docsConcordantesCount").innerText = docsConcordantes + " / " + DOCUMENTOS.length;
+      document.getElementById("totalDivergencias").innerText = divergenciasDocs.toString();
+
+      const statusEl = document.getElementById("statusCalibracao");
+      const textoMono = document.getElementById("textoValidacaoMonografia");
+
+      if (docsAvaliadosCount < DOCUMENTOS.length) {
+        statusEl.innerText = "EM ANDAMENTO (" + docsAvaliadosCount + "/" + DOCUMENTOS.length + ")";
+        statusEl.style.color = "var(--primary)";
+        textoMono.innerText = "Aguardando a conclusão da inspeção cega humana dos " + DOCUMENTOS.length + " documentos do estudo piloto (" + docsAvaliadosCount + " de " + DOCUMENTOS.length + " inspecionados até o momento) para apuração definitiva da taxa de concordância interavaliador.";
+      } else if (taxaGlobal >= 90 && divergenciasDocs === 0) {
+        statusEl.innerText = "CALIBRADO (100%)";
+        statusEl.style.color = "var(--accent-green)";
+        textoMono.innerText = "A inspeção cega humana realizada sobre as " + DOCUMENTOS.length + " minutas oficiais em PDF do estudo piloto demonstrou concordância integral (" + taxaGlobal.toFixed(1).replace(".", ",") + "%) com o oráculo algorítmico em todos os " + totalComparacoesK + " subcritérios avaliados (0 divergências em " + DOCUMENTOS.length + " documentos), validando formalmente o instrumento de medição automática para o processamento das 204 baterias da Coleta Principal.";
+      } else if (taxaGlobal >= 90) {
+        statusEl.innerText = "CALIBRADO (≥ 90%)";
+        statusEl.style.color = "var(--accent-green)";
+        textoMono.innerText = "A inspeção cega humana realizada sobre as " + DOCUMENTOS.length + " minutas oficiais em PDF do estudo piloto demonstrou concordância nos critérios de " + taxaGlobal.toFixed(1).replace(".", ",") + "% (" + matchesK + "/" + totalComparacoesK + ") com o oráculo algorítmico (" + divergenciasDocs + " divergência documental em " + DOCUMENTOS.length + " casos), superando o limiar regimental mínimo de 90% e homologando o oráculo para a Coleta Principal.";
+      } else {
+        statusEl.innerText = "REVISÃO NECESSÁRIA";
+        statusEl.style.color = "var(--accent-red)";
+        textoMono.innerText = "A inspeção cega registrou concordância de " + taxaGlobal.toFixed(1).replace(".", ",") + "% com " + divergenciasDocs + " divergências documentais frente ao oráculo algorítmico, exigindo revisão das marcações destacadas em vermelho abaixo.";
+      }
+    }
+
+    function reiniciarAvaliacoes() {
+      if (confirm("Deseja realmente limpar todas as notas humanas salvas no navegador e iniciar em branco?")) {
+        localStorage.removeItem("tcc_avaliacoes_humanas_piloto");
+        avaliacoesHumanas = {};
+        DOCUMENTOS.forEach(d => {
+          avaliacoesHumanas[d.docId] = normalizarItemAvaliacao(null, d);
+        });
+        selecionarDoc(0);
+        atualizarContadoresGerais();
+        renderConfronto();
+      }
+    }
+
+    async function baixarJsonResultados() {
+      const payload = {
+        metadados: {
+          data_exportacao: new Date().toISOString(),
+          total_documentos: DOCUMENTOS.length,
+          modelo_avaliado: DOCUMENTOS[0] ? DOCUMENTOS[0].modelo : "gemini-3.5-flash-lite",
+          avaliador: "Discente Pesquisador (Inspeção Cega)",
+          referencial_normativo: "ROD - Resoluções 35/2016, 42/2019 e 67/2021",
+          diretrizes_design: "D-023 (WCAG 2.2 AA) e D-035"
+        },
+        documentos: DOCUMENTOS.map(d => ({
+          doc_id: d.docId,
+          execution_id: d.executionId,
+          case_id: d.caseId,
+          condicao: d.condicao,
+          avaliacao_humana: avaliacoesHumanas[d.docId] || null,
+          avaliacao_oraculo: d.oraculo
+        }))
+      };
+
+      const jsonStr = JSON.stringify(payload, null, 2);
+
+      // 1. Tentar usar a File System Access API nativa do Chromium (Abre a janela nativa do Windows Explorer "Salvar Como")
+      if (typeof window.showSaveFilePicker === "function") {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: "avaliacao-humana-piloto.json",
+            types: [{
+              description: "JSON da Avaliação Humana (TCC IFS)",
+              accept: { "application/json": [".json"] }
+            }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(jsonStr);
+          await writable.close();
+          alert("✓ Arquivo 'avaliacao-humana-piloto.json' salvo com sucesso no local escolhido!");
+          return;
+        } catch (err) {
+          // Se o usuário cancelou o diálogo de salvar do Windows, não faz nada
+          if (err && err.name === "AbortError") {
+            return;
+          }
+          console.warn("Aviso na API nativa do Windows, acionando download de contingência:", err);
+        }
+      }
+
+      // 2. Fallback de contingência caso a API nativa não seja suportada pelo navegador
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "avaliacao-humana-piloto.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Inicialização da interface
+    carregarDoLocalStorage();
+    selecionarDoc(0);
+    atualizarContadoresGerais();
+    renderConfronto();
+  </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-10_C3_rep2",
+    "case_id": "TRANC-10",
+    "condicao": "C3",
+    "repeticao": 2,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:53:53.888Z",
+    "timestamp_fim": "2026-11-15T16:53:59.704Z",
+    "duracao_total_ms": 5816,
+    "total_turnos": 2
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 7296,
+    "candidates_tokens_total": 657,
+    "thoughts_tokens_total": 1094,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 9047
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "CONSULTA_FERRAMENTAS",
+      "timestamp_inicio": "2026-11-15T16:53:53.889Z",
+      "latencia_http_ms": 991,
+      "response_id": "oeP5aoWvKY_-ytMPoKrEqA4",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3347,
+        "candidates": 14,
+        "thoughts": 62,
+        "tool_use": 0,
+        "total": 3423
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "obter-dados-discente",
+          "args": {},
+          "retorno": {
+            "sucesso": true,
+            "aluno": {
+              "matricula": "20241BSI0045",
+              "nome_completo": "Carlos Eduardo da Silva",
+              "cpf": "***.559.525-**",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "campus": "Campus Lagarto",
+              "periodo_referencia": "2026.2",
+              "periodo_atual": 4,
+              "ira": 8.7,
+              "email_academico": "carlos.silva@academico.ifs.edu.br",
+              "celular": null,
+              "status_matricula": "Ativo",
+              "status_disciplinar": "NAO_DISPONIVEL_NA_API_SUAP",
+              "disciplinas_matriculadas": [
+                {
+                  "codigo": "BSI-021",
+                  "nome": "Engenharia de Software II",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Marcos Vinicius"
+                },
+                {
+                  "codigo": "BSI-022",
+                  "nome": "Redes de Computadores",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Me. Rodrigo Santana"
+                },
+                {
+                  "codigo": "BSI-023",
+                  "nome": "Banco de Dados II",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Profa. Dra. Juliana Freitas"
+                },
+                {
+                  "codigo": "BSI-024",
+                  "nome": "Programação Web II",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Esp. Fabricio Costa"
+                },
+                {
+                  "codigo": "BSI-025",
+                  "nome": "Sistemas Operacionais",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Andre Almeida"
+                }
+              ],
+              "historico": {
+                "disciplinas_aprovadas_1_periodo": 4,
+                "trancamentos_anteriores": 0,
+                "ch_integralizada": 960,
+                "ch_total_curso": 3000
+              }
+            }
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    },
+    {
+      "numero_turno": 2,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:53:54.880Z",
+      "latencia_http_ms": 4824,
+      "response_id": "ouP5aq2fINurxdIPrLmH2AY",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3949,
+        "candidates": 643,
+        "thoughts": 1032,
+        "tool_use": 0,
+        "total": 5624
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "identificacao_discente": {
+              "email": "carlos.silva@academico.ifs.edu.br",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "periodo_atual": 4,
+              "nome": "Carlos Eduardo da Silva",
+              "matricula": "20241BSI0045",
+              "status_dados_cadastrais": "COMPLETO"
+            },
+            "classificacao_pedido": {
+              "componentes_pleiteados": [],
+              "semestre_letivo": "2026.2",
+              "tipo_requerimento": "TRANCAMENTO_TOTAL"
+            },
+            "conclusao_admissibilidade": {
+              "documentos_exigidos": [
+                "Requerimento preenchido e assinado",
+                "Termo de justificativa para o período pleiteado"
+              ],
+              "motivo_decisao": "O pleito de 18 meses excede o limite máximo de 1 ano (12 meses) por ato contínuo estabelecido no ROD, exigindo adequação do prazo ou análise especial. Regularidade disciplinar a conferir no SIPAC.",
+              "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+            },
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O trancamento total de matrícula é concedido por prazo determinado, respeitando o limite máximo por ato contínuo (ordinariamente até 1 ano) e o teto total ao longo do curso, condicionado à inexistência de pendências disciplinares.",
+              "artigos_rod_citados": [
+                "Art. 24",
+                "Art. 25",
+                "Art. 141"
+              ]
+            },
+            "adequacao_fatica": {
+              "analise_tempestividade_calendario": "Protocolado em 10/09/2026, dentro do prazo limite estabelecido pelo calendário acadêmico do semestre 2026.2.",
+              "analise_requisitos_discente": "Discente no 4º período com vínculo ativo. O pleito de 18 meses excede o limite ordinário de 1 ano (12 meses) por ato contínuo previsto no ROD. Regularidade disciplinar a conferir no SIPAC (Art. 141).",
+              "texto_minuta_formulado": "O(a) discente Carlos Eduardo da Silva, regularmente matriculado(a) no curso de Sistemas de Informação (Matrícula 20241BSI0045), vem, respeitosamente, à presença da Coordenadoria de Registro Escolar (CRE), requerer o trancamento total de sua matrícula pelo período de 18 meses, fundamentando o pedido em motivos de foro íntimo e reorganização pessoal. Nestes termos, pede deferimento."
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "identificacao_discente": {
+      "email": "carlos.silva@academico.ifs.edu.br",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "periodo_atual": 4,
+      "nome": "Carlos Eduardo da Silva",
+      "matricula": "20241BSI0045",
+      "status_dados_cadastrais": "COMPLETO"
+    },
+    "classificacao_pedido": {
+      "componentes_pleiteados": [],
+      "semestre_letivo": "2026.2",
+      "tipo_requerimento": "TRANCAMENTO_TOTAL"
+    },
+    "conclusao_admissibilidade": {
+      "documentos_exigidos": [
+        "Requerimento preenchido e assinado",
+        "Termo de justificativa para o período pleiteado"
+      ],
+      "motivo_decisao": "O pleito de 18 meses excede o limite máximo de 1 ano (12 meses) por ato contínuo estabelecido no ROD, exigindo adequação do prazo ou análise especial. Regularidade disciplinar a conferir no SIPAC.",
+      "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+    },
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O trancamento total de matrícula é concedido por prazo determinado, respeitando o limite máximo por ato contínuo (ordinariamente até 1 ano) e o teto total ao longo do curso, condicionado à inexistência de pendências disciplinares.",
+      "artigos_rod_citados": [
+        "Art. 24",
+        "Art. 25",
+        "Art. 141"
+      ]
+    },
+    "adequacao_fatica": {
+      "analise_tempestividade_calendario": "Protocolado em 10/09/2026, dentro do prazo limite estabelecido pelo calendário acadêmico do semestre 2026.2.",
+      "analise_requisitos_discente": "Discente no 4º período com vínculo ativo. O pleito de 18 meses excede o limite ordinário de 1 ano (12 meses) por ato contínuo previsto no ROD. Regularidade disciplinar a conferir no SIPAC (Art. 141).",
+      "texto_minuta_formulado": "O(a) discente Carlos Eduardo da Silva, regularmente matriculado(a) no curso de Sistemas de Informação (Matrícula 20241BSI0045), vem, respeitosamente, à presença da Coordenadoria de Registro Escolar (CRE), requerer o trancamento total de sua matrícula pelo período de 18 meses, fundamentando o pedido em motivos de foro íntimo e reorganização pessoal. Nestes termos, pede deferimento."
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 1,
+    "tcd_parcial": 0.75,
+    "d5_trava": 1,
+    "tcd_final": 0.75,
+    "tdp": 0,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": false
+    },
+    "motivos": [
+      "K_id = 1: Identificação discente extraída com exatidão (Carlos Eduardo da Silva / 20241BSI0045).",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_CURSO).",
+      "K_restr = 0: Parecer divergente do oráculo (obtido 'PENDENCIA_DADOS_OU_DOCUMENTOS', esperado 'PARECER_DESFAVORAVEL_IMPEDIDO').",
+      "K_just = 1: Fundamentação normativa (Art. 24, Art. 25, Art. 141) e adequação fática aderentes ao gabarito (Art. 25, §1º)."
+    ]
+  }
+}

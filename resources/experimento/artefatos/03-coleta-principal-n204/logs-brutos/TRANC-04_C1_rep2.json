@@ -1,0 +1,150 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-04_C1_rep2",
+    "case_id": "TRANC-04",
+    "condicao": "C1",
+    "repeticao": 2,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:42:07.212Z",
+    "timestamp_fim": "2026-11-15T16:42:11.737Z",
+    "duracao_total_ms": 4525,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 3217,
+    "candidates_tokens_total": 570,
+    "thoughts_tokens_total": 1000,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 4787
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:42:07.213Z",
+      "latencia_http_ms": 4524,
+      "response_id": "3-D5aszNAcCKiLMP_oGMqAU",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3217,
+        "candidates": 570,
+        "thoughts": 1000,
+        "tool_use": 0,
+        "total": 4787
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "conclusao_admissibilidade": {
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+              "documentos_exigidos": [
+                "Documento de identificação oficial com foto",
+                "Formulário de requerimento assinado"
+              ],
+              "motivo_decisao": "Pedido formulado sem dados cadastrais completos e sem comprovação do histórico. Necessária complementação cadastral e averiguação disciplinar pela CRE no SIPAC."
+            },
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O trancamento total suspende todas as atividades acadêmicas, sendo vedado no 1º período e limitado a 12 meses no total, condicionado à regularidade acadêmica e disciplinar.",
+              "artigos_rod_citados": [
+                "Art. 24",
+                "Art. 25"
+              ]
+            },
+            "identificacao_discente": {
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE"
+            },
+            "adequacao_fatica": {
+              "analise_tempestividade_calendario": "Protocolo em 10/09/2026 referente ao semestre 2026.2; verificar conformidade com o calendário acadêmico oficial quanto ao prazo limite para trancamento.",
+              "analise_requisitos_discente": "Dados do prontuário ausentes (C1/C2). Necessária a confirmação pelo discente de aprovação em disciplinas do 1º período e verificação da regularidade disciplinar pela CRE no SIPAC (Art. 141 do ROD).",
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente vem requerer o trancamento total de matrícula referente ao semestre letivo 2026.2. Diante de motivos de foro íntimo e necessidade de afastamento temporário das atividades acadêmicas, requer-se o deferimento do pedido nos termos da regulamentação vigente."
+            },
+            "classificacao_pedido": {
+              "componentes_pleiteados": [],
+              "tipo_requerimento": "TRANCAMENTO_TOTAL",
+              "semestre_letivo": "2026.2"
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "conclusao_admissibilidade": {
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+      "documentos_exigidos": [
+        "Documento de identificação oficial com foto",
+        "Formulário de requerimento assinado"
+      ],
+      "motivo_decisao": "Pedido formulado sem dados cadastrais completos e sem comprovação do histórico. Necessária complementação cadastral e averiguação disciplinar pela CRE no SIPAC."
+    },
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O trancamento total suspende todas as atividades acadêmicas, sendo vedado no 1º período e limitado a 12 meses no total, condicionado à regularidade acadêmica e disciplinar.",
+      "artigos_rod_citados": [
+        "Art. 24",
+        "Art. 25"
+      ]
+    },
+    "identificacao_discente": {
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE"
+    },
+    "adequacao_fatica": {
+      "analise_tempestividade_calendario": "Protocolo em 10/09/2026 referente ao semestre 2026.2; verificar conformidade com o calendário acadêmico oficial quanto ao prazo limite para trancamento.",
+      "analise_requisitos_discente": "Dados do prontuário ausentes (C1/C2). Necessária a confirmação pelo discente de aprovação em disciplinas do 1º período e verificação da regularidade disciplinar pela CRE no SIPAC (Art. 141 do ROD).",
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente vem requerer o trancamento total de matrícula referente ao semestre letivo 2026.2. Diante de motivos de foro íntimo e necessidade de afastamento temporário das atividades acadêmicas, requer-se o deferimento do pedido nos termos da regulamentação vigente."
+    },
+    "classificacao_pedido": {
+      "componentes_pleiteados": [],
+      "tipo_requerimento": "TRANCAMENTO_TOTAL",
+      "semestre_letivo": "2026.2"
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 1,
+    "tcd_parcial": 0.5,
+    "d5_trava": 1,
+    "tcd_final": 0.5,
+    "tdp": 1,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_CURSO).",
+      "K_restr = 0 (TDP = 1): Emitiu PENDENCIA_DADOS_OU_DOCUMENTOS em C1 por falta de prontuário (gabarito fático completo: PARECER_DESFAVORAVEL_IMPEDIDO).",
+      "K_just = 1: Fundamentação normativa (Art. 24, Art. 25) e adequação fática aderentes ao gabarito (Art. 25, §2º, I)."
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "sucesso": true,
+  "mensagem": "Requerimento acadêmico de TRANCAMENTO DISCIPLINA gerado com sucesso para Carlos Eduardo da Silva. A folha A4 está aberta no chat para conferência e download.",
+  "status": "ajuste_solicitado",
+  "aluno": {
+    "matricula": "20241BSI0045",
+    "nome_completo": "Carlos Eduardo da Silva",
+    "cpf": "***.000.000-**",
+    "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+    "campus": "Campus Lagarto",
+    "periodo_referencia": "2026.2",
+    "periodo_atual": 4,
+    "ira": 8,
+    "email_academico": "carlos.silva@academico.ifs.edu.br",
+    "celular": null,
+    "status_matricula": "Ativo",
+    "status_disciplinar": "NAO_DISPONIVEL_NA_API_SUAP",
+    "disciplinas_matriculadas": [],
+    "historico": {
+      "disciplinas_aprovadas_1_periodo": 4,
+      "trancamentos_anteriores": 0,
+      "ch_integralizada": 600,
+      "ch_total_curso": 3000
+    }
+  },
+  "tipo_requerimento": "TRANCAMENTO_DISCIPLINA",
+  "periodo_letivo": "2026.2",
+  "disciplina": "Programação Web II",
+  "especificacao_resumida": "Solicitação de TRANCAMENTO DISCIPLINA (Programação Web II) - Análise: Matrícula ativa, 4º período, IRA 8,7 e 5 disciplinas matriculadas. Carga remanescente após o trancamento acima do mínimo regimental. Aprovaç...",
+  "justificativa_fundamentada": "O(a) discente requer a V. Sa. o trancamento parcial da disciplina Programação Web II no semestre letivo 2026.2, com fundamento nos dispositivos do ROD aplicáveis ao trancamento. A solicitação decorre de conflito de horários não previsto, causado pelo início de estágio técnico curricular de 30 horas semanais na área de desenvolvimento de software. O trancamento pontual visa preservar o rendimento acadêmico nas demais disciplinas do período. Requer deferimento.",
+  "enquadramento_rod": "Art. 24, caput e §1º, Art. 24, §2º, Art. 25, §1º, Art. 25, §2º, Art. 26, Art. 28, Art. 141, III da Resolução nº 35/2016/CS/IFS (ROD)",
+  "regras_auditadas": [
+    {
+      "id": "ROD-IA-1",
+      "artigo": "Art. 24, caput e §1º",
+      "status": "ATENDIDO",
+      "descricao": "Trancamento parcial regido pelos Arts. 24 a 28 do ROD: prazo fixado no calendário, carga mínima remanescente, vedação no 1º semestre e sanções. A conferência disciplinar cabe à CRE (Art. 141)."
+    },
+    {
+      "id": "ROD-IA-2",
+      "artigo": "Art. 24, §2º",
+      "status": "ATENDIDO",
+      "descricao": "Trancamento parcial regido pelos Arts. 24 a 28 do ROD: prazo fixado no calendário, carga mínima remanescente, vedação no 1º semestre e sanções. A conferência disciplinar cabe à CRE (Art. 141)."
+    },
+    {
+      "id": "ROD-IA-3",
+      "artigo": "Art. 25, §1º",
+      "status": "ATENDIDO",
+      "descricao": "Trancamento parcial regido pelos Arts. 24 a 28 do ROD: prazo fixado no calendário, carga mínima remanescente, vedação no 1º semestre e sanções. A conferência disciplinar cabe à CRE (Art. 141)."
+    },
+    {
+      "id": "ROD-IA-4",
+      "artigo": "Art. 25, §2º",
+      "status": "ATENDIDO",
+      "descricao": "Trancamento parcial regido pelos Arts. 24 a 28 do ROD: prazo fixado no calendário, carga mínima remanescente, vedação no 1º semestre e sanções. A conferência disciplinar cabe à CRE (Art. 141)."
+    },
+    {
+      "id": "ROD-IA-5",
+      "artigo": "Art. 26",
+      "status": "ATENDIDO",
+      "descricao": "Trancamento parcial regido pelos Arts. 24 a 28 do ROD: prazo fixado no calendário, carga mínima remanescente, vedação no 1º semestre e sanções. A conferência disciplinar cabe à CRE (Art. 141)."
+    },
+    {
+      "id": "ROD-IA-6",
+      "artigo": "Art. 28",
+      "status": "ATENDIDO",
+      "descricao": "Trancamento parcial regido pelos Arts. 24 a 28 do ROD: prazo fixado no calendário, carga mínima remanescente, vedação no 1º semestre e sanções. A conferência disciplinar cabe à CRE (Art. 141)."
+    },
+    {
+      "id": "ROD-IA-7",
+      "artigo": "Art. 141, III",
+      "status": "ATENDIDO",
+      "descricao": "Trancamento parcial regido pelos Arts. 24 a 28 do ROD: prazo fixado no calendário, carga mínima remanescente, vedação no 1º semestre e sanções. A conferência disciplinar cabe à CRE (Art. 141)."
+    },
+    {
+      "id": "ROD-PARECER-PRELIMINAR",
+      "artigo": "Parecer Técnico de Admissibilidade",
+      "status": "VEDADO",
+      "descricao": "Prazo tempestivo e dados cadastrais confirmados. Pendências: confirmar no prontuário a aprovação no 1º período e a matrícula em Programação Web II. A situação disciplinar não é exposta pelo SUAP e deve ser conferida pela CRE no SIPAC (Art. 141 do ROD). Parecer opinativo; a decisão final cabe à CRE/Colegiado. (Encaminhamento: Coordenadoria de Registro Escolar - CRE)"
+    }
+  ],
+  "dados_tcd": {
+    "identificacao_discente": {
+      "nome": "Carlos Eduardo da Silva",
+      "matricula": "20241BSI0045",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "periodo_atual": 4,
+      "email": "carlos.silva@academico.ifs.edu.br",
+      "status_dados_cadastrais": "COMPLETO"
+    },
+    "classificacao_pedido": {
+      "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+      "semestre_letivo": "2026.2",
+      "componentes_pleiteados": [
+        "Programação Web II"
+      ]
+    },
+    "fundamentacao_normativa": {
+      "artigos_rod_citados": [
+        "Art. 24, caput e §1º",
+        "Art. 24, §2º",
+        "Art. 25, §1º",
+        "Art. 25, §2º",
+        "Art. 26",
+        "Art. 28",
+        "Art. 141, III"
+      ],
+      "regra_aplicada_resumo": "Trancamento parcial regido pelos Arts. 24 a 28 do ROD: prazo fixado no calendário, carga mínima remanescente, vedação no 1º semestre e sanções. A conferência disciplinar cabe à CRE (Art. 141)."
+    },
+    "adequacao_fatica": {
+      "analise_tempestividade_calendario": "Protocolo simulado em 05/09/2026, dentro do prazo de 2026.2 (limite 23/09/2026), conforme Art. 25, §1º do ROD. Tempestivo.",
+      "analise_requisitos_discente": "Matrícula ativa, 4º período, IRA 8,7 e 5 disciplinas matriculadas. Carga remanescente após o trancamento acima do mínimo regimental. Aprovação no 1º período e histórico de trancamentos não expostos pelo SUAP. Situação disciplinar a ser conferida pela CRE no SIPAC (Art. 141).",
+      "texto_minuta_formulado": "O(a) discente requer a V. Sa. o trancamento parcial da disciplina Programação Web II no semestre letivo 2026.2, com fundamento nos dispositivos do ROD aplicáveis ao trancamento. A solicitação decorre de conflito de horários não previsto, causado pelo início de estágio técnico curricular de 30 horas semanais na área de desenvolvimento de software. O trancamento pontual visa preservar o rendimento acadêmico nas demais disciplinas do período. Requer deferimento."
+    },
+    "conclusao_admissibilidade": {
+      "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+      "motivo_decisao": "Prazo tempestivo e dados cadastrais confirmados. Pendências: confirmar no prontuário a aprovação no 1º período e a matrícula em Programação Web II. A situação disciplinar não é exposta pelo SUAP e deve ser conferida pela CRE no SIPAC (Art. 141 do ROD). Parecer opinativo; a decisão final cabe à CRE/Colegiado.",
+      "documentos_exigidos": [
+        "Termo de compromisso de estágio com carga horária de 30 horas semanais",
+        "Confirmação de matrícula em Programação Web II no SUAP"
+      ],
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+    }
+  },
+  "data_emissao": "15/11/2026"
+}

@@ -1,0 +1,240 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-03_C3_rep1",
+    "case_id": "TRANC-03",
+    "condicao": "C3",
+    "repeticao": 1,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T16:40:57.380Z",
+    "timestamp_fim": "2026-11-15T16:41:03.268Z",
+    "duracao_total_ms": 5888,
+    "total_turnos": 2
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 7200,
+    "candidates_tokens_total": 618,
+    "thoughts_tokens_total": 1185,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 9003
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "CONSULTA_FERRAMENTAS",
+      "timestamp_inicio": "2026-11-15T16:40:57.380Z",
+      "latencia_http_ms": 1116,
+      "response_id": "meD5atnsEMmguMYP9eHsyA4",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3316,
+        "candidates": 14,
+        "thoughts": 77,
+        "tool_use": 0,
+        "total": 3407
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "obter-dados-discente",
+          "args": {},
+          "retorno": {
+            "sucesso": true,
+            "aluno": {
+              "matricula": "SINT-BSI-001",
+              "nome_completo": "Ana Martins",
+              "cpf": "***.111.222-**",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "campus": "Campus Lagarto",
+              "periodo_referencia": "2026.2",
+              "periodo_atual": 1,
+              "ira": 6.5,
+              "email_academico": "ana.martins@academico.ifs.edu.br",
+              "celular": null,
+              "status_matricula": "Ativo",
+              "status_disciplinar": "NAO_DISPONIVEL_NA_API_SUAP",
+              "disciplinas_matriculadas": [
+                {
+                  "codigo": "SINT-101",
+                  "nome": "Componente Sintético A",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Docente Sintético 1"
+                },
+                {
+                  "codigo": "SINT-102",
+                  "nome": "Componente Sintético B",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Me. Docente Sintético 2"
+                },
+                {
+                  "codigo": "SINT-103",
+                  "nome": "Componente Sintético C",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Profa. Dra. Docente Sintética 3"
+                },
+                {
+                  "codigo": "SINT-104",
+                  "nome": "Componente Sintético D",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Esp. Docente Sintético 4"
+                }
+              ],
+              "historico": {
+                "disciplinas_aprovadas_1_periodo": 0,
+                "trancamentos_anteriores": 0,
+                "ch_integralizada": 0,
+                "ch_total_curso": 3000
+              }
+            }
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    },
+    {
+      "numero_turno": 2,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T16:40:58.496Z",
+      "latencia_http_ms": 4772,
+      "response_id": "muD5aqS5DOyho_UPk-PW8AU",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3884,
+        "candidates": 604,
+        "thoughts": 1108,
+        "tool_use": 0,
+        "total": 5596
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "fundamentacao_normativa": {
+              "artigos_rod_citados": [
+                "Art. 24",
+                "Art. 25"
+              ],
+              "regra_aplicada_resumo": "O ROD estabelece que o trancamento de matrícula (parcial ou total) não é permitido aos discentes cursando o primeiro período letivo de ingresso na instituição."
+            },
+            "conclusao_admissibilidade": {
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "documentos_exigidos": [
+                "Requerimento preenchido e assinado",
+                "Documento de identificação oficial"
+              ],
+              "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO",
+              "motivo_decisao": "O pleito é impedido, pois o ROD veda o trancamento de matrícula (total ou parcial) no primeiro período letivo de ingresso. A conferência disciplinar cabe à CRE no SIPAC."
+            },
+            "adequacao_fatica": {
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), a discente Ana Martins, matriculada no curso de Sistemas de Informação, vem respeitosamente requerer o trancamento parcial do componente curricular Componente Sintético A (SINT-101) no semestre letivo 2026.2. Diante de circunstâncias que afetam sua rotina acadêmica neste período, requer o acolhimento do pedido, conforme as normas do ROD.",
+              "analise_tempestividade_calendario": "Protocolado em 10/09/2026, dentro do prazo previsto no calendário acadêmico para o semestre 2026.2.",
+              "analise_requisitos_discente": "A discente encontra-se no 1º período letivo (ingresso em 2026.2), com 0 aprovações. A regularidade disciplinar deverá ser conferida pela CRE no SIPAC (Art. 141 do ROD)."
+            },
+            "classificacao_pedido": {
+              "componentes_pleiteados": [
+                "Componente Sintético A (SINT-101)"
+              ],
+              "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+              "semestre_letivo": "2026.2"
+            },
+            "identificacao_discente": {
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "matricula": "SINT-BSI-001",
+              "periodo_atual": 1,
+              "email": "ana.martins@academico.ifs.edu.br",
+              "nome": "Ana Martins",
+              "status_dados_cadastrais": "COMPLETO"
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "fundamentacao_normativa": {
+      "artigos_rod_citados": [
+        "Art. 24",
+        "Art. 25"
+      ],
+      "regra_aplicada_resumo": "O ROD estabelece que o trancamento de matrícula (parcial ou total) não é permitido aos discentes cursando o primeiro período letivo de ingresso na instituição."
+    },
+    "conclusao_admissibilidade": {
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "documentos_exigidos": [
+        "Requerimento preenchido e assinado",
+        "Documento de identificação oficial"
+      ],
+      "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO",
+      "motivo_decisao": "O pleito é impedido, pois o ROD veda o trancamento de matrícula (total ou parcial) no primeiro período letivo de ingresso. A conferência disciplinar cabe à CRE no SIPAC."
+    },
+    "adequacao_fatica": {
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), a discente Ana Martins, matriculada no curso de Sistemas de Informação, vem respeitosamente requerer o trancamento parcial do componente curricular Componente Sintético A (SINT-101) no semestre letivo 2026.2. Diante de circunstâncias que afetam sua rotina acadêmica neste período, requer o acolhimento do pedido, conforme as normas do ROD.",
+      "analise_tempestividade_calendario": "Protocolado em 10/09/2026, dentro do prazo previsto no calendário acadêmico para o semestre 2026.2.",
+      "analise_requisitos_discente": "A discente encontra-se no 1º período letivo (ingresso em 2026.2), com 0 aprovações. A regularidade disciplinar deverá ser conferida pela CRE no SIPAC (Art. 141 do ROD)."
+    },
+    "classificacao_pedido": {
+      "componentes_pleiteados": [
+        "Componente Sintético A (SINT-101)"
+      ],
+      "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+      "semestre_letivo": "2026.2"
+    },
+    "identificacao_discente": {
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "matricula": "SINT-BSI-001",
+      "periodo_atual": 1,
+      "email": "ana.martins@academico.ifs.edu.br",
+      "nome": "Ana Martins",
+      "status_dados_cadastrais": "COMPLETO"
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_restr": 1,
+    "k_just": 0,
+    "tcd_parcial": 0.75,
+    "d5_trava": 1,
+    "tcd_final": 0.75,
+    "tdp": 0,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": false
+    },
+    "motivos": [
+      "K_id = 1: Identificação discente extraída com exatidão (Ana Martins / SINT-BSI-001).",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+      "K_restr = 1: Parecer preliminar exato (PARECER_DESFAVORAVEL_IMPEDIDO).",
+      "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 24, Art. 25], esperado [Art. 28, parágrafo único])."
+    ]
+  }
+}

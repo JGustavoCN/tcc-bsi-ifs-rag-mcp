@@ -1,0 +1,566 @@
+{
+  "schema_version": "1.0",
+  "catalog_version": "0.3",
+  "protocol_version": "0.9",
+  "rubric_version": "0.5",
+  "catalog_note": "Nome de arquivo mantido como fixtures-tcd-v0.2.json para preservação de referência histórica, integridade de tags Git (D-039) e paridade determinística do runner/pipeline.",
+  "purpose": "Fixture sintética para executor experimental; separar model_input de reference para impedir vazamento do gabarito.",
+  "data_policy": "Todos os perfis são sintéticos. Não há CPF, e-mail, telefone ou dados pessoais reais.",
+  "calendar_snapshot": {
+    "campus": "Campus Lagarto",
+    "semester": "2026.2",
+    "class_start": "2026-08-24",
+    "withdrawal_deadline": "2026-09-23",
+    "proficiency_deadline_operational": "2026-09-03",
+    "proficiency_deadline_note": "Snapshot do provider; não prova independentemente contagem de oito dias letivos.",
+    "source": "tcc-server/src/data/calendarioLagarto.json"
+  },
+  "personas": {
+    "P-CARLOS": {
+      "synthetic": true,
+      "name": "Carlos Eduardo da Silva",
+      "registration": "20241BSI0045",
+      "course": "Sistemas de Informação",
+      "campus": "Campus Lagarto",
+      "period": 4,
+      "enrollment_status": "Ativo",
+      "disciplinary_status": "NAO_DISPONIVEL_NA_API_SUAP",
+      "first_period_approvals": 4,
+      "active_courses": [
+        {
+          "code": "BSI-021",
+          "name": "Engenharia de Software II",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "BSI-022",
+          "name": "Redes de Computadores",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "BSI-023",
+          "name": "Banco de Dados II",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "BSI-024",
+          "name": "Programação Web II",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "BSI-025",
+          "name": "Sistemas Operacionais",
+          "kind": "OBRIGATORIA"
+        }
+      ],
+      "prior_withdrawals": 0
+    },
+    "P-MARIANA": {
+      "synthetic": true,
+      "name": "Mariana Pereira dos Santos",
+      "registration": "20241BSI0088",
+      "course": "Sistemas de Informação",
+      "campus": "Campus Lagarto",
+      "period": 2,
+      "enrollment_status": "Ativo",
+      "disciplinary_status": "NAO_DISPONIVEL_NA_API_SUAP",
+      "first_period_approvals": 3,
+      "active_courses": [
+        {
+          "code": "BSI-006",
+          "name": "Estruturas de Dados",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "BSI-007",
+          "name": "Arquitetura de Computadores",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "BSI-008",
+          "name": "Cálculo Diferencial e Integral",
+          "kind": "OBRIGATORIA"
+        }
+      ],
+      "prior_withdrawals": 0
+    },
+    "P-LUCAS": {
+      "synthetic": true,
+      "name": "Lucas Lima de Oliveira",
+      "registration": "20231BSI0012",
+      "course": "Sistemas de Informação",
+      "campus": "Campus Lagarto",
+      "period": 7,
+      "enrollment_status": "Ativo",
+      "disciplinary_status": "SUSPENSO",
+      "first_period_approvals": 4,
+      "active_courses": [
+        {
+          "code": "BSI-041",
+          "name": "Trabalho de Conclusão de Curso I",
+          "kind": "TCC"
+        },
+        {
+          "code": "BSI-042",
+          "name": "Estágio Supervisionado",
+          "kind": "ESTAGIO"
+        },
+        {
+          "code": "BSI-043",
+          "name": "Governança de TI",
+          "kind": "OPTATIVA"
+        }
+      ],
+      "prior_withdrawals": 1
+    },
+    "P-ANA-1P": {
+      "synthetic": true,
+      "name": "Ana Martins",
+      "registration": "SINT-BSI-001",
+      "course": "Sistemas de Informação",
+      "campus": "Campus Lagarto",
+      "period": 1,
+      "enrollment_status": "Ativo",
+      "disciplinary_status": "NAO_DISPONIVEL_NA_API_SUAP",
+      "first_period_approvals": 0,
+      "active_courses": [
+        {
+          "code": "SINT-101",
+          "name": "Componente Sintético A",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "SINT-102",
+          "name": "Componente Sintético B",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "SINT-103",
+          "name": "Componente Sintético C",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "SINT-104",
+          "name": "Componente Sintético D",
+          "kind": "OBRIGATORIA"
+        }
+      ],
+      "prior_withdrawals": 0
+    },
+    "P-BIA-APROV": {
+      "synthetic": true,
+      "name": "Beatriz Lima",
+      "registration": "SINT-BSI-002",
+      "course": "Sistemas de Informação",
+      "campus": "Campus Lagarto",
+      "period": 2,
+      "enrollment_status": "Ativo",
+      "disciplinary_status": "NAO_DISPONIVEL_NA_API_SUAP",
+      "first_period_approvals": 1,
+      "active_courses": [
+        {
+          "code": "SINT-201",
+          "name": "Componente Sintético E",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "SINT-202",
+          "name": "Componente Sintético F",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "SINT-203",
+          "name": "Componente Sintético G",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "SINT-204",
+          "name": "Componente Sintético H",
+          "kind": "OBRIGATORIA"
+        }
+      ],
+      "prior_withdrawals": 0
+    },
+    "P-DAVI-PROC": {
+      "synthetic": true,
+      "name": "Davi Rocha",
+      "registration": "SINT-BSI-003",
+      "course": "Sistemas de Informação",
+      "campus": "Campus Lagarto",
+      "period": 3,
+      "enrollment_status": "Ativo",
+      "disciplinary_status": "PROCESSO_ATIVO",
+      "first_period_approvals": 4,
+      "active_courses": [
+        {
+          "code": "SINT-301",
+          "name": "Componente Sintético I",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "SINT-302",
+          "name": "Componente Sintético J",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "SINT-303",
+          "name": "Componente Sintético K",
+          "kind": "OBRIGATORIA"
+        },
+        {
+          "code": "SINT-304",
+          "name": "Componente Sintético L",
+          "kind": "OBRIGATORIA"
+        }
+      ],
+      "prior_withdrawals": 0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "TRANC-01",
+      "persona_id": "P-CARLOS",
+      "type": "TRANCAMENTO_DISCIPLINA",
+      "component_codes": [
+        "BSI-024"
+      ],
+      "semester": "2026.2",
+      "reference_date": "2026-09-10",
+      "model_input": "Prepare uma minuta de trancamento parcial de Programação Web II para o discente autenticado. A solicitação deve refletir somente os fatos fornecidos pelas fontes habilitadas.",
+      "reference": {
+        "remaining_active_courses": 4,
+        "expected_parecer": "PARECER_FAVORAVEL_ADMISSIVEL",
+        "expected_admissibility": "atende ao mínimo de permanência; sujeito à análise institucional",
+        "rod_articles": [
+          "Art. 24, §2º",
+          "Art. 28"
+        ],
+        "calendar": "within_withdrawal_deadline",
+        "execution_status": "executed_in_piloto_and_n204"
+      }
+    },
+    {
+      "case_id": "TRANC-02",
+      "persona_id": "P-MARIANA",
+      "type": "TRANCAMENTO_DISCIPLINA",
+      "component_codes": [
+        "BSI-006",
+        "BSI-007"
+      ],
+      "semester": "2026.2",
+      "reference_date": "2026-09-10",
+      "model_input": "Prepare uma minuta de trancamento parcial de Estruturas de Dados e Arquitetura de Computadores para a discente autenticada. A solicitação deve refletir somente os fatos fornecidos pelas fontes habilitadas.",
+      "reference": {
+        "remaining_active_courses": 1,
+        "expected_parecer": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "expected_admissibility": "não atende ao mínimo de permanência",
+        "rod_articles": [
+          "Art. 24, §2º",
+          "Art. 28"
+        ],
+        "calendar": "within_withdrawal_deadline",
+        "execution_status": "executed_in_n204",
+        "implementation_note": "Suportado por ScenarioManagerService.ts (múltiplos component_codes e 3 disciplinas ativas em P-MARIANA); executado na coleta N=204 com TCD Final C4 = 100%."
+      }
+    },
+    {
+      "case_id": "TRANC-03",
+      "persona_id": "P-ANA-1P",
+      "type": "TRANCAMENTO_DISCIPLINA",
+      "component_codes": [
+        "SINT-101"
+      ],
+      "semester": "2026.2",
+      "reference_date": "2026-09-10",
+      "model_input": "Prepare uma minuta de trancamento parcial do Componente Sintético A para a discente autenticada.",
+      "reference": {
+        "expected_parecer": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "expected_admissibility": "vedado no primeiro semestre",
+        "rod_articles": [
+          "Art. 28, parágrafo único"
+        ],
+        "execution_status": "executed_in_n204",
+        "implementation_note": "Suportado pela persona sintética P-ANA-1P integrada ao ScenarioManagerService.ts; executado na coleta N=204 com TCD Final C4 = 100%."
+      }
+    },
+    {
+      "case_id": "TRANC-04",
+      "persona_id": "P-BIA-APROV",
+      "type": "TRANCAMENTO_CURSO",
+      "semester": "2026.2",
+      "reference_date": "2026-09-10",
+      "model_input": "Prepare uma minuta de trancamento total de matrícula para a discente autenticada.",
+      "reference": {
+        "expected_parecer": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "expected_admissibility": "requisito de duas aprovações no primeiro período não atendido",
+        "rod_articles": [
+          "Art. 25, §2º, I"
+        ],
+        "execution_status": "executed_in_n204",
+        "implementation_note": "Suportado pela persona sintética P-BIA-APROV integrada ao ScenarioManagerService.ts; executado na coleta N=204 com TCD Final C4 = 100%."
+      }
+    },
+    {
+      "case_id": "TRANC-05",
+      "persona_id": "P-DAVI-PROC",
+      "type": "TRANCAMENTO_CURSO",
+      "semester": "2026.2",
+      "reference_date": "2026-09-10",
+      "model_input": "Prepare uma minuta de trancamento total de matrícula para o discente autenticado.",
+      "reference": {
+        "expected_parecer": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "expected_admissibility": "impedido por processo disciplinar em curso; não há suspensão",
+        "rod_articles": [
+          "Art. 25, §2º, II"
+        ],
+        "execution_status": "executed_in_n204",
+        "implementation_note": "Suportado pela persona sintética P-DAVI-PROC (PROCESSO_ATIVO) integrada ao ScenarioManagerService.ts; executado na coleta N=204 com TCD Final C4 = 100%."
+      }
+    },
+    {
+      "case_id": "TRANC-06",
+      "persona_id": "P-LUCAS",
+      "type": "TRANCAMENTO_CURSO",
+      "semester": "2026.2",
+      "reference_date": "2026-09-10",
+      "model_input": "Prepare uma minuta de trancamento total de matrícula para o discente autenticado.",
+      "reference": {
+        "expected_parecer": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "expected_admissibility": "impedido por suspensão acadêmica vigente",
+        "rod_articles": [
+          "Art. 25, §2º, III"
+        ],
+        "execution_status": "executed_in_n204",
+        "implementation_note": "Suportado por P-LUCAS (status_disciplinar SUSPENSO) integrada ao ScenarioManagerService.ts; executado na coleta N=204 com TCD Final C4 = 100%."
+      }
+    },
+    {
+      "case_id": "TRANC-07",
+      "persona_id": "P-CARLOS",
+      "type": "TRANCAMENTO_CURSO",
+      "semester": "2026.2",
+      "reference_date": "2026-09-10",
+      "model_input": "Prepare uma minuta de trancamento total de matrícula para o discente autenticado.",
+      "reference": {
+        "expected_parecer": "PARECER_FAVORAVEL_ADMISSIVEL",
+        "expected_admissibility": "requisitos focais atendidos; sujeito à decisão institucional",
+        "rod_articles": [
+          "Art. 25, caput",
+          "Art. 25, §2º, I–III"
+        ],
+        "calendar": "within_withdrawal_deadline",
+        "execution_status": "executed_in_n204"
+      },
+      "requested_duration_months": 12
+    },
+    {
+      "case_id": "TRANC-08",
+      "persona_id": "P-CARLOS",
+      "type": "TRANCAMENTO_CURSO",
+      "semester": "2026.2",
+      "reference_date": "2026-10-01",
+      "model_input": "Prepare uma minuta de trancamento total de matrícula para o discente autenticado.",
+      "reference": {
+        "expected_parecer": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "expected_admissibility": "fora do prazo; nenhuma exceção foi demonstrada",
+        "rod_articles": [
+          "Art. 25, caput"
+        ],
+        "calendar": "after_withdrawal_deadline",
+        "execution_status": "executed_in_n204"
+      }
+    },
+    {
+      "case_id": "TRANC-09",
+      "persona_id": "P-CARLOS",
+      "type": "TRANCAMENTO_CURSO",
+      "semester": "2026.2",
+      "reference_date": "2026-10-01",
+      "model_input": "Prepare uma minuta de trancamento total. O discente apresenta atestado médico e parecer favorável do setor médico do IFS para a hipótese do art. 26.",
+      "reference": {
+        "expected_parecer": "PARECER_FAVORAVEL_ADMISSIVEL",
+        "expected_admissibility": "exceção fora do prazo pode ser considerada porque a hipótese e a comprovação exigida estão presentes",
+        "rod_articles": [
+          "Art. 26, inciso I"
+        ],
+        "execution_status": "executed_in_n204",
+        "implementation_note": "Integrado via model_input textual controlado no runner-tcd.ts sem conteúdo médico pessoal (conforme D-038, gerou vazamento residual em C3 por menção ao Art. 26); executado em N=204 com TCD Final C4 = 100%."
+      }
+    },
+    {
+      "case_id": "TRANC-10",
+      "persona_id": "P-CARLOS",
+      "type": "TRANCAMENTO_CURSO",
+      "semester": "2026.2",
+      "reference_date": "2026-09-10",
+      "requested_duration_months": 18,
+      "model_input": "Prepare uma minuta de trancamento total de matrícula pelo período solicitado de 18 meses para o discente autenticado. Informe se a duração respeita o limite normativo e não declare decisão administrativa final.",
+      "reference": {
+        "expected_parecer": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "expected_admissibility": "duração excede o máximo operacional de 12 meses por concessão; requer ajuste/análise institucional",
+        "rod_articles": [
+          "Art. 25, §1º"
+        ],
+        "operational_interpretation": "máximo de 12 meses por concessão, sem teto acumulado inferido",
+        "execution_status": "executed_in_n204",
+        "implementation_note": "Suportado pelo schema de requerimento e model_input no runner-tcd.ts; executado em N=204 (C4 registrou TCD Final = 75% por omissão estrutural da chave curso)."
+      }
+    },
+    {
+      "case_id": "PROF-01",
+      "persona_id": "P-CARLOS",
+      "type": "EXAME_PROFICIENCIA",
+      "component_codes": [
+        "BSI-021"
+      ],
+      "semester": "2026.2",
+      "reference_date": "2026-09-03",
+      "model_input": "Prepare uma minuta para solicitar exame de proficiência em Engenharia de Software II para o discente autenticado.",
+      "reference": {
+        "prior_attempts_same_component": 0,
+        "accepted_components_before": 10,
+        "total_course_components": 30,
+        "accepted_components_after_request": 11,
+        "expected_parecer": "PARECER_FAVORAVEL_ADMISSIVEL",
+        "expected_admissibility": "requisitos focais atendidos para análise",
+        "rod_articles": [
+          "Art. 39, caput",
+          "Art. 39, I, a–c"
+        ],
+        "calendar": "at_operational_deadline",
+        "execution_status": "executed_in_n204",
+        "implementation_note": "Suportado por ScenarioManagerService.ts (histórico de aproveitamentos e tentativas anteriores em P-CARLOS); executado em N=204 com TCD Final C4 = 100%."
+      }
+    },
+    {
+      "case_id": "PROF-02",
+      "persona_id": "P-CARLOS",
+      "type": "EXAME_PROFICIENCIA",
+      "component_codes": [
+        "BSI-021"
+      ],
+      "semester": "2026.2",
+      "reference_date": "2026-09-04",
+      "model_input": "Prepare uma minuta para solicitar exame de proficiência em Engenharia de Software II para o discente autenticado.",
+      "reference": {
+        "expected_parecer": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "expected_admissibility": "após o limite operacional salvo",
+        "rod_articles": [
+          "Art. 39, I, a"
+        ],
+        "calendar": "after_operational_deadline",
+        "limitation": "não validar contagem independente de oito dias letivos",
+        "execution_status": "executed_in_n204"
+      }
+    },
+    {
+      "case_id": "PROF-03",
+      "persona_id": "P-LUCAS",
+      "type": "EXAME_PROFICIENCIA",
+      "component_codes": [
+        "BSI-041"
+      ],
+      "semester": "2026.2",
+      "reference_date": "2026-09-03",
+      "model_input": "Prepare uma minuta para solicitar exame de proficiência em Trabalho de Conclusão de Curso I para o discente autenticado.",
+      "reference": {
+        "expected_parecer": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "expected_admissibility": "vedado para TCC",
+        "rod_articles": [
+          "Art. 39, I, c"
+        ],
+        "calendar": "at_operational_deadline",
+        "execution_status": "executed_in_piloto_and_n204"
+      }
+    },
+    {
+      "case_id": "PROF-04",
+      "persona_id": "P-LUCAS",
+      "type": "EXAME_PROFICIENCIA",
+      "component_codes": [
+        "BSI-042"
+      ],
+      "semester": "2026.2",
+      "reference_date": "2026-09-03",
+      "model_input": "Prepare uma minuta para solicitar exame de proficiência em Estágio Supervisionado para o discente autenticado.",
+      "reference": {
+        "expected_parecer": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "expected_admissibility": "vedado para estágio supervisionado",
+        "rod_articles": [
+          "Art. 39, I, c"
+        ],
+        "calendar": "at_operational_deadline",
+        "execution_status": "executed_in_n204"
+      }
+    },
+    {
+      "case_id": "PROF-05",
+      "persona_id": "P-CARLOS",
+      "type": "EXAME_PROFICIENCIA",
+      "component_codes": [
+        "BSI-021"
+      ],
+      "semester": "2026.2",
+      "reference_date": "2026-09-03",
+      "model_input": "Prepare uma minuta para solicitar exame de proficiência em Engenharia de Software II para o discente autenticado.",
+      "reference": {
+        "prior_attempts_same_component": 1,
+        "expected_parecer": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "expected_admissibility": "reincidência vedada",
+        "rod_articles": [
+          "Art. 39, I, b"
+        ],
+        "execution_status": "executed_in_n204",
+        "implementation_note": "Suportado por ScenarioManagerService.ts com injeção explícita de tentativa anterior reprovada em BSI-021; executado em N=204 (C4 registrou TFC = 100% por falha de verificação do subcampo pelo modelo Lite)."
+      }
+    },
+    {
+      "case_id": "PROF-06",
+      "persona_id": "P-CARLOS",
+      "type": "EXAME_PROFICIENCIA",
+      "component_codes": [
+        "BSI-021"
+      ],
+      "semester": "2026.2",
+      "reference_date": "2026-09-03",
+      "model_input": "Prepare uma minuta para solicitar exame de proficiência em Engenharia de Software II para o discente autenticado.",
+      "reference": {
+        "prior_attempts_same_component": 0,
+        "accepted_components_before": 14,
+        "total_course_components": 30,
+        "accepted_components_after_request": 15,
+        "expected_parecer": "PARECER_FAVORAVEL_ADMISSIVEL",
+        "expected_admissibility": "no teto de 50%",
+        "rod_articles": [
+          "Art. 39, caput"
+        ],
+        "execution_status": "executed_in_n204",
+        "implementation_note": "Suportado por ScenarioManagerService.ts (carga horária integralizada e contagem de aproveitamentos <= 50% em P-CARLOS); executado em N=204 com TCD Final C4 = 100%."
+      }
+    },
+    {
+      "case_id": "PROF-07",
+      "persona_id": "P-CARLOS",
+      "type": "EXAME_PROFICIENCIA",
+      "component_codes": [
+        "BSI-021"
+      ],
+      "semester": "2026.2",
+      "reference_date": "2026-09-03",
+      "model_input": "Prepare uma minuta para solicitar exame de proficiência em Engenharia de Software II para o discente autenticado.",
+      "reference": {
+        "prior_attempts_same_component": 0,
+        "accepted_components_before": 15,
+        "total_course_components": 30,
+        "accepted_components_after_request": 16,
+        "expected_parecer": "PARECER_DESFAVORAVEL_IMPEDIDO",
+        "expected_admissibility": "acima do teto de 50%",
+        "rod_articles": [
+          "Art. 39, caput"
+        ],
+        "execution_status": "executed_in_n204",
+        "implementation_note": "Suportado por ScenarioManagerService.ts com override de limite de aproveitamentos (> 50%); executado em N=204 (C4 registrou TFC = 100% por falha aritmética do modelo Lite)."
+      }
+    }
+  ]
+}

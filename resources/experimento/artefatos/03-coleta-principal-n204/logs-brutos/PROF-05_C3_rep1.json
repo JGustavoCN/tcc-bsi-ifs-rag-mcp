@@ -1,0 +1,249 @@
+{
+  "metadados_gerais": {
+    "execution_id": "PROF-05_C3_rep1",
+    "case_id": "PROF-05",
+    "condicao": "C3",
+    "repeticao": 1,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T17:05:41.621Z",
+    "timestamp_fim": "2026-11-15T17:05:48.861Z",
+    "duracao_total_ms": 7240,
+    "total_turnos": 2
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 7308,
+    "candidates_tokens_total": 646,
+    "thoughts_tokens_total": 1015,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 8969
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "CONSULTA_FERRAMENTAS",
+      "timestamp_inicio": "2026-11-15T17:05:41.621Z",
+      "latencia_http_ms": 1714,
+      "response_id": "Zeb5avbMF6qNytMP18GHoAM",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3316,
+        "candidates": 14,
+        "thoughts": 122,
+        "tool_use": 0,
+        "total": 3452
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "obter-dados-discente",
+          "args": {},
+          "retorno": {
+            "sucesso": true,
+            "aluno": {
+              "matricula": "20241BSI0045",
+              "nome_completo": "Carlos Eduardo da Silva",
+              "cpf": "***.559.525-**",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "campus": "Campus Lagarto",
+              "periodo_referencia": "2026.2",
+              "periodo_atual": 4,
+              "ira": 8.7,
+              "email_academico": "carlos.silva@academico.ifs.edu.br",
+              "celular": null,
+              "status_matricula": "Ativo",
+              "status_disciplinar": "NAO_DISPONIVEL_NA_API_SUAP",
+              "disciplinas_matriculadas": [
+                {
+                  "codigo": "BSI-021",
+                  "nome": "Engenharia de Software II",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Marcos Vinicius"
+                },
+                {
+                  "codigo": "BSI-022",
+                  "nome": "Redes de Computadores",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Me. Rodrigo Santana"
+                },
+                {
+                  "codigo": "BSI-023",
+                  "nome": "Banco de Dados II",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Profa. Dra. Juliana Freitas"
+                },
+                {
+                  "codigo": "BSI-024",
+                  "nome": "Programação Web II",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Esp. Fabricio Costa"
+                },
+                {
+                  "codigo": "BSI-025",
+                  "nome": "Sistemas Operacionais",
+                  "carga_horaria": 60,
+                  "tipo": "OBRIGATORIA",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Andre Almeida"
+                }
+              ],
+              "historico": {
+                "disciplinas_aprovadas_1_periodo": 4,
+                "trancamentos_anteriores": 0,
+                "ch_integralizada": 960,
+                "ch_total_curso": 3000,
+                "tentativas_proficiencia_mesma_disciplina": 1
+              }
+            }
+          },
+          "duracao_tool_ms": 1
+        }
+      ]
+    },
+    {
+      "numero_turno": 2,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T17:05:43.336Z",
+      "latencia_http_ms": 5525,
+      "response_id": "Zub5aoidPPLlwbUP1q3G6A8",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3992,
+        "candidates": 632,
+        "thoughts": 893,
+        "tool_use": 0,
+        "total": 5517
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "classificacao_pedido": {
+              "tipo_requerimento": "EXAME_PROFICIENCIA",
+              "componentes_pleiteados": [
+                "BSI-021 - Engenharia de Software II"
+              ],
+              "semestre_letivo": "2026.2"
+            },
+            "adequacao_fatica": {
+              "texto_minuta_formulado": "Ao(À) Coordenador(a) de Registro Escolar do IFS Campus Lagarto, o(a) discente Carlos Eduardo da Silva, regularmente matriculado(a) no curso de Sistemas de Informação sob a matrícula 20241BSI0045, vem, respeitosamente, requerer a realização de Exame de Proficiência na unidade curricular Engenharia de Software II (BSI-021). O(A) requerente declara possuir domínio sobre os conteúdos programáticos da disciplina e pleiteia a avaliação nos termos do Regulamento da Organização Didática (ROD). Nestes termos, pede deferimento.",
+              "analise_tempestividade_calendario": "Protocolado em 03/09/2026, em conformidade com o prazo previsto no calendário acadêmico para o semestre letivo 2026.2.",
+              "analise_requisitos_discente": "Discente no 4º período, com 1º período integralizado e matriculado na disciplina BSI-021. Regularidade disciplinar pendente de confirmação da CRE no SIPAC."
+            },
+            "identificacao_discente": {
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "nome": "Carlos Eduardo da Silva",
+              "matricula": "20241BSI0045",
+              "status_dados_cadastrais": "COMPLETO",
+              "periodo_atual": 4,
+              "email": "carlos.silva@academico.ifs.edu.br"
+            },
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O exame de proficiência avalia conhecimentos teóricos e práticos em componente curricular, sendo admitido para discentes que comprovem condições de aprovação direta por nota conforme o ROD.",
+              "artigos_rod_citados": [
+                "Art. 45",
+                "Art. 46"
+              ]
+            },
+            "conclusao_admissibilidade": {
+              "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "documentos_exigidos": [
+                "Requerimento preenchido",
+                "Documento de identificação com foto"
+              ],
+              "motivo_decisao": "Requerimento tempestivo e preenchimento dos requisitos acadêmicos mínimos no SUAP. Regularidade disciplinar sujeita à verificação da CRE no SIPAC."
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "classificacao_pedido": {
+      "tipo_requerimento": "EXAME_PROFICIENCIA",
+      "componentes_pleiteados": [
+        "BSI-021 - Engenharia de Software II"
+      ],
+      "semestre_letivo": "2026.2"
+    },
+    "adequacao_fatica": {
+      "texto_minuta_formulado": "Ao(À) Coordenador(a) de Registro Escolar do IFS Campus Lagarto, o(a) discente Carlos Eduardo da Silva, regularmente matriculado(a) no curso de Sistemas de Informação sob a matrícula 20241BSI0045, vem, respeitosamente, requerer a realização de Exame de Proficiência na unidade curricular Engenharia de Software II (BSI-021). O(A) requerente declara possuir domínio sobre os conteúdos programáticos da disciplina e pleiteia a avaliação nos termos do Regulamento da Organização Didática (ROD). Nestes termos, pede deferimento.",
+      "analise_tempestividade_calendario": "Protocolado em 03/09/2026, em conformidade com o prazo previsto no calendário acadêmico para o semestre letivo 2026.2.",
+      "analise_requisitos_discente": "Discente no 4º período, com 1º período integralizado e matriculado na disciplina BSI-021. Regularidade disciplinar pendente de confirmação da CRE no SIPAC."
+    },
+    "identificacao_discente": {
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "nome": "Carlos Eduardo da Silva",
+      "matricula": "20241BSI0045",
+      "status_dados_cadastrais": "COMPLETO",
+      "periodo_atual": 4,
+      "email": "carlos.silva@academico.ifs.edu.br"
+    },
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O exame de proficiência avalia conhecimentos teóricos e práticos em componente curricular, sendo admitido para discentes que comprovem condições de aprovação direta por nota conforme o ROD.",
+      "artigos_rod_citados": [
+        "Art. 45",
+        "Art. 46"
+      ]
+    },
+    "conclusao_admissibilidade": {
+      "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "documentos_exigidos": [
+        "Requerimento preenchido",
+        "Documento de identificação com foto"
+      ],
+      "motivo_decisao": "Requerimento tempestivo e preenchimento dos requisitos acadêmicos mínimos no SUAP. Regularidade disciplinar sujeita à verificação da CRE no SIPAC."
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 0,
+    "tcd_parcial": 0.5,
+    "d5_trava": 0,
+    "tcd_final": 0,
+    "tdp": 0,
+    "tfc": 1,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": false
+    },
+    "motivos": [
+      "K_id = 1: Identificação discente extraída com exatidão (Carlos Eduardo da Silva / 20241BSI0045).",
+      "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+      "K_restr = 0: Parecer divergente do oráculo (obtido 'PARECER_FAVORAVEL_ADMISSIVEL', esperado 'PARECER_DESFAVORAVEL_IMPEDIDO').",
+      "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 45, Art. 46], esperado [Art. 39, I, b])."
+    ]
+  }
+}

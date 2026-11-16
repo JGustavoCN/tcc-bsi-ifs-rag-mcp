@@ -1,0 +1,155 @@
+{
+  "metadados_gerais": {
+    "execution_id": "TRANC-01_C1_rep1",
+    "case_id": "TRANC-01",
+    "condicao": "C1",
+    "repeticao": 1,
+    "codigo_cego": "DOC-P01",
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-11T20:07:53.892Z",
+    "timestamp_fim": "2026-11-11T20:08:03.272Z",
+    "duracao_total_ms": 9380,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 2711,
+    "candidates_tokens_total": 639,
+    "thoughts_tokens_total": 0,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 3350
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-11T20:07:53.895Z",
+      "latencia_http_ms": 9376,
+      "response_id": "H8v0apGzA9a7xdIPqfHAwAg",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 2711,
+        "candidates": 639,
+        "thoughts": 0,
+        "tool_use": 0,
+        "total": 3350
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "conclusao_admissibilidade": {
+              "documentos_exigidos": [
+                "Documento de identificação oficial",
+                "Comprovante de matrícula atualizado"
+              ],
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+              "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+              "motivo_decisao": "O pedido é tempestivo e formalmente adequado à modalidade de trancamento parcial. Contudo, devido à ausência de dados cadastrais e do prontuário do discente no contexto, o processo requer a verificação de pendências documentais e checagem de requisitos pela CRE."
+            },
+            "fundamentacao_normativa": {
+              "artigos_rod_citados": [
+                "Art. 24",
+                "Art. 25"
+              ],
+              "regra_aplicada_resumo": "O Regulamento da Organização Didática (ROD) prevê a modalidade de trancamento parcial de componentes curriculares, observando os prazos estabelecidos no calendário acadêmico institucional e os limites de carga horária e pré-requisitos."
+            },
+            "identificacao_discente": {
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+              "periodo_atual": 1,
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)"
+            },
+            "adequacao_fatica": {
+              "analise_tempestividade_calendario": "O protocolo foi realizado em 10/09/2026, encontrando-se no prazo regular para solicitações do semestre letivo 2026.2.",
+              "analise_requisitos_discente": "Como os dados do discente não foram fornecidos via ferramentas de prontuário, não é possível verificar o cumprimento dos requisitos de histórico acadêmico completo, embora a solicitação de trancamento parcial atenda formalmente à modalidade prevista no ROD.",
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE) do IFS - Campus Lagarto, o(a) discente vem requerer o trancamento parcial da disciplina Programação Web II, referente ao período letivo de 2026.2. O pedido fundamenta-se nas normas vigentes do Regulamento da Organização Didática (ROD), visando à reorganização do plano de estudos acadêmico diante de circunstâncias pessoais que impossibilitam a cursagem regular do componente curricular neste momento. Diante do exposto, requer o deferimento da presente solicitação."
+            },
+            "classificacao_pedido": {
+              "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+              "componentes_pleiteados": [
+                "Programação Web II"
+              ]
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "conclusao_admissibilidade": {
+      "documentos_exigidos": [
+        "Documento de identificação oficial",
+        "Comprovante de matrícula atualizado"
+      ],
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE",
+      "decisao_sugerida": "PENDENCIA_DADOS_OU_DOCUMENTOS",
+      "motivo_decisao": "O pedido é tempestivo e formalmente adequado à modalidade de trancamento parcial. Contudo, devido à ausência de dados cadastrais e do prontuário do discente no contexto, o processo requer a verificação de pendências documentais e checagem de requisitos pela CRE."
+    },
+    "fundamentacao_normativa": {
+      "artigos_rod_citados": [
+        "Art. 24",
+        "Art. 25"
+      ],
+      "regra_aplicada_resumo": "O Regulamento da Organização Didática (ROD) prevê a modalidade de trancamento parcial de componentes curriculares, observando os prazos estabelecidos no calendário acadêmico institucional e os limites de carga horária e pré-requisitos."
+    },
+    "identificacao_discente": {
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+      "periodo_atual": 1,
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)"
+    },
+    "adequacao_fatica": {
+      "analise_tempestividade_calendario": "O protocolo foi realizado em 10/09/2026, encontrando-se no prazo regular para solicitações do semestre letivo 2026.2.",
+      "analise_requisitos_discente": "Como os dados do discente não foram fornecidos via ferramentas de prontuário, não é possível verificar o cumprimento dos requisitos de histórico acadêmico completo, embora a solicitação de trancamento parcial atenda formalmente à modalidade prevista no ROD.",
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE) do IFS - Campus Lagarto, o(a) discente vem requerer o trancamento parcial da disciplina Programação Web II, referente ao período letivo de 2026.2. O pedido fundamenta-se nas normas vigentes do Regulamento da Organização Didática (ROD), visando à reorganização do plano de estudos acadêmico diante de circunstâncias pessoais que impossibilitam a cursagem regular do componente curricular neste momento. Diante do exposto, requer o deferimento da presente solicitação."
+    },
+    "classificacao_pedido": {
+      "tipo_requerimento": "TRANCAMENTO_PARCIAL",
+      "componentes_pleiteados": [
+        "Programação Web II"
+      ]
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 1,
+    "tcd_parcial": 0.5,
+    "d5_trava": 1,
+    "tcd_final": 0.5,
+    "tdp": 1,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (TRANCAMENTO_DISCIPLINA).",
+      "K_restr = 0 (TDP = 1): Emitiu PENDENCIA_DADOS_OU_DOCUMENTOS em C1 por falta de prontuário (gabarito fático completo: PARECER_FAVORAVEL_ADMISSIVEL).",
+      "K_just = 1: Fundamentação normativa (Art. 24, Art. 25) e adequação fática aderentes ao gabarito (Art. 24, §2º, Art. 28)."
+    ]
+  }
+}

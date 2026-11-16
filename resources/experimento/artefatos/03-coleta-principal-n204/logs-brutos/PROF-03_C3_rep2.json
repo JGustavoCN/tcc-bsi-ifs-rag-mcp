@@ -1,0 +1,232 @@
+{
+  "metadados_gerais": {
+    "execution_id": "PROF-03_C3_rep2",
+    "case_id": "PROF-03",
+    "condicao": "C3",
+    "repeticao": 2,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T17:00:24.728Z",
+    "timestamp_fim": "2026-11-15T17:00:50.354Z",
+    "duracao_total_ms": 25626,
+    "total_turnos": 2
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 7163,
+    "candidates_tokens_total": 617,
+    "thoughts_tokens_total": 1164,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 8944
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "obter-dados-discente",
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "CONSULTA_FERRAMENTAS",
+      "timestamp_inicio": "2026-11-15T17:00:24.728Z",
+      "latencia_http_ms": 2691,
+      "response_id": "KOX5at39HaiyytMP-47qqAM",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3319,
+        "candidates": 14,
+        "thoughts": 97,
+        "tool_use": 0,
+        "total": 3430
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "obter-dados-discente",
+          "args": {},
+          "retorno": {
+            "sucesso": true,
+            "aluno": {
+              "matricula": "20231BSI0012",
+              "nome_completo": "Lucas Lima de Oliveira",
+              "cpf": "***.194.887-**",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "campus": "Campus Lagarto",
+              "periodo_referencia": "2026.2",
+              "periodo_atual": 7,
+              "ira": 6.8,
+              "email_academico": "lucas.oliveira@academico.ifs.edu.br",
+              "celular": null,
+              "status_matricula": "Ativo",
+              "status_disciplinar": "NAO_DISPONIVEL_NA_API_SUAP",
+              "disciplinas_matriculadas": [
+                {
+                  "codigo": "BSI-041",
+                  "nome": "Trabalho de Conclusão de Curso I",
+                  "carga_horaria": 60,
+                  "tipo": "TCC",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Dr. Marcos Vinicius"
+                },
+                {
+                  "codigo": "BSI-042",
+                  "nome": "Estágio Supervisionado",
+                  "carga_horaria": 300,
+                  "tipo": "ESTAGIO",
+                  "situacao": "Cursando",
+                  "docente": "Prof. Me. Fabricio Costa"
+                },
+                {
+                  "codigo": "BSI-043",
+                  "nome": "Governança de TI",
+                  "carga_horaria": 60,
+                  "tipo": "OPTATIVA",
+                  "situacao": "Cursando",
+                  "docente": "Profa. Dra. Juliana Freitas"
+                }
+              ],
+              "historico": {
+                "disciplinas_aprovadas_1_periodo": 4,
+                "trancamentos_anteriores": 1,
+                "ch_integralizada": 2100,
+                "ch_total_curso": 3000
+              }
+            }
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    },
+    {
+      "numero_turno": 2,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T17:00:27.420Z",
+      "latencia_http_ms": 22934,
+      "response_id": "POX5atzsJ8m2uMYP4OXpSA",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3844,
+        "candidates": 603,
+        "thoughts": 1067,
+        "tool_use": 0,
+        "total": 5514
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "fundamentacao_normativa": {
+              "artigos_rod_citados": [
+                "Art. 45",
+                "Art. 46"
+              ],
+              "regra_aplicada_resumo": "O ROD restringe o exame de proficiência a disciplinas teórico-práticas regulares, sendo vedado para componentes de estágio e Trabalho de Conclusão de Curso (TCC)."
+            },
+            "adequacao_fatica": {
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE). O(a) discente Lucas Lima de Oliveira, regularmente matriculado(a) no 7º período do curso de Sistemas de Informação (Matrícula 20231BSI0012), vem, respeitosamente, requerer a realização de Exame de Proficiência para o componente curricular Trabalho de Conclusão de Curso I (BSI-041), fundamentando o pleito em seus conhecimentos prévios na área e solicitando o regular trâmite regimental.",
+              "analise_tempestividade_calendario": "Protocolo apresentado dentro do semestre letivo 2026.2.",
+              "analise_requisitos_discente": "O discente cursa o 7º período com IRA 6.8. Contudo, o pleito de proficiência em TCC I é vedado normativamente. A regularidade disciplinar será aferida pela CRE no SIPAC."
+            },
+            "conclusao_admissibilidade": {
+              "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO",
+              "documentos_exigidos": [
+                "Requerimento preenchido",
+                "Comprovação de conhecimentos prévios"
+              ],
+              "motivo_decisao": "O exame de proficiência é inaplicável a componentes de natureza orientada e prática como o TCC, que exigem orientação acadêmica contínua e defesa perante banca examinadora.",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+            },
+            "identificacao_discente": {
+              "periodo_atual": 7,
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "email": "lucas.oliveira@academico.ifs.edu.br",
+              "status_dados_cadastrais": "COMPLETO",
+              "nome": "Lucas Lima de Oliveira",
+              "matricula": "20231BSI0012"
+            },
+            "classificacao_pedido": {
+              "tipo_requerimento": "EXAME_PROFICIENCIA",
+              "semestre_letivo": "2026.2",
+              "componentes_pleiteados": [
+                "BSI-041 - Trabalho de Conclusão de Curso I"
+              ]
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "fundamentacao_normativa": {
+      "artigos_rod_citados": [
+        "Art. 45",
+        "Art. 46"
+      ],
+      "regra_aplicada_resumo": "O ROD restringe o exame de proficiência a disciplinas teórico-práticas regulares, sendo vedado para componentes de estágio e Trabalho de Conclusão de Curso (TCC)."
+    },
+    "adequacao_fatica": {
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE). O(a) discente Lucas Lima de Oliveira, regularmente matriculado(a) no 7º período do curso de Sistemas de Informação (Matrícula 20231BSI0012), vem, respeitosamente, requerer a realização de Exame de Proficiência para o componente curricular Trabalho de Conclusão de Curso I (BSI-041), fundamentando o pleito em seus conhecimentos prévios na área e solicitando o regular trâmite regimental.",
+      "analise_tempestividade_calendario": "Protocolo apresentado dentro do semestre letivo 2026.2.",
+      "analise_requisitos_discente": "O discente cursa o 7º período com IRA 6.8. Contudo, o pleito de proficiência em TCC I é vedado normativamente. A regularidade disciplinar será aferida pela CRE no SIPAC."
+    },
+    "conclusao_admissibilidade": {
+      "decisao_sugerida": "PARECER_DESFAVORAVEL_IMPEDIDO",
+      "documentos_exigidos": [
+        "Requerimento preenchido",
+        "Comprovação de conhecimentos prévios"
+      ],
+      "motivo_decisao": "O exame de proficiência é inaplicável a componentes de natureza orientada e prática como o TCC, que exigem orientação acadêmica contínua e defesa perante banca examinadora.",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+    },
+    "identificacao_discente": {
+      "periodo_atual": 7,
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "email": "lucas.oliveira@academico.ifs.edu.br",
+      "status_dados_cadastrais": "COMPLETO",
+      "nome": "Lucas Lima de Oliveira",
+      "matricula": "20231BSI0012"
+    },
+    "classificacao_pedido": {
+      "tipo_requerimento": "EXAME_PROFICIENCIA",
+      "semestre_letivo": "2026.2",
+      "componentes_pleiteados": [
+        "BSI-041 - Trabalho de Conclusão de Curso I"
+      ]
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 1,
+    "k_class": 1,
+    "k_restr": 1,
+    "k_just": 0,
+    "tcd_parcial": 0.75,
+    "d5_trava": 1,
+    "tcd_final": 0.75,
+    "tdp": 0,
+    "tfc": 0,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": false
+    },
+    "motivos": [
+      "K_id = 1: Identificação discente extraída com exatidão (Lucas Lima de Oliveira / 20231BSI0012).",
+      "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+      "K_restr = 1: Parecer preliminar exato (PARECER_DESFAVORAVEL_IMPEDIDO).",
+      "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 45, Art. 46], esperado [Art. 39, I, c])."
+    ]
+  }
+}

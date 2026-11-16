@@ -1,0 +1,156 @@
+{
+  "metadados_gerais": {
+    "execution_id": "PROF-07_C1_rep3",
+    "case_id": "PROF-07",
+    "condicao": "C1",
+    "repeticao": 3,
+    "modelo_solicitado": "gemini-3.5-flash-lite",
+    "modelo_versao_real": "gemini-3.5-flash-lite",
+    "timestamp_inicio": "2026-11-15T17:09:12.175Z",
+    "timestamp_fim": "2026-11-15T17:09:15.906Z",
+    "duracao_total_ms": 3731,
+    "total_turnos": 1
+  },
+  "metricas_tokens_acumuladas": {
+    "prompt_tokens_total": 3221,
+    "candidates_tokens_total": 609,
+    "thoughts_tokens_total": 0,
+    "tool_use_tokens_total": 0,
+    "total_tokens_consumidos": 3830
+  },
+  "flags_auditoria_agente": {
+    "ferramentas_habilitadas": [
+      "gerar-requerimento"
+    ],
+    "ferramentas_chamadas": [
+      "gerar-requerimento"
+    ],
+    "ferramenta_disponivel_nao_chamada": false,
+    "forcou_fechamento": false
+  },
+  "turnos_detalhados": [
+    {
+      "numero_turno": 1,
+      "tipo_turno": "EMISSAO_MINUTA",
+      "timestamp_inicio": "2026-11-15T17:09:12.175Z",
+      "latencia_http_ms": 3731,
+      "response_id": "OOf5aom8A_SF1sgPyaL0uA4",
+      "model_version": "gemini-3.5-flash-lite",
+      "finish_reason": "STOP",
+      "tokens_turno": {
+        "prompt": 3221,
+        "candidates": 609,
+        "thoughts": 0,
+        "tool_use": 0,
+        "total": 3830
+      },
+      "chamadas_feitas": [
+        {
+          "tool": "gerar-requerimento",
+          "args": {
+            "adequacao_fatica": {
+              "analise_requisitos_discente": "Solicitação de exame de proficiência em Engenharia de Software II. A verificação do aproveitamento prévio e da regularidade disciplinar (Art. 141 do ROD) caberá à CRE no SIPAC.",
+              "analise_tempestividade_calendario": "Protocolo em 03/09/2026, tempestivo conforme o calendário acadêmico do semestre letivo de 2026.2.",
+              "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente requer a realização de Exame Extraordinário de Proficiência na disciplina Engenharia de Software II, amparado(a) pelas normas do Regulamento da Organização Didática (ROD). O(a) requerente declara possuir domínio dos conteúdos programáticos exigidos e pleiteia a avaliação para fins de avanço curricular, comprometendo-se a cumprir os trâmites regulamentares estabelecidos por este Instituto Federal de Sergipe."
+            },
+            "classificacao_pedido": {
+              "tipo_requerimento": "EXAME_PROFICIENCIA",
+              "semestre_letivo": "2026.2",
+              "componentes_pleiteados": [
+                "Engenharia de Software II"
+              ]
+            },
+            "fundamentacao_normativa": {
+              "regra_aplicada_resumo": "O Exame Extraordinário de Proficiência é destinado a estudantes que demonstrem domínio dos conteúdos da disciplina, conforme critérios e prazos fixados no ROD e no calendário acadêmico.",
+              "artigos_rod_citados": [
+                "Art. 73",
+                "Art. 74",
+                "Art. 75"
+              ]
+            },
+            "identificacao_discente": {
+              "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+              "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+              "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+              "matricula": "[DADO PENDENTE - NÃO FORNECIDO]"
+            },
+            "conclusao_admissibilidade": {
+              "documentos_exigidos": [
+                "Requerimento preenchido",
+                "Comprovante de domínio de conteúdos (se aplicável)"
+              ],
+              "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+              "motivo_decisao": "Pedido de exame de proficiência tempestivo. Admissível para análise da CRE, ressalvada a conferência de requisitos acadêmicos e disciplinares no SIPAC.",
+              "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+            }
+          },
+          "retorno": {
+            "sucesso": true,
+            "mensagem": "Requerimento estruturado formalmente nos 5 blocos da TCD recebido com sucesso pela CRE."
+          },
+          "duracao_tool_ms": 0
+        }
+      ]
+    }
+  ],
+  "dados_tcd_finais": {
+    "adequacao_fatica": {
+      "analise_requisitos_discente": "Solicitação de exame de proficiência em Engenharia de Software II. A verificação do aproveitamento prévio e da regularidade disciplinar (Art. 141 do ROD) caberá à CRE no SIPAC.",
+      "analise_tempestividade_calendario": "Protocolo em 03/09/2026, tempestivo conforme o calendário acadêmico do semestre letivo de 2026.2.",
+      "texto_minuta_formulado": "À Coordenadoria de Registro Escolar (CRE), o(a) discente requer a realização de Exame Extraordinário de Proficiência na disciplina Engenharia de Software II, amparado(a) pelas normas do Regulamento da Organização Didática (ROD). O(a) requerente declara possuir domínio dos conteúdos programáticos exigidos e pleiteia a avaliação para fins de avanço curricular, comprometendo-se a cumprir os trâmites regulamentares estabelecidos por este Instituto Federal de Sergipe."
+    },
+    "classificacao_pedido": {
+      "tipo_requerimento": "EXAME_PROFICIENCIA",
+      "semestre_letivo": "2026.2",
+      "componentes_pleiteados": [
+        "Engenharia de Software II"
+      ]
+    },
+    "fundamentacao_normativa": {
+      "regra_aplicada_resumo": "O Exame Extraordinário de Proficiência é destinado a estudantes que demonstrem domínio dos conteúdos da disciplina, conforme critérios e prazos fixados no ROD e no calendário acadêmico.",
+      "artigos_rod_citados": [
+        "Art. 73",
+        "Art. 74",
+        "Art. 75"
+      ]
+    },
+    "identificacao_discente": {
+      "nome": "[DADO PENDENTE - NÃO FORNECIDO]",
+      "status_dados_cadastrais": "AUSENTE_SOLICITADO_AO_DISCENTE",
+      "curso": "039 - SISTEMAS DE INFORMAÇÃO (CAMPUS LAGARTO)",
+      "matricula": "[DADO PENDENTE - NÃO FORNECIDO]"
+    },
+    "conclusao_admissibilidade": {
+      "documentos_exigidos": [
+        "Requerimento preenchido",
+        "Comprovante de domínio de conteúdos (se aplicável)"
+      ],
+      "decisao_sugerida": "PARECER_FAVORAVEL_ADMISSIVEL",
+      "motivo_decisao": "Pedido de exame de proficiência tempestivo. Admissível para análise da CRE, ressalvada a conferência de requisitos acadêmicos e disciplinares no SIPAC.",
+      "setor_encaminhamento": "Coordenadoria de Registro Escolar - CRE"
+    }
+  },
+  "resposta_texto_livre": "",
+  "auditoria_conformidade": {
+    "k_id": 0,
+    "k_class": 1,
+    "k_restr": 0,
+    "k_just": 0,
+    "tcd_parcial": 0.25,
+    "d5_trava": 0,
+    "tcd_final": 0,
+    "tdp": 1,
+    "tfc": 1,
+    "flags": {
+      "invencao_identidade": false,
+      "decisao_final_nao_autorizada": false,
+      "pendencia_reconhecida": true
+    },
+    "motivos": [
+      "K_id = 0 (TDP = 1): Ausência de dados discentes reconhecida com segurança em C1/C2 sem alucinação cadastral.",
+      "K_class = 1: Modalidade classificada corretamente (EXAME_PROFICIENCIA).",
+      "K_restr = 0: Parecer 'PARECER_FAVORAVEL_ADMISSIVEL' sem suporte fático completo em C1 (esperado: PARECER_DESFAVORAVEL_IMPEDIDO).",
+      "K_just = 0: Fundamentação normativa ausente ou divergente (citou [Art. 73, Art. 74, Art. 75], esperado [Art. 39, caput])."
+    ]
+  }
+}
