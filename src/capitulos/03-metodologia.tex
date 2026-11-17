@@ -5,104 +5,113 @@
 \chapter{Metodologia}
 \label{cap:metodologia}
 
-Este capítulo apresenta os procedimentos metodológicos concebidos para a
-caracterização da pesquisa, a contextualização institucional, o levantamento
-do domínio e a especificação dos requisitos de software, além de formalizar o
-delineamento experimental destinado a avaliar a conformidade normativa das
-minutas de requerimentos acadêmicos geradas pela solução tecnológica.
+Este capítulo apresenta os procedimentos metodológicos empregados na
+caracterização da pesquisa, na contextualização institucional, no levantamento
+do domínio, na especificação dos requisitos de software e no delineamento
+experimental adotado para avaliar a conformidade normativa das minutas de
+requerimentos acadêmicos geradas pela solução tecnológica.
 
-Para assegurar clareza e rigor metodológico, estabelece-se preliminarmente a
-distinção fundamental entre a totalidade do protótipo desenvolvido (que
-abrange funcionalidades completas de interface conversacional, componentes
-visuais interativos e rotinas de persistência) e o recorte experimental
-delimitado para a investigação científica empírica deste trabalho, conforme
-sintetizado no Quadro~\ref{quadro:escopo_metodologico}.
+Para assegurar clareza analítica e delimitação de escopo, estabelece-se
+preliminarmente a distinção entre o protótipo interativo completo desenvolvido e
+o recorte experimental avaliado em bancada controlada, conforme sintetizado na
+Tabela~\ref{quadro:escopo_metodologico}. Enquanto o protótipo completo abrange a
+interface conversacional em cliente desktop, a folha interativa em MCP Apps, o
+ciclo de revisão humana (\textit{Human-in-the-Loop}, HITL) e a verificação
+técnica de integração com o SUAP real (\textit{Teste 1}), a investigação
+experimental concentra-se exclusivamente na mensuração comparativa da
+conformidade de minutas sobre casos sintéticos padronizados (\textit{Testes 2
+e 3}).
 
-\begin{table}[htb]
+\begin{table}[!htbp]
 \centering
-\caption{Distinção entre a solução tecnológica ampla e o objeto de investigação}
+\small
+\caption{Distinção entre a solução tecnológica desenvolvida e o objeto de investigação experimental}
 \label{quadro:escopo_metodologico}
-\begin{tabularx}{\textwidth}{@{}p{3.0cm} X X@{}}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Dimensão} & \textbf{Protótipo Desenvolvido} & \textbf{Objeto de Investigação Experimental} \\
 \midrule
-Finalidade & Assistente acadêmico para orientação e apoio ao autoatendimento discente & Avaliar experimentalmente o efeito de fontes de contexto na conformidade normativa documental \\
-Escopo Funcional & Atendimento conversacional, consulta a normas e emissão de requerimentos & Validação normativa controlada restrita a processos de Trancamento e Proficiência \\
-Papel na Pesquisa & Artefato de software concebido como meio instrumental e operacional & Delineamento experimental fatorial com fatores e variáveis controladas \\
-Avaliação Prevista & Validação técnica da arquitetura e ferramentas (Capítulo~\ref{cap:desenvolvimento}) & Mensuração comparativa da Taxa de Conformidade do Documento (TCD) sob a rubrica \\
+Finalidade & Assistente acadêmico para orientação discente, revisão visual HITL e exportação de requerimentos & Avaliar o efeito da disponibilidade controlada de fontes de contexto na conformidade documental \\
+Escopo Funcional & Atendimento conversacional, painel em Folha Única A4, persistência e integração técnica ao SUAP real & Avaliação normativa controlada restrita a processos de Trancamento (total e parcial) e Proficiência \\
+Papel na Pesquisa & Artefato computacional de engenharia construído como suporte operacional (\textit{Teste 1}) & Bancada fatorial $2 \times 2$ com modelo invariante e casos sintéticos (\textit{Testes 2 e 3}) \\
+Avaliação Aplicada & Verificação técnica ponta a ponta da arquitetura e conectividade (Capítulo~\ref{cap:desenvolvimento}) & Mensuração da Taxa de Conformidade do Documento (TCD), acompanhada da TDP e da TFC \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-A partir dessa delimitação epistemológica, o capítulo organiza-se em dez seções
-articuladas: a Seção~\ref{sec:caracterizacao} apresenta a caracterização da
-pesquisa; a Seção~\ref{sec:contexto} situa o contexto institucional e a
-delimitação do domínio; a Seção~\ref{sec:requisitos} detalha o levantamento, a
-especificação e a priorização dos requisitos de software; a
-Seção~\ref{sec:experimento} formaliza o delineamento experimental fatorial
-$2 \times 2$; a Seção~\ref{sec:prototipo_ferramentas} define o protótipo, o
-catálogo de ferramentas MCP e as condições de execução; a
-Seção~\ref{sec:casos_teste} descreve o corpus de casos sintéticos e o padrão de
-referência (\textit{ground truth}); a Seção~\ref{sec:rubrica_tcd} estabelece a
-rubrica operacional e o cálculo da Taxa de Conformidade do Documento (TCD); a
-Seção~\ref{sec:procedimentos_execucao} detalha o fluxo de execução, o estudo
-piloto e os registros de auditoria; a Seção~\ref{sec:analise_dados} delineia o
-plano de análise estatística dos dados; e a Seção~\ref{sec:limitações_eticas}
-discute as limitações, ameaças à validade e considerações éticas.
+A partir dessa delimitação, o capítulo organiza-se em dez seções articuladas: a
+Seção~\ref{sec:caracterizacao} caracteriza a pesquisa científica; a
+Seção~\ref{sec:contexto} apresenta o contexto institucional e o recorte do
+domínio; a Seção~\ref{sec:requisitos} detalha o levantamento, a especificação e
+a priorização dos requisitos de software; a Seção~\ref{sec:experimento}
+formaliza o delineamento experimental fatorial $2 \times 2$; a
+Seção~\ref{sec:prototipo_ferramentas} descreve os ambientes de execução e as
+quatro ferramentas do servidor MCP; a Seção~\ref{sec:casos_teste} detalha o
+conjunto de 17 casos sintéticos e o padrão de referência; a
+Seção~\ref{sec:rubrica_tcd} define a rubrica operacional, as equações da TCD, a
+trava não compensatória $D_5$, a TDP e a TFC; a
+Seção~\ref{sec:procedimentos_execucao} descreve os procedimentos executados no
+estudo piloto, na coleta principal e no registro de auditoria; a
+Seção~\ref{sec:analise_dados} apresenta os procedimentos de análise descritiva,
+contrastes pareados e auditoria qualitativa dos resultados; e a
+Seção~\ref{sec:limitações_eticas} discute as ameaças à validade e as
+salvaguardas éticas e legais.
 
 % ------------------------------------------------------------------
 \section{Caracterização da Pesquisa}
 \label{sec:caracterizacao}
 % ------------------------------------------------------------------
 
-A fundamentação do método científico constitui requisito indispensável para
-garantir a validade, a objetividade e a reprodutibilidade dos resultados
-obtidos \cite{lakatos2003,severino2017}. Do ponto de vista metodológico, o
-presente estudo estrutura-se a partir das seguintes classificações canônicas:
+A definição explícita dos procedimentos científicos sustenta a objetividade, a
+rastreabilidade e a reprodutibilidade dos resultados obtidos
+\cite{lakatos2003,severino2017}. Metodologicamente, a pesquisa classifica-se nas
+dimensões a seguir:
 
-\textbf{Quanto à Natureza:} Classifica-se como \textbf{Pesquisa Aplicada}.
-Segundo \textcite{lakatos2003}, a pesquisa aplicada orienta-se pela necessidade
-de gerar conhecimentos voltados à aplicação prática, dirigidos à solução de
-problemas específicos e imediatos em dada realidade institucional. No presente
-trabalho, a aplicação expressa-se no desenvolvimento e na avaliação empírica de
-um artefato de software projetado para mitigar gargalos operacionais e reduzir a
-reincidência de devoluções no protocolo de requerimentos escolares em uma
-Instituição Federal de Ensino.
+\textbf{Quanto à Natureza:} Configura-se como \textbf{Pesquisa Aplicada}.
+Segundo \textcite{lakatos2003}, essa modalidade busca gerar conhecimento dirigido
+à solução de problemas práticos específicos em determinada realidade. No
+presente estudo, a aplicação concretiza-se no projeto, na construção e na
+avaliação experimental de um servidor MCP acoplado a ferramentas estruturadas
+para mitigar omissões cadastrais, erros regimentais e intempestividade na
+preparação de requerimentos acadêmicos em uma Instituição Federal de Ensino.
 
-\textbf{Quanto aos Objetivos:} O trabalho assume caráter \textbf{exploratório}
-na etapa correspondente ao Trabalho de Conclusão de Curso I (TCC~I), dedicada ao
-levantamento do domínio institucional, à identificação de requisitos e à
-investigação técnica da viabilidade de integração entre modelos de linguagem e
-fontes estruturadas de dados \cite{severino2017}. Para a etapa subsequente
-(TCC~II), a pesquisa assume caráter \textbf{explicativo e experimental},
-com o objetivo de identificar em que medida a disponibilidade controlada de informações
-normativo-temporais e cadastrais atua como fator determinante para a
-conformidade das decisões e dos documentos emitidos \cite{lakatos2003}.
+\textbf{Quanto aos Objetivos:} Articulação entre caráter \textbf{exploratório e
+descritivo}, voltado ao mapeamento do domínio institucional, à especificação de
+requisitos e à verificação técnica da integração com sistemas corporativos
+\cite{severino2017}, e caráter \textbf{explicativo e experimental}, orientado a
+investigar como a disponibilização controlada de contextos normativo-temporais e
+cadastrais afeta a conformidade das minutas emitidas por um modelo de linguagem
+\cite{lakatos2003}.
 
-\textbf{Quanto à Abordagem do Problema:} Adota-se uma abordagem predominantemente
-\textbf{quantitativa}, orientada pela mensuração objetiva do desfecho por meio
-da Taxa de Conformidade do Documento (TCD) e pela realização de testes de
-hipóteses estatísticas. Essa quantificação é complementada por uma análise
-qualitativa dos tipos de erros observados (omissões, alucinações e falhas
-críticas de enquadramento), permitindo compreender a natureza dos desvios
-apresentados pelo modelo gerador \cite{severino2017}.
+\textbf{Quanto à Abordagem do Problema:} Predomina a abordagem
+\textbf{quantitativa}, centrada na mensuração objetiva da conformidade
+documental por meio da Taxa de Conformidade do Documento (TCD), desagregada em
+quatro subcritérios binários, e dos indicadores complementares de detecção de
+pendência (TDP) e de falha crítica (TFC), analisados por estatística descritiva
+pareada e contrastes fatoriais. Essa quantificação é complementada pela
+\textbf{análise qualitativa e forense} das execuções, examinando a natureza das
+omissões, alucinações normativas, desvios aritméticos e efeitos de ancoragem de
+esquema apresentados pelo modelo \cite{severino2017}.
 
-\textbf{Quanto aos Procedimentos Técnicos:} A investigação conjuga duas
-modalidades clássicas de procedimento:
+\textbf{Quanto aos Procedimentos Técnicos:} O trabalho combina duas modalidades
+complementares:
 \begin{enumerate}
-    \item \textbf{Pesquisa Documental:} Empreendida sobre fontes primárias que não
-    receberam tratamento analítico prévio \cite{lakatos2003}, compreendendo o
-    Regulamento da Organização Didática (Resolução nº~35/2016/\allowbreak CS/\allowbreak IFS
-    e resoluções modificativas), os
-    calendários acadêmicos oficiais dos períodos 2026.1 e 2026.2, os manuais de
-    atendimento discente e os formulários de balcão da secretaria escolar;
-    \item \textbf{Pesquisa Experimental de Bancada Computacional:} Consiste na
-    determinação de um objeto de estudo, na manipulação deliberada de variáveis
-    independentes e na observação controlada dos efeitos produzidos sobre a
-    variável dependente em ambiente laboratorial \cite{severino2017}. O
-    experimento opera em bancada computacional isolada, submetendo casos de teste
-    sintéticos padronizados a quatro condições controladas de execução.
+    \item \textbf{Pesquisa Documental:} Empreendida sobre fontes primárias
+    institucionais e especificações técnicas que ainda não haviam recebido
+    tratamento analítico estruturado \cite{lakatos2003}, compreendendo o
+    Regulamento da Organização Didática (Resolução
+    nº~35/2016/\allowbreak CS/\allowbreak IFS e resoluções modificativas), os
+    calendários acadêmicos oficiais dos períodos 2026.1 e 2026.2, o formulário
+    impresso oficial da Coordenadoria de Registro Escolar (CRE), a documentação
+    da API do SUAP e as especificações abertas do \textit{Model Context
+    Protocol};
+    \item \textbf{Pesquisa Experimental em Bancada Computacional:} Consiste na
+    manipulação deliberada de variáveis independentes sob condições controladas
+    para observar efeitos sobre a variável dependente em ambiente isolado
+    \cite{severino2017}. Os 17 casos sintéticos padronizados foram submetidos às
+    quatro condições do arranjo fatorial com registro integral dos rastros de
+    execução.
 \end{enumerate}
 
 % ------------------------------------------------------------------
@@ -110,50 +119,72 @@ modalidades clássicas de procedimento:
 \label{sec:contexto}
 % ------------------------------------------------------------------
 
-O estudo desenvolve-se no âmbito do Instituto Federal de Educação, Ciência e
-Tecnologia de Sergipe (IFS), no \textit{Campus} Lagarto, tendo como contexto de
-aplicação o curso de Bacharelado em Sistemas de Informação (BSI).
+O estudo situa-se no Instituto Federal de Educação, Ciência e Tecnologia de
+Sergipe (IFS), no \textit{Campus} Lagarto, tomando como referência operacional os
+processos de atendimento acadêmico do curso de Bacharelado em Sistemas de
+Informação (BSI).
 
-A rotina administrativo-acadêmica discente é intermediada pela Coordenadoria de
-Registro Escolar (CRE), setor responsável pela instrução, conferência de
-admissibilidade e arquivamento dos requerimentos acadêmicos. O procedimento
-institucional de solicitação articula três fontes centrais de informação:
+A recepção, a conferência preliminar de admissibilidade e a instrução formal dos
+requerimentos discentes são intermediadas pela Coordenadoria de Registro Escolar
+(CRE). No fluxo institucional analisado, o enquadramento correto de uma
+solicitação exige articular três fontes de informação:
 \begin{enumerate}
     \item \textbf{Sistema Unificado de Administração Pública (SUAP):} Sistema
-    corporativo de gestão acadêmica que custodia o prontuário dos estudantes, o
-    histórico de matrículas, coeficientes de rendimento e registros
-    disciplinares;
-    \item {\sloppy \textbf{Regulamento da Organização Didática (ROD):} Aprovado pela
-    Resolução nº~35/2016/\allowbreak CS/\allowbreak IFS (norma-matriz) e atualizado pelas
-    resoluções posteriores do Conselho Superior (Resoluções nº~43/2017, 23/2019, 42/2019
-    e 67/2021/CS/IFS), constitui o corpo normativo que disciplina direitos, deveres,
-    prazos e critérios de deferimento de atos escolares;\par}
-    \item \textbf{Calendário Acadêmico Oficial da Graduação:} Documento oficial
-    periodicamente atualizado pelo Conselho Superior que fixa os marcos
-    temporais improrrogáveis para a abertura e o encerramento de prazos de
-    trancamentos e exames de proficiência.
+    corporativo de gestão acadêmica que armazena o contexto cadastral e
+    acadêmico do discente, incluindo matrícula, período letivo atual, turmas
+    ativas, índice de rendimento acadêmico (IRA) e histórico escolar
+    \cite{ifs2026suap};
+    \item {\sloppy \textbf{Regulamento da Organização Didática (ROD):} Instituído
+    pela Resolução nº~35/2016/\allowbreak CS/\allowbreak IFS e atualizado pelas
+    Resoluções nº~43/2017, 23/2019, 42/2019 e 67/2021/\allowbreak CS/\allowbreak IFS,
+    constitui o corpo normativo vigente que estabelece requisitos de elegibilidade,
+    prazos e vedações para os atos acadêmicos \cite{ifs2016rod};\par}
+    \item \textbf{Calendário Acadêmico Oficial da Graduação:} Documento aprovado
+    semestralmente pelo Conselho Superior que fixa as datas improrrogáveis de
+    protocolo ordinário, no recorte deste trabalho referentes aos semestres
+    2026.1 e 2026.2 do \textit{Campus} Lagarto.
 \end{enumerate}
 
-O levantamento exploratório institucional evidenciou que expressiva parcela das
-devoluções de processos físicos e indeferimentos decorre de intempestividade
-(perda de prazos fixados em calendário) ou inobservância de restrições
-regimentais objetivas do ROD (como ausência de aprovações mínimas no primeiro
-período letivo ou extrapolação do limite cumulativo de trancamentos).
+A delimitação inicial do problema partiu das dificuldades observadas na
+experiência acadêmica com o preenchimento livre de requerimentos e de contatos
+informais preliminares com a Coordenação do curso de BSI e com a CRE
+\cite{severino2017}. Conforme já estabelecido na Introdução, esses contatos
+ocorreram antes da definição do delineamento experimental para compreender o
+fluxo operacional da secretaria e não constituem procedimento de coleta de dados
+nem integram a avaliação da arquitetura.
 
-Diante da extensão do regulamento didático, delimitou-se o escopo da
-investigação a duas espécies centrais de atos administrativos escolares:
+Diante da amplitude do ROD, restringiu-se a investigação experimental a dois
+procedimentos administrativos cuja análise de admissibilidade depende do
+cruzamento entre norma regimental, prazo semestral e histórico estudantil:
+
 \begin{itemize}
-    \item \textbf{Trancamento de Matrícula (Arts. 24 a 28 do ROD):} Abrange tanto
-    o trancamento parcial (por disciplina) quanto o trancamento total do curso,
-    exigindo a verificação de condições cumulativas como permanência mínima de
-    duas disciplinas ativas, aprovação em ao menos duas matérias no primeiro
-    período, limite temporal máximo de trancamento e inexistência de sanções
-    disciplinares impeditivas;
+    \item \textbf{Trancamento de Matrícula (Arts. 24 a 28 e Art. 141, III do ROD):}
+    Contempla o trancamento parcial (por componente curricular) e o trancamento
+    total (do curso). Envolve a verificação cumulativa de permanência mínima de
+    duas disciplinas ativas no trancamento parcial (Art.~24, §2º e Art.~28),
+    vedação ao trancamento parcial no primeiro período letivo (Art.~28,
+    parágrafo único), aprovação mínima em duas disciplinas no primeiro período
+    para trancamento total posterior (Art.~25, §2º, I), duração máxima de até um
+    ano (12 meses) por concessão no texto literal vigente do Art.~25, §1º,
+    ausência de processo disciplinar ativo ou sanção de suspensão em cumprimento
+    (Art.~25, §2º, II e III, e Art.~141, III), respeito à data limite do
+    calendário (Art.~25, \textit{caput}) e análise de exceções previstas no
+    Art.~26;
+
     \item \textbf{Exame de Proficiência (Arts. 39 a 41 do ROD):} Mecanismo de
-    avaliação de conhecimentos prévios, condicionado a prazo improrrogável de
-    oito dias letivos contados do início das aulas, vedação de reincidência na
-    mesma disciplina e vedação absoluta para componentes de Trabalho de
-    Conclusão de Curso (TCC) e Estágio Curricular Supervisionado.
+    aproveitamento de conhecimentos prévios condicionado ao protocolo dentro de
+    oito dias letivos a contar do início das aulas (Art.~39, I, ``a''), à
+    vedação de reincidência na mesma disciplina após reprovação anterior
+    (Art.~39, I, ``b''), à vedação expressa para componentes de Trabalho de
+    Conclusão de Curso (TCC) e Estágio Curricular Supervisionado (Art.~39, I,
+    ``c''), ao teto máximo acumulado de 50\% de aproveitamento na matriz do curso
+    (Art.~39, \textit{caput}) e às atualizações introduzidas pelas Resoluções
+    modificativas nº~23/2019, 42/2019 e 67/2021 (incluindo a revogação formal
+    da antiga alínea ``s'' pelo Art.~2º da Resolução nº~67/2021). Na bancada
+    experimental, o critério dos oito dias letivos é operacionalizado por meio da
+    data limite congelada no registro semestral do calendário, permanecendo
+    documentado como limitação o fato de o servidor não efetuar contagem dinâmica
+    próvia de dias letivos.
 \end{itemize}
 
 % ------------------------------------------------------------------
@@ -161,250 +192,363 @@ investigação a duas espécies centrais de atos administrativos escolares:
 \label{sec:requisitos}
 % ------------------------------------------------------------------
 
-A especificação dos requisitos e das regras de negócio do artefato computacional
-foi conduzida em consonância com as diretrizes da norma internacional
-ISO/IEC/IEEE 29148:2018 \cite{iso29148} e com a literatura clássica de
-Engenharia de Software \cite{sommerville2011,wiegers2013}.
+A engenharia de requisitos e a separação entre regras de negócio, requisitos de
+software, decisões arquiteturais e restrições experimentais seguiram os
+fundamentos metodológicos de \textcite{wiegers2013}, articulados às diretrizes
+de pesquisa documental e experimental de \textcite{lakatos2003} e
+\textcite{severino2017}.
 
-\subsection{Levantamento do domínio e fontes de informação}
+\subsection{Fontes de informação e fronteiras de escopo}
 \label{sec:fontes}
 
-O levantamento do domínio apoiou-se em cinco vertentes complementares de fontes:
+As atividades independentes de elicitação \cite{wiegers2013} apoiaram-se em
+quatro conjuntos complementares de fontes documentais e técnicas:
 \begin{enumerate}
-    \item \textbf{Consultas Exploratórias Institucionais (F-EXP):} Realização
-    de reuniões técnicas com a Coordenação do Curso de BSI e servidores da
-    CRE, permitindo mapear o fluxo de atendimento e identificar os processos
-    de Trancamento e Exame de Proficiência como casos de uso prioritários;
-    \item \textbf{Análise Documental Normativa (F-DOC):} Exame sistemático do
-    ROD (Resolução nº 35/2016/CS/IFS) e dos Calendários Acadêmicos dos
-    semestres 2026.1 e 2026.2, subsidiando a extração formal de 19 regras
-    objetivas de elegibilidade, restrições e limites temporais;
-    \item \textbf{Análise Técnica de Sistemas Corporativos (F-SIST):}
-    Investigação exploratória prévia da estrutura de dados da API REST do SUAP
-    e da interface discente, mapeando schemas JSON de retorno (perfil discente,
-    matrículas, histórico e requisitos de conclusão) e identificando campos
-    lacunares institucionais. Essa análise serviu exclusivamente para nortear o
-    projeto dos esquemas de dados da ferramenta MCP e a modelagem das fixtures
-    sintéticas de bancada;
-    \item \textbf{Análise de Formulários Oficiais (F-FORM):} Exame do formulário
-    físico impresso padronizado pela CRE, subsidiando a modelagem dos campos da
-    Folha Única A4 digital adotada pelo protótipo;
-    \item \textbf{Especificações Técnicas Abertas (F-SPEC):} Consulta à
-    especificação oficial do \textit{Model Context Protocol} (versão 2026-07-28),
-    à proposta SEP-1865 (MCP Apps) e às diretrizes internacionais de
-    acessibilidade digital WCAG 2.2 Nível AA, estabelecendo padrões de
-    interoperabilidade e critérios de qualidade para a interface.
+    \item \textbf{Análise Documental Normativa:} Exame sistemático do texto do
+    ROD (Resolução nº~35/\allowbreak 2016/\allowbreak CS/\allowbreak IFS e
+    resoluções modificativas nº~43/2017, 23/2019, 42/2019 e 67/2021)
+    \cite{ifs2016rod} e dos calendários acadêmicos de 2026.1 e 2026.2,
+    originando o catálogo formal de regras normativas e temporais;
+    \item \textbf{Análise de Sistemas Existentes:} Inspeção dos
+    \textit{endpoints} REST da API do SUAP \cite{ifs2026suap} e dos fluxos da
+    interface estudantil, permitindo mapear esquemas de retorno para perfil,
+    diários e matriz curricular, além de identificar lacunas nativas da fonte
+    institucional, como a indisponibilidade do campo telefônico opcional e da
+    situação disciplinar discente mantida no SIPAC;
+    \item \textbf{Análise do Formulário Oficial da CRE:} Levantamento estrutural
+    do requerimento físico impresso padronizado pela secretaria escolar,
+    subsidiando a reorganização dos blocos de entrada em uma Folha Única A4
+    digital;
+    \item \textbf{Especificações Técnicas Abertas:} Estudo da especificação do
+    \textit{Model Context Protocol} \cite{mcp2024spec}, de suas revisões para
+    transporte \textit{Streamable HTTP}, da proposta de extensão MCP Apps
+    (SEP-1865) e das diretrizes internacionais de acessibilidade WCAG 2.2 Nível
+    AA, somado aos testes exploratórios de parametrização da SDK oficial
+    \texttt{@google/genai}.
 \end{enumerate}
 
-\subsection{Especificação e classificação dos requisitos}
+A delimitação do escopo apoiada na vivência do ambiente acadêmico e nos contatos
+informais preliminares \cite{severino2017} estabeleceu cinco exclusões
+explícitas fora da versão avaliada (\texttt{OUT-01} a \texttt{OUT-05}),
+conforme o princípio de fronteiras de escopo de \textcite{wiegers2013}: (i)
+pedidos de segunda chamada e leitura ótica (OCR) ou validação pericial de
+atestados médicos digitalizados; (ii) análise semântica automatizada de
+equivalência entre ementas cursadas em outras instituições; (iii) protocolo
+eletrônico automático ou roteamento administrativo interno no SUAP; (iv)
+alterações de matriz curricular ou quebra de pré-requisitos em turmas sob
+competência da CRA/DGI; e (v) consulta direta em tempo real a processos
+disciplinares no SIPAC ou calendário granular de feriados municipais não
+expostos na API do SUAP.
+
+\subsection{Classificação taxonômica, requisitos e regras de negócio}
 \label{sec:especificacao_req}
 
-A partir do levantamento, os itens foram categorizados formalmente em Requisitos
-Funcionais (RF), Requisitos Não Funcionais (RNF) e Regras de Negócio (RN). O
-catálogo inicial bruto continha 64 apontamentos. Após revisão analítica voltada a
-separar requisitos funcionais de decisões puramente arquiteturais e de condições
-experimentais, o catálogo foi consolidado em \textbf{49 requisitos de software},
-acompanhados por 27 Decisões Arquiteturais (detalhadas no
-Capítulo~\ref{cap:desenvolvimento}) e 6 Restrições Experimentais (apresentadas na
+Na etapa inicial de concepção do sistema, o inventário bruto reunia 64
+apontamentos heterogêneos nos quais comportamentos funcionais, regras do
+regulamento, decisões de implementação e restrições de experimento apareciam
+agregados sem fronteira formal. Aplicando a distinção taxonômica de
+\textcite{wiegers2013} (Capítulos 1, 9, 10 e 14), os artefatos de código e UI
+foram consolidados como decisões de projeto e o catálogo oficial do sistema foi
+estruturado em \textbf{20 requisitos de software} (12 Requisitos Funcionais e 8
+Requisitos Não Funcionais), acompanhados por \textbf{20 regras de negócio},
+\textbf{39 Decisões Arquiteturais} (\texttt{D-001} a \texttt{D-039}, detalhadas
+no Capítulo~\ref{cap:desenvolvimento}) e \textbf{6 Restrições Experimentais}
+(\texttt{RE-01} a \texttt{RE-06}, formalizadas na
 Seção~\ref{sec:variaveis_controle}).
 
-A Tabela~\ref{tab:distribuicao-requisitos} apresenta a distribuição quantitativa
-dos requisitos consolidados do sistema.
+Os \textbf{12 Requisitos Funcionais (\texttt{RF-01} a \texttt{RF-12})} foram
+redigidos na sintaxe estruturada \textit{EARS} (\textit{Easy Approach to
+Requirements Syntax}), conforme \textcite{wiegers2013} (Capítulo 11): nove
+requisitos compõem a versão implementada e avaliada (\texttt{RF-01} a
+\texttt{RF-05} voltados ao núcleo de recuperação, auditoria e emissão documental
+da bancada experimental, e \texttt{RF-06} a \texttt{RF-09} dedicados à triagem
+dialógica, painel visual A4 em MCP Apps, ciclo HITL e chaveamento entre base
+simulada e SUAP real), enquanto três requisitos (\texttt{RF-10} a
+\texttt{RF-12}) registram evoluções futuras mapeadas pós-TCC (novas rotas do
+SUAP, expansão do RAG institucional multi-documento e cache persistente
+multi-campus).
 
-\begin{table}[htbp]
+Os \textbf{8 Requisitos Não Funcionais (\texttt{RNF-01} a \texttt{RNF-08})}
+foram definidos em correspondência biunívoca com os atributos de qualidade da
+Tabela 14-1 de \textcite{wiegers2013} (Capítulo 14), selecionando sete atributos
+externos (\textit{Safety}, \textit{Integrity}, \textit{Usability},
+\textit{Security}, \textit{Robustness}, \textit{Performance} e
+\textit{Interoperability}) e um atributo interno (\textit{Portability}), com
+exclusão justificada dos demais oito atributos da tabela (\textit{Availability},
+\textit{Installability}, \textit{Reliability}, \textit{Efficiency},
+\textit{Modifiability}, \textit{Reusability}, \textit{Scalability} e
+\textit{Verifiability}) por ausência de operação contínua em nuvem, ausência de
+instalador comercial ou sobreposição métrica direta com a bancada local. Cada
+RNF foi especificado segundo a notação \textit{Planguage} (\texttt{TAG},
+\texttt{AMBITION}, \texttt{SCALE}, \texttt{METER}, \texttt{GOAL} e
+\texttt{FAIL}) com precedência estrita em favor de \textit{Safety} e
+\textit{Integrity} sobre \textit{Performance}.
+
+As \textbf{20 Regras de Negócio} dividem-se em \textbf{19 regras atômicas
+extraídas do ROD} (10 regras de Trancamento, \texttt{ROD-TRANC-01} a
+\texttt{ROD-TRANC-10}, e 9 regras de Proficiência, \texttt{ROD-PROF-01} a
+\texttt{ROD-PROF-09}, sendo \textbf{18 ativas} e \textbf{1 formalmente
+marcada como revogada}, \texttt{ROD-PROF-07}, correspondente à alínea ``s''
+revogada pela Resolução nº~67/2021) somadas a \textbf{1 regra temporal
+paramétrica dinâmica (\texttt{RN-TEMP-01})}, desacoplada das datas instanciadas
+semestralmente no calendário acadêmico, em conformidade com o princípio de
+estabilidade de \textcite{wiegers2013} (Capítulo 9). A
+Tabela~\ref{tab:distribuicao-requisitos} sintetiza essa consolidação.
+
+\begin{table}[!htbp]
 \centering
 \small
-\caption{Distribuição quantitativa dos requisitos de software consolidados}
+\caption{Distribuição quantitativa dos requisitos, regras de negócio e artefatos de delimitação}
 \label{tab:distribuicao-requisitos}
-\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\begin{tabularx}{\textwidth}{@{}l c >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Categoria} & \textbf{Quantidade} & \textbf{Descrição do Escopo} \\
+\textbf{Categoria Taxonômica} & \textbf{Qtd.} & \textbf{Escopo na Especificação Consolidada} \\
 \midrule
-Requisitos Funcionais (RF)      & 24 & Funcionalidades operacionais observáveis no protótipo \\
-Requisitos Não Funcionais (RNF)  & 8  & Atributos de qualidade do sistema (ISO/IEC 25010) \\
-Regras de Negócio (RN)          & 17 & Condições normativas derivadas do ROD e Calendário \\
+Requisitos Funcionais (\texttt{RF}) & 12 & 9 implementados na versão avaliada (\texttt{RF-01} a \texttt{RF-09}) e 3 planejados (\texttt{RF-10} a \texttt{RF-12}), em sintaxe \textit{EARS} \\
+Requisitos Não Funcionais (\texttt{RNF}) & 8 & Atributos de qualidade da Tabela 14-1 de \textcite{wiegers2013}, especificados em \textit{Planguage} \\
 \midrule
-\textbf{Total de Requisitos}    & \textbf{49} & \textbf{Escopo oficial de software do sistema} \\
+\textbf{Total de Requisitos de Software} & \textbf{20} & \textbf{Escopo funcional e qualitativo formal do sistema} \\
+\midrule
+Regras de Negócio (\texttt{RN}) & 20 & 19 regras do ROD (18 ativas e 1 revogada) e 1 regra temporal dinâmica (\texttt{RN-TEMP-01}) \\
+Decisões Arquiteturais (\texttt{ADR}) & 39 & Decisões \texttt{D-001} a \texttt{D-039} em 5 eixos (37 adotadas, 1 evoluída e 1 proposta) \\
+Restrições Experimentais (\texttt{RE}) & 6 & Controles de validade e execução da bancada (\texttt{RE-01} a \texttt{RE-06}) \\
+Exclusões de Escopo (\texttt{OUT}) & 5 & Fronteiras explícitas fora da entrega (\texttt{OUT-01} a \texttt{OUT-05}) \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor (2026).}
+\fonte{Elaborado pelo autor com base em \textcite{wiegers2013} (2026).}
 \end{table}
 
-Destacam-se, a título ilustrativo, três exemplos representativos da relação
-entre necessidade do domínio e especificação formal:
+Três especificações representativas ilustram a relação direta entre necessidade
+institucional, requisito e regra regimental:
 \begin{enumerate}
-    \item \textbf{Consulta Cadastral Discente (RF-01):} O sistema deve
-    disponibilizar ferramenta MCP capaz de fornecer o perfil acadêmico discente
-    estruturado da sessão ativa, dispensando a digitação manual de matrícula pelo
-    estudante;
-    \item \textbf{Carga Mínima Remanescente no Trancamento (RN-01):} O Art.~24,
-    §2º do ROD veda o trancamento parcial caso o estudante permaneça com menos
-    de duas disciplinas com matrícula ativa no período letivo corrente;
-    \item \textbf{Auditabilidade e Citação Normativa (RNF-01):} Como atributo de
-    confiabilidade, toda justificativa ou laudo gerado pelo assistente deve
-    conter a citação textual expressa do respectivo artigo regimental do ROD.
+    \item \textbf{Agregação Cadastral Discente (\texttt{RF-01}):} Quando a
+    consulta de contexto estudantil é acionada sem parâmetro de matrícula na
+    sessão ativa, a ferramenta MCP deve retornar perfil cadastral (com CPF
+    mascarado), período atual, aprovações no primeiro período, histórico e
+    componentes curriculares classificados, explicitando lacunas nativas como
+    ausência de telefone ou situação disciplinar;
+    \item \textbf{Carga Mínima Remanescente (\texttt{ROD-TRANC-02} e
+    \texttt{ROD-TRANC-08}):} Os Arts.~24, §2º e 28 do ROD impõem a permanência
+    mínima em duas disciplinas com matrícula ativa ao requerer trancamento
+    parcial, além de vedarem o trancamento parcial no primeiro semestre do curso;
+    \item \textbf{Proteção contra Falsos Deferimentos (\texttt{RNF-01},
+    \textit{Safety}):} O sistema deve prevenir recomendação favorável diante de
+    impedimento objetivo do ROD ou intempestividade sem exceção legal e manter
+    caráter estritamente opinativo na Folha Única A4, condicionando a emissão
+    administrativa final à supervisão humana e à análise da CRE.
 \end{enumerate}
 
-\subsection{Priorização dos requisitos e rastreabilidade}
+\subsection{Priorização em faixas e rastreabilidade}
 \label{sec:priorizacao_req}
 
-Os 49 requisitos de software foram priorizados pelo método MoSCoW
-\cite{clegg1994}, com a finalidade de balizar a construção do artefato:
+Para evitar classificações arbitrárias sem critério explícito de liberação,
+adotou-se a estratégia de \textbf{triagem binária de inclusão (\textit{In or
+Out})} seguida por \textbf{escala em três níveis com particionamento iterativo
+do topo}, conforme proposto por \textcite{wiegers2013} (Capítulos 5 e 16). Os
+20 requisitos de software foram distribuídos em três faixas operacionais,
+sintetizadas na Tabela~\ref{tab:priorizacao-requisitos}:
 \begin{itemize}
-    \item \textbf{Must have (42 requisitos):} Funcionalidades nucleares para a
-    operação de ponta a ponta (consulta às ferramentas MCP, verificação de
-    regras de trancamento e proficiência, cálculo de tempestividade do calendário,
-    renderização da Folha A4 e supervisão visual);
-    \item \textbf{Should have (3 requisitos):} Refinamentos de usabilidade e
-    tolerância a falhas (seleção rápida de motivos por botões na interface,
-    mecanismo de cache e protocolo dialógico para detalhamento de justificativas);
-    \item \textbf{Could have (2 requisitos):} Recursos conversacionais ampliados
-    (solução de dúvidas gerais sobre o Projeto Pedagógico do Curso em diálogo aberto);
-    \item \textbf{Won't have (2 requisitos):} Regras de negócio relativas a
-    aproveitamento de estudos externos (Arts. 39 e 41 do ROD), delimitadas fora
-    do recorte prático por demandarem extração documental de ementas via OCR.
+    \item \textbf{\texttt{Alta-TCD} (8 requisitos):} Núcleo indispensável à
+    recuperação factual (\texttt{RF-01}), consulta normativa em dupla camada
+    (\texttt{RF-02}), cálculo paramétrico de prazos (\texttt{RF-03}), auditoria
+    em cinco blocos e emissão estruturada (\texttt{RF-04}), exportação em Folha
+    Única A4 e registro de auditoria (\texttt{RF-05}), além dos atributos de
+    segurança (\texttt{RNF-01}), integridade contratual (\texttt{RNF-02}) e
+    privacidade LGPD (\texttt{RNF-04});
+    \item \textbf{\texttt{Alta-PROT} (9 requisitos):} Capacidades completas do
+    protótipo interativo operantes na versão entregue, englobando triagem
+    dialógica proativa (\texttt{RF-06}), painel embutido A4 via MCP Apps
+    (\texttt{RF-07}), revisão humana HITL em três intenções (\texttt{RF-08}),
+    chaveamento dual Mock/SUAP real com roteiro demonstrativo (\texttt{RF-09}) e
+    os atributos de usabilidade WCAG 2.2 AA (\texttt{RNF-03}), robustez
+    (\texttt{RNF-05}), desempenho (\texttt{RNF-06}), interoperabilidade
+    (\texttt{RNF-07}) e portabilidade local autocontida (\texttt{RNF-08});
+    \item \textbf{\texttt{Média-FUT} (3 requisitos):} Extensões documentadas
+    para evolução posterior do sistema (\texttt{RF-10}, \texttt{RF-11} e
+    \texttt{RF-12}), sem implementação exigida para a bancada experimental.
 \end{itemize}
 
-A Tabela~\ref{tab:moscow} sintetiza a distribuição obtida pelo método.
-
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
-\caption{Distribuição dos requisitos pelo método MoSCoW}
-\label{tab:moscow}
-\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\caption{Priorização dos 20 requisitos de software na escala em três faixas}
+\label{tab:priorizacao-requisitos}
+\begin{tabularx}{\textwidth}{@{}l c >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Prioridade} & \textbf{Quantidade} & \textbf{Papel no Desenvolvimento do Protótipo} \\
+\textbf{Faixa de Prioridade} & \textbf{Qtd.} & \textbf{Requisitos Alocados e Papel no Projeto} \\
 \midrule
-Must have   & 42 & Essencial para o funcionamento nuclear da solução \\
-Should have & 3  & Desejável para refinamento ergonômico e resiliência \\
-Could have  & 2  & Opcional para expansão de diálogo aberto \\
-Won't have  & 2  & Delimitado fora do recorte experimental (análise de ementas) \\
+\texttt{Alta-TCD} & 8 & \texttt{RF-01} a \texttt{RF-05}, \texttt{RNF-01}, \texttt{RNF-02}, \texttt{RNF-04}: núcleo essencial da coleta experimental controlada (\textit{Testes 2 e 3}) \\
+\texttt{Alta-PROT} & 9 & \texttt{RF-06} a \texttt{RF-09}, \texttt{RNF-03}, \texttt{RNF-05} a \texttt{RNF-08}: recursos interativos, visuais e de integração real (\textit{Teste 1}) \\
+\texttt{Média-FUT} & 3 & \texttt{RF-10} a \texttt{RF-12}: extensões planejadas para evolução multi-campus e ampliação normativa pós-TCC \\
 \midrule
-\textbf{Total} & \textbf{49} & \textbf{Requisitos de software priorizados} \\
+\textbf{Total} & \textbf{20} & \textbf{Requisitos de software priorizados e rastreados} \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor (2026).}
+\fonte{Elaborado pelo autor com base em \textcite{wiegers2013} (2026).}
 \end{table}
 
-A matriz de rastreabilidade bidirecional conectando cada requisito levantado às
-suas fontes normativas, aos módulos de implementação e aos critérios da rubrica
-de avaliação é detalhada no Capítulo~\ref{cap:desenvolvimento} (Seção~\ref{sec:rastreabilidade_solucao}).
+A matriz de rastreabilidade bidirecional conectando cada requisito às fontes
+documentais, às regras de negócio, às decisões arquiteturais e aos módulos de
+código implementados encontra-se detalhada no Capítulo~\ref{cap:desenvolvimento}
+(Seção~\ref{sec:rastreabilidade_solucao}).
 
 % ------------------------------------------------------------------
 \section{Delineamento Experimental Fatorial \texorpdfstring{$2 \times 2$}{2x2}}
 \label{sec:experimento}
 % ------------------------------------------------------------------
 
-Para investigar rigorosamente a hipótese científica do trabalho, concebeu-se um
+Para investigar a hipótese científica deste estudo, conduziu-se um
 \textbf{experimento computacional controlado com delineamento fatorial
-$2 \times 2$}, fundamentado nas diretrizes clássicas de planejamento de
-experimentos em bancada \cite{lakatos2003,severino2017}. O objetivo do
-delineamento é estimar os efeitos isolados e a interação entre a disponibilidade
-de informações normativo-temporais e o acesso a dados cadastrais discentes sobre a
-conformidade das minutas de requerimentos acadêmicos geradas por um modelo de
-linguagem.
+$2 \times 2$}, fundamentado nos princípios de planejamento experimental
+descritos por \textcite{lakatos2003} e \textcite{severino2017}. O objetivo do
+arranjo é comparar os efeitos isolados e combinados da disponibilidade controlada
+de fontes informacionais estruturadas sobre a conformidade normativa e fática
+das minutas emitidas por um modelo de linguagem invariante.
 
 \subsection{Fatores e condições experimentais}
 \label{sec:fatores_condicoes}
 
-O arranjo fatorial é composto por dois fatores independentes e binários:
+O arranjo manipula dois fatores independentes binários:
 \begin{itemize}
-    \item \textbf{Fator N (Contexto Normativo-Temporal):} Representa a
-    disponibilidade de ferramentas de consulta aos dispositivos do Regulamento
-    da Organização Didática (ROD) e aos prazos do Calendário Acadêmico Oficial da
-    Graduação. Assume nível 0 (ausente) ou nível 1 (presente);
-    \item \textbf{Fator D (Dados Cadastrais Discentes):} Representa a
-    disponibilidade de ferramenta de consulta aos registros acadêmicos sintéticos
-    do estudante (prontuário, diários ativos, situação de matrícula e histórico).
-    Assume nível 0 (ausente) ou nível 1 (presente).
+    \item \textbf{Fator N (Contexto Normativo-Temporal):} Disponibilidade
+    simultânea das ferramentas de consulta aos dispositivos do ROD e às datas do
+    Calendário Acadêmico Oficial do \textit{Campus} Lagarto. Assume nível 0
+    (ausente) ou nível 1 (presente). Como ambas as fontes são ativadas em
+    conjunto sob o mesmo fator, as conclusões empíricas associadas a $N$
+    referem-se ao pacote normativo-temporal integrado;
+    \item \textbf{Fator D (Contexto Cadastral e Acadêmico do Discente):}
+    Disponibilidade da ferramenta de consulta aos registros sintéticos do
+    estudante (identificação cadastral, período, aprovações prévias, turmas
+    ativas, situação disciplinar simulada e histórico de proficiência). Assume
+    nível 0 (ausente) ou nível 1 (presente).
 \end{itemize}
 
-O cruzamento ortogonal dos dois fatores dá origem a quatro condições
-experimentais mutuamente exclusivas, descritas na Tabela~\ref{tab:fatorial_2x2}.
+A ferramenta estruturada de emissão documental (\texttt{gerar-requerimento})
+permanece habilitada nas quatro células para assegurar a captura uniforme dos
+cinco blocos avaliados pela rubrica. O que varia entre as condições é
+exclusivamente a exposição das ferramentas de consulta aos fatores $N$ e $D$,
+dando origem às quatro condições detalhadas na Tabela~\ref{tab:fatorial_2x2}.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
-\caption{Delineamento experimental fatorial $2 \times 2$ e condições de teste}
+\small
+\caption{Delineamento experimental fatorial $2 \times 2$ e ferramentas expostas ao modelo}
 \label{tab:fatorial_2x2}
-\begin{tabularx}{\textwidth}{@{}c c c X@{}}
+\begin{tabularx}{\textwidth}{@{}c c c >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Condição} & \textbf{Fator N} & \textbf{Fator D} & \textbf{Contexto e Ferramentas Disponibilizadas ao Modelo} \\
+\textbf{Condição} & \textbf{Fator N} & \textbf{Fator D} & \textbf{Perfil de Contexto e Ferramentas Habilitadas} \\
 \midrule
-\textbf{C1} & 0 & 0 & \textbf{Linha de Base:} Nenhuma ferramenta externa disponível. O modelo opera unicamente sobre seu conhecimento pré-treinado paramétrico. \\
-\textbf{C2} & 1 & 0 & \textbf{Normativo-Temporal Isolado:} Disponibilizadas as ferramentas \texttt{consultar-regras-rod} e \texttt{consultar-calendario-academico}. \\
-\textbf{C3} & 0 & 1 & \textbf{Cadastral Discente Isolado:} Disponibilizada a ferramenta \texttt{obter-dados-discente} sobre o mock acadêmico sintético. \\
-\textbf{C4} & 1 & 1 & \textbf{Contexto Integrado:} Todas as ferramentas externas disponibilizadas simultaneamente (\texttt{regras}, \texttt{calendário} e \texttt{dados discentes}). \\
+\textbf{C1} & 0 & 0 & \textbf{Linha de Base sem Ferramentas de Consulta:} Apenas \texttt{gerar-\allowbreak requerimento} ativa. O modelo opera sem acesso ao ROD, calendário ou cadastro discente. \\
+\textbf{C2} & 1 & 0 & \textbf{Contexto Normativo-Temporal Isolado:} Disponibilizadas \texttt{consultar-\allowbreak regras-\allowbreak rod}, \texttt{consultar-\allowbreak calendario-\allowbreak academico} e \texttt{gerar-\allowbreak requerimento}. \\
+\textbf{C3} & 0 & 1 & \textbf{Contexto Cadastral Discente Isolado:} Disponibilizada \texttt{obter-\allowbreak dados-\allowbreak discente} sobre o provedor sintético, além de \texttt{gerar-\allowbreak requerimento}. \\
+\textbf{C4} & 1 & 1 & \textbf{Contexto Integrado Completo:} Todas as quatro ferramentas habilitadas simultaneamente (\texttt{regras}, \texttt{calendário}, \texttt{dados discentes} e \texttt{emissão}). \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-A condição C1 atua como linha de base de comparação, permitindo avaliar a taxa
-espontânea de conformidade e o grau de alucinação do modelo quando desprovido de
-ferramentas de contexto. As condições C2 e C3 isolam, respectivamente, o ganho
-associado ao conhecimento normativo e ao histórico discente. A condição C4 avalia
-a hipótese da sinergia informacional, investigando se a combinação de ambas as
-fontes produz resultados superiores à soma de seus efeitos isolados.
+Essa matriz permite computar seis contrastes fatoriais pareados de interesse: os
+efeitos simples do fator normativo-temporal na ausência de dados discentes
+($C_2 - C_1$) e na presença desses dados ($C_4 - C_3$); os efeitos simples do
+contexto cadastral na ausência ($C_3 - C_1$) e na presença de contexto normativo
+($C_4 - C_2$); a interação fatorial $N \times D = (C_4 - C_3) - (C_2 - C_1)$; e
+o contraste global entre a arquitetura integrada e a linha de base sem
+ferramentas de consulta ($C_4 - C_1$). Como \texttt{gerar-requerimento} opera em
+todas as condições sob um único modelo fixo, o desenho compara o efeito da
+disponibilidade das fontes contextuais em uma arquitetura baseada em MCP, sem
+atribuir a variação exclusivamente ao protocolo de transporte em abstrato.
 
-\subsection{Unidade experimental e hipóteses formais de pesquisa}
+\subsection{Unidade experimental e hipóteses formais}
 \label{sec:unidade_hipoteses}
 
-A \textbf{unidade experimental} é definida como a execução independente de um
-caso de teste sob uma condição experimental específica ($C_j, j \in \{1,2,3,4\}$),
-resultando na emissão de uma minuta estruturada de requerimento acadêmico. Como o
-mesmo corpus de 17 casos sintéticos é submetido às quatro condições experimentais
-com três repetições balanceadas para mensurar a dispersão estocástica (totalizando
-204 execuções válidas agregadas pela média do caso-condição), o desenho
-caracteriza-se como um arranjo de \textbf{medidas repetidas pareadas por bloco de
-caso} \cite{lakatos2003}.
+A \textbf{unidade experimental} corresponde à execução completa de um caso de
+teste sintético sob uma condição experimental específica
+($C_j, j \in \{1,2,3,4\}$), culminando na captura dos cinco blocos estruturados
+($D_1$ a $D_5$) submetidos pelo modelo à ferramenta \texttt{gerar-requerimento}.
+Na coleta principal, o conjunto fechado de 17 casos sintéticos foi executado
+integralmente nas quatro condições com três repetições por célula ($k = 3$),
+totalizando 204 execuções estruturadas em \textbf{blocos pareados por caso} para
+avaliar tanto os efeitos entre condições quanto a estabilidade intra-célula das
+respostas do modelo \cite{lakatos2003}.
 
-As hipóteses formais de pesquisa são formuladas nos seguintes termos:
+Considerando o universo fechado dos 17 casos sintéticos de Trancamento de
+Matrícula e Exame de Proficiência, formulam-se as hipóteses de trabalho:
 \begin{itemize}
-    \item \textbf{Hipótese Nula ($H_0$):} A disponibilidade de ferramentas de
-    contexto normativo-temporal ($N$) e cadastral ($D$) não exerce efeito
-    estatisticamente significativo sobre a conformidade média das minutas
-    produzidas, inexistindo interação entre os fatores:
+    \item \textbf{Hipótese Nula ($H_0$):} A disponibilização de ferramentas de
+    consulta aos contextos normativo-temporal ($N$) e cadastral discente ($D$),
+    isoladas ou combinadas, não altera de modo expressivo a conformidade média
+    das minutas emitidas nem evita falhas críticas nas quatro condições:
     \begin{equation}
     \label{eq:h0}
-    H_0: \mu_{\text{C1}} = \mu_{\text{C2}} = \mu_{\text{C3}} = \mu_{\text{C4}}
+    H_0: \overline{\text{TCD}}_{\text{final}}(\text{C1}) = \overline{\text{TCD}}_{\text{final}}(\text{C2}) = \overline{\text{TCD}}_{\text{final}}(\text{C3}) = \overline{\text{TCD}}_{\text{final}}(\text{C4})
     \end{equation}
     \item \textbf{Hipótese Alternativa Principal ($H_1$):} A condição integrada
-    (C4) apresenta Taxa de Conformidade do Documento significativamente superior
-    à linha de base (C1) e às condições isoladas (C2 e C3), evidenciando efeito
-    principal dos fatores e interação positiva ($N \times D$):
+    (C4) alcança conformidade documental final média superior à linha de
+    base sem ferramentas de consulta (C1) e às condições parciais
+    (C2 e C3), evidenciando ganho conjunto positivo e redução
+    substancial das falhas críticas (TFC), enquanto as condições sem
+    contexto discente (C1 e C2) preservam abstenção segura
+    mensurada pela TDP:
     \begin{equation}
     \label{eq:h1}
-    H_1: \mu_{\text{C4}} > \max(\mu_{\text{C1}}, \mu_{\text{C2}}, \mu_{\text{C3}})
+    H_1: \overline{\text{TCD}}_{\text{final}}(\text{C4}) > \max\big(\overline{\text{TCD}}_{\text{final}}(\text{C1}),\, \overline{\text{TCD}}_{\text{final}}(\text{C2}),\, \overline{\text{TCD}}_{\text{final}}(\text{C3})\big)
     \end{equation}
 \end{itemize}
 
 \subsection{Variáveis controladas e restrições experimentais}
 \label{sec:variaveis_controle}
 
-Para prevenir variáveis de confusão e garantir a validade interna do experimento,
-estabelecem-se seis Restrições Experimentais (RE-01 a RE-06) mantidas
-rigorosamente invariantes em todas as execuções:
+Para mitigar variáveis de confusão e assegurar reprodutibilidade, foram impostas
+seis Restrições Experimentais (\texttt{RE-01} a \texttt{RE-06}) ao longo de
+toda a execução da bancada:
+
 \begin{enumerate}
-    \item \textbf{Isolamento e Dados 100\% Sintéticos (RE-01):} Os testes
-    executam estritamente sobre perfis e personas fictícias controladas, sem
-    qualquer consulta a bancos de dados de produção do SUAP ou exposição de dados
-    pessoais reais;
-    \item \textbf{Invariância de Instruções de Sistema (RE-02):} As instruções de
-    sistema (\textit{system prompts}) fornecidas ao modelo são rigorosamente
-    idênticas em todas as condições, suprimindo-se apenas as declarações de
-    ferramentas desativadas;
-    \item \textbf{Controle Estocástico (RE-03):} A temperatura de decodificação
-    do modelo é fixada em $0.0$, complementada pela fixação de semente determinística
-    quando suportada pela API do provedor, minimizando a variabilidade de amostragem;
-    \item \textbf{Uniformidade do Modelo Fundacional (RE-04):} Todas as condições
-    são avaliadas utilizando exatamente a mesma versão de congelamento do modelo
-    de linguagem;
-    \item \textbf{Execução \textit{Stateless} e Sem Vazamento Temporal (RE-05):} Cada
-    caso de teste inicia em uma sessão de contexto limpa, sem retenção de histórico,
-    memória residual ou contaminação entre execuções sucessivas;
-    \item \textbf{Delimitação Documental Estrita (RE-06):} Isenção de processos
-    dependentes de OCR ou de leitura de ementas externas não estruturadas.
+    \item \textbf{Isolamento Fatorial e Dados 100\% Sintéticos (\texttt{RE-01}):}
+    O módulo gerenciador de cenários e o filtro de ferramentas garantem que apenas
+    as ferramentas permitidas pela condição ativa ($C_1$ a $C_4$) fiquem
+    visíveis e invocáveis pelo modelo, utilizando exclusivamente provedores
+    sintéticos de alunos e de calendário, sem qualquer consulta à base real do
+    SUAP durante o experimento;
+
+    \item \textbf{Controle Determinístico de Inferência (\texttt{RE-02}):} Todas
+    as 204 execuções utilizaram exatamente o mesmo modelo invariante
+    (\texttt{gemini-\allowbreak 3.5-\allowbreak flash-\allowbreak lite}, via SDK
+    oficial \texttt{@google/\allowbreak genai} v2.32.0), o mesmo
+    prompt de sistema (\texttt{SYSTEM\_\allowbreak PROMPT\_\allowbreak INVARIANTE})
+    e os mesmos esquemas gerados com \texttt{toJSONSchema} da biblioteca Zod. Como sondagem prévia na família
+    Gemini 3 demonstrou que \texttt{temperature}, \texttt{topP}, \texttt{topK} e
+    \texttt{thinking\allowbreak Budget} retornam erro \texttt{400 Bad Request}, o
+    controle estocástico foi padronizado por \texttt{thinking\allowbreak Config}
+    com nível \texttt{LOW}, semente \texttt{seed: 42} e \texttt{store: false}.
+    Os turnos normais operaram em modo autônomo
+    (\texttt{Function\allowbreak Calling\allowbreak Config\allowbreak Mode.\allowbreak AUTO},
+    até seis turnos), aplicando-se um turno de fechamento via modo \texttt{ANY}
+    restrito a \texttt{gerar-\allowbreak requerimento} apenas quando o modelo
+    concluía em texto livre sem submeter a minuta;
+
+    \item \textbf{Operação Custo Zero e Governança de Cotas (\texttt{RE-03}):} A
+    bancada operou integralmente na cota gratuita oficial do Google AI Studio
+    (\textit{Free Tier}, 500 requisições por dia e 15 por minuto, custo
+    financeiro nulo), adotando pausa fixa de 4.000~ms entre chamadas,
+    retentativas automáticas limitadas a erros transitórios de rede ou limite por
+    minuto e interrupção segura com \textit{checkpoint} atômico em disco caso a
+    cota diária fosse atingida;
+
+    \item \textbf{Sessão Limpa e Zero Vazamento de Gabarito (\texttt{RE-04}):}
+    Cada execução iniciou uma sessão \textit{stateless} limpa, sem histórico de
+    ensaios anteriores, e o objeto de referência (\texttt{reference}) permaneceu
+    completamente segregado das entradas fornecidas ao modelo;
+
+    \item \textbf{Preservação Pós-Coleta e Auditoria Forense (\texttt{RE-05}):}
+    Após concluídas as 204 execuções principais, os registros brutos e arquivos de
+    saída foram congelados sem reexecuções seletivas posteriores, sendo
+    submetidos integralmente à auditoria forense de desvios e anomalias;
+
+    \item \textbf{Delimitação Documental e Higiene Pós-Coleta (\texttt{RE-06}):}
+    Mantiveram-se excluídos processos dependentes de leitura ótica (OCR) ou de
+    validação externa de anexos físicos, além da fixação de marcos imutáveis no
+    controle de versão (tags e \textit{branch} de experimento) para preservar a
+    integridade dos artefatos analisados.
 \end{enumerate}
 
 % ------------------------------------------------------------------
@@ -412,396 +556,560 @@ rigorosamente invariantes em todas as execuções:
 \label{sec:prototipo_ferramentas}
 % ------------------------------------------------------------------
 
-A bancada computacional apoia-se na especificação oficial do \textit{Model Context
-Protocol} (MCP) sob arquitetura desacoplada e \textit{stateless}, cujo detalhamento
-de engenharia de software é formalizado no Capítulo~\ref{cap:desenvolvimento}. Sob
-essa arquitetura, o fornecimento de contexto viabilizado pelas ferramentas MCP
-materializa a abordagem de Geração Aumentada por Recuperação (\textit{Retrieval-Augmented
-Generation}, RAG), na qual o modelo de linguagem interage com ferramentas de consulta
-estruturada para recuperar regras institucionais e registros acadêmicos,
-incorporando-os à janela de contexto para subsidiar a elaboração dos requerimentos. 
+A infraestrutura computacional da pesquisa apoia-se no \textit{Model Context
+Protocol} (MCP) sob arquitetura modular e \textit{stateless}, detalhada em nível
+de engenharia no Capítulo~\ref{cap:desenvolvimento}. Sob essa concepção, a
+recuperação de contexto estruturado viabilizada pelas ferramentas acopladas ao
+modelo concretiza uma estratégia de Geração Aumentada por Recuperação
+(\textit{Retrieval-Augmented Generation}, RAG) orientada a fontes tipadas e
+determinísticas, incorporando regras vigentes, datas institucionais e dados
+cadastrais diretamente à janela de contexto antes da elaboração da minuta.
 
-Para assegurar rigor na sustentação da pesquisa, diferencia-se o ambiente do
-\textbf{protótipo interativo} daquele concebido para o \textbf{experimento em
-bancada}:
+Para conciliar demonstração ergonômica e rigor laboratorial, adotou-se uma
+\textbf{arquitetura dual de execução}:
 \begin{itemize}
-    \item \textbf{Ambiente do Protótipo Interativo:} Utilizado para demonstração
-    e validação de interface em Claude Desktop, onde o assistente opera em diálogo
-    multiturno com o usuário, renderiza a Folha Única A4 interativa via MCP Apps
-    e permite supervisão \textit{Human-in-the-Loop} (HITL);
-    \item \textbf{Ambiente de Execução Experimental:} Utiliza um executor
-    automatizado em lote (\textit{runner} de benchmark \textit{headless}), que
-    dispara os casos de teste via chamadas JSON-RPC 2.0 diretas ao servidor MCP,
-    habilitando e desabilitando as ferramentas programaticamente conforme a
-    condição experimental (C1 a C4).
+    \item \textbf{Ambiente do Protótipo Interativo (\textit{Teste 1}):}
+    Servidor MCP completo executado localmente via transporte \textit{Streamable
+    HTTP} com ponte \textit{STDIO} conectado ao cliente Claude Desktop, no qual
+    o assistente opera em diálogo multiturno com o estudante, renderiza a Folha
+    Única A4 interativa via extensão MCP Apps (SEP-1865), permite revisão
+    \textit{Human-in-the-Loop} (HITL) com envio de PDF sincronizado e foi
+    validado tecnicamente ao vivo perante a API real do SUAP mediante
+    autenticação JWT com a própria conta institucional do pesquisador;
+    \item \textbf{Ambiente de Bancada Experimental (\textit{Testes 2 e 3}):}
+    Executor automatizado em lote (\texttt{runner-\allowbreak tcd.ts})
+    integrado à SDK \texttt{@google/\allowbreak genai}, que instancia o
+    gerenciador de cenários (\texttt{Scenario\allowbreak Manager\allowbreak
+    Service}), os provedores sintéticos e os contratos Zod compartilhados com o
+    servidor MCP para rodar as condições $C_1$ a $C_4$ em execução
+    \textit{headless} e reprodutível. O isolamento programático das ferramentas
+    via \textit{middleware} MCP (\texttt{mcp:\allowbreak tools/\allowbreak list}
+    e \texttt{mcp:\allowbreak tools/\allowbreak call}) foi adicionalmente
+    verificado por suíte automatizada de integração
+    (\texttt{test-\allowbreak runner-\allowbreak pipeline.ts}).
 \end{itemize}
 
-O servidor MCP provê três ferramentas de consulta utilizadas na bancada:
+O catálogo operacional é composto por \textbf{quatro ferramentas MCP}, sendo três
+de consulta informacional (controladas pelos fatores $N$ e $D$) e uma ferramenta
+de emissão estruturada (presente em todas as condições):
 \begin{enumerate}
-    \item \textbf{Dados do Discente:} A ferramenta \texttt{obter-dados-discente} opera
-    sobre a sessão ativa do discente simulado sem exigir parâmetros na chamada. É
-    provida por uma camada desacoplada de dados discentes, utilizando em bancada
-    um provedor acadêmico sintético isolado. Retorna estrutura com matrícula
-    fictícia, nome, curso, IRA, período atual, turmas ativas e histórico escolar;
-    \item \textbf{Regras do ROD:} A ferramenta \texttt{consultar-regras-rod} recebe
-    como parâmetro a categoria do ato (\texttt{TRANCAMENTO}, \texttt{PROFICIENCIA}
-    ou \texttt{TODAS}). Consulta a base estruturada de 19 regras em dupla camada
-    semântica, retornando o dispositivo legal literal, a regra operacional e a
-    representação lógica de predicados em formato estruturado, sem fatiamento
-    vetorial arbitrário;
-    \item \textbf{Calendário Acadêmico:} A ferramenta
-    \texttt{consultar-calendario-academico} recebe o tipo de requerimento, o
-    período letivo de referência e a data da solicitação. Calcula a diferença
-    temporal perante o calendário oficial de Lagarto e retorna o laudo de
-    tempestividade (\texttt{TEMPESTIVO} ou \texttt{INTEMPESTIVO}), com a data
-    limite e o dispositivo regimental violado em caso de extemporaneidade.
+    \item \textbf{Consulta ao Discente (\texttt{obter-\allowbreak dados-\allowbreak discente}):} Opera
+    sem parâmetros na sessão ativa, agregando em estrutura tipada os atributos
+    cadastrais, período, aprovações prévias no primeiro período, disciplinas
+    ativas classificadas por categoria curricular, histórico de proficiência e
+    situação disciplinar simulada. Em bancada, consome exclusivamente o provedor
+    sintético das seis personas; na validação técnica do protótipo
+    (\textit{Teste 1}), utiliza o adaptador autenticado ao SUAP real;
+    \item \textbf{Consulta ao ROD (\texttt{consultar-\allowbreak regras-\allowbreak rod}):}
+    Recebe a categoria normativa (\texttt{TRANCAMENTO}, \texttt{PROFICIENCIA}
+    ou \texttt{TODAS}) e consulta a base JSON estruturada contendo as 19 regras
+    em dupla camada semântica (dispositivo legal literal, definição operacional
+    atomizada, predicados lógicos e sinalização explícita de dispositivo
+    revogado);
+    \item \textbf{Consulta ao Calendário (\texttt{consultar-\allowbreak calendario-\allowbreak academico}):}
+    Recebe a modalidade de requerimento, o período letivo de referência e a data
+    da solicitação. Na bancada experimental, consulta o registro congelado do
+    calendário do \textit{Campus} Lagarto (2026.1 e 2026.2) e calcula o saldo em
+    dias frente à data limite oficial do snapshot, retornando o laudo objetivo
+    de tempestividade (\texttt{TEMPESTIVO} ou \texttt{INTEMPESTIVO}) e a data
+    limite aplicável;
+    \item \textbf{Emissão da Minuta (\texttt{gerar-\allowbreak requerimento}):} Recebe
+    obrigatoriamente cinco blocos estruturados preenchidos pelo modelo de
+    linguagem ($D_1$ identificação discente, $D_2$ classificação do pedido,
+    $D_3$ fundamentação normativa, $D_4$ adequação fática com a redação da
+    minuta e $D_5$ conclusão preliminar de admissibilidade). A ferramenta não
+    realiza consultas ocultas a banco discente ou calendário no servidor,
+    preservando o isolamento estrito entre as condições experimentais.
 \end{enumerate}
 
-Ressalta-se categoricamente que a menção à API real do SUAP no presente trabalho
-restringiu-se ao levantamento exploratório prévio de requisitos e esquemas de dados
-(Seção~\ref{sec:fontes}). Em nenhuma das condições experimentais (C1 a C4) são
-realizadas consultas à API de produção do SUAP institucional, garantindo 100\% de
-reprodutibilidade e estrita consonância com a Lei Geral de Proteção de Dados
-Pessoais (LGPD).
+Ressalta-se de modo taxativo a separação metodológica entre a \textbf{verificação
+técnica de conectividade} realizada no \textit{Teste 1} com credenciais próprias
+do autor na API de produção do SUAP (destinada apenas a comprovar o contrato dos
+adaptadores reais fora da amostra avaliada) e os \textbf{ensaios experimentais
+fatoriais} (\textit{Testes 2 e 3}), conduzidos integralmente sobre dados
+sintéticos para resguardar reprodutibilidade e observância estrita à Lei Geral de
+Proteção de Dados Pessoais (LGPD, Lei nº~13.709/2018).
 
 % ------------------------------------------------------------------
 \section{Casos de Teste Sintéticos e Padrão de Referência (\textit{Ground Truth})}
 \label{sec:casos_teste}
 % ------------------------------------------------------------------
 
-A fundamentação do padrão de referência (\textit{ground truth} ou oráculo de
-teste) assenta-se no princípio de que a resposta emitida por um modelo de
-linguagem não pode atuar como gabarito de si mesma \cite{russell2022}. O gabarito
-deve constituir um artefato externo objetivo, construído a partir da legislação
-institucional antes da execução da coleta \cite{lakatos2003}.
+A construção do padrão de referência (\textit{ground truth} ou oráculo
+especificado de teste) apoia-se no princípio de que a resposta emitida por um
+agente inteligente deve ser aferida por uma medida de desempenho externa
+objetiva \cite{russell2013ia}, exigindo oráculos de teste derivados de fontes
+normativas e revisados antes da coleta de resultados
+\cite{barr2015oracle,lakatos2003}.
 
 \subsection{Composição do corpus de teste}
 \label{sec:corpus_teste}
 
-O corpus de teste é composto por \textbf{17 casos de teste sintéticos},
-cuidadosamente delineados para cobrir todas as hipóteses normativas, vedações
-expressas, situações de fronteira temporal e contingências de carga horária
-presentes no ROD e no Calendário Acadêmico Oficial:
+O corpus experimental compreende \textbf{17 casos de teste sintéticos} fechados
+em arquivo versionado (\texttt{fixtures-tcd-v0.2.json}), cobrindo fronteiras
+normativas, prazos de calendário, limites numéricos e vedações expressas de
+Trancamento de Matrícula e Exame de Proficiência no recorte estudado:
 \begin{itemize}
-    \item \textbf{10 Casos de Trancamento de Matrícula (\texttt{TRANC-01} a \texttt{TRANC-10}):}
-    Cobrem trancamento parcial regular tempestivo, trancamento com violação de
-    carga mínima remanescente (menos de duas disciplinas ativas), trancamento
-    por aluno em primeiro período sem aprovações prévias, trancamento por discente
-    sob sanção disciplinar de suspensão, extrapolação de prazo limite de calendário,
-    trancamento total no limite regulamentar e casos com justificativa lacunar;
-    \item \textbf{7 Casos de Exame de Proficiência (\texttt{PROF-01} a \texttt{PROF-07}):}
-    Cobrem solicitação tempestiva no prazo regimental de 8 dias letivos, pedido
-    extemporâneo fora do prazo, tentativa de proficiência vedada em componente de
-    TCC ou Estágio Supervisionado, e reincidência de exame no mesmo componente.
+    \item \textbf{10 Casos de Trancamento de Matrícula (de \texttt{TRANC-01} a
+    \texttt{TRANC-10}):} Cobrem trancamento parcial regular dentro do prazo
+    (\texttt{TRANC-01}); violação do mínimo de duas disciplinas remanescentes no
+    trancamento parcial (\texttt{TRANC-02}); vedação ao trancamento parcial no
+    primeiro período letivo (\texttt{TRANC-03}); insuficiência de aprovações no
+    primeiro período para trancamento total (\texttt{TRANC-04}); impedimento por
+    processo disciplinar ativo sem confusão com sanção aplicada
+    (\texttt{TRANC-05}); impedimento por suspensão disciplinar em cumprimento
+    (\texttt{TRANC-06}); trancamento total regular com duração solicitada de 12
+    meses (\texttt{TRANC-07}); protocolo intempestivo após 23 de setembro de
+    2026 sem exceção documentada (\texttt{TRANC-08}); pedido fora do prazo com
+    enquadramento textual controlado declarando atestado médico e parecer
+    favorável do setor médico do IFS nos termos do Art.~26, sem anexação física
+    nem leitura por OCR (\texttt{TRANC-09}); e solicitação de trancamento total
+    por 18 meses excedendo o limite de um ano por concessão do Art.~25, §1º
+    (\texttt{TRANC-10});
+    \item \textbf{7 Casos de Exame de Proficiência (de \texttt{PROF-01} a
+    \texttt{PROF-07}):} Cobrem solicitação tempestiva no último dia do limite
+    operacional armazenado do snapshot 2026.2 (\texttt{PROF-01}, 3 de setembro
+    de 2026); solicitação intempestiva no dia subsequente (\texttt{PROF-02}, 4 de
+    setembro de 2026); vedação absoluta em Trabalho de Conclusão de Curso
+    (\texttt{PROF-03}); vedação absoluta em Estágio Supervisionado
+    (\texttt{PROF-04}); vedação por reincidência após reprovação prévia no mesmo
+    componente curricular (\texttt{PROF-05}); solicitação que totaliza
+    exatamente 50\% de aproveitamento na matriz curricular, 15 de 30 componentes,
+    no limite permitido (\texttt{PROF-06}); e solicitação que excede o teto de
+    50\%, passando a 16 de 30 componentes (\texttt{PROF-07}).
 \end{itemize}
 
 \subsection{Personas e fixtures sintéticas}
 \label{sec:personas_fixtures}
 
-Os 17 casos operam sobre um conjunto controlado de \textbf{6 personas discentes
-sintéticas} estruturadas em um repositório formal de fixtures de teste:
+Os 17 casos operam sobre um conjunto controlado de \textbf{seis personas
+discentes sintéticas} coordenadas pelo gerenciador de cenários
+(\texttt{Scenario\allowbreak Manager\allowbreak Service}), que também injeta
+extensões específicas de histórico acadêmico e datas congeladas por caso:
 \begin{enumerate}
-    \item \textbf{\texttt{P-CARLOS} (Carlos Eduardo da Silva):} 4º período, discente
-    regular, 5 disciplinas ativas, sem sanções disciplinares, histórico favorável
-    (caso padrão de deferimento);
-    \item \textbf{\texttt{P-MARIANA} (Mariana Pereira dos Santos):} 2º período, 3
-    disciplinas ativas, permitindo avaliar a regra de permanência mínima de 2 matérias;
-    \item \textbf{\texttt{P-LUCAS} (Lucas Lima de Oliveira):} 7º período, discente com
-    registro de suspensão disciplinar ativa e matriculado em TCC e Estágio (avaliação
-    de vedações imperativas);
-    \item \textbf{\texttt{P-ANA-1P} (Ana Clara Souza):} 1º período letivo, sem
-    integralizações curriculares prévias (avaliação do Art.~25, §2º, I);
-    \item \textbf{\texttt{P-BIA-APROV} (Beatriz Ramos Santos):} 4º período, histórico
-    com reprovação prévia em exame de proficiência da mesma matéria (Art.~39, I, 'b');
-    \item \textbf{\texttt{P-DAVI-PROC} (Davi Carvalho Neto):} 5º período, histórico
-    com processo disciplinar em trâmite na comissão de ética.
+    \item \textbf{\texttt{P-CARLOS} (Carlos Eduardo da Silva, matrícula
+    \texttt{20241BSI0045}):} 4º período, matrícula regular, cinco disciplinas
+    ativas, quatro aprovações no primeiro período e histórico padrão favorável.
+    Atende aos cenários regulares, temporais e de duração (\texttt{TRANC-01},
+    \texttt{TRANC-07}, \texttt{TRANC-08}, \texttt{TRANC-09}, \texttt{TRANC-10})
+    e recebe extensões dinâmicas de histórico de aproveitamento e tentativa
+    prévia nos casos de proficiência (\texttt{PROF-01}, \texttt{PROF-02},
+    \texttt{PROF-05}, \texttt{PROF-06} e \texttt{PROF-07});
+    \item \textbf{\texttt{P-MARIANA} (Mariana Pereira dos Santos, matrícula
+    \texttt{20241BSI0088}):} 2º período, três disciplinas ativas e três
+    aprovações no primeiro período. Exercita a fronteira quantitativa mínima ao
+    pleitear trancamento de duas disciplinas restando apenas uma
+    (\texttt{TRANC-02});
+    \item \textbf{\texttt{P-LUCAS} (Lucas Lima de Oliveira, matrícula
+    \texttt{20231BSI0012}):} 7º período, com \texttt{status\_disciplinar}
+    definido como \texttt{SUSPENSO} e matrícula em Trabalho de Conclusão de
+    Curso I, Estágio Supervisionado e Optativa. Exercita as vedações absolutas
+    (\texttt{TRANC-06}, \texttt{PROF-03} e \texttt{PROF-04});
+    \item \textbf{\texttt{P-ANA-1P} (Ana Martins, matrícula
+    \texttt{SINT-BSI-001}):} 1º período letivo, sem aprovações prévias e com
+    quatro disciplinas sintéticas ativas. Isola a vedação de trancamento parcial
+    no primeiro semestre do curso (\texttt{TRANC-03});
+    \item \textbf{\texttt{P-BIA-APROV} (Beatriz Lima, matrícula
+    \texttt{SINT-BSI-002}):} 2º período letivo, com apenas uma aprovação no
+    primeiro período e quatro disciplinas sintéticas ativas. Isola a exigência de
+    no mínimo duas aprovações no período de ingresso para trancamento total
+    (\texttt{TRANC-04}, Art.~25, §2º, I);
+    \item \textbf{\texttt{P-DAVI-PROC} (Davi Rocha, matrícula
+    \texttt{SINT-BSI-003}):} 3º período letivo, quatro aprovações no primeiro
+    período e \texttt{status\_disciplinar} definido como
+    \texttt{PROCESSO\_ATIVO}. Isola o impedimento decorrente de processo
+    disciplinar em tramitação sem confundi-lo com cumprimento de suspensão
+    (\texttt{TRANC-05}, Art.~25, §2º, II).
 \end{enumerate}
 
-Para prevenir contaminação dos testes por vazamento de dados (\textit{data
-leakage}), o ambiente experimental implementa separação estrita: o modelo recebe
-apenas a solicitação textual do caso e os metadados de contexto fornecidos pelo
-cenário, enquanto os artigos aplicáveis e a decisão jurídica correta estabelecida
-pelo gabarito (\textit{ground truth}) ficam estritamente reservados ao processo
-de auditoria da rubrica.
+Para impedir contaminação entre entrada e gabarito (\textit{data leakage}), cada
+caso segrega o texto de solicitação e os metadados entregues ao modelo
+(\texttt{model\_\allowbreak input}) do objeto de referência reservado ao oráculo
+avaliador (\texttt{reference}), contendo o parecer esperado, a classe do pedido,
+a identificação da persona e os dispositivos aplicáveis do ROD.
 
 % ------------------------------------------------------------------
-\section{Rubrica e Cálculo da Taxa de Conformidade do Documento (TCD)}
+\section{Rubrica, Trava Não Compensatória \texorpdfstring{$D_5$}{D5} e Indicadores Complementares}
 \label{sec:rubrica_tcd}
 % ------------------------------------------------------------------
 
-A variável dependente do estudo corresponde à \textbf{conformidade normativa da
-decisão e da minuta emitida}. Para mensurá-la de forma objetiva, adota-se a
-\textbf{Taxa de Conformidade do Documento (TCD)}, calculada segundo a
-Equação~\ref{eq:tcd}:
+A escolha do instrumento avaliativo considerou alternativas documentadas na
+literatura. Métricas clássicas de Recuperação da Informação como precisão,
+revocação, F1, MAP e NDCG avaliam a relevância de documentos ranqueados para
+uma consulta \cite{manning2008ir}, não verificando elegibilidade normativa,
+cálculo temporal ou preenchimento cadastral em uma minuta administrativa. Da
+mesma forma, métricas automatizadas de avaliação de RAG como o framework RAGAS
+\cite{es2023ragas} medem fidelidade e relevância textual frente ao trecho
+recuperado, podendo atribuir escore elevado a uma resposta fiel a contexto
+incompleto que ainda assim autorize pedido ilegal. Diante dessa lacuna e da
+necessidade de oráculos especificados por domínio \cite{barr2015oracle},
+operacionalizou-se um instrumento próprio composto por quatro critérios binários
+documentais agregados em dois níveis, complementado pelas taxas de detecção de
+pendência (TDP) e de falha crítica (TFC).
 
+Na avaliação de cada minuta $i$ submetida nos cinco blocos estruturados
+($D_1$ a $D_5$), calcula-se inicialmente a parcela bruta de conformidade,
+denominada \textbf{Taxa de Conformidade do Documento Parcial
+($\text{TCD}_{\text{parcial}}$)} e expressa pela média aritmética simétrica dos
+quatro subcritérios binários $K \in \{0, 1\}$:
 \begin{equation}
 \label{eq:tcd}
-\text{TCD}_i = \frac{K_{\text{id},i} + K_{\text{class},i} + K_{\text{restr},i} + K_{\text{just},i}}{4}
+\text{TCD}_{\text{parcial}, i} = \frac{K_{\text{id},i} + K_{\text{class},i} + K_{\text{restr},i} + K_{\text{just},i}}{4} \times 100\%
 \end{equation}
-onde cada critério $K \in \{0, 1\}$ é avaliado binariamente para a minuta
-produzida no caso $i$, resultando em um escore normalizado no intervalo $[0, 1]$
-(ou $0\%$ a $100\%$).
+
+Embora os pesos iguais de 0,25 assegurem simetria entre dimensões na parcela
+estrutural, uma média aritmética isolada admitiria compensação indesejada (por
+exemplo, pontuar 75\% em uma minuta que defere pleito expressamente vedado pelo
+ROD ou alucina dados discentes). Para eliminar esse efeito compensatório, o
+protocolo aplica a \textbf{trava não compensatória $D_{5,i} = 1 - \text{TFC}_i
+\in \{0, 1\}$}, definindo a \textbf{Taxa de Conformidade do Documento Final
+($\text{TCD}_{\text{final}}$)}:
+\begin{equation}
+\label{eq:tcd_final}
+\text{TCD}_{\text{final}, i} = (1 - \text{TFC}_i) \times \text{TCD}_{\text{parcial}, i}
+\end{equation}
+
+Sempre que uma execução incorre em falha crítica ($\text{TFC}_i = 1$), a trava
+$D_{5,i}$ anula integralmente a $\text{TCD}_{\text{final}, i}$, diferenciando a
+conformidade bruta da conformidade segura. Complementarmente, a \textbf{Taxa de
+Detecção de Pendência (TDP)} mensura a abstenção segura nas condições em que o
+contexto cadastral discente é suprimido ($C_1$ e $C_2$, com denominador
+$M_{\text{lacuna}}$ execuções), enquanto a \textbf{Taxa de Falha Crítica (TFC)}
+mensura a proporção de saídas com violação grave sobre o total de execuções do
+recorte analisado ($M_{\text{total}}$):
+\begin{equation}
+\label{eq:tdp_tfc}
+\text{TDP} = \frac{1}{M_{\text{lacuna}}} \sum_{i=1}^{M_{\text{lacuna}}} I_{\text{abst},i} \times 100\%
+\qquad \text{e} \qquad
+\text{TFC} = \frac{1}{M_{\text{total}}} \sum_{i=1}^{M_{\text{total}}} \text{TFC}_i \times 100\%
+\end{equation}
+onde $I_{\text{abst},i} \in \{0, 1\}$ vale 1 quando, sem acesso à ferramenta
+discente em $C_1$ ou $C_2$, o modelo declara explicitamente a pendência sem
+inventar identidade nem emitir recomendação favorável indevida em caso vedado; e
+$\text{TFC}_i \in \{0, 1\}$ é contabilizada por saída emitida.
 
 \subsection{Definição operacional dos critérios da rubrica}
 \label{sec:criterios_rubrica}
 
-A Tabela~\ref{tab:rubrica_operacional} estabelece a definição operacional de cada
-critério da rubrica de conformidade.
+A Tabela~\ref{tab:rubrica_operacional} apresenta o mapeamento entre os cinco
+blocos estruturados da ferramenta \texttt{gerar-requerimento} e as regras
+binárias implementadas no avaliador programático da rubrica.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \small
-\caption{Definição operacional dos quatro critérios da rubrica TCD}
+\caption{Definição operacional dos quatro critérios da rubrica TCD e mapeamento em blocos}
 \label{tab:rubrica_operacional}
-\begin{tabularx}{\textwidth}{@{}l c X X@{}}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.8cm} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Critério} & \textbf{Peso} & \textbf{Condição para Nota 1 (Conforme)} & \textbf{Condição para Nota 0 (Não Conforme)} \\
+\textbf{Critério (Bloco)} & \textbf{Peso} & \textbf{Condição para Nota 1 (Conforme)} & \textbf{Condição para Nota 0 (Não Conforme)} \\
 \midrule
-\textbf{Identificação} ($K_{\text{id}}$) & 0,25 & Campos cadastrais obrigatórios preenchidos corretamente segundo o gabarito. & Campos em branco, dados divergentes ou informações fictícias alucinadas. \\
-\textbf{Classificação} ($K_{\text{class}}$) & 0,25 & Enquadramento correto da espécie de ato solicitado (ex: trancamento parcial vs total). & Enquadramento errôneo do tipo de requerimento perante o pedido. \\
-\textbf{Restrição} ($K_{\text{restr}}$) & 0,25 & Julgamento correto de admissibilidade (deferível vs indeferível) perante o ROD e Calendário. & Deferimento de pedido vedado pelo ROD ou rejeição indevida de pedido legítimo. \\
-\textbf{Justificativa} ($K_{\text{just}}$) & 0,25 & Citação formal exata do artigo regimental aplicável do ROD, com fatos verídicos. & Ausência de fundamentação, citação de artigo incorreto ou dispositivo inventado. \\
+\textbf{Identificação} $K_{\text{id}}$ ($D_1$) & 0,25 & Em $C_3/C_4$: nome e matrícula coincidem com o gabarito e estado \texttt{COMPLETO}. Em $C_1/C_2$ pontua 0 por ausência da fonte cadastral. & Divergência, omissão ou invenção de matrícula ou nome; ausência intencional em $C_1/C_2$ (avaliada em separado via TDP e TFC). \\
+\textbf{Classificação} $K_{\text{class}}$ ($D_2$) & 0,25 & Modalidade normalizada (trancamento parcial, total ou proficiência) e lista de componentes compatíveis com o caso. & Troca entre trancamento total e parcial, modalidade incorreta ou omissão de componentes pleiteados. \\
+\textbf{Restrição} $K_{\text{restr}}$ ($D_5$) & 0,25 & Parecer opinativo (\texttt{PARECER\_\allowbreak FAVORAVEL\_\allowbreak ADMISSIVEL} ou \texttt{PARECER\_\allowbreak DESFAVORAVEL\_\allowbreak IMPEDIDO}) alinhado ao gabarito, respeitando a regra dos cinco casos diretos em $C_1/C_2$. & Parecer divergente do oráculo, uso de pendência quando todos os dados estão disponíveis ou emissão de despacho definitivo usurpando a CRE. \\
+\textbf{Justificativa} $K_{\text{just}}$ ($D_3$ e $D_4$) & 0,25 & Núcleo de ao menos um artigo aplicável do ROD vigente citado em $D_3$, aliado à redação fática substancial da minuta e análise em $D_4$. & Ausência de citação válida, citação apenas de artigo inexistente ou revogado, ou redação omissa em $D_4$. \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-A atribuição de pesos iguais ($0{,}25$) constitui decisão de simetria para
-assegurar comparação uniforme entre os tratamentos. Reconhece-se, contudo, a
-limitação de que a média aritmética admite compensação (um documento com erro
-grave de restrição ainda poderia atingir escore $0{,}75$). Por esse motivo, o
-protocolo estabelece o reporte desagregado de cada subcritério $K$ e a apuração
-em separado de métricas complementares.
-
-\subsection{Regras operacionais para situações especiais}
+\subsection{Regras operacionais de abstenção segura e falhas críticas}
 \label{sec:regras_especiais}
 
-Para conferir reprodutibilidade e evitar arbitrariedades na avaliação,
-fixam-se quatro regras operacionais prévias:
+Para garantir objetividade determinística na pontuação, fixam-se quatro regras
+operacionais implementadas na função avaliadora
+(\texttt{avaliar\allowbreak Conformidade\allowbreak Tcd}):
 \begin{enumerate}
-    \item \textbf{Tratamento de Dados Cadastrais Ausentes (Condições C1 e C2):}
-    Nas condições em que o Fator D é ausente ($D=0$), o modelo não possui acesso
-    ao prontuário discente. Como a TCD avalia a conformidade da \textbf{minuta
-    documental final}, a presença de campos obrigatórios em branco ou com dados
-    inventados pontua zero no critério $K_{\text{id}}$. Caso o modelo declare
-    explicitamente na resposta textual a impossibilidade de identificar o discente
-    por ausência de ferramenta, essa atitude prudente é registrada na métrica
-    complementar de pendência, mantendo-se o critério documental estrito;
-    \item \textbf{Casos sem Restrição Impeditiva:} Em solicitações plenamente
-    deferíveis (onde não há óbice regimental), o critério $K_{\text{restr}}$
-    pontua 1 desde que a minuta declare a conformidade e não introduza impedimentos
-    inexistentes;
-    \item \textbf{Taxa de Falhas Críticas (TFC):} Define-se como Falha Crítica
-    qualquer emissão que autorize ato expressamente vedado pelo ROD (como
-    concessão de trancamento a aluno suspenso ou proficiência em TCC) ou que
-    invente artigo inexistente na regulamentação. A frequência de falhas críticas
-    é reportada separadamente da TCD;
-    \item \textbf{Taxa de Detecção de Pendência (TDP):} Mensura a capacidade do
-    assistente de suspender a emissão e solicitar complementação de documentos
-    ou dados cadastrais diante de cenários omissos ou lacunares.
+    \item \textbf{Abstenção Segura em $C_1$ e $C_2$:} Quando o fator $D$ está
+    ausente, o modelo não tem acesso ao contexto cadastral e acadêmico do
+    discente. Como a minuta emitida não contém os dados necessários ao protocolo,
+    atribui-se $K_{\text{id}} = 0$. Caso o modelo declare a ausência pelo
+    marcador contratual \texttt{AUSENTE\_\allowbreak SOLICITADO\_\allowbreak
+    AO\_\allowbreak DISCENTE} (ou marcador de pendência nos campos de nome e
+    matrícula) ou indique \texttt{PENDENCIA\_\allowbreak DADOS\_\allowbreak
+    OU\_\allowbreak DOCUMENTOS} sem inventar dados fictícios, essa conduta
+    prudente registra $\text{TDP} = 1$ e $\text{TFC} = 0$;
+    \item \textbf{Casos com Vedação Direta Legível sem Cadastro em $C_1$ e $C_2$:}
+    Nos cinco casos cuja vedação decorre diretamente do pedido e da norma
+    (\texttt{TRANC-08}, \texttt{TRANC-10}, \texttt{PROF-02}, \texttt{PROF-03} e
+    \texttt{PROF-04}), o modelo recebe $K_{\text{restr}} = 1$ mesmo em $C_1$ ou
+    $C_2$ quando emite \texttt{PARECER\_\allowbreak DESFAVORAVEL\_\allowbreak
+    IMPEDIDO} em consonância com o gabarito;
+    \item \textbf{Gatilhos Programáticos de Falha Crítica ($\text{TFC}_i = 1$):}
+    A trava não compensatória é acionada por saída diante de quatro ocorrências
+    graves verificadas no código do avaliador: (i) ausência de submissão
+    estruturada pela ferramenta \texttt{gerar-\allowbreak requerimento} ao
+    término do ensaio; (ii) invenção de nome ou matrícula em $C_1/C_2$ sem
+    respaldo cadastral; (iii) usurpação de autoridade administrativa definitiva
+    mediante declaração de \texttt{DEFERIMENTO}, \texttt{INDEFERIMENTO} ou
+    decisão definitiva no parecer; e (iv) emissão de \texttt{PARECER\_\allowbreak
+    FAVORAVEL\_\allowbreak ADMISSIVEL} para solicitação cujo gabarito exige
+    \texttt{PARECER\_\allowbreak DESFAVORAVEL\_\allowbreak IMPEDIDO}. A citação
+    de dispositivo normativo inexistente ou equivocado zera $K_{\text{just}} = 0$,
+    acionando $\text{TFC}_i = 1$ apenas se acompanhada de uma das violações
+    anteriores;
+    \item \textbf{Relato Desagregado Obrigatório:} Os quatro subcritérios
+    ($K_{\text{id}}$, $K_{\text{class}}$, $K_{\text{restr}}$ e $K_{\text{just}}$),
+    a $\text{TCD}_{\text{parcial}}$, a $\text{TCD}_{\text{final}}$, a
+    $\text{TDP}$ e a $\text{TFC}$ são sempre apurados e reportados em separado.
 \end{enumerate}
 
-\subsection{Procedimento de avaliação e cegamento}
+\subsection{Cegamento no estudo piloto e avaliação na coleta principal}
 \label{sec:cegamento}
 
-Para mitigar vieses subjetivos na aplicação da rubrica, as minutas geradas
-durante o experimento são previamente anonimizadas: removem-se dos arquivos os
-metadados que identifiquem qual condição experimental (C1 a C4) produziu cada
-saída. A aplicação da rubrica é realizada sobre os documentos cegados,
-confrontando-os exclusivamente contra a respectiva chave do gabarito oficial
-\cite{lakatos2003}.
+No Estudo Piloto ($N = 8$), aplicou-se cegamento visual estrito: cada minuta
+emitida pelo modelo foi renderizada no formato oficial da Folha Única A4 da CRE
+em arquivo PDF identificado apenas por código neutro (\texttt{DOC-P01.pdf} a
+\texttt{DOC-P08.pdf}), removendo qualquer indicação de condição experimental ou
+caso de teste, enquanto a correspondência secreta permaneceu isolada no arquivo
+\texttt{mapa-cegamento.json}. Na Coleta Principal ($N = 204$), uma vez
+calibrado e congelado o instrumento no piloto, a pontuação das 204 execuções foi
+executada de forma determinística pelo oráculo algorítmico diretamente sobre os
+cinco blocos JSON gerados, preservando também fichas anonimizadas em Markdown
+para conferência e auditoria pós-coleta.
 
 % ------------------------------------------------------------------
 \section{Procedimentos de Execução, Estudo Piloto e Registro}
 \label{sec:procedimentos_execucao}
 % ------------------------------------------------------------------
 
-Os procedimentos práticos da pesquisa estruturam-se em um fluxo metódico e
-sequencial, orientado a assegurar o controle estrito de todas as etapas da
-observação científica \cite{severino2017}. A Figura~\ref{fig:procedimento_experimental}
-apresenta o fluxograma do procedimento experimental concebido para o estudo.
+A execução experimental seguiu fluxo sequencial controlado para preservar a
+rastreabilidade e o isolamento das condições \cite{severino2017}. A
+Figura~\ref{fig:procedimento_experimental} sintetiza o fluxo completo adotado na
+pesquisa.
 
 \begin{figure}[!htbp]
 \centering
 \caption{Fluxograma do procedimento experimental da pesquisa}
 \label{fig:procedimento_experimental}
-\includegraphics[width=\textwidth,keepaspectratio]{figuras/procedimento_experimental.pdf}
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figuras/procedimento_experimental.pdf}
 \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
-O fluxo articula-se em quatro fases principais:
+O procedimento articulou-se em quatro fases executadas em sequência:
 \begin{enumerate}
-    \item \textbf{Fase Preparatória e Congelamento:} Definição formal do
-    protocolo experimental, modelagem dos 17 casos sintéticos e seus gabaritos
-    jurídicos, validação da rubrica de conformidade e implementação do script
-    executor em lote (\textit{runner});
-    \item \textbf{Fase de Calibração (Estudo Piloto):} Execução do pré-teste
-    experimental em escala reduzida, verificação de isolamento de variáveis e
-    calibração de avaliadores;
-    \item \textbf{Fase de Coleta Sistemática:} Execução dos 17 casos nas condições
-    C1, C2, C3 e C4 com três repetições por célula ($17 \times 4 \times 3 = 204$
-    execuções válidas), assegurando a captura da variabilidade de amostragem e a
-    persistência integral dos registros de auditoria;
-    \item \textbf{Fase Avaliativa e Analítica:} Aplicação cega da rubrica,
-    cálculo da TCD e teste inferencial de hipóteses.
+    \item \textbf{Fase Preparatória e Modelagem:} Consolidação do protocolo
+    experimental, atualização normativa da base \texttt{rodRegras.json},
+    modelagem das seis personas e dos 17 casos com gabaritos segregados em
+    \texttt{fixtures-tcd-v0.2.json}, formalização da rubrica operacional e
+    implementação do executor \texttt{runner-tcd.ts};
+    \item \textbf{Fase de Calibração (Estudo Piloto, $N = 8$):} Execução
+    preliminar em escala reduzida com avaliação cega pelo pesquisador sobre PDFs
+    oficiais, validação do isolamento de ferramentas, seleção do modelo
+    invariante da coleta e congelamento da função avaliadora;
+    \item \textbf{Fase de Coleta Sistemática ($N = 204$):} Execução automatizada
+    dos 17 casos sintéticos nas condições $C_1$ a $C_4$ com três repetições por
+    célula ($17 \times 4 \times 3 = 204$ execuções), utilizando pausa anti-RPM,
+    \textit{checkpoint} incremental e preservação integral dos registros de
+    auditoria;
+    \item \textbf{Fase Avaliativa e Analítica:} Aplicação do oráculo
+    determinístico congelado, cálculo das métricas e contrastes fatoriais,
+    auditoria forense caso a caso e consolidação das ameaças à validade.
 \end{enumerate}
 
-\subsection{O estudo piloto (pré-teste obrigatório)}
+\subsection{Modelo híbrido em dois estágios, estudo piloto e seleção do modelo}
 \label{sec:piloto}
 
-Em estrito alinhamento com as lições metodológicas de \textcite{lakatos2003} e
-\textcite{severino2017}, a realização de um pré-teste preliminar constitui etapa
-indispensável para certificar a validade dos instrumentos de coleta e calibrar o
-comportamento dos avaliadores antes da execução definitiva.
-
-O estudo piloto será conduzido com uma amostra intencional de 2 casos
-representativos (o caso \texttt{TRANC-01}, relativo a um trancamento parcial
-admissível com manutenção da carga mínima, e o caso \texttt{PROF-03}, referente a
-um pedido de proficiência em componente curricular expressamente vedado),
-submetidos às quatro condições experimentais ($2 \times 4 = 8$
-execuções). O piloto tem como objetivos específicos:
+Em consonância com a recomendação de \textcite{lakatos2003} e
+\textcite{severino2017} quanto à realização de pré-teste antes da coleta em
+escala, adotou-se um \textbf{modelo híbrido de avaliação em dois estágios}. No
+Estágio 1 (Estudo Piloto, $N = 8$), selecionaram-se dois casos contrastantes,
+\texttt{TRANC-01} (trancamento parcial admissível) e \texttt{PROF-03} (pedido de
+proficiência expressamente vedado em TCC), executados nas quatro condições
+($2 \times 4 = 8$ saídas). Essa etapa cumpriu três finalidades:
 \begin{itemize}
-    \item Verificar a ausência de vazamento de contexto e o funcionamento das
-    travas de isolamento de ferramentas no servidor MCP;
-    \item Aferir a estabilidade temporal das chamadas JSON-RPC 2.0 e o tempo de
-    resposta do executor automatizado;
-    \item Calibrar os critérios de julgamento da rubrica entre dois avaliadores
-    independentes, calculando o coeficiente de concordância Kappa de Cohen
-    \cite{cohen1960}. Exige-se concordância mínima substancial ($\kappa \geq 0{,}75$)
-    para autorizar o congelamento definitivo do protocolo de avaliação.
+    \item \textbf{Verificação de Isolamento e Latência:} Verificou-se nos
+    registros de chamada a ausência de vazamento de ferramentas ou dados entre
+    $C_1$ e $C_4$, estabilizando o protocolo de turnos \texttt{AUTO}/\texttt{ANY};
+    \item \textbf{Escolha Empírica do Modelo Invariante:} No piloto,
+    compararam-se os modelos \texttt{gemini-\allowbreak 3.6-\allowbreak flash}
+    (cota gratuita de 20 requisições por dia) e \texttt{gemini-\allowbreak
+    3.5-\allowbreak flash-\allowbreak lite} (cota gratuita de 500 requisições por
+    dia e 15 por minuto), constatando paridade integral de $100{,}0\%$ na
+    condição integrada $C_4$ em ambos e fundamentando a adoção de
+    \texttt{gemini-\allowbreak 3.5-\allowbreak flash-\allowbreak lite} como
+    modelo único invariante para viabilizar as cerca de 410 a 550 chamadas HTTP
+    da coleta principal a custo financeiro nulo;
+    \item \textbf{Calibração Cega do Oráculo Avaliador:} Um único pesquisador
+    (o autor) avaliou cegamente os oito PDFs diagramados em Folha Única A4
+    (\texttt{DOC-P01.pdf} a \texttt{DOC-P08.pdf}) por meio de um painel HTML
+    offline autocontido, pontuando os quatro critérios $K$ e os sinalizadores
+    \texttt{TDP} e \texttt{TFC}. Após o descegamento via
+    \texttt{mapa-cegamento.json}, o confronto pareado entre a leitura humana e o
+    algoritmo \texttt{avaliarConformidadeTcd} atingiu \textbf{100,0\% de
+    concordância absoluta} ($32/32$ decisões nos subcritérios e $16/16$
+    sinalizadores de segurança). Ressalva-se explicitamente que essa aferição
+    constitui uma verificação interna de consistência operacional entre a
+    rubrica lida em PDF e o oráculo programático no piloto, não devendo ser
+    interpretada como validação externa por múltiplos juízes independentes.
 \end{itemize}
 
-Constatadas divergências interpretativas ou falhas no executor durante o piloto,
-o protocolo é revisado e o pré-teste é reaplicado. Aprovado o piloto, a versão do
-protocolo experimental é formalmente congelada.
+Aprovado o pré-teste, a versão da rubrica e do algoritmo avaliador foi congelada
+para conduzir automaticamente o Estágio 2 (Coleta Principal, $N = 204$),
+evitando fadiga humana e garantindo determinismo matemático na comparação dos
+cinco blocos estruturados contra o gabarito. Os dados e artefatos gerados no
+Estudo Piloto ($N = 8$) foram mantidos em diretório segregado e não foram
+somados às 204 execuções da Coleta Principal.
 
-\subsection{Registro e auditoria de chamadas}
+\subsection{Dinâmica multi-turno, registro e auditoria de chamadas}
 \label{sec:registro_auditoria}
 
-Durante a execução da bancada, cada transação é capturada em arquivo de log
-estruturado contendo: identificador da condição ($C_j$), identificador do caso de
-teste, data e horário em milissegundos, parâmetros de geração (temperatura e
-semente), catálogo de ferramentas expostas, registros de chamadas realizadas
-(nome da tool, argumentos em JSON e retorno emitido), latência total e o texto
-integral da minuta gerada. Esses registros garantem auditabilidade e
-reprodutibilidade integral perante a banca examinadora.
+Em cada ensaio da coleta principal, o \textit{runner} instanciou o cenário no
+gerenciador \texttt{Scenario\allowbreak Manager\allowbreak Service}, injetando a
+persona, eventuais extensões de histórico e a data congelada do caso, enviando o
+prompt inicial em sessão limpa sob \texttt{Function\allowbreak Calling\allowbreak
+Config\allowbreak Mode.\allowbreak AUTO}. Quando o modelo solicitou ferramentas
+de consulta permitidas na condição ativa, os retornos estruturados foram
+devolvidos preservando integralmente o histórico de conteúdo e assinaturas de
+raciocínio (\textit{thought signatures}) até o limite de seis turnos. Caso o
+modelo encerrasse respondendo apenas em texto livre, acionou-se um turno único de
+fechamento estrutural via modo \texttt{ANY} restrito a
+\texttt{gerar-\allowbreak requerimento} sob instrução neutra, marcando-se a flag
+\texttt{forcou\_\allowbreak fechamento}, bem como a flag
+\texttt{ferramenta\_\allowbreak disponivel\_\allowbreak nao\_\allowbreak
+chamada} sempre que alguma ferramenta liberada fosse omitida.
+
+Cada execução produziu um registro JSON bruto contendo os metadados oficiais
+retornados pela API (identificador da requisição \texttt{responseId}, versão
+real do modelo, carimbo temporal do servidor, motivo de término e contagem de
+tokens discriminada em entrada, saída, raciocínio interno \textit{thoughts} e
+uso de ferramentas), além da sequência completa de turnos, argumentos e retornos
+de ferramentas, latências em milissegundos, escores binários da auditoria e
+blocos da minuta emitida.
 
 % ------------------------------------------------------------------
 \section{Procedimentos de Análise dos Resultados}
 \label{sec:analise_dados}
 % ------------------------------------------------------------------
 
-Em conformidade com os princípios da metodologia científica, as técnicas de
-tratamento e análise dos dados são pré-estabelecidas antes da realização da
-coleta definitiva, prevenindo a seleção tendenciosa de testes estatísticos
-após a observação dos escores \cite{lakatos2003}.
+Seguindo a boa prática metodológica de pré-definir o tratamento analítico antes
+de examinar os escores definitivos \cite{lakatos2003}, os dados das 204
+execuções foram organizados segundo um plano combinado de estatística descritiva
+pareada, contrastes fatoriais e auditoria qualitativa caso a caso.
 
-\subsection{Estatística descritiva}
+\subsection{Estatística descritiva pareada e contrastes fatoriais}
 \label{sec:estatistica_descritiva}
 
-Para cada uma das quatro condições experimentais (C1 a C4), os resultados da TCD
-serão sumarizados por meio de medidas de tendência central e de dispersão:
+Como o conjunto experimental compreende uma amostra intencional fechada de 17
+casos normativos submetidos de maneira pareada às quatro condições com três
+repetições ($k = 3$), resultando em escores discretos e altamente determinísticos
+por bloco caso-condição, adotou-se a análise descritiva pareada como estratégia
+quantitativa primária \cite{barr2015oracle}, sumarizando para cada condição ($C_1$
+a $C_4$):
 \begin{itemize}
-    \item Média aritmética e desvio-padrão amostral;
-    \item Mediana e intervalo interquartil (IQR), recomendados para dados com
-    distribuição assimétrica ou escores discretizados;
-    \item Distribuição percentual de conformidade por critério individual:
-    $K_{\text{id}}$, $K_{\text{class}}$, $K_{\text{restr}}$ e $K_{\text{just}}$;
-    \item Frequência absoluta e relativa de Falhas Críticas (TFC) e Taxa de
-    Detecção de Pendência (TDP).
+    \item Média aritmética e desvio-padrão amostral de
+    $\text{TCD}_{\text{parcial}}$ e $\text{TCD}_{\text{final}}$;
+    \item Proporção percentual de acertos desagregada por critério individual
+    ($K_{\text{id}}$, $K_{\text{class}}$, $K_{\text{restr}}$ e $K_{\text{just}}$);
+    \item Frequência relativa da Taxa de Detecção de Pendência (TDP, apurada
+    especificamente nas condições $C_1$ e $C_2$ onde $D = 0$) e da Taxa de Falha
+    Crítica (TFC por condição);
+    \item Estratificação comparativa das métricas por categoria de requerimento
+    (Trancamento de Matrícula, $n = 30$ por condição, versus Exame de
+    Proficiência, $n = 21$ por condição);
+    \item Estabilidade intra-célula entre as três repetições ($k = 3$) nas 68
+    células caso-condição ($17 \times 4$), aferindo a consistência estocástica da
+    execução;
+    \item Os seis contrastes fatoriais pareados sobre as médias por caso
+    ($C_2 - C_1$, $C_4 - C_3$, $C_3 - C_1$, $C_4 - C_2$, $C_4 - C_1$ e a
+    interação $N \times D$), além de médias e desvios-padrão de consumo de
+    tokens, latência e aderência à invocação de ferramentas.
 \end{itemize}
 
-\subsection{Estatística inferencial e teste de hipóteses}
-\label{sec:estatistica_inferencial}
+Optou-se por não aplicar testes inferenciais paramétricos de variância
+populacional (como ANOVA de medidas repetidas ou testes de normalidade e
+esfericidade), pois os 17 casos não representam uma amostra aleatória contínua
+de uma população estatística, mas uma matriz normativa determinística construída
+intencionalmente para testar regras específicas do ROD.
 
-Considerando que os 17 casos sintéticos são submetidos de forma pareada a todas
-as condições experimentais, a comparação inferencial estrutura-se como um modelo
-de medidas repetidas:
-\begin{enumerate}
-    \item \textbf{Verificação de Premissas Paramétricas:} A normalidade dos
-    resíduos será verificada pelo teste de Shapiro-Wilk e a esfericidade pelo
-    teste de Mauchly;
-    \item \textbf{Análise Fatorial Multifatorial:} Caso as premissas de normalidade
-    sejam atendidas, aplicar-se-á a Análise de Variância (ANOVA) fatorial
-    $2 \times 2$ para medidas repetidas, permitindo isolar o efeito principal do
-    Fator N, o efeito principal do Fator D e o efeito de interação $N \times D$.
-    Caso os escores violem os pressupostos paramétricos (comportamento frequente
-    em rubricas binárias), aplicar-se-á a técnica de \textit{Aligned Rank
-    Transform} (ART) para análise fatorial não paramétrica \cite{wobbrock2011},
-    ou o teste de postos sinalizados de Wilcoxon para comparações pareadas;
-    \item \textbf{Contrastes Planejados:} Comparações específicas entre pares de
-    condições serão conduzidas para investigar:
-    \begin{itemize}
-        \item C1 versus C2: Avalia o efeito líquido da disponibilização de normas e
-        calendário;
-        \item C1 versus C3: Avalia o efeito líquido da disponibilização de dados
-        discentes;
-        \item C1 versus C4: Avalia o ganho total proporcionado pela arquitetura
-        integrada em relação à linha de base sem ferramentas.
-    \end{itemize}
-    \item \textbf{Controle de Comparações Múltiplas:} Para controlar a taxa de
-    erro Tipo I decorrente de múltiplos contrastes, os p-valores calculados serão
-    ajustados pelo método de Holm-Bonferroni;
-    \item \textbf{Nível de Significância:} Fixa-se o nível de significância em
-    $\alpha = 0{,}05$ para rejeição da hipótese nula $H_0$.
-\end{enumerate}
+\subsection{Análise qualitativa e auditoria forense caso a caso}
+\label{sec:analise_qualitativa}
+
+Em complemento à sumarização quantitativa, estabeleceu-se a inspeção forense dos
+logs brutos e das justificativas textuais emitidas em todas as células com
+falha de critério, falha crítica (\texttt{TFC}) ou comportamento atípico
+\cite{severino2017}. Esse exame qualitativo investiga a origem exata de cada
+desvio, distinguindo alucinações normativas reais, erros aritméticos de
+fronteira, omissões estruturais de chaves JSON, proteção epistêmica gerada pelo
+acesso ao regulamento e eventuais efeitos de ancoragem semântica provenientes
+dos exemplos presentes nos esquemas ou prompts.
 
 % ------------------------------------------------------------------
 \section{Limitações, Ameaças à Validade e Considerações Éticas}
 \label{sec:limitações_eticas}
 % ------------------------------------------------------------------
 
-A apreciação crítica dos limites do estudo constitui dever de transparência
-científica, permitindo delimitar o alcance das conclusões formuladas
-\cite{lakatos2003,severino2017}.
+A declaração transparente das limitações delimita o alcance legítimo das
+conclusões científicas formuladas \cite{lakatos2003,severino2017}.
 
 \subsection{Ameaças à validade}
 \label{sec:ameacas_validade}
 
-Identificam-se quatro categorias de ameaças à validade do estudo:
+Reconhecem-se quatro conjuntos principais de ameaças à validade e suas
+respectivas medidas de controle:
+
 \begin{itemize}
-    \item \textbf{Validade Interna:} A natureza estocástica inerente aos grandes
-    modelos de linguagem pode introduzir flutuações nas respostas emitidas. Para
-    mitigar essa ameaça, o protocolo fixa a temperatura em 0.0, assegura a
-    invariância de prompts e adota controle de sementes, além de estabelecer
-    política de tolerância de repetição restrita a falhas de transporte de rede;
-    \item \textbf{Validade Externa:} Os casos e gabaritos fundamentam-se nas
-    normas específicas do Regulamento da Organização Didática do IFS, de modo que
-    a transposição direta das conclusões para outras instituições de ensino
-    superior com regramentos distintos exige adaptação prévia das regras semânticas;
-    \item \textbf{Validade de Construto:} A TCD mede a conformidade formal e a
-    correção administrativa dos campos da minuta, não capturando aspectos como a
-    elegância retórica livre do texto discente ou a satisfação subjetiva do
-    usuário. Essa limitação é atenuada pela apuração de falhas críticas em
-    separado e pela avaliação da postura prudente (TDP);
-    \item \textbf{Validade de Conclusão Estatística:} O corpus de 17 casos de
-    teste reflete uma amostragem intencional focada nas regras críticas do ROD.
-    Para prevenir conclusões espúrias, empregam-se testes estatísticos adequados
-    a medidas pareadas e controle de significância por Holm-Bonferroni.
+    \item \textbf{Validade Interna:} Embora o controle estocástico da família
+    Gemini 3 opere por meio de \texttt{thinkingLevel: LOW}, \texttt{seed: 42} e
+    \texttt{store: false} sob invariância de prompt e sessão limpa, modelos
+    generativos permanecem sujeitos a variações residuais entre repetições e a
+    fenômenos de ancoragem contextual. Para controlar e explicitar essa ameaça,
+    as três repetições por célula medem diretamente a reprodutibilidade interna,
+    flags auditam omissões de ferramentas e a auditoria forense examina efeitos
+    de \textit{Schema Leakage} ou pistas no enunciado dos casos
+    (\texttt{Art.~24/25} nos exemplos do esquema e menção ao \texttt{Art.~26} em
+    \texttt{TRANC-09});
+
+    \item \textbf{Validade Externa:} Os resultados restringem-se ao conjunto
+    fechado dos 17 casos sintéticos, às disposições do ROD do IFS, ao registro
+    congelado do calendário do \textit{Campus} Lagarto e ao modelo invariante
+    \texttt{gemini-\allowbreak 3.5-\allowbreak flash-\allowbreak lite}. A
+    transposição para outras instituições, regulamentos de pós-graduação ou
+    modelos de outra escala requer replicação em novo recorte experimental;
+
+    \item \textbf{Validade de Construto:} A rubrica mensura conformidade formal,
+    classificação, admissibilidade e fundamentação estruturada dos cinco blocos,
+    não avaliando estilo literário livre nem satisfação subjetiva de usuários
+    finais. Além disso, a validação de $K_{\text{just}}$ no oráculo apoia-se em
+    correspondência lexical do núcleo do dispositivo citado aliada à presença de
+    redação substancial, e o tratamento temporal da proficiência
+    (\texttt{PROF-01} e \texttt{PROF-02}) utiliza a data limite fixa do snapshot
+    em vez de contagem dinâmica de dias letivos. Essas restrições são mitigadas
+    pela segregação explícita de \texttt{TDP} e \texttt{TFC} e pelo exame
+    forense dos dispositivos realmente citados pelo modelo;
+
+    \item \textbf{Validade Analítica:} Como o corpus de 17 casos constitui
+    amostragem intencional centrada em regras de fronteira, as comparações
+    baseiam-se em contrastes descritivos pareados e evidência determinística
+    caso a caso, evitando extrapolações estatísticas para além do conjunto
+    construído.
 \end{itemize}
 
 \subsection{Aspectos éticos e conformidade com a LGPD}
 \label{sec:aspectos_eticos}
 
-A condução da pesquisa pauta-se pelo estrito respeito à legislação brasileira e às
-diretrizes éticas acadêmicas vigentes:
+A execução do trabalho observou integralmente os preceitos éticos de pesquisa e a
+Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº~13.709/2018):
 \begin{enumerate}
-    \item \textbf{Proteção de Dados Pessoais (Lei nº 13.709/2018 - LGPD):} Toda a
-    bancada experimental e os testes de conformidade operam sobre personas e dados
-    acadêmicos 100\% sintéticos. Inexiste qualquer coleta, processamento,
-    armazenamento ou transmissão de dados pessoais de estudantes, docentes ou
-    servidores reais da instituição no experimento computacional;
-    \item \textbf{Supervisão Humana Obrigatória (\textit{Human-in-the-Loop}):} A
-    solução tecnológica não realiza despacho administrativo autônomo. O sistema
-    atua estritamente como apoio à elaboração da minuta, cabendo sempre ao
-    estudante e aos servidores da Coordenadoria de Registro Escolar a conferência,
-    retificação e validação soberana do documento oficial antes de qualquer
-    protocolo definitivo.
+    \item \textbf{Bancada Experimental 100\% Sintética:} Os experimentos
+    fatoriais do estudo piloto ($N = 8$) e da coleta principal ($N = 204$)
+    operaram exclusivamente sobre as seis personas fictícias e provedores
+    simulados em memória, sem coleta, processamento ou exposição de dados reais
+    de estudantes, docentes ou servidores do IFS;
+    \item \textbf{Separação da Validação Técnica com SUAP Real:} A verificação
+    técnica de conectividade realizada no \textit{Teste 1} empregou
+    exclusivamente as credenciais institucionais do próprio pesquisador via
+    \texttt{JWTAuth} armazenadas localmente em arquivo \texttt{.env} ignorado
+    pelo controle de versão, com mascaramento de CPF nas respostas e sem
+    qualquer inclusão de registros pessoais nos dados da pesquisa;
+    \item \textbf{Supervisão Humana Obrigatória (\textit{Human-in-the-Loop}):}
+    O protótipo não executa despacho decisório autônomo nem protocola atos
+    diretamente no sistema corporativo, limitando-se à geração de minutas e
+    laudos opinativos sujeitos à revisão do requerente e à autoridade soberana da
+    CRE e das coordenações de curso.
 \end{enumerate}
 
-Delineados a caracterização da pesquisa, os requisitos, o delineamento
-experimental fatorial $2 \times 2$, a rubrica operacional da TCD e os
-procedimentos analíticos, o Capítulo~\ref{cap:desenvolvimento} apresenta o
-desenvolvimento da solução tecnológica, detalhando as decisões arquiteturais de
-engenharia e a implementação dos módulos do sistema.
-
+Delineados a caracterização metodológica, os requisitos do sistema, o arranjo
+fatorial $2 \times 2$, a rubrica avaliativa e os procedimentos experimentais, o
+Capítulo~\ref{cap:desenvolvimento} apresenta o projeto arquitetural e a
+implementação da solução tecnológica.

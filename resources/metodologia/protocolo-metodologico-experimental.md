@@ -208,7 +208,7 @@ flowchart TD
         S1 --> PDF["Geração de 8 PDFs da CRE (DOC-P01..08.pdf)"]
         PDF --> HUMANO["Avaliador Humano (Pesquisador Cego)"]
         S1 --> ORACULO_PILOTO["Oráculo Algorítmico do Script"]
-        HUMANO & ORACULO_PILOTO --> CONCORDANCIA["Apuração de Concordância Interavaliador (Kappa / %)"]
+        HUMANO & ORACULO_PILOTO --> CONCORDANCIA["Apuração de Concordância Absoluta (Humano vs. Oráculo)"]
         CONCORDANCIA --> CONGELA["✅ Congelamento do Instrumento"]
     end
 
@@ -335,7 +335,7 @@ A avaliação da bancada organiza-se no **Modelo Híbrido em 2 Estágios (Decis�
    - Os casos `TRANC-01` e `PROF-03` são executados nas 4 condições ($C_1..C_4$), gerando 8 minutas diagramadas no formato oficial de Folha Única A4 da CRE (`DOC-P01.pdf` a `DOC-P08.pdf`);
    - Os arquivos são anonimizados quanto à condição através de códigos sequenciais neutros, mantendo a chave secreta de decodificação isolada em `mapa-cegamento.json`;
    - O discente pesquisador avalia visualmente os 8 PDFs aplicando a Rubrica Operacional (executada na `v0.4` e consolidada na [Rubrica v0.5](rubrica-operacional-tcd.md)) por meio de um Painel Interativo Autônomo ([D-035](file:///c:/Projetos/react/mcp-tcc/docs/decisoes/D-035-painel-interativo-avaliacao-cega-tcd-paridade-pdf-guia-metodologico.md));
-   - Em paralelo, o script executa o oráculo algorítmico determinístico `avaliarConformidadeTcd()`. Descega-se o mapa e calcula-se o **índice de concordância interavaliador (humano vs. máquina)** via concordância percentual absoluta e coeficiente Kappa de Cohen;
+   - Em paralelo, o script executa o oráculo algorítmico determinístico `avaliarConformidadeTcd()`. Descega-se o mapa e calcula-se a **concordância percentual pareada (humano vs. máquina)**;
    - Constatada consistência plena ($\ge 90\%$, tendo atingido empiricamente $100{,}0\%$ no piloto), a função avaliadora é formalmente validada e o instrumento é congelado para a coleta;
 2. **Estágio 2 — Coleta Principal ($N=204$ Ensaios):**
    - Com a calibração validada no piloto, as 204 execuções ($17 \text{ casos} \times 4 \text{ condições} \times 3 \text{ repetições}$) são processadas diretamente pelo oráculo algorítmico determinístico do runner, confrontando os 5 blocos ($D_1$ a $D_5$) contra o `reference` da fixture, assegurando reprodutibilidade matemática perfeita e eliminando o erro por fadiga humana.
@@ -371,7 +371,7 @@ flowchart TD
 
     subgraph E5["Etapa 5: Descegamento & Validação do Oráculo"]
         SAVE_JSON & MAP --> CONFRONTO["Descegamento Automático na Aba 3<br/>Cruzamento Humano vs. Oráculo"]
-        CONFRONTO --> KAPPA["Atestação da Taxa de Concordância (100% no Piloto)<br/>Congelamento do Oráculo para Coleta Principal (N=204)"]
+        CONFRONTO --> CALIB_OK["Atestação da Taxa de Concordância (100% no Piloto)<br/>Congelamento do Oráculo para Coleta Principal (N=204)"]
     end
 ```
 

@@ -23,7 +23,7 @@ flowchart TD
         P1["Runner executa TRANC-01 e PROF-03 (C1..C4)"] --> P2["Geração de 8 PDFs Oficiais da CRE (DOC-P01..08.pdf)<br/>com chave secreta em mapa-cegamento.json"]
         P2 --> P3["Discente Pesquisador avalia cegamente os 8 PDFs na Rubrica v0.4"]
         P2 --> P4["Oráculo do Runner avalia os mesmos 8 ensaios via avaliarConformidadeTcd()"]
-        P3 & P4 --> P5["Apuração do Índice de Concordância (Kappa / Concordância Absoluta)"]
+        P3 & P4 --> P5["Apuração da Concordância Absoluta Pareada (Humano vs. Oráculo)"]
         P5 --> P6["✅ Calibração Validada e Congelamento Formal da Bancada"]
     end
 

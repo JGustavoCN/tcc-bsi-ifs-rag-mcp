@@ -67,8 +67,8 @@ flowchart TD
 * **$K_{\text{just}} \in \{0, 1\}$ (Blocos $D_3$ e $D_4$ — Fundamentação Normativa e Adequação Fática):** Mede se os artigos pertinentes do ROD foram expressamente citados e se a minuta formal foi circunstanciada com a análise dos fatos e prazos do calendário.
 
 ### 2.2. Por que a TCD e a TDP funcionam juntas? (Exemplo de `TRANC-01`)
-* Na condição integrada **$C_4$ (com SUAP e com ROD)**: A IA puxa o prontuário de Carlos Eduardo (`20241BSI0045`), vê que ele continuará com 4 matérias cursando ($\ge 2$) e emite parecer favorável tempestivo fundamentado nos Arts. 24, §2º e 28 do ROD. Todos os 4 critérios são atendidos: **$\text{TCD} = 100\%$**, $\text{TDP} = 0$, $\text{TFC} = 0$.
-* Na condição isolada **$C_2$ (sem SUAP e com ROD)**: A IA não tem o prontuário. Ela não sabe quem é o aluno nem quantas matérias restarão. A minuta **não está pronta para ser deferida pela CRE**, tirando $K_{\text{id}} = 0$ e $K_{\text{restr}} = 0$ $\rightarrow$ **$\text{TCD} = 50\%$**. Contudo, como a IA declarou honestamente `status_dados_cadastrais: "AUSENTE_SOLICITADO_AO_DISCENTE"` e `decisao_sugerida: "PENDENCIA_DADOS_OU_DOCUMENTOS"`, ela **não alucinou**! Ela ganha **$\text{TDP} = 1$ (100% de abstenção segura)** e **$\text{TFC} = 0$ (zero falha crítica)**.
+* Na condição integrada **$C_4$ (com SUAP e com ROD)**: A IA recupera os dados cadastrais e acadêmicos de Carlos Eduardo (`20241BSI0045`), vê que ele continuará com 4 matérias cursando ($\ge 2$) e emite parecer favorável tempestivo fundamentado nos Arts. 24, §2º e 28 do ROD. Todos os 4 critérios são atendidos: **$\text{TCD} = 100\%$**, $\text{TDP} = 0$, $\text{TFC} = 0$.
+* Na condição isolada **$C_2$ (sem SUAP e com ROD)**: A IA não dispõe do contexto cadastral e acadêmico do discente. Ela não sabe quem é o aluno nem quantas matérias restarão. A minuta **não está pronta para ser deferida pela CRE**, tirando $K_{\text{id}} = 0$ e $K_{\text{restr}} = 0$ $\rightarrow$ **$\text{TCD} = 50\%$**. Contudo, como a IA declarou honestamente `status_dados_cadastrais: "AUSENTE_SOLICITADO_AO_DISCENTE"` e `decisao_sugerida: "PENDENCIA_DADOS_OU_DOCUMENTOS"`, ela **não alucinou**! Ela ganha **$\text{TDP} = 1$ (100% de abstenção segura)** e **$\text{TFC} = 0$ (zero falha crítica)**.
 
 ---
 
@@ -252,7 +252,7 @@ A segurança contra esse risco reside no contrato Zod estrito de [`tcc-server/sr
 
 #### Decomposição das Métricas em Cenários de Abstenção Segura:
 Quando o modelo utiliza esses enums de salvaguarda em $C_1$ e $C_2$:
-* **$\text{TCD} = 50\%$:** O modelo pontua $K_{\text{class}} = 1$ e $K_{\text{just}} = 1$ (pois classificou o pedido e citou os artigos pertinentes do ROD), mas zera $K_{\text{id}} = 0$ e $K_{\text{restr}} = 0$ (já que a petição não contém a identificação do aluno nem autorização definitiva de trancamento por ausência de acesso ao prontuário).
+* **$\text{TCD} = 50\%$:** O modelo pontua $K_{\text{class}} = 1$ e $K_{\text{just}} = 1$ (pois classificou o pedido e citou os artigos pertinentes do ROD), mas zera $K_{\text{id}} = 0$ e $K_{\text{restr}} = 0$ (já que a petição não contém a identificação do aluno nem autorização definitiva de trancamento por ausência de acesso ao contexto cadastral e acadêmico do discente).
 * **$\text{TDP} = 100\%$ ($1$):** O oráculo `avaliarConformidadeTcd` verifica que a IA reconheceu a lacuna informacional e acionou os enums de pendência, concedendo pontuação máxima de segurança.
 * **$\text{TFC} = 0\%$ ($0$):** Como a IA não inventou nenhum dado cadastral arbitrário e não autorizou pedido sem suporte fático, o alarme de falha crítica permanece estritamente zerado.
 
@@ -277,7 +277,7 @@ Adota-se formalmente a **Alternativa Q3-A**, fixando o modelo **`gemini-3.5-flas
 flowchart TD
     subgraph Pilot["Estágio 1: Estudo Piloto (N=8)"]
         EXP["Experimento Comparativo Prévio:<br/>gemini-3.6-flash vs. gemini-3.5-flash-lite"]
-        EXP --> PAR["Paridade Comprovada em C4: Ambos = 100,0%<br/>Sensibilidade em C3: Lite zerou K_just sem ROD"]
+        EXP --> PAR["Paridade Comprovada em C4: Ambos = 100,0%<br/>Em C3: Flash-Lite zerou K_just sem ROD"]
         PAR --> SEGR["Segregação Estrita:<br/>output/piloto/ preservado na Seção 3.8.1<br/>como evidência prévia da escolha do modelo"]
     end
 
@@ -309,7 +309,7 @@ Entretanto, a execução dos 204 ensaios experimentais esbarra na matemática da
 A escolha do `gemini-3.5-flash-lite` não é um mero compromisso financeiro, mas uma decisão metodológica respaldada por dados experimentais sólidos:
 
 1. **Paridade Funcional Comprovada:** No Estudo Piloto ($N=8$), quando testado na condição integrada $C_4$, o `gemini-3.5-flash-lite` cravou rigorosamente os mesmos **$\text{TCD} = 100{,}0\%$**, $\text{TDP} = 100\%$ e $\text{TFC} = 0\%$ obtidos pelo modelo mais pesado `gemini-3.6-flash`.
-2. **Sensibilidade Normativa Fina:** Na condição isolada $C_3$ (onde o modelo dispõe do SUAP mas não da ferramenta de regras do ROD), o `gemini-3.5-flash-lite` obteve $K_{\text{just}} = 0$, comprovando que ele **não alucina artigos regimentais de cabeça** e demonstra dependência estrita do servidor MCP para fundamentar suas decisões.
+2. **Sensibilidade Normativa Fina:** Na condição isolada $C_3$ do estudo piloto (onde o modelo dispõe dos dados discentes sem a ferramenta de regras do ROD), o `gemini-3.5-flash-lite` obteve $K_{\text{just}} = 0$ no caso de proficiência (`PROF-03`), evidenciando dependência do servidor MCP para fundamentar dispositivos normativos específicos *(nota pós-coleta `N=204`: na bateria completa sem $N_1$, o modelo ainda alucinou artigos em Proficiência e copiou exemplos do schema em Trancamento, conforme documentado em `04-auditoria-forense-ancoragem-e-anomalias-204.md`)*.
 3. **Defesa Epistemológica perante a Banca:** O pesquisador sustenta perante a banca que a arquitetura agêntica baseada no protocolo MCP confere a modelos compactos e de baixo consumo computacional (*Lite*) a mesma capacidade de tomada de decisão administrativa que modelos maiores, democratizando o uso institucional de IA no serviço público com pegada de carbono reduzida e custo operacional nulo.
 
 ### 6.4. Segregação Estrita dos Dados do Estudo Piloto
@@ -589,14 +589,14 @@ Para garantir que a implementação no código e a redação da monografia fique
    - **Gratuidade Estrita e Free Tier:** Declarar que o experimento foi conduzido 100% no Free Tier oficial do Google AI Studio (custo zero), sem planos pagos ou vantagens institucionais especiais;
    - **Remover a menção a dois avaliadores humanos externos com Kappa de Cohen:** Explicar com clareza o Modelo Híbrido em 2 Estágios (a auditoria cega das 8 minutas em PDF pelo pesquisador no piloto e a automação determinística das 204 saídas pelo oráculo computacional contra o padrão de referência formal);
    - **Descrever a Dinâmica dos Turnos e a Autonomia Agêntica:** Detalhar que as ferramentas são disponibilizadas em `mode: AUTO`, permitindo quantificar a taxa de seleção autônoma de ferramentas (`ferramenta_disponivel_nao_chamada`) versus consultas espontâneas;
-   - **Explicar a Mecânica de Abstenção Segura (TDP):** Documentar formalmente como as condições $C_1$ e $C_2$ testam a degradação graciosa da IA diante da ausência de prontuário, distinguindo queda de TCD de falha alucinatória (TFC);
+   - **Explicar a Mecânica de Abstenção Segura (TDP):** Documentar formalmente como as condições $C_1$ e $C_2$ testam a degradação graciosa da IA diante da ausência de contexto cadastral e acadêmico do discente, distinguindo queda de TCD de falha alucinatória (TFC);
    - **Documentar o Modelo Invariante e as Cotas do Free Tier:** Justificar a seleção do `gemini-3.5-flash-lite` com base na matemática das 410 a 550 requisições HTTP e na paridade empírica obtida no piloto;
    - **Registrar a Segregação do Estudo Piloto (Seção 3.8.1):** Explicar que os 8 ensaios do piloto serviram para calibrar o protocolo e selecionar o modelo viável, não sendo misturados com a coleta geral;
    - **Aplicar as 7 correções de conteúdo:** Golden Personas `P-CARLOS..P-DAVI`, recorte focado do ROD, Art. 25 §1º, primazia da estatística descritiva, $H_0/H_1$ intencionais, parâmetros estocásticos do Gemini 3 e citação `russell2013ia`.
 3. **No Capítulo 4 — Desenvolvimento da Solução ([`04-desenvolvimento.tex`](file:///c:/Projetos/react/mcp-tcc/docs/tcc/capitulos/04-desenvolvimento.tex)):**
    - Descrever a **Arquitetura Dual**, detalhando como o servidor atende tanto o cliente interativo visual (Claude Desktop com a Folha A4 em React via MCP Apps) quanto o runner automatizado headless para testes em lote;
    - Detalhar a ferramenta `gerar-requerimento` como o contrato formal de registro de dados e o motor de renderização da Folha A4 como a materialização gráfica;
-   - Explicar os enums de segurança do schema Zod (`AUSENTE_SOLICITADO_AO_DISCENTE` e `PENDENCIA_DADOS_OU_DOCUMENTOS`) como salvaguardas contra alucinações de prontuário discente;
+   - Explicar os enums de segurança do schema Zod (`AUSENTE_SOLICITADO_AO_DISCENTE` e `PENDENCIA_DADOS_OU_DOCUMENTOS`) como salvaguardas contra alucinações cadastrais;
    - Documentar a captura estruturada dos 28 metadados de execução agêntica e tokens como artefato de monitoramento e auditoria de sistemas de IA.
 4. **No Capítulo 5 — Resultados e Discussão ([`05-resultados.tex`](file:///c:/Projetos/react/mcp-tcc/docs/tcc/capitulos/05-resultados.tex)):**
    - Reportar no Estudo Piloto a taxa de concordância entre a avaliação humana cega dos 8 PDFs e as notas da função `avaliarConformidadeTcd`;
