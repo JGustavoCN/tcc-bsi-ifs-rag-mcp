@@ -93,7 +93,7 @@ A avaliação foi dividida em dois eixos metodológicos:
   * Nota 9: 30% dos participantes;
   * Nota 10: 10% dos participantes;
   * Nota 5: 10% dos participantes;
-  * **Média Global de Satisfação:** **~8,3 / 10**.
+  * **Média Global de Satisfação:** **8,2 / 10** (média ponderada exata: $5\times0{,}10 + 8\times0{,}50 + 9\times0{,}30 + 10\times0{,}10 = 8{,}2$).
 
 ### C. Conclusões dos Autores (Pág. Doc. 47–49 / Pág. PDF 59–61)
 * Os autores concluem que a Minerva atingiu os requisitos funcionais, demonstrando ser viável empregar RAG e LLMs para apoiar coordenações de curso e reduzir o fluxo de mensagens manuais;

@@ -108,7 +108,7 @@ Prover uma arquitetura completa de software em produção que unifica a recupera
 1. **Dependência de Serviços Proprietários Pagos:** Uso de APIs da OpenAI (GPT-4o-mini e embeddings), que impõem entraves burocráticos de faturamento para universidades públicas federais;
 2. **Dependência de Gestão Manual da Base:** Necessidade de um administrador humano (papel RBAC) para atualizar e cadastrar novos documentos quando o sistema acadêmico for atualizado;
 3. **Restrição de Formatos de Arquivo:** Aceitação exclusiva de arquivos em PDF e TXT;
-4. **Atuação como Consultor Estático de Telas:** O assistente orienta "onde clicar" nos menus do SIGAA, mas **não sabe quem é o usuário, não acessa o prontuário do discente no banco corporativo e não verifica se o aluno cumpre os requisitos normativos** para efetivar a matrícula ou trancamento (p. 69–70 doc / p. 71–72 PDF).
+4. **Limitação de Escopo Observada (Base Estática):** Nas pp. 69–70 (p. 71–72 PDF), o autor ressalva a necessidade de atualização manual contínua da base documental conforme o SIGAA é atualizado; observa-se ainda que o assistente não acessa o prontuário do discente nem verifica requisitos normativos para efetivar matrícula ou trancamento.
 
 ### B. Trabalhos Futuros Literais (Pág. Doc. 70–71 / Pág. PDF 72–73)
 > *"5.2 Trabalhos Futuros:  

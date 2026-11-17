@@ -85,9 +85,9 @@ Devido ao contexto pandêmico, o autor formalizou indicadores matemáticos com d
 3. **Rigidez Estrutural dos Diálogos:** O sistema é refém de árvores de decisão pré-programadas; qualquer variação na forma de perguntar não prevista nos botões quebra o fluxo de atendimento;
 4. **Desconexão com o Sistema Corporativo:** O Cecílio opera isolado do banco de dados do SIGAA/SIPAC, não autentica o estudante e não consegue realizar alterações de cadastro ou emitir documentos institucionais.
 
-### B. Trabalhos Futuros Literais (Pág. Doc. 81–82 / Pág. PDF 84–85)
+### B. Trabalhos Futuros Literais (Pág. Doc. 81 / Pág. PDF 84)
 > *"Como sugestões para próximos trabalhos, esperamos a realização de estudos dos aspectos em que a utilização de chatbots no serviço público possa alterar o comportamento dos servidores e a percepção dos usuários relativamente à qualidade do atendimento ofertado a partir das contribuições com os avanços da IA em trazer a possibilidade de uma melhor IHM com a redução de reclamações e a consequente maior motivação ao trabalho."*  
-> (No corpo do texto, nas p. 62/65 e 89/90, ressalta-se a necessidade de investigar a tramitação automática e integração aos sistemas corporativos).
+> (Na p. 62 / Pág. PDF 65, observa-se que o Cecílio apenas direciona o aluno por *links* para a página da SIAG e para o SIGAA da UFPB, sem integração transacional; já as pp. 87–89 são Apêndices).
 
 ---
 

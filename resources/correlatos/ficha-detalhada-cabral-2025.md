@@ -111,10 +111,10 @@ Avaliação end-to-end com recuperação tradicional, Amazon Rerank 1.0 e geraç
 
 ## 5. Limitações e Trabalhos Futuros
 
-### A. Limitações Declaradas no Texto Original (Pág. Doc. 52, 54–55 / Pág. PDF 53, 55–56)
-1. **Dependência do Dataset Inicial RAGAS:** A qualidade do benchmark gerado automaticamente dependeu da clareza da redação das resoluções, exigindo intervenção e curadoria manual humana em 112 pares (p. 54 doc / p. 55 PDF);
+### A. Limitações Declaradas no Texto Original (Pág. Doc. 51–54 / Pág. PDF 52–55)
+1. **Dependência do Dataset Inicial RAGAS:** A qualidade do benchmark gerado automaticamente dependeu da clareza da redação das resoluções, exigindo intervenção e curadoria manual humana em 112 pares (p. 53–54 doc / p. 54–55 PDF);
 2. **Custo Computacional e Fragmentação no Bedrock:** A API da AWS impõe cobrança adicional por consultas fragmentadas quando a recuperação ultrapassa 100 blocos ou quando o tamanho excede 512 tokens (p. 51 doc / p. 52 PDF);
-3. **Escopo Restrito a Normas Gerais em Tese:** O assistente responde o que o regulamento prevê abstratamente, mas **não se conecta à base de dados transacional do discente no SIGAA** para verificar se o estudante consulente cumpre as condições fáticas da regra (p. 54–55 doc / p. 55–56 PDF);
+3. **Limitação de Escopo Observada (Não Declarada pelo Autor):** O assistente responde o que o regulamento prevê em tese, sem se conectar à base de dados do discente no SIGAA para verificar se o estudante cumpre as condições fáticas da regra;
 4. **Ausência de Emissão Documental:** O sistema opera estritamente como canal de perguntas e respostas informativas em chat.
 
 ### B. Trabalhos Futuros Sugeridos Textualmente (Pág. Doc. 55 / Pág. PDF 56)

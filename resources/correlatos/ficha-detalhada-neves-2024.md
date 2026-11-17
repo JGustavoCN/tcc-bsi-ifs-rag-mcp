@@ -82,7 +82,7 @@ Apresentar uma especificação arquitetural pioneira no Brasil demonstrando como
 
 ## 5. Limitações e Trabalhos Futuros
 
-### A. Limitações Declaradas no Texto Original (Pág. Doc. 48–50 / Pág. PDF 48–50)
+### A. Limitações Declaradas no Texto Original (Pág. Doc. 48–49 / Pág. PDF 48–49)
 1. **Natureza Estritamente Propositiva de Arquitetura:** O trabalho permaneceu no plano de especificação teórica de requisitos de software e diagramas de microsserviços; **não implementou os conectores funcionais finais com a API do SIGAA**;
 2. **Ausência de Avaliação Estatística em Larga Escala:** Não realizou testes quantitativos com turmas de alunos voluntários nem calculou métricas de fidelidade (como RAGAS) sobre um dataset formal;
 3. **Riscos Éticos e LGPD:** A integração com dados privados discentes exige mecanismos rigorosos de governança, autenticação multifatorial (MFA) e conformidade legal que demandam validação institucional complexa.
