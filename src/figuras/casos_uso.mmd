@@ -12,11 +12,11 @@ flowchart LR
         subgraph Validacoes["Serviços de Verificação Determinística do Servidor"]
             UC_ROD["Validar Regras e Vedações<br>do ROD (Resolução 35/2016)"]
             UC_CAL["Verificar Prazos e Tempestividade<br>no Calendário Oficial"]
-            UC_SUAP["Recuperar Prontuário Escolar<br>via IAlunoDataProvider"]
+            UC_SUAP["Recuperar Dados Discentes<br>via IAlunoDataProvider"]
         end
     end
     
-    SUAP_API[("Provedor de Dados Discentes<br>(Mock Sintético / SUAP Corporativo)")]
+    SUAP_API[("Provedor de Dados Discentes<br>(Mock Sintético / API SUAP JWTAuth)")]
 
     Discente --> UC01
     Discente --> UC02

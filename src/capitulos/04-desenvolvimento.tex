@@ -6,1161 +6,897 @@
 \label{cap:desenvolvimento}
 \label{sec:construcao}
 
-Este capítulo descreve o processo de desenvolvimento e a engenharia de software
-da solução tecnológica proposta. A construção do artefato orienta-se pela
-integração de Modelos de Linguagem de Grande Escala (LLMs) ao ecossistema acadêmico
-do Instituto Federal de Sergipe (IFS) por meio do \textit{Model Context Protocol} (MCP),
-viabilizando a injeção sob demanda de contexto normativo e discente na janela de atenção
-do modelo para a geração aumentada por recuperação (RAG). O desenvolvimento estruturou-se
-em um percurso iterativo, fundamentado na exploração técnica preliminar, na
-elaboração de Provas de Conceito (PoCs) e em refatorações orientadas a tratar os
-desafios identificados na validação normativa documental.
+Este capítulo descreve a engenharia de software e a construção do artefato
+computacional proposto para apoiar a triagem normativa e a emissão de minutas
+de requerimentos acadêmicos no Instituto Federal de Sergipe (IFS), \textit{Campus}
+Lagarto. Conforme o delineamento metodológico apresentado no
+Capítulo~\ref{cap:metodologia}, o desenvolvimento materializa uma arquitetura
+baseada no \textit{Model Context Protocol} (MCP) e em \textit{MCP Apps} que
+articula recuperação determinística de dados e regras dentro de contratos
+implementados, geração textual pelo modelo de linguagem e revisão humana
+obrigatória antes da geração documental \cite{severino2017}.
 
-O capítulo organiza-se em onze seções: a Seção~\ref{sec:visao_geral_solucao}
-apresenta a visão geral e a trajetória de engenharia; a
-Seção~\ref{sec:arquitetura_sistema} detalha a arquitetura do sistema e a
-integração de contextos; a Seção~\ref{sec:especificacao_requisitos} formaliza a
-especificação consolidada de requisitos funcionais e atributos de qualidade; a
-Seção~\ref{sec:mvp_escopo} delimita o escopo do Produto Mínimo Viável (MVP); a
-Seção~\ref{sec:adrs} sistematiza as decisões arquiteturais estruturantes e o
-catálogo de ADRs; a Seção~\ref{sec:componentes} descreve a implementação do
-servidor MCP e suas ferramentas; a Seção~\ref{sec:modelagem_regras} detalha a
-modelagem tipada das regras normativas do ROD; a
-Seção~\ref{sec:diagramas_solucao} contextualiza os diagramas visuais e fluxos da
-solução; a Seção~\ref{sec:interface_hitl} apresenta a interface reativa e o
-protocolo de supervisão humana; a Seção~\ref{sec:rastreabilidade_solucao}
-apresenta a matriz de rastreabilidade entre requisitos, componentes e
-validação; e a Seção~\ref{sec:validacao_tecnica} relata a validação técnica do
-protótipo e a disponibilização dos artefatos em repositório aberto.
+O capítulo adota organização lógica em oito seções \cite{lakatos2003}: a
+Seção~\ref{sec:visao_geral_solucao} apresenta a visão geral do sistema e a
+trajetória iterativa de maturidade técnica; a
+Seção~\ref{sec:especificacao_requisitos} consolida os requisitos funcionais e
+atributos de qualidade especificados; a Seção~\ref{sec:arquitetura_sistema}
+formaliza a arquitetura em camadas, o modo dual de dados, o transporte e o
+isolamento experimental; a Seção~\ref{sec:adrs} organiza as decisões
+arquiteturais estruturantes e seus \textit{trade-offs}; a
+Seção~\ref{sec:componentes} detalha o servidor MCP, os canais de resposta e os
+contratos tipados; a Seção~\ref{sec:modelagem_regras} expõe a modelagem
+normativa do Regulamento da Organização Didática (ROD) e do calendário
+acadêmico; a Seção~\ref{sec:interface_hitl} descreve a interface visual em
+Folha Única A4 e o protocolo de supervisão humana (\textit{Human-in-the-Loop},
+HITL); e a Seção~\ref{sec:validacao_tecnica} relata a validação técnica de
+conectividade, a instrumentação da bancada automatizada, a matriz de
+rastreabilidade e a reprodutibilidade do código.
 
 % ------------------------------------------------------------------
-\section{Visão Geral da Solução}
+\section{Visão Geral e Trajetória de Engenharia da Solução}
 \label{sec:visao_geral_solucao}
 \label{sec:trajetoria_engenharia}
 % ------------------------------------------------------------------
 
-A solução proposta concebe um assistente inteligente voltado à orientação discente
-e à validação prévia de conformidade normativa em processos acadêmicos críticos.
-Diferente de abordagens tradicionais baseadas em interfaces puramente textuais de
-\textit{chat}, o sistema opera como um intermediário auditável entre a manifestação
-discente em linguagem natural e os sistemas corporativos da instituição.
+A solução concebe um assistente acadêmico inteligente que atua como
+intermediário auditável entre a manifestação do discente em linguagem natural e
+os ativos institucionais do IFS. Em vez de responder apenas a partir da memória
+paramétrica de um Modelo de Linguagem de Grande Escala (LLM), cuja geração
+textual é probabilística, o sistema recupera dados cadastrais e acadêmicos do
+estudante, consulta dispositivos vigentes do ROD \cite{ifs2016rod} e marcos do
+calendário letivo \cite{ifs2026suap} de forma determinística nos contratos das
+ferramentas, sinaliza eventuais impedimentos ou lacunas documentais e submete a
+minuta em Folha Única A4 à conferência explícita do usuário antes da exportação
+final.
 
-O percurso de desenvolvimento estruturou-se na seguinte progressão de atividades de
-engenharia:
-\begin{center}
-\small
-\textbf{Problema Institucional} $\;\longrightarrow\;$ \textbf{Levantamento do Domínio} $\;\longrightarrow\;$ \textbf{Catálogo de Requisitos}\\
-$\;\longrightarrow\;$ \textbf{Priorização de Escopo} $\;\longrightarrow\;$ \textbf{Exploração de Alternativas} $\;\longrightarrow\;$ \textbf{Decisões Arquiteturais}\\
-$\;\longrightarrow\;$ \textbf{Construção do Servidor} $\;\longrightarrow\;$ \textbf{Testes de Conectividade} $\;\longrightarrow\;$ \textbf{Protótipo Integrado}
-\end{center}
+Do ponto de vista operacional, o atendimento interativo percorre seis etapas
+encadeadas: (i) recepção da solicitação discente em linguagem natural no cliente
+conversacional; (ii) agregação dos dados cadastrais, matrículas e histórico
+acadêmico do discente via ferramenta MCP conectada ao Sistema Unificado de
+Administração Pública (SUAP) ou à base sintética; (iii) recuperação dos
+dispositivos normativos do ROD e dos prazos do calendário letivo vigente;
+(iv) emissão de parecer técnico preliminar de caráter estritamente opinativo
+sobre admissibilidade, vedações e tempestividade, sem constituir decisão
+administrativa, deferimento ou indeferimento institucional; (v) apresentação da
+minuta em Folha Única A4 no painel embutido para revisão humana no ciclo HITL;
+e (vi) persistência dupla dos artefatos finais em JSON estruturado e documento
+PDF padronizado.
 
-O fluxo central que materializa a operação da solução organiza-se em seis etapas
-sistemáticas:
-\begin{enumerate}
-    \item \textbf{Entrada da Demanda Discente:} Manifestação do estudante em
-    linguagem natural no cliente conversacional;
-    \item \textbf{Recuperação de Dados Cadastrais:} Agregação do prontuário,
-    matrículas e histórico discente por meio de ferramenta MCP dedicada conectada
-    ao SUAP ou base equivalente;
-    \item \textbf{Recuperação Normativa e Prazos:} Consulta ao Regulamento de
-    Organização Didática (ROD) e ao calendário acadêmico vigente;
-    \item \textbf{Validação Prévia de Conformidade:} Verificação das vedações
-    regimentais e tempestividade fática da petição escolar;
-    \item \textbf{Geração da Minuta e Supervisão HITL:} Renderização da minuta
-    em Folha Única A4 digital no cliente com modal acessível para inspeção discente;
-    \item \textbf{Emissão de Artefatos Oficiais:} Persistência dupla obrigatória
-    do requerimento em formato PDF e JSON tipado com protocolo único.
-\end{enumerate}
+A construção do artefato seguiu uma trajetória iterativa de redução de risco,
+organizada em quatro marcos de maturidade técnica \cite{wiegers2013}. Na fase
+exploratória inicial, validaram-se a autenticação via \textit{JSON Web Token}
+(JWT) na API do SUAP e um protótipo preliminar em Python (\texttt{T-001}), bem
+como a viabilidade de renderização visual via \textit{MCP Apps} no cliente
+desktop (\texttt{T-002}). Na segunda etapa, a atualização da especificação do
+protocolo MCP para o paradigma \textit{stateless} (\texttt{2026-07-28}) motivou
+a migração para TypeScript com o \textit{framework} \texttt{mcp-use v2}
+(\texttt{T-006}), unificando servidor, validação de esquemas em Zod e interface
+React no mesmo ecossistema.
 
-% ------------------------------------------------------------------
-\section{Arquitetura do Sistema}
-\label{sec:arquitetura_sistema}
-% ------------------------------------------------------------------
-
-A arquitetura do sistema adota o \textit{Model Context Protocol} (MCP) como barramento
-padronizado de integração para viabilizar uma abordagem de Geração Aumentada por
-Recuperação (RAG), na qual o modelo de linguagem acessa sob demanda as informações
-necessárias à tarefa por meio de ferramentas estruturadas. Em vez de pipelines
-desconexos, o servidor MCP unificado (\texttt{tcc-server}) disponibiliza tanto a consulta
-a regras normativas e prazos acadêmicos quanto o acesso aos registros acadêmicos discentes.
-A Figura~\ref{fig:diagrama_arquitetura} ilustra o fluxo de processamento e a articulação
-entre os componentes da solução.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=0.92\textwidth,height=14cm,keepaspectratio]{figuras/arquitetura.pdf}
-    \caption{Fluxo de processamento e recuperação de contexto via ferramentas MCP para validação normativa.}
-    \label{fig:diagrama_arquitetura}
-    \fonte{Elaborado pelo autor (2026).}
-\end{figure}
-
-Nesse modelo, o Modelo de Linguagem de Grande Escala atua como orquestrador
-cognitivo. Em vez de depender exclusivamente de conhecimentos memorizados nos pesos neurais
-(sujeitos a alucinações e defasagem temporal), o modelo recupera o contexto necessário
-invocando ferramentas padronizadas via protocolo MCP:
-{\sloppy
-\begin{itemize}
-    \item \textbf{Recuperação Normativa e Temporal:} Viabilizada pelas ferramentas
-    \texttt{consultar-}\allowbreak\texttt{regras-rod} e \texttt{consultar-}\allowbreak\texttt{calendario-}\allowbreak\texttt{academico}, fornecendo
-    artigos do regulamento, critérios operacionais e datas limite a partir de esquemas
-    JSON tipados, o que assegura fundamentação jurídica e citação literal dos dispositivos;
-    \item \textbf{Recuperação Cadastral e Validação Fática:} Viabilizada pelas ferramentas
-    \texttt{obter-}\allowbreak\texttt{dados-}\allowbreak\texttt{discente} e \texttt{gerar-}\allowbreak\texttt{requerimento}, permitindo agregar prontuário
-    e matrículas ativas, verificar impedimentos regimentais e produzir os artefatos
-    documentais oficiais (minuta em Folha Única A4, arquivo PDF e registro JSON).
-\end{itemize}\par}
-
-O cruzamento das informações recuperadas por essas ferramentas subsidia a composição
-do contexto de atenção do modelo, assegurando que nenhuma peça documental seja formalizada
-sem conformidade fática e jurídica com o regulamento institucional.
+Na terceira etapa, descartou-se a indexação vetorial de documentos em favor da
+modelagem do ROD em JSON com Dupla Camada Semântica e da Folha Única A4 com
+critérios de acessibilidade e protocolo HITL em três intenções. Por fim, na
+etapa de consolidação, validou-se tecnicamente a conectividade ao vivo com o
+SUAP real e o fluxo completo no Claude Desktop (\texttt{T-007}), acompanhados
+pela instrumentação da bancada automatizada de coleta (\texttt{runner-tcd.ts})
+e pelo congelamento de versões em repositório Git para reprodutibilidade
+científica.
 
 % ------------------------------------------------------------------
-\section{Especificação Consolidada de Requisitos de Software}
+\section{Requisitos de Software Implementados}
 \label{sec:especificacao_requisitos}
 % ------------------------------------------------------------------
 
-A especificação de requisitos de software foi conduzida em consonância com as
-diretrizes da norma internacional ISO/IEC/IEEE 29148:2018 \cite{iso29148} e a
-literatura clássica de Engenharia de Software \cite{sommerville2011,pressman2021,wiegers2013}.
-Para assegurar a fidelidade às necessidades reais da comunidade acadêmica do IFS,
-o processo investigativo combinou seis técnicas complementares de elicitação
-empírica:
-\begin{enumerate}
-    \item \textbf{Consultas Exploratórias:} Diálogos e entrevistas semiestruturadas com
-    a Coordenação do Bacharelado em Sistemas de Informação e a Coordenadoria de Registro
-    Escolar (CRE/IFS \textit{Campus} Lagarto), mapeando gargalos operacionais no fluxo
-    de admissibilidade de petições escolares;
-    \item \textbf{Análise Documental Institucional:} Exame sistemático da Resolução
-    nº~35/2016/\allowbreak CS/\allowbreak IFS (Regulamento da Organização Didática, ROD), dos calendários
-    acadêmicos da graduação e dos formulários administrativos históricos da CRE;
-    \item \textbf{Análise de Sistemas Existentes:} Engenharia reversa e testes dinâmicos
-    contra a API corporativa do SUAP (Levantamento L-001), catalogando rotas autenticadas,
-    estruturas de resposta JSON e tratamento de campos lacunares;
-    \item \textbf{Benchmarking de Iniciativas Correlatas:} Mapeamento do estado da arte
-    em assistentes virtuais acadêmicos implantados em Instituições Federais de Ensino
-    (IFEs), identificando carências na validação normativa em tempo real;
-    \item \textbf{Prototipação Iterativa (\textit{Spikes} Técnicos):} Construção de
-    protótipos exploratórios sucessivos para validar o fluxo síncrono de ferramentas
-    MCP e interfaces conversacionais ricas;
-    \item \textbf{Análise de Especificações Técnicas Abertas:} Avaliação formal das
-    especificações do protocolo MCP (versão 2026-07-28), MCP Apps (SEP-1865) e
-    diretrizes internacionais de acessibilidade digital (WCAG 2.2 Nível AA).
-\end{enumerate}
+Conforme detalhado na Seção~\ref{sec:requisitos} do
+Capítulo~\ref{cap:metodologia}, o processo de elicitação e a estratégia de
+priorização \textit{In or Out} em três faixas (\texttt{Alta-TCD},
+\texttt{Alta-PROT} e \texttt{Média-FUT}) seguiram o modelo taxonômico de
+Wiegers e Beatty \cite{wiegers2013}, distinguindo requisitos de software de
+regras de negócio do domínio e de restrições experimentais. Esta seção
+apresenta diretamente os catálogos completos especificados que orientaram o
+projeto arquitetural e a implementação do protótipo.
 
-Essa abordagem permitiu estabelecer uma cadeia vertical de rastreabilidade causal:
-\begin{center}
-\small
-\textbf{Necessidade de Domínio} $\;\longrightarrow\;$ \textbf{Requisito (RF/RNF)} $\;\longrightarrow\;$ \textbf{Regra de Negócio (RN)}\\
-$\;\longrightarrow\;$ \textbf{Decisão Arquitetural (DA)} $\;\longrightarrow\;$ \textbf{Restrição Experimental (RE)}
-\end{center}
-
-O catálogo resultante consolidou 49 requisitos de software, estruturados em 24
-Requisitos Funcionais (RF) e 8 Requisitos Não Funcionais (RNF) de qualidade,
-além das 17 regras normativas derivadas do regulamento institucional.
-Esta seção documenta as capacidades funcionais e restrições de qualidade que
-nortearam a construção da arquitetura.
-
-\subsection{Requisitos Funcionais da Solução}
+\subsection{Requisitos funcionais da solução}
 \label{sec:rf_detalhados}
 
-Os Requisitos Funcionais especificam as operações e comportamentos desempenhados
-pelo sistema perante as demandas discentes. Para garantir coesão arquitetural,
-os requisitos foram agrupados em cinco módulos funcionais implementados no servidor
-de integração.
-
-\subsubsection{Módulo de Acesso e Agregação de Dados Discentes}
-
-O módulo discente provê a extração automatizada de registros acadêmicos no ecossistema
-corporativo (SUAP), dispensando a inserção manual de matrícula e histórico pelo aluno
-(Tabela~\ref{tab:rf_dados}).
-
-\begin{table}[!htbp]
-\centering
-\small
-\caption{Requisitos funcionais de acesso e agregação de dados discentes}
-\label{tab:rf_dados}
-\begin{tabularx}{\textwidth}{@{}l X c c >{\raggedright\arraybackslash}p{3.8cm}@{}}
-\toprule
-\textbf{ID} & \textbf{Descrição Operacional} & \textbf{MoSCoW} & \textbf{Status} & \textbf{Componente Oficial} \\
-\midrule
-RF-01 & Recuperar perfil cadastral discente na sessão ativa sem exigir digitação de matrícula. & Must & Implementado & Ferramenta discente (SUAP) \\
-RF-02 & Recuperar relação consolidada de disciplinas matriculadas no semestre corrente. & Must & Implementado & Ferramenta discente (SUAP) \\
-RF-03 & Consultar histórico acumulado de semestres de trancamento total já usufruídos. & Must & Implementado & Módulo de dados discentes \\
-RF-04 & Informar existência de processo disciplinar ou cumprimento de sanção discente. & Must & Implementado & Módulo de dados discentes \\
-RF-05 & Totalizar carga horária obtida mediante aproveitamento de estudos e proficiência. & Must & Implementado & Módulo de dados discentes \\
-RF-06 & Contabilizar aprovações obtidas no primeiro período letivo regular do curso. & Must & Implementado & Módulo de dados discentes \\
-\bottomrule
-\end{tabularx}
-\fonte{Elaborado pelo autor (2026).}
-\end{table}
-
-\subsubsection{Módulo de Conhecimento Normativo e Prazos do Calendário}
-
-Este módulo viabiliza a recuperação semântica das disposições do ROD e a checagem
-temporal de limites letivos (Tabela~\ref{tab:rf_normas}). O requisito RF-09 destaca-se
-por permitir a simulação temporal controlada durante ensaios de teste.
+Os doze requisitos funcionais (\texttt{RF-01} a \texttt{RF-12}) foram
+redigidos na sintaxe \textit{EARS} (\textit{Easy Approach to Requirements
+Syntax}), com foco no comportamento observável do sistema e sem vinculação
+prematura a detalhes internos de interface \cite{wiegers2013}. Na versão
+avaliada, nove requisitos funcionais foram classificados como implementados,
+enquanto três (\texttt{RF-10} a \texttt{RF-12}) permanecem planejados para
+ciclos futuros. A comprovação do atendimento aos requisitos classificados como
+implementados é apresentada na Seção~\ref{sec:validacao_tecnica}, por meio da
+matriz de rastreabilidade e das evidências de teste correspondentes. Cinco
+requisitos compõem o núcleo de recuperação factual, auditoria normativa e
+emissão documental (Tabela~\ref{tab:rf_nucleo}) e quatro estruturam a camada
+interativa e de operação dual (Tabela~\ref{tab:rf_prototipo_futuro}).
 
 \begin{table}[!htbp]
 \centering
-\small
-\caption{Requisitos funcionais de recuperação de conhecimento normativo e calendário}
-\label{tab:rf_normas}
-\begin{tabularx}{\textwidth}{@{}l X c c >{\raggedright\arraybackslash}p{3.8cm}@{}}
+\caption{Requisitos funcionais do núcleo normativo e documental (\texttt{Alta-TCD})}
+\label{tab:rf_nucleo}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.65cm}@{}}
 \toprule
-\textbf{ID} & \textbf{Descrição Operacional} & \textbf{MoSCoW} & \textbf{Status} & \textbf{Componente Oficial} \\
+\textbf{ID} & \textbf{Título} & \textbf{Especificação Funcional (\textit{EARS})} & \textbf{Situação} \\
 \midrule
-RF-07 & Disponibilizar consulta a normas do ROD com dupla camada semântica estruturada. & Must & Implementado & Ferramenta de regras (ROD) \\
-RF-08 & Consultar marcos e prazos limites do Calendário Acadêmico Oficial de 2026. & Must & Implementado & Ferramenta de calendário \\
-RF-09 & Permitir simulação temporal mediante parâmetro de data de referência para testes. & Must & Implementado & Ferramenta de calendário \\
+\texttt{RF-01} & Agregação do Contexto Discente & \textbf{Quando} acionada a consulta discente na sessão, o sistema \textbf{deve} retornar dados cadastrais (CPF mascarado), período, IRA, aprovações no 1º período, trancamentos e componentes por categoria curricular, sinalizando campos ausentes na fonte. & Implem. \\
+\texttt{RF-02} & Recuperação Normativa do ROD & \textbf{Quando} solicitada consulta normativa, o sistema \textbf{deve} recuperar regras do ROD com artigo literal, explicação operacional, parâmetros estruturados e indicação explícita de dispositivo revogado (\texttt{ROD-PROF-07}). & Implem. \\
+\texttt{RF-03} & Validação Temporal Paramétrica & \textbf{Quando} solicitada verificação de tempestividade, o sistema \textbf{deve} obter os marcos do Campus Lagarto para o semestre aplicável, calcular a diferença em dias frente à referência e classificar segundo \texttt{RN-TEMP-01}. & Implem. \\
+\texttt{RF-04} & Auditoria e Emissão da Minuta & \textbf{Quando} acionada a geração do requerimento, o sistema \textbf{deve} verificar os cinco blocos informacionais previstos para a minuta (identificação, enquadramento, dispositivos, fundamentação e parecer, detalhados na Seção~\ref{sec:contratos_zod}), redigir o pedido na perspectiva do requerente, registrar parecer opinativo preliminar e retornar saída dual. & Implem. \\
+\texttt{RF-05} & Exportação A4 e Registro & \textbf{Quando} concluída a minuta estruturada, o sistema \textbf{deve} gerar Folha Única A4 oficial da CRE com persistência em JSON e PDF e registrar trilha estruturada de execução para auditoria. & Implem. \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor (2026).}
+\fonte{Elaborado pelo autor (2026), adaptado de \textcite{wiegers2013}.}
 \end{table}
 
-\subsubsection{Módulo de Validação Normativa e Emissão Documental}
-
-Responsável pelo cotejamento fático e pela materialização física dos artefatos
-(Tabela~\ref{tab:rf_validacao}), este módulo garante a persistência dupla (PDF e JSON)
-e a estruturação do parecer com base no regulamento didático.
+Enquanto os cinco primeiros requisitos asseguram o núcleo avaliado na bancada
+controlada, os sete requisitos complementares cobrem a interação dialógica, a
+interface visual com revisão humana, a alternância entre base simulada e SUAP
+real e as frentes de expansão previstas após a versão 1.0, conforme detalhado
+na Tabela~\ref{tab:rf_prototipo_futuro}.
 
 \begin{table}[!htbp]
 \centering
-\small
-\caption{Requisitos funcionais de validação normativa e emissão documental}
-\label{tab:rf_validacao}
-\begin{tabularx}{\textwidth}{@{}l X c c >{\raggedright\arraybackslash}p{3.8cm}@{}}
+\caption{Requisitos funcionais da camada interativa e extensões futuras (\texttt{Alta-PROT} e \texttt{Média-FUT})}
+\label{tab:rf_prototipo_futuro}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.6cm}@{}}
 \toprule
-\textbf{ID} & \textbf{Descrição Operacional} & \textbf{MoSCoW} & \textbf{Status} & \textbf{Componente Oficial} \\
+\textbf{ID} & \textbf{Título} & \textbf{Especificação Funcional (\textit{EARS})} & \textbf{Faixa} & \textbf{Situação} \\
 \midrule
-RF-10 & Confrontar condições factuais do discente contra vedações do ROD e prazos. & Must & Implementado & Ferramenta de requerimento \\
-RF-11 & Gerar parecer prévio de conformidade contendo checklist normativo estruturado. & Must & Implementado & Ferramenta de requerimento \\
-RF-12 & Estruturar a minuta do requerimento no formato padronizado de Folha Única A4. & Must & Implementado & View painel de auditoria \\
-RF-13 & Persistência dupla obrigatória em disco dos artefatos oficiais (PDF e JSON). & Must & Implementado & Armazenamento em disco \\
-RF-14 & Ações operacionais de download local do PDF de alta densidade e abertura externa. & Must & Implementado & Barra de ferramentas da View \\
+\texttt{RF-06} & Triagem Dialógica Proativa & \textbf{Se} o pedido interativo omitir modalidade, componente ou justificativa fática necessária ao enquadramento (\texttt{ROD-TRANC-06}), o sistema \textbf{deve} formular perguntas objetivas antes da emissão conclusiva. & \texttt{Alta-PROT} & Implem. \\
+\texttt{RF-07} & Painel A4 e Download & \textbf{Quando} gerada a minuta em cliente compatível, o sistema \textbf{deve} exibir o formulário A4 da CRE com critérios auditados, controles de ampliação e exportação do PDF sincronizada com o servidor. & \texttt{Alta-PROT} & Implem. \\
+\texttt{RF-08} & Supervisão Humana (HITL) & \textbf{Enquanto} a minuta estiver aberta no painel visual, o sistema \textbf{deve} permitir aprovação ou escolha entre três intenções de retorno (retificação, dúvida normativa ou explicação), mantendo o modelo sincronizado. & \texttt{Alta-PROT} & Implem. \\
+\texttt{RF-09} & Operação Dual e Roteiro & \textbf{Antes} de inicializar o servidor, o sistema \textbf{deve} permitir alternar entre base simulada e SUAP real via JWT com contratos idênticos, além de prover roteiro demonstrativo no cliente. & \texttt{Alta-PROT} & Implem. \\
+\texttt{RF-10} & Expansão SUAP (\texttt{L-001}) & \textbf{Em} evoluções futuras, o sistema \textbf{deve} incorporar ferramentas às demais rotas discentes para simulador de aprovação, auditor de atividades complementares e recomendador de matrícula. & \texttt{Média-FUT} & Planej. \\
+\texttt{RF-11} & RAG Multi-Documento & \textbf{Em} evoluções futuras, o sistema \textbf{deve} ampliar a base normativa para consultas cruzadas sobre o ROD integral, Projetos Pedagógicos de Curso (PPCs), estágios e editais. & \texttt{Média-FUT} & Planej. \\
+\texttt{RF-12} & Cache e Multi-Campus & \textbf{Em} evoluções futuras, o sistema \textbf{deve} persistir \textit{snapshots} locais (\textit{Stale-While-Revalidate}) para contingência e selecionar calendários por campus do IFS. & \texttt{Média-FUT} & Planej. \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor (2026).}
+\fonte{Elaborado pelo autor (2026), adaptado de \textcite{wiegers2013}.}
 \end{table}
 
-\subsubsection{Módulo de Interface Visual Interativa e Supervisão Discente (HITL)}
-
-Operando sob a extensão MCP Apps, este módulo renderiza o documento diretamente
-no fluxo conversacional, fornecendo recursos ergonômicos e controles de auditoria
-humana (Tabela~\ref{tab:rf_ui}).
-
-\begin{table}[!htbp]
-\centering
-\small
-\caption{Requisitos funcionais da interface visual e supervisão discente (HITL)}
-\label{tab:rf_ui}
-\begin{tabularx}{\textwidth}{@{}l X c c >{\raggedright\arraybackslash}p{3.8cm}@{}}
-\toprule
-\textbf{ID} & \textbf{Descrição Operacional} & \textbf{MoSCoW} & \textbf{Status} & \textbf{Componente Oficial} \\
-\midrule
-RF-15 & Renderizar interface visual interativa (MCP App) no chat via recurso \texttt{ui://}. & Must & Implementado & Recurso \texttt{painel-auditoria} \\
-RF-16 & Controle ergonômico de pan e zoom com contenção de propagação de rolagem. & Must & Implementado & Contêiner reativo \\
-RF-17 & Injeção de telemetria contínua do documento para o contexto de atenção do modelo. & Must & Implementado & Bloco reativo \texttt{<ModelContext>} \\
-RF-18 & Modal acessível de supervisão HITL com Taxonomia de 3 Intenções. & Must & Implementado & Componente \texttt{RejectModal} \\
-RF-19 & Botões de seleção rápida (\textit{chips}) com motivos comuns de ajuste discente. & Should & Implementado & Componente \texttt{RejectModal} \\
-RF-20 & Barra lateral semântica detalhando o amparo normativo dos critérios auditados. & Must & Implementado & Barra de auditoria do ROD \\
-\bottomrule
-\end{tabularx}
-\fonte{Elaborado pelo autor (2026).}
-\end{table}
-
-\subsubsection{Módulo de Orquestração Dialógica Proativa}
-
-Este módulo rege a conduta conversacional do modelo orquestrador, instruindo-o a
-realizar verificações prévias silenciosas e a formular diálogos de esclarecimento
-antes de submeter minutas formais (Tabela~\ref{tab:rf_dialogo}).
-
-\begin{table}[!htbp]
-\centering
-\small
-\caption{Requisitos funcionais de mediação dialógica proativa}
-\label{tab:rf_dialogo}
-\begin{tabularx}{\textwidth}{@{}l X c c >{\raggedright\arraybackslash}p{3.8cm}@{}}
-\toprule
-\textbf{ID} & \textbf{Descrição Operacional} & \textbf{MoSCoW} & \textbf{Status} & \textbf{Componente Oficial} \\
-\midrule
-RF-21 & Executar triagem prévia silenciosa nas normas e SUAP antes de gerar a minuta. & Must & Implementado & Instruções de Sistema do LLM \\
-RF-22 & Conduzir diálogo empático para qualificar a justificativa fática do discente. & Should & Implementado & Protocolo dialógico LLM \\
-RF-23 & Responder a dúvidas conceituais sobre o regulamento e o PPC em diálogo aberto. & Could & Parcial & Ferramenta de regras do ROD \\
-RF-24 & Permitir consulta conversacional direta de notas, situação e histórico acadêmico. & Could & Parcial & Ferramenta de dados discentes \\
-\bottomrule
-\end{tabularx}
-\fonte{Elaborado pelo autor (2026).}
-\end{table}
-
-\subsection{Requisitos Não Funcionais e Atributos de Qualidade}
+\subsection{Requisitos não funcionais e atributos de qualidade}
 \label{sec:rnf_qualidade}
 
-Os Requisitos Não Funcionais especificam as propriedades de qualidade e restrições
-de engenharia da solução, estruturados com base no modelo taxonômico da norma
-ISO/IEC 25010 (Tabela~\ref{tab:rnf_qualidade}).
+A especificação dos oito requisitos não funcionais (\texttt{RNF-01} a
+\texttt{RNF-08}) estabelece correspondência biunívoca com oito atributos da
+Tabela 14-1 de Wiegers e Beatty \cite{wiegers2013}: sete externos
+(\textit{Safety}, \textit{Integrity}, \textit{Usability}, \textit{Security},
+\textit{Robustness}, \textit{Performance} e \textit{Interoperability}) e um
+interno (\textit{Portability}). Os demais oito atributos da taxonomia de
+referência foram excluídos com justificativa explícita na especificação do
+projeto: \textit{Availability}, \textit{Installability} e \textit{Scalability}
+não se aplicam à execução local mono-usuário sob demanda; \textit{Reliability}
+é coberta pelas verificações de \textit{Safety}, \textit{Integrity} e
+\textit{Robustness}; \textit{Efficiency} reflete-se nos orçamentos de latência;
+e \textit{Modifiability}, \textit{Reusability} e \textit{Verifiability} são
+atendidas transversalmente pelo desacoplamento em provedores, contratos Zod e
+suíte de verificação.
+
+Na análise de compromissos entre atributos, adotou-se a precedência estrita
+$\texttt{RNF-01} > \texttt{RNF-02} > \texttt{RNF-04} > \texttt{RNF-05} >
+\texttt{RNF-03} > \texttt{RNF-07} > \texttt{RNF-08} > \texttt{RNF-06}$. Dessa
+forma, a segurança decisória e a integridade normativa prevalecem sobre a
+latência de resposta, justificando turnos adicionais de verificação e revisão
+humana antes da entrega documental, assim como o isolamento estrito entre
+sessão real autenticada e dados simulados diante de falhas em rotas principais.
+No caso de \texttt{RNF-01}, a Taxa de Falha Crítica (TFC) é contabilizada por
+saída emitida (conforme a Seção~\ref{sec:rubrica_tcd} do
+Capítulo~\ref{cap:metodologia}), definindo-se como meta de projeto a ausência de
+falsos deferimentos em Trancamento sob a condição completa $C_4$. Em
+\texttt{RNF-04}, o atributo \textit{Security} da Tabela 14-1 desdobra-se em
+controles técnicos de proteção de credenciais e minimização de dados pessoais
+alinhados à Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº~13.709/2018)
+\cite{brasil2018lgpd}, sem configurar certificação jurídica formal. Analogamente,
+\texttt{RNF-03} adota critérios selecionados inspirados na especificação
+WCAG 2.2 Nível AA \cite{w3c2023wcag22}, ficando uma auditoria abrangente com
+leitores de tela e avaliação jurídica institucional reservadas a trabalhos
+futuros. A Tabela~\ref{tab:rnf_qualidade} sintetiza os
+oito requisitos não funcionais em formato inspirado na notação \textit{Planguage}
+\cite{wiegers2013}.
 
 \begin{table}[!htbp]
 \centering
-\small
-\caption{Catálogo de requisitos não funcionais e atributos de qualidade (ISO/IEC 25010)}
+\caption{Requisitos não funcionais segundo a Tabela 14-1 e notação \textit{Planguage}}
 \label{tab:rnf_qualidade}
-\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.2cm} X c c@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.25cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.65cm} >{\raggedright\arraybackslash}p{1.95cm}@{}}
 \toprule
-\textbf{ID} & \textbf{Atributo ISO 25010} & \textbf{Descrição do Requisito de Qualidade} & \textbf{MoSCoW} & \textbf{Status} \\
+\textbf{ID} & \textbf{Atributo} & \textbf{Declaração do Requisito} & \textbf{Métrica e Meta de Projeto (\textit{Scale / Goal})} & \textbf{Faixa} \\
 \midrule
-RNF-01 & Confiabilidade & Conclusões normativas acompanhadas de referência expressa ao artigo do ROD. & Must & Cumprido \\
-RNF-02 & Segurança e Privacidade & Não persistência de credenciais discentes em banco de dados (memória volátil). & Must & Cumprido \\
-RNF-03 & Acessibilidade & Interface visual com mecanismos orientados pelas diretrizes da WCAG 2.2 Nível AA. & Must & Preliminar \\
-RNF-04 & Usabilidade HITL & Ciclo de supervisão discente concluído no cliente hospedeiro, sem dispersão. & Must & Cumprido \\
-RNF-05 & Ergonomia Visual & Interface suprime rolagem involuntária da janela externa do chat na Folha A4. & Must & Cumprido \\
-RNF-06 & Estabilidade & Contêiner visual com controle deliberado de dimensões prevenindo loops visuais. & Must & Cumprido \\
-RNF-07 & Resiliência & Consultas externas com resiliência via cache \textit{Stale-While-Revalidate}. & Should & Planejado \\
-RNF-08 & Desempenho & Tempo de resposta do servidor compatível com uso interativo no cliente local. & Must & Preliminar \\
+\texttt{RNF-01} & Segurança (\textit{Safety}) & Evitar parecer favorável diante de impedimento ou intempestividade e exigir revisão discente. & Meta: zero falhas críticas em Trancamento ($C_4$); parecer opinativo em 100\% das minutas. & \texttt{Alta-TCD} \\
+\texttt{RNF-02} & Integridade (\textit{Integrity}) & Manter consistência entre dados discentes, ROD, pedido e folha A4 da CRE. & Zero erros Zod, 32/32 critérios e 16/16 flags no piloto ($N=8$) e 1 página A4. & \texttt{Alta-TCD} \\
+\texttt{RNF-03} & Usabilidade (\textit{Usability}) & Adotar critérios da WCAG 2.2 AA (contraste, alvos táteis, teclado) sem emojis. & Contraste $\geq$ 4,5:1, alvos $\geq$ 44 px, teclado completo, 0 emojis e 3 intenções HITL. & \texttt{Alta-PROT} \\
+\texttt{RNF-04} & Seg. da Info. (\textit{Security}) & Reduzir exposição via máscara de CPF, JWT no \texttt{.env} e CSP na view. & Zero ocorrências de CPF integral, senha ou token em envelopes, logs ou repositório. & \texttt{Alta-TCD} \\
+\texttt{RNF-05} & Robustez (\textit{Robustness}) & Aplicar \textit{timeout}, renovar JWT em 401, isolar falhas e prover \textit{fallback} temporal. & Timeout de 15 s, ponte até 20 s e zero mistura entre modo real e simulado. & \texttt{Alta-PROT} \\
+\texttt{RNF-06} & Desempenho (\textit{Performance}) & Responder consultas locais rapidamente com cache de 30 s nas chamadas ao SUAP. & Ferramentas locais $<$ 200 ms, primeira carga SUAP $<$ 2.000 ms e cache $<$ 200 ms. & \texttt{Alta-PROT} \\
+\texttt{RNF-07} & Interoperabilidade & Aderir ao contrato MCP (\textit{Streamable HTTP} + \textit{STDIO}), \texttt{SEP-1865} e API SUAP. & Reconhecimento das 4 ferramentas, 1 view e 1 prompt, com paridade real/simulado. & \texttt{Alta-PROT} \\
+\texttt{RNF-08} & Portabilidade (\textit{Portability}) & Empacotar a interface em \textit{bundle} estático \textit{inline} sem CDNs externas. & Zero dependências remotas após build \texttt{--inline} em Node.js ($\geq$ 22.22). & \texttt{Alta-PROT} \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor (2026).}
+\fonte{Elaborado pelo autor (2026), com base em \textcite{wiegers2013}.}
 \end{table}
 
 % ------------------------------------------------------------------
-\section{Escopo e Produto Mínimo Viável (MVP)}
-\label{sec:mvp_escopo}
-\label{sec:status_implementacao}
+\section{Arquitetura do Sistema e Integração de Contextos}
+\label{sec:arquitetura_sistema}
 % ------------------------------------------------------------------
 
-A priorização de requisitos formalizada pelo método MoSCoW na metodologia
-foi utilizada como critério norteador para a delimitação do Produto Mínimo
-Viável (MVP). O objetivo foi assegurar a completude operacional do fluxo
-central de autoatendimento discente e conferência normativa, concentrando os
-esforços de engenharia nas capacidades essenciais ao teste experimental da TCD.
+\subsection{Camadas arquiteturais e servidor stateless}
+\label{sec:arquitetura_camadas}
 
-A Tabela~\ref{tab:resumo_situacao_mvp} sintetiza a situação dos 49 requisitos de
-software no protótipo desenvolvido.
+A solução organiza-se em uma arquitetura desacoplada de três camadas principais,
+conectadas pelo padrão aberto do \textit{Model Context Protocol} (MCP)
+\cite{mcp2024spec}. Essa separação isola a lógica de raciocínio linguístico do
+modelo de linguagem das regras institucionais e das fontes de dados acadêmicos,
+assegurando que a recuperação de fatos e normas ocorra apenas por meio de
+contratos tipados auditáveis. A Figura~\ref{fig:diagrama_arquitetura} ilustra
+a topologia completa dos componentes e o fluxo de dados entre as camadas.
 
-\begin{table}[!htbp]
+\begin{figure}[!htbp]
 \centering
-\small
-\caption{Distribuição dos requisitos de software por situação no protótipo}
-\label{tab:resumo_situacao_mvp}
-\begin{tabular}{@{}l c c@{}}
-\toprule
-\textbf{Situação no Protótipo} & \textbf{Quantidade} & \textbf{Percentual} \\
-\midrule
-Requisitos de software implementados no MVP & 41 & 83,7\% \\
-Requisitos parciais ou planejados para expansões futuras & 6 & 12,2\% \\
-Requisitos delimitados fora da bancada experimental & 2 & 4,1\% \\
-\midrule
-\textbf{Total do Catálogo de Requisitos de Software} & \textbf{49} & \textbf{100,0\%} \\
-\bottomrule
-\end{tabular}
+\caption{Arquitetura do sistema e integração entre cliente, servidor MCP e bases institucionais}
+\label{fig:diagrama_arquitetura}
+\includegraphics[width=0.92\textwidth,height=14cm,keepaspectratio]{figuras/arquitetura.pdf}
 \fonte{Elaborado pelo autor (2026).}
-\end{table}
+\end{figure}
 
-A distribuição de escopo estabeleceu a seguinte demarcação:
-\begin{itemize}
-    \item \textbf{Implementados no MVP (41 requisitos):} Contemplam a totalidade
-    dos requisitos classificados como \textit{Must have} (42 no planejamento original,
-    dos quais 41 foram integralmente consolidados no protótipo funcional), abrangendo
-    a recuperação no SUAP, a validação de vedações do ROD, o gerador da Folha A4 e
-    o modal de supervisão discente;
-    \item \textbf{Requisitos Parciais (6 itens):} Compreendem melhorias
-    secundárias (\textit{Should} e \textit{Could}), como a expansão de consultas
-    abertas a notas e a tolerância a falhas por cache em rede;
-    \item \textbf{Delimitados Fora da Bancada (2 regras institucionais):} Tratam de
-    aproveitamento de estudos externos (RN-13 e RN-14), postergadas por demandarem
-    OCR de ementas externas não estruturadas, evitando introduzir variáveis de
-    confusão no experimento controlado.
-\end{itemize}
+Conforme ilustrado na Figura~\ref{fig:diagrama_arquitetura}, a camada superior
+corresponde ao cliente hospedeiro (adotando-se o Claude Desktop como cliente de
+referência), que concentra a interface conversacional, a orquestração cognitiva
+do modelo de linguagem e o quadro isolado (\textit{iframe sandboxed}) onde a
+\textit{View} reativa da Folha Única A4 é renderizada segundo a extensão
+\textit{MCP Apps} (\texttt{SEP-1865}). A camada intermediária reúne o servidor
+\texttt{tcc-server}, implementado sobre o \textit{framework} \texttt{mcp-use v2}
+em modo \textit{stateless} (\texttt{legacy: "stateless"}), expondo quatro
+ferramentas com esquemas validados em Zod e provedores de domínio desacoplados
+por interfaces (\texttt{IAlunoDataProvider}, \texttt{IRodKnowledgeService} e
+\texttt{ICalendarioDataProvider}), além do serviço de geração documental em PDF
+e JSON.
 
-\FloatBarrier
+Na camada inferior residem os ativos institucionais e experimentais: a base
+normativa do ROD em Dupla Camada Semântica (\texttt{rodRegras.json}), os marcos
+temporais do calendário acadêmico (\texttt{calendario\allowbreak Lagarto.json} ou
+consulta remota ao SUAP) e as fontes discentes, alternáveis entre as seis
+personas sintéticas (\texttt{fixtures-\allowbreak tcd-\allowbreak v0.2.json}) e
+a API REST oficial do SUAP. Por operar em paradigma \textit{stateless}, o
+servidor não mantém estado conversacional entre requisições sucessivas: toda
+chamada de ferramenta é autossuficiente e o histórico do diálogo permanece sob
+responsabilidade do cliente hospedeiro ou do executor experimental.
+
+\subsection{Arquitetura dual (dados sintéticos vs. SUAP real) e ponte de transporte}
+\label{sec:arquitetura_dual}
+
+Para conciliar a reprodutibilidade ética da avaliação experimental com a
+comprovação técnica de conectividade em produção, o servidor implementa uma
+arquitetura dual por meio das fábricas de provedores
+\texttt{alunoData\allowbreak ProviderFactory} e
+\texttt{calendario\allowbreak ProviderFactory}.
+Quando configurado em modo simulado, o servidor consome exclusivamente as
+personas sintéticas em memória, sem qualquer tráfego externo. Quando configurado
+para operação real com o SUAP, a classe \texttt{SuapAuthClient} realiza
+autenticação via \textit{JSON Web Token} (JWT) no \textit{endpoint} oficial
+\texttt{/api/token/pair}, mantendo credenciais e tokens restritos ao arquivo
+\texttt{.env} local do servidor e renovando automaticamente a sessão diante de
+respostas HTTP~401, sem expor parâmetros de matrícula ou credenciais na
+assinatura da ferramenta \texttt{obter-\allowbreak dados-\allowbreak discente}.
+
+No transporte entre cliente desktop e servidor local, o \texttt{tcc-server}
+expõe nativamente o protocolo \textit{Streamable HTTP} em
+\texttt{http://localhost:3000/mcp} para suportar chamadas JSON-RPC e entrega de
+ativos web da interface visual. Como o Claude Desktop inicia servidores locais
+via entrada e saída padrão (\textit{STDIO}), o projeto documenta duas formas de
+conexão configuráveis no arquivo
+\texttt{claude\_\allowbreak desktop\_\allowbreak config.json}: (i) a execução
+prévia do servidor em terminal (\texttt{npm run serve} para a base simulada ou
+\texttt{npm run serve:suap} para a API real do SUAP) conectada pela ponte
+\texttt{mcp-remote} (\texttt{"command": "npx"} com argumentos
+\texttt{["-y", "mcp-remote", "http://localhost:3000/mcp"]}), abordagem adotada
+nos testes interativos por exibir os registros de chamadas em tempo real no
+terminal; e (ii) como alternativa autônoma disponível no repositório para
+inicialização sem terminal prévio, o \textit{script}
+\texttt{claude-\allowbreak stdio-\allowbreak bridge.mjs}
+(\texttt{"command": "node"}), que verifica a porta~3000 via \textit{socket}
+TCP (400~ms), sobe o servidor compilado em segundo plano quando necessário
+(até 20.000~ms) e direciona diagnósticos para \texttt{stderr}.
+
+No âmbito da bancada experimental (\textit{Testes 2 e 3}), a arquitetura
+assegura o isolamento estrito entre as quatro condições fatoriais ($C_1$ a
+$C_4$) descritas na Seção~\ref{sec:experimento} do
+Capítulo~\ref{cap:metodologia}. O executor \texttt{runner-tcd.ts} não alterna
+a presença do protocolo MCP em si, uma vez que a ferramenta
+\texttt{gerar-requerimento} permanece registrada e ativa de $C_1$ a $C_4$ para
+produzir a minuta estruturada; o que varia é exclusivamente a exposição das
+ferramentas de consulta nas declarações enviadas ao modelo e na camada de
+roteamento (\texttt{obter-dados-discente} para o fator $D$;
+\texttt{consultar-regras-rod} e \texttt{consultar-calendario-academico} para o
+fator $N$). Além disso, os provedores desabilitados em cada condição não são
+injetados no contexto inicial da conversa nem nos esquemas de entrada, e a
+higienização das instruções do servidor (\texttt{D-039}) removeu citações
+normativas fixas que pudessem fornecer contexto implícito por outra via.
+
 % ------------------------------------------------------------------
-\section{Decisões Arquiteturais e Tecnológicas}
+\section{Decisões Arquiteturais Estruturantes}
 \label{sec:adrs}
 % ------------------------------------------------------------------
 
-Durante a exploração técnica inicial, premissas preliminares de projeto foram
-revisadas para mitigar riscos de acoplamento, vazamento de estado e inconsistência.
-O Quadro~\ref{quadro:trajetoria_decisoes} sintetiza os principais dilemas
-técnicos enfrentados, as alternativas avaliadas e a decisão de engenharia
-resultante consolidada no protótipo.
+\subsection{Visão consolidada dos cinco eixos de decisões (D-001 a D-039)}
+\label{sec:eixos_adrs}
+
+Ao longo do desenvolvimento iterativo do protótipo e da bancada experimental,
+foram registradas 39 Decisões Arquiteturais (\texttt{D-001} a \texttt{D-039}).
+Seguindo a distinção metodológica de \textcite{severino2017} entre a ordem
+cronológica de descoberta e a ordem lógica de exposição científica, o catálogo
+completo foi organizado em cinco eixos temáticos: 37 decisões encontram-se
+adotadas na versão entregue, uma foi formalmente evoluída e substituída
+(\texttt{D-008}, incorporada a \texttt{D-030}) e uma permanece registrada como
+proposta de evolução futura (\texttt{D-019}, cache persistente em disco). A
+Tabela~\ref{tab:eixos_adrs} sintetiza a distribuição das decisões pelos cinco
+eixos lógicos.
 
 \begin{table}[!htbp]
 \centering
-\small
-\caption{Dilemas de engenharia, alternativas avaliadas e decisões consolidadas}
-\label{quadro:trajetoria_decisoes}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X@{}}
+\caption{Síntese das 39 decisões arquiteturais organizadas em cinco eixos lógicos}
+\label{tab:eixos_adrs}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.5cm} >{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Momento / Eixo} & \textbf{Alternativa Considerada / Testada} & \textbf{Comportamento / Risco Identificado} & \textbf{Decisão Consolidada} \\
+\textbf{Eixo Lógico} & \textbf{Qtd.} & \textbf{Decisões (ADRs)} & \textbf{Síntese do Escopo Arquitetural} \\
 \midrule
-Estado do Servidor (MCP) & Servidor com retenção de sessão persistente (\textit{stateful}). & Risco de compartilhamento indevido de estado entre requisições sucessivas e acoplamento temporal. & Adoção de arquitetura estritamente \textit{stateless} (DA-01), com cada chamada independente. \\
-\addlinespace
-Acesso a Dados Discentes & Comunicação direta com a API do SUAP em todas as rotinas de teste. & Necessidade de validação real da conectividade contraposta à conveniência de preservar dados discentes. & Criação da interface \texttt{IAluno\-Data\-Provider} (DA-14), permitindo alternância entre SUAP real e dados simulados. \\
-\addlinespace
-Calendário Acadêmico & Extração de datas via \textit{web scraping} do portal público do calendário. & Instabilidades severas do portal (quedas frequentes) e fragilidade de seletores HTML ocultos. & Migração para a rota nativa do SUAP e consolidação na base canônica determinística (DA-18). \\
-\addlinespace
-Representação Normativa & Injeção de trechos do regulamento (ROD) em formato de texto livre. & Dificuldade do modelo na aplicação consistente de prazos e restrições regimentais cumulativas. & Modelagem das normas em arquivo JSON tipado com dupla camada semântica (literal e regra operacional, DA-16). \\
-\addlinespace
-Formato Documental & Reprodução do formulário histórico da CRE em duas páginas. & Campos manuais dispersos, excesso de opções irrelevantes e dispersão visual para inspeção. & Padronização em Folha Única A4 digital consolidada com parecer prévio e despacho (DA-21). \\
-\addlinespace
-Interface e Supervisão & Resposta do sistema limitada a mensagens de texto no chat com link de download. & Ausência de ambiente propício para inspeção visual detalhada da minuta antes do protocolo. & Implementação de interface reativa em Folha Única A4 (MCP Apps) com protocolo de supervisão HITL (DA-04 e DA-25). \\
-\addlinespace
-Gestão de Escopo & Tentativa inicial de abranger simultaneamente todo o catálogo de requisitos. & Dispersão de esforço em processos com requisitos de OCR e documentos externos não padronizados. & Delimitação estrita do MVP funcional (41 requisitos de software), postergando fluxos secundários. \\
+1. Plataforma, MCP e Stack & 7 & \texttt{D-001} a \texttt{D-003}, \texttt{D-009}, \texttt{D-010}, \texttt{D-015}, \texttt{D-020} & Arquitetura \textit{stateless}, TypeScript, \texttt{mcp-use v2}, Claude Desktop, envelopes tipados e dependências enxutas. \\
+2. Integração SUAP e Personas & 5 & \texttt{D-006}, \texttt{D-012} a \texttt{D-014}, \texttt{D-019} & Personas sintéticas, ferramenta única agregadora, tratamento de lacunas, modo dual JWT e cache futuro. \\
+3. Conhecimento ROD e Prazos & 5 & \texttt{D-005}, \texttt{D-016} a \texttt{D-018}, \texttt{D-029} & Base JSON em Dupla Camada Semântica, cruzamento curricular sem RAG de PPC, calendário via API e atualizações do ROD. \\
+4. Interface, A4 e HITL & 11 & \texttt{D-004}, \texttt{D-007}, \texttt{D-011}, \texttt{D-021}, \texttt{D-023} a \texttt{D-027}, \texttt{D-036}, \texttt{D-037} & MCP Apps \textit{inline}, Folha Única A4, PDF híbrido, acessibilidade, CSP, \texttt{ModelContext}, HITL e canais duais. \\
+5. Bancada e Governança & 11 & \texttt{D-008}, \texttt{D-022}, \texttt{D-028}, \texttt{D-030} a \texttt{D-035}, \texttt{D-038}, \texttt{D-039} & Isolamento fatorial, blocos \texttt{D1} a \texttt{D5}, Gemini~3, controle de cotas, painel cego, auditoria forense e tags Git. \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-\FloatBarrier
-\subsection{A Trajetória do Calendário Acadêmico: Do Scraping à Governança por APIs}
-\label{sec:trajetoria_calendario}
+\subsection{Análise comparativa e trade-offs das decisões centrais}
+\label{sec:analise_oposicao_adrs}
 
-Um dos momentos mais elucidativos dos procedimentos metodológicos residiu na estratégia de
-obtenção dos prazos e marcos temporais do Calendário Acadêmico Oficial do \textit{Campus}
-Lagarto. A verificação de tempestividade é elemento indispensável para aferir a
-admissibilidade de trancamentos (ROD, Art.~25, caput) e exames de proficiência
-(ROD, Art.~39, I, 'a').
+Em consonância com a técnica de argumentação por oposição \cite{lakatos2003},
+as cinco escolhas estruturantes de maior impacto na engenharia do sistema são
+expostas pelo confronto direto entre as alternativas consideradas, a decisão
+adotada e seus compromissos operacionais (\textit{trade-offs}).
 
-No planejamento inicial da pesquisa (agosto de 2026), a API do SUAP não disponibilizava
-rotas públicas ou documentadas com os eventos do calendário escolar. Esse cenário motivou
-a exploração preliminar de técnicas de raspagem de dados (\textit{web scraping}) sobre o
-portal institucional \texttt{calendario.ifs.edu.br} (Levantamento L-002), o qual expunha
-identificadores anuais dinâmicos e eventos diários em campos ocultos de formulários.
+\textbf{Protocolo MCP \textit{stateless} versus chamadas HTTP proprietárias
+(\texttt{D-001}, \texttt{D-009}, \texttt{D-010}):} A alternativa de conectar o
+orquestrador diretamente a rotas REST proprietárias reduziria a camada inicial
+de abstração, mas acoplaria o sistema a um único cliente ou SDK de modelo.
+Optou-se pelo servidor MCP \textit{stateless} sobre \texttt{mcp-use v2},
+preservando interoperabilidade com clientes compatíveis e extensão visual
+\texttt{SEP-1865}, ao custo de manter uma ponte local \textit{STDIO} para o
+Claude Desktop.
 
-Entretanto, durante os ensaios práticos de desenvolvimento, a abordagem baseada em
-\textit{scraping} evidenciou fragilidades operacionais críticas. O portal público enfrentou
-quedas reiteradas de servidor (\textit{downtimes}) e instabilidades de rede, resultando em
-falhas de conexão (\textit{timeouts}) que inviabilizavam a auditoria normativa em tempo real.
-A manutenção de coletores dependentes de marcação HTML representava uma complexidade
-acidental inaceitável para uma solução que visa à robustez e à auditabilidade de atos oficiais.
+\textbf{TypeScript versus Python (\texttt{D-002}):} Embora o protótipo inicial
+(\texttt{T-001}) tenha sido escrito em Python, a evolução para \textit{MCP Apps}
+exigiria manter dois ecossistemas separados entre servidor Python e interface
+React. A migração para TypeScript unificou contratos Zod no servidor, geração
+de esquemas JSON, \textit{front-end} React e executor experimental no mesmo
+repositório, aceitando como contrapartida a reescrita dos adaptadores iniciais.
 
-A virada tecnológica ocorreu em outubro de 2026, quando o IFS publicou oficialmente
-a rota nativa:
-\begin{center}
-\small
-\texttt{GET /api/ensino/meu-calendario-academico/\{ano\}/\{periodo\_letivo\}/}
-\end{center}
-Essa atualização institucional forneceu acesso programático, padronizado e auditável
-aos marcos regulatórios centrais (data de início das aulas, encerramento de trancamento
-e limite para certificação de conhecimentos), eliminando em definitivo qualquer
-necessidade de soluções de contorno.
+\textbf{Dupla Camada Semântica em JSON versus RAG vetorial (\texttt{D-005},
+\texttt{D-016}):} A indexação vetorial de trechos do ROD em banco de
+\textit{embeddings} favorece buscas abertas em grandes acervos, porém introduz
+fragmentação de artigos (\textit{chunking}) e risco de omissão de parágrafos
+condicionais ou dispositivos revogados. Para um domínio compacto de 19 regras
+normativas, adotou-se base JSON em Dupla Camada Semântica, combinando texto
+literal do artigo e parâmetros operacionais determinísticos; como compromisso, a
+expansão futura para dezenas de regulamentos distintos (\texttt{RF-11})
+demandará camada híbrida.
 
-Esse episódio enseja uma reflexão científica e institucional fundamental no âmbito deste
-trabalho: \textbf{a governança digital em instituições públicas de ensino requer a
-disponibilização ativa de Interfaces de Programação de Aplicações (APIs) abertas,
-documentadas e estáveis para a sua comunidade acadêmica}. A existência de canais
-programáticos oficiais não apenas protege os sistemas corporativos contra o tráfego
-desordenado de raspadores de tela, mas também empodera estudantes e pesquisadores a
-desenvolverem artefatos inovadores e auditáveis (como assistentes de inteligência
-artificial e painéis de conformidade normativa), alicerçados em padrões modernos de
-engenharia de software e segurança da informação.
+\textbf{Ferramenta única agregadora versus múltiplas rotas (\texttt{D-012},
+\texttt{D-013}, \texttt{D-017}):} Expor cada \textit{endpoint}
+do SUAP como ferramenta separada aumentaria o número de turnos de chamada e a
+chance de o modelo omitir um dado curricular relevante. Consolidou-se o
+contexto estudantil na ferramenta \texttt{obter-\allowbreak dados-\allowbreak discente}, realizando o
+cruzamento determinístico de disciplinas e a sinalização explícita de campos
+indisponíveis na API (como ocorrência disciplinar no SIPAC) no próprio servidor.
 
-Para assegurar o isolamento experimental e o princípio do ``Dado Mágico Zero'',
-os marcos comprovados pela nova rota corporativa foram transpostos para a base canônica
-\texttt{calendarioLagarto.json} (Decisão DA-18), viabilizando simulações temporais
-reprodutíveis e controladas perante a bancada de avaliação.
+\textbf{Calendário via API nativa do SUAP versus \textit{scraping} HTML
+(\texttt{D-018}):} A raspagem automática do portal institucional mostrou-se
+frágil diante de alterações de layout e identificadores dinâmicos. Adotou-se o
+consumo da API nativa do SUAP com \textit{fallback} sobre \textit{snapshot}
+local auditado em JSON (\texttt{calendarioLagarto.json}), garantindo
+determinismo nos ensaios e exigindo atualização controlada do arquivo local a
+cada novo calendário letivo.
 
-\subsection{Síntese das Decisões Arquiteturais Estruturantes (ADRs)}
-\label{sec:sintese_adrs_texto}
-
-As escolhas de engenharia foram registradas no catálogo de Decisões Arquiteturais
-(\textit{Architectural Decision Records}, ADRs). Destacam-se as seguintes decisões
-estruturantes para o projeto:
-\begin{itemize}
-    \item \textbf{Arquitetura Stateless (DA-01):} Operação em estrita conformidade
-    com a especificação MCP oficial, sem retenção de estado persistente entre chamadas,
-    garantindo isolamento experimental e previsibilidade;
-    \item \textbf{Interface Visual Inline via MCP Apps (DA-04 e DA-11):}
-    Renderização da minuta no corpo do cliente conversacional via recurso \texttt{ui://},
-    empacotada em arquivo HTML único (\textit{inline}) para respeitar as restrições
-    da \textit{Content Security Policy} (CSP) do cliente hospedeiro;
-    \item \textbf{Agregação em Ferramenta Única (DA-12):} Consolidação de múltiplos
-    endpoints do SUAP na ferramenta \texttt{obter-dados-discente}, que atua sobre a
-    sessão ativa autenticada sem exigir parâmetros de matrícula, reduzindo múltiplos
-    ciclos de requisição (\textit{round-trips}) e economizando a janela de contexto;
-    \item \textbf{Desacoplamento de Provedores Discentes (DA-14):}
-    Implementação da interface abstrata \texttt{IAluno-}\allowbreak\texttt{Data-}\allowbreak\texttt{Provider},
-    viabilizando a alternância transparente entre a API corporativa do SUAP e dados
-    sintéticos (\textit{Golden Personas}) sob as diretrizes da LGPD;
-    \item \textbf{Padronização de Envelopes de Resposta (DA-15):} Segregação estrita
-    entre o conteúdo textual para raciocínio do modelo e os esquemas estruturados
-    tipados via Zod para renderização na interface gráfica;
-    \item \textbf{Dupla Camada Semântica do ROD (DA-16):} Estruturação das normas
-    em arquivo JSON tipado contendo tanto o dispositivo literal quanto a regra
-    operacional de validação, fornecendo base determinística de auditoria;
-    \item \textbf{Minuta em Folha Única A4 Consolidada (DA-21):} Padronização da
-    saída documental em layout único oficial, integrando cabeçalho, dados discentes,
-    justificativa, parecer preliminar fundamentado e campo de despacho;
-    \item \textbf{Sincronização Cognitiva via \texttt{<ModelContext>} (DA-24):}
-    Canal declarativo que devolve o estado da interface gráfica ao contexto de
-    atenção do LLM, prevenindo divergências cognitivas na interação dialógica;
-    \item \textbf{Supervisão Humana Estruturada (HITL, DA-25):} Modal discente
-    baseado em Taxonomia de 3 Intenções (\textit{ajustar}, \textit{dúvida},
-    \textit{explicar}), padronizando o retorno de mensagens e a revisão prévia.
-\end{itemize}
-
-A Tabela~\ref{tab:sintese_adrs} sintetiza o catálogo completo das 27 Decisões
-Arquiteturais formalizadas ao longo da engenharia do protótipo.
-
-\begin{table}[!htbp]
-\centering
-\small
-\caption{Síntese do catálogo de Decisões Arquiteturais (ADRs) do projeto}
-\label{tab:sintese_adrs}
-\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{4.2cm} X c@{}}
-\toprule
-\textbf{ID} & \textbf{Domínio Técnico} & \textbf{Decisão Adotada no Sistema} & \textbf{Status} \\
-\midrule
-DA-01 a 03 & Protocolo e Hospedagem & Servidor MCP \textit{stateless} em TypeScript/Zod acoplado ao Claude Desktop. & Adotada \\
-DA-04 a 05 & Visualização e Recuperação & Adoção de MCP Apps (SEP-1865) e padrão Strategy para recuperação normativa. & Adotada \\
-DA-06 a 07 & Dados e Persistência & Golden Personas para isolamento ético e persistência dupla em PDF/JSON. & Adotada \\
-DA-08 a 10 & Bancada e Infraestrutura & Seletor de tratamentos e estruturação do projeto via \texttt{mcp-use v2}. & Adotada \\
-DA-11 a 13 & Empacotamento e Dados & Build inline para CSP, ferramenta agregada discente e tratamento de lacunas. & Adotada \\
-DA-14 a 16 & Provedor e Normas & Abstração \texttt{IAlunoDataProvider}, envelopes padrão e dupla camada do ROD. & Adotada \\
-DA-17 a 19 & Integração e Cache & Análise curricular direta, base JSON de calendário e resiliência planejada. & Adotada \\
-DA-20 a 23 & Documento e Acessibilidade & Geração via jsPDF, Folha Única A4 digital e diretrizes da WCAG 2.2 AA. & Adotada \\
-DA-24 a 27 & Interação e Supervisão & Telemetria \texttt{<ModelContext>}, modal HITL, controle de altura e triagem. & Adotada \\
-\bottomrule
-\end{tabularx}
-\fonte{Elaborado pelo autor (2026).}
-\end{table}
-
-\FloatBarrier
 % ------------------------------------------------------------------
-\section{Implementação do Servidor MCP}
+\section{Implementação do Servidor MCP e Contratos das Ferramentas}
 \label{sec:componentes}
 % ------------------------------------------------------------------
 
-O servidor oficial de integração (\texttt{tcc-server/}) foi concebido e implementado
-como o núcleo computacional intermediário entre o modelo orquestrador e as bases
-institucionais. A seguir, detalham-se a evolução arquitetural do protocolo, as
-motivações empíricas para a seleção tecnológica, as estratégias de contenção de tokens
-e a organização modular das ferramentas disponibilizadas.
+\subsection{Anatomia do servidor, ferramentas e canais semânticos}
+\label{sec:anatomia_mcp}
 
-\subsection{Evolução Arquitetural do Protocolo e Paradigma Stateless}
-\label{sec:evolucao_stateless_mcp}
-
-O \textit{Model Context Protocol} (MCP) foi anunciado pela Anthropic no final de 2024
-\cite{anthropic2024mcp}, inspirado conceptualmente no \textit{Language Server Protocol} (LSP)
-para suplantar o gargalo histórico de integrações fragmentadas $N \times M$ entre múltiplos
-modelos de inteligência artificial e fontes corporativas de dados. Em dezembro de 2024,
-o protocolo foi transferido para a tutela da \textit{Agentic AI Foundation} (AAIF), fundo
-gerenciado pela \textit{Linux Foundation} \cite{linuxfoundation2024aaif}, consagrando-se
-como padrão aberto de interoperabilidade para agentes autônomos.
-
-Durante o desenvolvimento deste trabalho (conforme documentado no Levantamento L-004),
-o ecossistema passou por sua mais profunda transição estrutural: a migração do modelo
-baseado em estado (\textit{stateful}, vigente nas especificações de 2024 e final de 2025)
-para o paradigma estritamente sem estado (\textit{stateless}), consolidado na especificação
-de 2026 \cite{errico2025security,hou2026mcp}. Nas especificações legadas, os servidores
-dependiam da emissão de um identificador persistente de sessão (\texttt{Mcp-Session-Id}),
-exigindo a manutenção de conexões contínuas via \textit{Server-Sent Events} (SSE) e rotas
-fixas (\textit{sticky sessions}), o que elevava os custos operacionais e dificultava a
-orquestração distribuída.
-
-Com a publicação das propostas de aperfeiçoamento SEP-2575 (abolição do \textit{handshake}
-obrigatório de conexão) e SEP-2567 (supressão formal de sessões mantidas em servidor),
-o protocolo passou a operar sob semântica de requisição-resposta pura. A identificação,
-a versão e os metadados do cliente transitam de forma autocontida em cada requisição
-no campo \texttt{\_meta}. O método de descoberta de capacidades (\texttt{server/discover})
-opera sob demanda, permitindo que instâncias distribuídas do servidor atendam a qualquer
-chamada de ferramenta de modo totalmente intercambiável (Decisão DA-01).
-
-\subsection{Seleção Tecnológica e Análise Comparativa de Frameworks}
-\label{sec:selecao_tecnologica_frameworks}
-
-A seleção da linguagem de programação e do framework de suporte orientou-se pelas
-demandas de interoperabilidade, manutenibilidade e suporte a extensões visuais
-do ecossistema MCP (Levantamentos L-004 e L-007). No panorama de desenvolvimento de
-servidores MCP \cite{hou2026mcp}, destacam-se quatro ecossistemas principais:
-\begin{itemize}
-    \item \textbf{Go (Golang):} Destaca-se pela compilação em binário estático único,
-    elevada eficiência na manipulação de requisições de rede concorrentes e pegada de
-    memória reduzida, sendo amplamente adotado em \textit{gateways} corporativos de
-    alta densidade;
-    \item \textbf{TypeScript / Node.js:} Destaca-se pela interoperabilidade nativa com
-    a notação JSON, ampla maturidade do ecossistema de bibliotecas e integração
-    fluida com validadores de esquemas tipados via \texttt{zod}, além de constituir
-    a plataforma canônica para interfaces web;
-    \item \textbf{Python:} Ampla adoção em fluxos de aprendizado de máquina e ciência
-    de dados, contudo sujeito a gargalos de concorrência síncrona decorrentes do
-    bloqueio do \textit{Global Interpreter Lock} (GIL) em servidores de rede;
-    \item \textbf{Java (JVM):} Amparado na robustez de pilhas corporativas tradicionais,
-    apresentando elevado rendimento transacional após o aquecimento da máquina virtual,
-    porém com maior sobrecarga inicial de alocação de memória.
-\end{itemize}
-
-Embora linguagens como Go ofereçam excelente vazão bruta para infraestruturas de borda,
-o ecossistema TypeScript revelou-se a escolha mais adequada para os propósitos deste
-trabalho. Conforme mapeado no Levantamento L-007, a necessidade de projetar o painel
-de auditoria e a minuta documental no fluxo conversacional via extensão MCP Apps
-(SEP-1865) impõe acoplamento direto com tecnologias do ecossistema web (React).
-
-{\sloppy Entre as soluções em TypeScript, o SDK oficial (\texttt{@modelcontextprotocol/sdk})
-opera como biblioteca de baixo nível, exigindo compilação manual via Vite para
-geração de arquivos monolíticos e leitura em tempo de execução. Em contrapartida,
-o meta-framework \texttt{mcp-use v2} \cite{zullo2025mcpuse} oferece suporte nativo
-de primeira classe a componentes visuais React (\texttt{view.tsx}), com empacotamento
-\textit{inline} compatível com a CSP restritiva do Claude Desktop, hooks ergonômicos
-de contexto (\texttt{useToolContext}) e despacho de mensagens discentes
-(\texttt{useSendFollowUp}), motivando sua adoção formal no projeto (Decisão DA-10).\par}
-
-\subsection{Agregação Discente, Eficiência de Contexto e Mitigação de Lacunas}
-\label{sec:agregacao_tokens_suap}
-
-Um desafio crítico de engenharia no desenvolvimento de servidores MCP reside na
-\textit{eficiência de consumo de contexto} pelos modelos de linguagem. Pesquisas
-recentes sobre o protocolo alertam que a exposição indiscriminada de ferramentas
-com descrições prolixas ou retornos de dados brutos e excessivos sobrecarrega a
-janela de atenção do modelo neural, elevando custos computacionais e degradando a
-precisão do raciocínio causal \cite{hasan2026smelly,taraghi2026faults}. Servidores
-que devolvem registros acadêmicos integrais sem filtros prévios forçam o orquestrador
-a realizar computação semântica onerosa, aumentando o risco de alucinações normativas.
-
-{\sloppy Para mitigar esse desperdício de contexto no cliente hospedeiro, o projeto fundamentou-se
-no levantamento preliminar da API corporativa do SUAP (Levantamento L-001). Durante os testes
-técnicos de conectividade em ambiente de desenvolvimento, avaliou-se a viabilidade de rotas
-autenticadas da vida acadêmica discente. A partir desse diagnóstico, concebeu-se a ferramenta
-de agregação discente \texttt{obter-dados-discente} (Decisão DA-12). Em vez de delegar ao
-modelo a orquestração fragmentada de dezenas de chamadas HTTP para consultar perfil, boletim,
-integralização e situação de matrícula, a ferramenta sintetiza em um único envelope
-tipado os dados estritamente necessários à validação processual, consumindo uma
-fração mínima da janela de contexto.\par}
-
-Adicionalmente, os ensaios práticos revelaram duas restrições técnicas no ecossistema
-corporativo:
-\begin{enumerate}
-    \item \textbf{Divergência na Especificação OpenAPI:} A documentação formal do
-    SUAP continha rotas defasadas em relação ao comportamento real em produção
-    (como em \texttt{/api/ensino/periodos/});
-    \item \textbf{Dados Acadêmicos Lacunares:} Em razão da migração de sistemas
-    legados (SIGAA para SUAP) ocorrida no IFS entre 2024 e 2025, registros de
-    períodos anteriores continham campos nulos de sanções disciplinares e datas.
-\end{enumerate}
-Para tratar essas contingências sem comprometer o rigor da auditoria, o servidor
-instituiu políticas determinísticas de \textit{defaults} seguros (Decisão DA-13),
-assumindo a inexistência de processos disciplinares na ausência de registro explícito,
-e isolou a fonte de dados sob a interface desacoplada \texttt{IAlunoDataProvider}
-(Decisão DA-14), permitindo a alternância transparente entre a API corporativa e a
-base sintética controlada de \textit{Golden Personas}.
-
-\subsection{Organização Modular do Servidor e Contratos de Ferramentas}
-\label{sec:organizacao_modular_tools}
-
-O servidor oficial estrutura-se em cinco componentes modulares implementados sob
-transporte padrão STDIO e Server-Sent Events (Tabela~\ref{tab:componentes}).
+O núcleo do servidor MCP reside em \texttt{tcc-server/index.ts}, estruturado
+sobre o \textit{framework} \texttt{mcp-use v2} e organizado por separação
+estrita entre camada de exposição do protocolo, serviços de domínio e esquemas
+de validação. Ao todo, o servidor registra quatro ferramentas MCP, uma
+\textit{View} embutida (\texttt{ui://views/\allowbreak painel-\allowbreak auditoria.html}),
+um \textit{prompt} de demonstração
+(\texttt{demonstracao-\allowbreak trancamento}) e rotas HTTP auxiliares de
+suporte documental, como \texttt{POST /output/\allowbreak sync-pdf} para
+sincronização da Folha Única A4 com o disco local. A Tabela~\ref{tab:componentes}
+sintetiza os módulos e contratos do servidor.
 
 \begin{table}[!htbp]
 \centering
-\small
-\caption{Módulos de software implementados no servidor oficial}
+\caption{Organização modular do servidor MCP e primitivas expostas}
 \label{tab:componentes}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}X@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Componente Oficial} & \textbf{Implementação Técnica} & \textbf{Função Operacional no Sistema} \\
+\textbf{Camada / Módulo} & \textbf{Primitiva / Arquivo} & \textbf{Responsabilidade Principal} \\
 \midrule
-Ferramenta Discente         & Tool \texttt{obter-dados-discente} & Recupera prontuário discente autenticado ou simulado \\
-Ferramenta Normativa        & Tool \texttt{consultar-regras-rod} & Recupera artigos e critérios da Resolução 35/2016 \\
-Ferramenta de Calendário    & Tool \texttt{consultar-calendario-}\allowbreak\texttt{academico} & Fornece datas oficiais e suporta simulação temporal \\
-Motor de Emissão            & Tool \texttt{gerar-requerimento} & Valida vedações, emite parecer e gera PDF/JSON \\
-View Interativa (MCP App)   & View \texttt{painel-auditoria} & Renderiza Folha A4, pan/zoom e modal HITL \\
+Ferramenta Discente & \texttt{obter-\allowbreak dados-\allowbreak discente} & Agrega cadastro, IRA, histórico do 1º período, disciplinas por categoria e lacunas explícitas da API. \\
+Ferramenta Normativa & \texttt{consultar-\allowbreak regras-rod} & Recupera dispositivos literais e regras operacionais do ROD por categoria ou artigo, sinalizando revogações. \\
+Ferramenta Temporal & \texttt{consultar-\allowbreak calendario-\allowbreak academico} & Consulta marcos letivos de 2026.1/2026.2 e calcula saldo de dias e tempestividade segundo \texttt{RN-TEMP-01}. \\
+Ferramenta Emissora & \texttt{gerar-\allowbreak requerimento} & Valida os cinco blocos (\texttt{D1}–\texttt{D5}), emite saída dual e hidrata a \textit{View} da Folha Única A4. \\
+Interface e Rota & \texttt{painel-\allowbreak auditoria.html} e \texttt{/output/\allowbreak sync-pdf} & Renderiza o formulário A4 interativo (HITL) e sincroniza o PDF exportado com o servidor. \\
+Roteiro e Respostas & \texttt{demonstracao-\allowbreak trancamento} e \texttt{mcpResponse.ts} & Fornece roteiro demonstrativo guiado e padroniza envelopes \texttt{mcpSuccess} e \texttt{mcpError}. \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-Cada ferramenta MCP implementa validação estrita de esquemas de entrada e saída
-via biblioteca \texttt{zod}, prevenindo injeções de parâmetros malformados e
-garantindo tipagem estática ponta a ponta. Os retornos são encapsulados em envelopes
-padronizados (\texttt{mcpSuccess} e \texttt{mcpError}, Decisão DA-15), garantindo a
-segregação formal entre o canal de linguagem natural para raciocínio do modelo e o
-canal estruturado para renderização na interface visual.
+Para assegurar previsibilidade no diálogo e robustez diante de falhas, todas as
+ferramentas retornam respostas padronizadas pelas funções
+\texttt{mcpSuccess} e \texttt{mcpError} em
+\texttt{src/helpers/\allowbreak mcpResponse.ts} (\texttt{D-015}). Esse padrão
+adota dupla canalização semântica (\texttt{D-037}): o campo
+\texttt{content[0].text} entrega síntese textual objetiva destinada ao
+raciocínio do modelo de linguagem, enquanto \texttt{structured\allowbreak Content}
+transporta o objeto JSON completo e tipado para hidratação determinística da
+interface visual em \textit{MCP Apps}. Em caso de falha crítica em fonte externa ou
+parâmetro inválido, \texttt{mcpError} retorna \texttt{isError: true} com
+diagnóstico estruturado, impedindo que o servidor substitua silenciosamente uma
+sessão real autenticada por dados simulados.
 
-\FloatBarrier
+Na ferramenta \texttt{obter-\allowbreak dados-\allowbreak discente}, o servidor
+aplica filtragem e mascaramento antes de compor a carga de retorno, exibindo o
+CPF em formato parcialmente oculto (por exemplo, \texttt{***.456.789-**},
+ilustração fictícia) e mantendo senhas e tokens JWT restritos às variáveis de
+ambiente locais. Quando um atributo não é disponibilizado pela API estudantil
+do SUAP, como telefone opcional ou situação disciplinar no SIPAC, o adaptador
+registra marcadores explícitos (\texttt{null} ou
+\texttt{NAO\_\allowbreak DISPONIVEL\_\allowbreak NA\_\allowbreak API\_\allowbreak SUAP}),
+impedindo que o modelo presuma regularidade não verificada.
+
+\subsection{Contratos tipados e estruturação dos blocos documentais}
+\label{sec:contratos_zod}
+
+Todos os esquemas de entrada e saída das ferramentas são definidos com a
+biblioteca Zod em \texttt{src/types/} (\texttt{aluno.ts}, \texttt{rod.ts},
+\texttt{calendario.ts} e \texttt{requerimento.ts}). Essa fonte única permite
+gerar automaticamente os esquemas JSON consumidos pelo servidor MCP e pela
+bancada experimental via \texttt{z.to\allowbreak JSONSchema()} (\texttt{D-033}),
+eliminando divergências entre ambientes.
+
+Na ferramenta \texttt{gerar-\allowbreak requerimento}, o esquema de entrada
+(\texttt{Gerar\allowbreak Requerimento\allowbreak InputSchema}) organiza a
+produção do modelo em cinco blocos estruturados, alinhados aos critérios do
+Capítulo~\ref{cap:metodologia}:
+\begin{enumerate}
+    \item \textbf{Bloco \texttt{D1} (\texttt{identificacao\_\allowbreak discente}):}
+    reúne nome, matrícula, curso, período atual, e-mail, telefone opcional e o
+    indicador \texttt{status\_\allowbreak dados\_\allowbreak cadastrais}
+    (\texttt{COMPLETO} ou \texttt{AUSENTE\_\allowbreak SOLICITADO\_\allowbreak AO\_\allowbreak DISCENTE});
+    \item \textbf{Bloco \texttt{D2} (\texttt{classificacao\_\allowbreak pedido}):}
+    especifica a modalidade normalizada (\texttt{TRANCAMENTO\_\allowbreak TOTAL},
+    \texttt{TRANCAMENTO\_\allowbreak PARCIAL}, \texttt{EXAME\_\allowbreak PROFICIENCIA}
+    e equivalentes), o semestre letivo e a lista de componentes pleiteados;
+    \item \textbf{Bloco \texttt{D3} (\texttt{fundamentacao\_\allowbreak normativa}):}
+    recebe a lista de artigos do ROD citados e uma síntese jurídica limitada a
+    350 caracteres;
+    \item \textbf{Bloco \texttt{D4} (\texttt{adequacao\_\allowbreak fatica}):}
+    separa a análise de tempestividade (até 250 caracteres), o confronto fático
+    com o histórico discente (até 350 caracteres) e a redação da petição na
+    perspectiva do estudante (\texttt{texto\_\allowbreak minuta\_\allowbreak formulado},
+    até 700 caracteres), vedando afirmações de regularidade disciplinar via SUAP;
+    \item \textbf{Bloco \texttt{D5} (\texttt{conclusao\_\allowbreak admissibilidade}):}
+    registra o parecer técnico opinativo preliminar (entre
+    \texttt{PARECER\_\allowbreak FAVORAVEL\_\allowbreak ADMISSIVEL},
+    \texttt{PARECER\_\allowbreak DESFAVORAVEL\_\allowbreak IMPEDIDO} e
+    \texttt{PENDENCIA\_\allowbreak DADOS\_\allowbreak OU\_\allowbreak DOCUMENTOS}),
+    sua justificativa (até 350 caracteres), documentos exigidos e setor de
+    encaminhamento.
+\end{enumerate}
+
+O trecho a seguir apresenta a definição contratual dos cinco blocos no esquema
+de entrada de \texttt{gerar-\allowbreak requerimento}
+(\texttt{src/types/\allowbreak requerimento.ts}), evidenciando como os limites
+estruturais e a separação de responsabilidades são impostos em tempo de
+execução.
+
+\begin{lstlisting}[caption={Contrato Zod dos cinco blocos documentais de \texttt{gerar-requerimento}},label={lst:contrato_d1_d5}]
+export const GerarRequerimentoInputSchema = z.object({
+  identificacao_discente: IdentificacaoDiscenteInputSchema.optional()
+    .describe("Bloco D1: Dados discentes ou pendencia em C1/C2."),
+  classificacao_pedido: ClassificacaoPedidoInputSchema.optional()
+    .describe("Bloco D2: Modalidade do pedido e componentes."),
+  fundamentacao_normativa: FundamentacaoNormativaInputSchema.optional()
+    .describe("Bloco D3: Artigos do ROD e sintese juridica (max. 350)."),
+  adequacao_fatica: AdequacaoFaticaInputSchema.optional()
+    .describe("Bloco D4: Tempestividade, fatos e peticao (max. 700)."),
+  conclusao_admissibilidade: ConclusaoAdmissibilidadeInputSchema.optional()
+    .describe("Bloco D5: Parecer tecnico opinativo preliminar.")
+});
+\end{lstlisting}
+
 % ------------------------------------------------------------------
 \section{Modelagem das Regras Normativas do ROD}
 \label{sec:modelagem_regras}
 % ------------------------------------------------------------------
 
-A validação de processos administrativos em Instituições Federais de Ensino impõe
-a conformidade com normativas densas e dinâmicas. No âmbito do IFS, o Regulamento
-da Organização Didática (ROD) possui como diploma-matriz a Resolução
-nº~35/2016/\allowbreak CS/\allowbreak IFS, complementada e atualizada pelas deliberações
-posteriores do Conselho Superior:
-\begin{itemize}
-    \item \textbf{Resolução nº 43/2017/CS/IFS:} Atualizou disposições regimentais
-    referentes à prova final e conselho de classe (Arts. 75 e 77);
-    \item \textbf{Resolução nº 23/2019/CS/IFS:} Redefiniu o rito de tramitação
-    do requerimento de proficiência (Art. 39, alínea 'd'), atribuindo à Coordenação
-    e ao Colegiado de Curso a competência deliberativa;
-    \item \textbf{Resolução nº 42/2019/CS/IFS:} Ampliou o limite temporal para
-    concessão de equivalência e aproveitamento de estudos de 5 para \textbf{10 anos}
-    anteriores ao pedido (Art. 41);
-    \item \textbf{Resolução nº 67/2021/CS/IFS:} Revogou expressamente a alínea 's'
-    do inciso I do Art. 39, desonerando o estudante da exigência de manutenção de
-    frequência às aulas durante o trâmite da avaliação.
-\end{itemize}
+\subsection{Regras de trancamento, exame de proficiência e calendário acadêmico}
+\label{sec:catalogo_rn}
 
-Para viabilizar a auditoria computacional determinística, as regras institucionais
-vigentes foram catalogadas em três eixos regimentais estruturados.
-
-\subsection{Regras de Negócio de Trancamento de Matrícula}
-
-As regras referentes a trancamento (Tabela~\ref{tab:rn_trancamento}) baseiam-se nos
-Artigos 24 a 28 do ROD, disciplinando limites de disciplinas remanescentes e vedações
-para estudantes ingressantes ou sob sanção disciplinar.
+Em observância à separação taxonômica entre requisitos de software e regras de
+negócio do domínio \cite{wiegers2013}, o catálogo normativo do IFS totaliza
+20 regras de negócio: 19 regras atômicas extraídas da Resolução
+nº~35/2016/CS/IFS (ROD) e de suas resoluções modificativas (\texttt{D-029}, em
+\texttt{rodRegras.json}), somadas a uma regra temporal paramétrica dinâmica
+(\texttt{RN-TEMP-01}) vinculada ao calendário acadêmico. No subconjunto do ROD,
+dez regras tratam do trancamento de matrícula e de componentes curriculares
+(Tabela~\ref{tab:rn_trancamento}) e nove referem-se ao aproveitamento de estudos
+e exame extraordinário de proficiência (Tabela~\ref{tab:rn_proficiencia}), das
+quais 18 encontram-se vigentes e uma (\texttt{ROD-PROF-07}) permanece registrada
+como revogada para impedir citações indevidas.
 
 \begin{table}[!htbp]
 \centering
-\small
-\caption{Regras de negócio normativas referentes a Trancamento de Matrícula (ROD)}
+\caption{Regras normativas de trancamento de matrícula e de disciplina (\texttt{rodRegras.json})}
 \label{tab:rn_trancamento}
-\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.6cm} X c >{\raggedright\arraybackslash}p{2.8cm}@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.65cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.6cm}@{}}
 \toprule
-\textbf{ID} & \textbf{Dispositivo} & \textbf{Regra de Negócio Derivada} & \textbf{MoSCoW} & \textbf{Integração} \\
+\textbf{ID} & \textbf{Tipo (Cap.~9)} & \textbf{Dispositivo} & \textbf{Definição Operacional Atômica} & \textbf{Situação} \\
 \midrule
-RN-01 & ROD Art. 24, §2º & Trancamento parcial exige permanência em no mínimo duas disciplinas. & Must & Regras e SUAP \\
-RN-02 & ROD Art. 25, §2º, I & Trancamento regular requer conclusão do 1º período com duas aprovações. & Must & Dados do SUAP \\
-RN-03 & ROD Art. 28, Par. Único & Vedado expressamente trancamento parcial no primeiro semestre letivo. & Must & Regras do ROD \\
-RN-04 & ROD Art. 25, §2º, II/III & Vedado trancamento a discente sob processo disciplinar ou suspensão. & Must & Dados do SUAP \\
-RN-05 & ROD Art. 25, §1º & Concessão de trancamento limitada ao período máximo de dois semestres. & Must & Dados do SUAP \\
-RN-06 & ROD Art. 26, §2º & Trancamento não suspende o cômputo do prazo máximo de integralização. & Must & Parecer da Folha A4 \\
-RN-07 & ROD Art. 25, caput & Requerimento de trancamento restrito ao prazo fixado em calendário. & Must & Calendário escolar \\
+\texttt{ROD-TRANC-01} & \textit{Constraint} & Art.~24, \textit{caput} e §1º & Trancamento total aplica-se a técnico subsequente, graduação e pós; parcial aplica-se a graduação e pós. & Ativa \\
+\texttt{ROD-TRANC-02} & \textit{Constraint} & Art.~24, §2º & Trancamento parcial exige permanência mínima em 2 disciplinas da matriz no semestre vigente. & Ativa \\
+\texttt{ROD-TRANC-03} & \textit{Constraint} & Art.~25, §1º & Trancamento total é concedido por até 1 ano letivo (máximo de 12 meses ou 2 semestres). & Ativa \\
+\texttt{ROD-TRANC-04} & \textit{Constraint} & Art.~25, §2º, I & Exige conclusão do 1º período com aprovação comprovada em no mínimo 2 disciplinas. & Ativa \\
+\texttt{ROD-TRANC-05} & \textit{Constraint} & Art.~25, §2º, II e III & Veda trancamento sob processo disciplinar ou suspensão; conferência no SIPAC cabe à CRE. & Ativa \\
+\texttt{ROD-TRANC-06} & \textit{Action enabler} & Art.~26, \textit{caput} & Fora do prazo, admite trancamento apenas por doença, serviço militar ou gestação com parecer oficial. & Ativa \\
+\texttt{ROD-TRANC-07} & \textit{Fact} & Art.~26, §2º & O trancamento não suspende a contagem do prazo máximo de integralização (jubilamento). & Ativa-Inf. \\
+\texttt{ROD-TRANC-08} & \textit{Constraint} & Art.~28, \textit{caput} e par. único & Trancamento de disciplina na graduação exige 2 remanescentes e é vedado no 1º semestre. & Ativa \\
+\texttt{ROD-TRANC-09} & \textit{Computation} & Art.~121 & Prazo máximo de integralização equivale à duração do PPC acrescida de até 50\%. & Ativa-Inf. \\
+\texttt{ROD-TRANC-10} & \textit{Constraint} & Art.~141, III & Discente cumprindo medida disciplinar ativa não pode requerer trancamento durante a penalidade. & Ativa \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor a partir do ROD (IFS, 2016).}
+\fonte{Elaborado pelo autor (2026), com base em \textcite{ifs2016rod} e \textcite{wiegers2013}.}
 \end{table}
 
-\subsection{Regras de Negócio de Exame de Proficiência}
-
-As regras de exame de proficiência (Tabela~\ref{tab:rn_proficiencia}) fundamentam-se
-nos Artigos 39 a 41 do ROD, considerando as alterações vigentes das Resoluções
-nº 23/2019, 42/2019 e 67/2021/CS/IFS.
+No caso dos pedidos de exame extraordinário de proficiência e aproveitamento de
+estudos, a base incorpora as alterações introduzidas pelas Resoluções
+nº~42/2019 e nº~67/2021 (\texttt{D-029}). Destaca-se a preservação explícita da
+regra \texttt{ROD-PROF-07} com marcação \texttt{REVOGADA}, pois modelos de
+linguagem treinados sobre textos públicos de 2016 tendem a invocar a antiga
+exigência de frequência contínua às aulas durante a tramitação do pedido. Já as
+regras \texttt{ROD-PROF-08} e \texttt{ROD-PROF-09} permanecem no catálogo em
+caráter exclusivamente informativo (\texttt{OUT-02}), visto que a análise de
+equivalência entre ementas externas demanda parecer pedagógico docente. A
+Tabela~\ref{tab:rn_proficiencia} detalha as nove regras desse grupo.
 
 \begin{table}[!htbp]
 \centering
-\small
-\caption{Regras de negócio normativas referentes a Exame de Proficiência (ROD)}
+\caption{Regras normativas de exame de proficiência e aproveitamento (\texttt{rodRegras.json})}
 \label{tab:rn_proficiencia}
-\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.6cm} X c >{\raggedright\arraybackslash}p{2.8cm}@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{1.95cm} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.85cm}@{}}
 \toprule
-\textbf{ID} & \textbf{Dispositivo} & \textbf{Regra de Negócio Derivada} & \textbf{MoSCoW} & \textbf{Integração} \\
+\textbf{ID} & \textbf{Tipo (Cap.~9)} & \textbf{Dispositivo} & \textbf{Definição Operacional Atômica} & \textbf{Situação} \\
 \midrule
-RN-08 & ROD Art. 39, I, 'a' & Requerimento restrito aos primeiros 8 dias letivos do semestre. & Must & Calendário escolar \\
-RN-09 & ROD Art. 39, caput & Aproveitamento por proficiência limitado a até 50\% da carga do curso. & Must & Dados do SUAP \\
-RN-10 & ROD Art. 39, I, 'c' & Vedada proficiência em Trabalho de Conclusão de Curso e Estágio. & Must & Regras do ROD \\
-RN-11 & ROD Art. 39, I, 'b' & Vedada proficiência após reprovação anterior perante banca avaliadora. & Must & Dados do SUAP \\
-RN-12 & ROD Art. 39, I, 's' & Revogada pela Resolução nº 67/2021/CS (frequência dispensada no trâmite). & Won't & Revogada \\
-RN-13 & ROD Art. 41 & Aproveitamento restrito a disciplinas dos últimos 10 anos (Res. 42/2019). & Won't & Fora da bancada \\
-RN-14 & ROD Art. 39, II, 'e' & Equivalência exige compatibilidade mínima de 75\% de carga e conteúdo. & Won't & Fora da bancada \\
+\texttt{ROD-PROF-01} & \textit{Constraint} & Art.~39, \textit{caput} & Aproveitamento por proficiência e equivalência limita-se ao teto de 50\% dos componentes do curso. & Ativa \\
+\texttt{ROD-PROF-02} & \textit{Constraint} & Art.~39, I, `a' & Requerimento de proficiência deve ser protocolado em até 8 dias letivos do início do semestre. & Ativa \\
+\texttt{ROD-PROF-03} & \textit{Constraint} & Art.~39, I, `b' & Veda reincidência de pedido de proficiência para disciplina já avaliada nessa modalidade. & Ativa \\
+\texttt{ROD-PROF-04} & \textit{Constraint} & Art.~39, I, `c' & Veda exame de proficiência para TCC, Estágio Supervisionado e Ensino Médio Integrado. & Ativa \\
+\texttt{ROD-PROF-05} & \textit{Constraint} & Art.~39, I, `e' (Res.~67/21) & Exige matrícula ativa na turma e banca examinadora de 2 docentes presidida pelo titular. & Ativa-Inf. \\
+\texttt{ROD-PROF-06} & \textit{Inference} & Art.~39, I, `m' & Aprovação requer média mínima igual a 6,0 pontos, sem direito a recurso contra o resultado. & Ativa-Inf. \\
+\texttt{ROD-PROF-07} & \textit{Fact} & Art.~39, I, `s' (Res.~67/21) & Obrigatoriedade de frequência contínua durante a tramitação foi revogada e não gera impedimento. & Revogada \\
+\texttt{ROD-PROF-08} & \textit{Constraint} & Art.~39, II, `e' & Equivalência externa exige 75\% de compatibilidade de conteúdo e carga horária (\texttt{OUT-02}). & Inf. (\texttt{OUT-02}) \\
+\texttt{ROD-PROF-09} & \textit{Constraint} & Art.~41 (Res.~42/19) & Disciplina externa para equivalência deve ter sido concluída há no máximo 10 anos (\texttt{OUT-02}). & Inf. (\texttt{OUT-02}) \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor a partir do ROD e resoluções complementares (IFS, 2016, 2019, 2021).}
+\fonte{Elaborado pelo autor (2026), com base em \textcite{ifs2016rod} e \textcite{wiegers2013}.}
 \end{table}
 
-\subsection{Regras Temporais do Calendário Acadêmico}
-
-A verificação de tempestividade apoia-se nos marcos do Calendário Acadêmico
-Oficial do \textit{Campus} Lagarto (Graduação), mapeados no Levantamento L-002
-e consolidados na base tipada \texttt{calendarioLagarto.json} (Decisão DA-18).
-A Tabela~\ref{tab:rn_calendario} apresenta as regras temporais que delimitam a
-admissibilidade das petições escolares perante os semestres letivos de 2026.
+Além das regras estáticas do ROD, a verificação de tempestividade separa a
+regra dinâmica abstrata (\texttt{RN-TEMP-01}) dos marcos semestrais publicados
+para o Campus Lagarto (\texttt{D-018}). Em
+\texttt{calendario\allowbreak PrazoHelper.ts}, o sistema calcula a diferença em
+dias entre o prazo oficial do processo e a data de referência
+(\texttt{dentro\_do\_prazo = dias\_restantes\_ou\_atraso >= 0}), classificando
+pedidos com saldo negativo como intempestivos e acionando a verificação das
+exceções de \texttt{ROD-TRANC-06} no trancamento ou sinalizando intempestividade
+em proficiência (\texttt{ROD-PROF-02}). A Tabela~\ref{tab:rn_calendario}
+apresenta a regra paramétrica e as duas instâncias letivas vigentes.
 
 \begin{table}[!htbp]
 \centering
-\small
-\caption{Regras de negócio temporais baseadas no Calendário Acadêmico Oficial}
+\caption{Regra temporal dinâmica \texttt{RN-TEMP-01} e instâncias do Campus Lagarto}
 \label{tab:rn_calendario}
-\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.6cm} X c >{\raggedright\arraybackslash}p{2.8cm}@{}}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{1.2cm} >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{2.25cm} >{\centering\arraybackslash}p{2.25cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{ID} & \textbf{Marco Oficial} & \textbf{Regra Regimental de Prazo} & \textbf{MoSCoW} & \textbf{Integração} \\
+\textbf{Semestre Letivo} & \textbf{ID SUAP} & \textbf{Início das Aulas} & \textbf{Limite Trancamento} & \textbf{Limite Proficiência} & \textbf{Regra de Aplicação} \\
 \midrule
-RN-15 & Calendário 2026.1 & Prazo limite para requerimento de trancamento fixado em 08/04/2026. & Must & Base de calendário \\
-RN-16 & Calendário 2026.1 & Janela limite de 8 dias letivos para proficiência fixada em 19/03/2026. & Must & Base de calendário \\
-RN-17 & Calendário 2026.2 & Aulas em 20/07/2026; proficiência até 29/07/2026; trancamento até 09/09/2026. & Must & Base de calendário \\
+\texttt{2026.1} & 108 & 09/03/2026 & 08/04/2026 & 19/03/2026 & Saldo $\geq 0$ dias = tempestivo; $< 0$ = intempestivo. \\
+\texttt{2026.2} & 138 & 24/08/2026 & 23/09/2026 & 03/09/2026 & Saldo $< 0$ em trancamento exige checar \texttt{ROD-TRANC-06}. \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor a partir do Calendário Acadêmico e API do SUAP (IFS, 2026).}
+\fonte{Elaborado pelo autor (2026), com base em \textcite{ifs2026suap}.}
 \end{table}
 
-{\sloppy O módulo de calendário acadêmico opera por meio da ferramenta
-\texttt{consultar-calendario-academico}, consumindo esses marcos e admitindo
-o envio opcional do parâmetro \texttt{data\_referencia} (formato ISO \texttt{YYYY-MM-DD}).
-Essa parametrização é essencial para viabilizar simulações temporais determinísticas
-durante os testes de conformidade normativa, possibilitando avaliar com rigor a reação
-do sistema tanto em cenários tempestivos quanto intempestivos.\par}
-
-\subsection{Representação em Dupla Camada Semântica e Trade-offs da Modelagem em JSON}
+\subsection{Dupla camada semântica e trade-offs da modelagem em JSON}
 \label{sec:dupla_camada_json}
 
-Para viabilizar a auditoria determinística sem sobrecarregar o modelo de linguagem com
-inferências numéricas propensas a erro, as disposições normativas foram codificadas em
-uma estrutura JSON tipada com dupla camada semântica (Decisão Arquitetural DA-16). Cada
-registro normativo presente na base canônica \texttt{rodRegras.json} articula quatro
-propriedades fundamentais:
-\begin{enumerate}
-    \item \textbf{Camada Literal (\texttt{dispositivo\_literal}):} Armazena a transcrição fiel
-    e \textit{verbatim} do artigo, parágrafo e incisos da Resolução nº~35/2016/CS/IFS.
-    Essa camada é indispensável para assegurar a fé pública administrativa dos pareceres
-    gerados pela Coordenadoria de Registro Escolar (CRE), permitindo a citação formal e
-    exata dos diplomas legais que sustentam o deferimento ou indeferimento, garantindo o
-    direito de ampla defesa ao discente;
-    \item \textbf{Camada Operacional (\texttt{regra\_operacional}):} Tradução pragmática
-    desprovida de arcaísmos jurídicos, formulada em linguagem direta para orientar a etapa
-    de cognição e raciocínio do modelo generativo sem ambiguidades interpretativas;
-    \item \textbf{Rastreabilidade Probatória (\texttt{pagina\_rod}):} Indicação da página
-    física impressa no regulamento oficial do IFS, viabilizando a conferência visual
-    imediata por servidores humanos em eventuais auditorias de conformidade;
-    \item \textbf{Condição Lógica Executável (\texttt{condicao\_logica}):} Dicionário de
-    parâmetros computacionais tipados que formaliza as restrições normativas em expressões
-    avaliáveis deterministicamente pelo servidor (como número mínimo de disciplinas
-    remanescentes $\ge 2$, teto de integralização $\le 50\%$ e prazos decadenciais).
-\end{enumerate}
+Para evitar que o modelo de linguagem interprete livremente textos jurídicos
+longos ou omita condições numéricas, cada entrada de \texttt{rodRegras.json}
+implementa a chamada Dupla Camada Semântica (\texttt{D-016}). A primeira camada
+(\texttt{dispositivo\_\allowbreak literal}) preserva a redação oficial do artigo e
+seu estado de vigência (\texttt{VIGENTE} ou \texttt{REVOGADA}), garantindo
+rastreabilidade documental; a segunda camada
+(\texttt{regra\_\allowbreak operacional}) traduz a norma em condições lógicas,
+limites numéricos fechados (por exemplo, mínimo de 2 disciplinas remanescentes,
+teto de 50\% de aproveitamento e prazo de 8 dias letivos) e instruções de
+conferência.
 
-\subsubsection{Justificativa Arquitetural: Quantidade de Regras e Volatilidade}
-
-A opção de consolidar as normas regimentais em um arquivo canônico JSON desacoplado
-(\texttt{rodRegras.json}), consumido pelo serviço \texttt{RodEstruturadoService} sob
-o padrão \textit{Strategy} (Decisões DA-05 e DA-16), fundamentou-se em dois fatores
-centrais de engenharia de software: a dimensão do corpus regulamentar e o regime de
-volatilidade das informações.
-
-No tocante à \textbf{quantidade de regras}, o recorte metodológico do Produto Mínimo
-Viável (MVP) delimitou-se aos atos de Trancamento de Matrícula e Exame de Proficiência,
-totalizando 19 regras atômicas catalogadas (Tabelas~\ref{tab:rn_trancamento} e
-\ref{tab:rn_proficiencia}). Para um conjunto delimitado e compacto de dispositivos, a
-adoção de um banco de dados relacional dedicado ou de uma infraestrutura vetorial densa
-introduziria custos de manutenção e complexidade acidental desproporcionais, sem
-oferecer ganhos mensuráveis de desempenho.
-
-Em relação à \textbf{volatilidade da informação}, observa-se uma dinâmica assimétrica
-entre o ciclo de vida institucional das normas e o regime de execução do sistema:
-\begin{itemize}
-    \item \textbf{Baixa volatilidade normativa institucional:} As resoluções emanadas pelo
-    Conselho Superior do IFS possuem vigência plurianual e estabilidade jurídica estrita.
-    A Resolução nº~35/2016 vigora há quase uma década, sofrendo deliberações pontuais e
-    espaçadas (como as Resoluções nº~43/2017, 42/2019 e 67/2021). Essa cadência dispensa
-    mecanismos dispendiosos de ingestão contínua em tempo real;
-    \item \textbf{Alta volatilidade na troca de dados em tempo de execução:} Durante a
-    sessão de atendimento ao discente, o protocolo MCP realiza múltiplas trocas dinâmicas
-    de mensagens serializadas em JSON-RPC 2.0 entre o cliente, as ferramentas do servidor
-    e as interfaces visuais. O formato JSON constitui a representação canônica nativa
-    desse ambiente de execução em TypeScript, viabilizando transferência de dados com
-    latência submilissegundo e validação estrita em tempo de compilação e execução via Zod.
-\end{itemize}
-
-\subsubsection{Análise de Trade-offs: Vantagens e Complexidades da Modelagem}
-
-A Tabela~\ref{tab:tradeoffs_rod_json} sintetiza a matriz de vantagens e desvantagens
-decorrentes da modelagem das regras do ROD em formato JSON estruturado.
-
-\begin{table}[!htbp]
-\centering
-\small
-\caption{Matriz analítica de trade-offs da modelagem das regras do ROD em JSON estruturado}
-\label{tab:tradeoffs_rod_json}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Dimensão Analítica} & \textbf{Vantagens Determinísticas (Prós)} & \textbf{Desvantagens e Complexidades (Contras)} \\
-\midrule
-\textbf{Validação e Confiabilidade} &
-Validação booleana imediata em milissegundos ($< 1$~ms) no motor do servidor, sem latência de inferência neural ou de rede. &
-Custo elevado de curadoria humana e esforço inicial de transcrição, exigindo auditoria automatizada (PyMuPDF) contra o PDF oficial. \\
-\addlinespace
-\textbf{Aritmética e Limiares Estritos} &
-Eliminação absoluta de alucinações matemáticas em regras numéricas rígidas (prazos de 8 dias, carga mínima $\ge 2$ matérias, teto de 50\%). &
-Dificuldade em mapear regras condicionais cruzadas e exceções jurídicas encadeadas (ex.: vedação no 1º período versus transferências externas). \\
-\addlinespace
-\textbf{Eficiência de Recursos} &
-Economia drástica de tokens de contexto (300 a 600 tokens por consulta), prevenindo degradação por contexto saturado. &
-Rigidez estática perante alterações normativas do Conselho Superior, exigindo edição manual do código e testes de regressão a cada nova portaria. \\
-\addlinespace
-\textbf{Escalabilidade e Escopo} &
-Alta transparência acadêmica, permitindo inspeção integral da base como artefato de auditoria científica. &
-Escalabilidade restrita a domínios compactos; torna-se proibitivo manter manualmente centenas de resoluções institucionais. \\
-\bottomrule
-\end{tabularx}
-\fonte{Elaborado pelo autor (2026).}
-\end{table}
-
-Entre as \textbf{vantagens determinísticas}, sobressai a eliminação de alucinações
-probabilísticas em regras de corte rígido. Conforme discutido no referencial teórico
-\cite{gao2024rag,soliman2025tabular}, modelos de linguagem frequentemente cometem desvios
-ao avaliar desigualdades aritméticas ou verificar cumulativamente requisitos múltiplos em
-texto corrido. Ao transferir a avaliação de predicados numéricos para o motor determinístico
-do servidor MCP, o sistema assegura conformidade estrita aos limites fixados nos Artigos 24,
-§2º e 39, caput do regulamento. Adicionalmente, a injeção sob demanda apenas dos registros
-pertinentes ao tipo de requerimento peticionado reduz drasticamente o consumo de tokens de
-entrada em comparação a abordagens que inserem capítulos inteiros do PDF, mitigando os
-riscos de degradação do raciocínio em contextos extensos relatados por \textcite{wu2025mcpmark}.
-
-Por outro lado, a abordagem impõe \textbf{desvantagens e desafios de engenharia} relevantes.
-O primeiro obstáculo reside no elevado custo de catalogação e codificação manual: a
-transformação de dispositivos legais redigidos em linguagem jurídica tradicional para
-esquemas formais de tipos exige minuciosa interpretação técnica e mecanismos de verificação
-lexical automatizada para evitar truncamentos ou interpretações espúrias.
-
-O segundo desafio concentra-se na \textbf{complexidade de modelar regras condicionais
-cruzadas e exceções interdependentes}. Normas administrativas raramente operam como
-predicados isolados. Como exemplo paradigmático, o Art.~25, §2º, I do ROD veda o trancamento
-ordinário de matrícula a estudantes do primeiro período letivo que não tenham concluído ao
-menos duas disciplinas com aproveitamento; contudo, discentes ingressantes por transferência
-facultativa ou contemplados com aproveitamento de estudos prévios podem possuir componentes
-curriculares já integralizados no curso de origem, demandando regras de exceção interdependentes
-que vinculam simultaneamente o histórico discente, a modalidade de ingresso e as certidões de
-dispensa. A estruturação dessas teias de precedência e exceções regimentais em árvores de
-decisão JSON estáticas torna-se exponencialmente complexa, ampliando o risco de lacunas em
-cenários atípicos.
-
-Por fim, a modelagem em JSON exibe \textbf{rigidez perante mutações normativas}: o arquivo
-atua como um instantâneo temporal estático (\textit{snapshot}) da regulamentação. Sempre
-que o Conselho Superior promulga nova resolução alterando prazos ou revogando incisos (a
-exemplo da Resolução nº~67/2021, que extinguiu a exigência de frequência da alínea 's'),
-a atualização da base exige intervenção direta do desenvolvedor e reexecução de testes de
-regressão, carecendo de mecanismos de autoatualização direta a partir da leitura de novos
-documentos em PDF. Essa característica confirma a adequação da solução para o escopo
-delimitado desta pesquisa, mas evidencia a necessidade de futuras pesquisas investigarem
-pipelines de extração semi-automatizada e arquiteturas baseadas em grafos de conhecimento
-para cobrir a totalidade do ecossistema regulatório institucional.
+Essa modelagem estruturada em arquivo JSON versionado traz benefícios diretos de
+determinismo, transparência em revisões de código, ausência de custos de
+infraestrutura de banco de dados ou índices vetoriais e eliminação de erros de
+segmentação (\textit{chunking}). Por outro lado, impõe compromissos claros:
+exige curadoria manual diante de novas resoluções institucionais e não escala
+sem adaptações para acervos com centenas de documentos heterogêneos, cenário em
+que uma arquitetura híbrida com recuperação lexical ou semântica se tornaria
+necessária (\texttt{RF-11}).
 
 % ------------------------------------------------------------------
-\section{Fluxos e Modelagem Dinâmica da Solução}
-\label{sec:diagramas_solucao}
-% ------------------------------------------------------------------
-
-A dinâmica operacional do protótipo e as interações entre o estudante, o assistente
-inteligente e os serviços institucionais são formalizadas a seguir por meio de dois
-modelos dinâmicos de engenharia de software: o Diagrama de Casos de Uso e o Diagrama de
-Sequência.
-
-\subsection{Diagrama de Casos de Uso}
-\label{sec:casos_uso}
-
-O Diagrama de Casos de Uso (Figura~\ref{fig:casos_uso}) delimita as fronteiras
-funcionais do assistente e mapeia as interações do discente com as capacidades
-oferecidas pela solução, evidenciando o papel do provedor de dados acadêmicos
-como ator secundário no fornecimento de dados corporativos ou sintéticos.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.95\textwidth,height=7.2cm,keepaspectratio]{figuras/casos_uso.pdf}
-    \caption{Diagrama de Casos de Uso do assistente acadêmico baseado em MCP e recuperação de contexto.}
-    \label{fig:casos_uso}
-    \fonte{Elaborado pelo autor (2026).}
-\end{figure}
-
-Observa-se que as solicitações de trancamento de matrícula (UC02) e de exame de
-proficiência ou aproveitamento (UC03) incluem compulsoriamente (\textit{include})
-os serviços internos de validação de vedações normativas do ROD, a verificação
-temporal de prazos no calendário acadêmico e a extração do prontuário discente
-via interface \texttt{IAlunoDataProvider}. Adicionalmente, a etapa de inspeção da
-minuta e do parecer preliminar em Folha A4 (UC04) estende (\textit{extend}) os fluxos
-de peticionamento, assegurando a supervisão humana antes da confirmação e
-exportação final do processo (UC05).
-
-\clearpage
-\subsection{Diagrama de Sequência}
-\label{sec:diagrama_sequencia}
-
-O Diagrama de Sequência (Figura~\ref{fig:diagrama_sequencia}) detalha a ordem
-temporal das trocas de mensagens e invocações de ferramentas entre os atores
-e módulos da arquitetura proposta.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=\textwidth,height=9.2cm,keepaspectratio]{figuras/sequencia.pdf}
-    \caption{Diagrama de Sequência da validação normativa e emissão de requerimento.}
-    \label{fig:diagrama_sequencia}
-    \fonte{Elaborado pelo autor (2026).}
-\end{figure}
-
-O fluxo temporal decompõe-se em três fases bem delimitadas:
-\begin{enumerate}
-    \item \textbf{Fase 1 (Recuperação Transacional de Prontuário):} A partir da
-    intenção expressa pelo discente, o modelo orquestrador aciona a ferramenta
-    MCP \texttt{obter-}\allowbreak\texttt{dados-}\allowbreak\texttt{discente}. Em estrita observância à
-    decisão DA-12, a chamada opera sem parâmetros sobre a sessão ativa do usuário
-    autenticado, consultando a abstração \texttt{IAlunoDataProvider} (DA-14) para
-    retornar o histórico e as matrículas ativas de modo estruturado e seguro;
-    \item \textbf{Fase 2 (Auditoria Normativa e Tempestividade):} O modelo aciona a
-    ferramenta \texttt{consultar-}\allowbreak\texttt{regras-}\allowbreak\texttt{rod} para resgatar os critérios da
-    Resolução 35/2016 em dupla camada semântica (DA-16), associada à consulta ao
-    calendário acadêmico (\texttt{consultar-calendario-academico}) para confrontar a
-    tempestividade do pedido perante os prazos regimentais do período letivo;
-    \item \textbf{Fase 3 (Geração da Minuta e Supervisão HITL):} Confirmada a
-    admissibilidade fática, é invocada a ferramenta \texttt{gerar-}\allowbreak\texttt{requerimento}, que
-    produz a minuta oficial e o parecer circunstanciado. A interface reativa renderiza
-    o documento em Folha A4 (MCP App) para que o estudante realize a inspeção e confirme
-    a emissão do protocolo e dos arquivos finais (PDF e JSON).
-\end{enumerate}
-
-\FloatBarrier
-% ------------------------------------------------------------------
-\section{Interface Reativa, Emissão Documental e Protocolo HITL}
+\section{Interface Visual MCP Apps e Supervisão Humana (HITL)}
 \label{sec:interface_hitl}
 % ------------------------------------------------------------------
 
-A interface com o usuário adota a proposta de extensão MCP Apps (SEP-1865),
-permitindo a renderização de componentes visuais ricos diretamente no corpo
-do cliente conversacional por meio do identificador de recurso \texttt{ui://}.
+\subsection{Renderização em Folha Única A4, acessibilidade WCAG 2.2 AA e isolamento CSP}
+\label{sec:folha_unica_acessibilidade}
 
-\subsection{Concepção da Folha Única A4 versus Modelo Histórico da CRE}
-\label{sec:folha_unica_vs_historico}
+A camada de apresentação foi implementada como uma \textit{MCP App}
+(\texttt{SEP-1865}) em React, empacotada de forma autocontida via
+\texttt{mcp-use build --inline} (\texttt{D-004}, \texttt{D-011}). Esse
+empacotamento elimina chamadas a redes de distribuição de conteúdo (CDNs)
+externas em tempo de execução, atendendo às políticas restritivas de
+\textit{Content Security Policy} (CSP) do \textit{iframe} hospedeiro no Claude
+Desktop (\texttt{D-026}). Para evitar barras de rolagem duplicadas no painel,
+desabilitou-se o redimensionamento automático (\texttt{autoResize: false}),
+fixando altura estável de 680~px via \texttt{sendSizeChanged} e encapsulando o
+controle de ampliação em \texttt{CappedWheelWrapper} (15\% por etapa).
 
-A formalização documental confrontou dois paradigmas antagônicos de design
-(Decisão DA-21). O modelo histórico padronizado pela Coordenadoria de Registro
-Escolar (CRE/IFS), documentado no Levantamento L-006, consubstanciava-se em um
-formulário de papel de duas páginas, estruturado para preenchimento manual e
-abrangendo genericamente dezenas de solicitações acadêmicas simultâneas. Esse
-formato apresentava elevado custo cognitivo: dispersão visual, grande quantidade
-de campos vazios não aplicáveis e ausência de mecanismos para integrar pareceres
-técnicos preliminares de conformidade normativa.
+No plano documental, confrontou-se o formulário físico histórico da CRE
+(composto por duas páginas com campos redundantes) com uma proposta digital em
+\textbf{Folha Única A4} (\texttt{D-021}). A versão consolidada reúne, em uma
+única página de impressão, os dados cadastrais recuperados do discente (com CPF
+mascarado e campo de telefone editável quando ausente na API), o objeto do
+requerimento, a exposição de motivos na perspectiva do estudante
+(\texttt{D-036}), o quadro de critérios do ROD auditados, a caixa binária de
+conferência disciplinar no SIPAC pela CRE e duas linhas pautadas para despacho
+ou observações administrativas (\texttt{D-013}).
 
-Em contraposição, a solução implementada adota o modelo de \textbf{Folha Única A4
-Digital Consolidada}. Esse artefato reúne em uma única página canônica todos os
-elementos exigidos para a instrução processual:
-\begin{enumerate}
-    \item \textbf{Cabeçalho Institucional Oficial:} Identificação da autarquia,
-    do \textit{Campus} Lagarto e da Coordenadoria de Curso;
-    \item \textbf{Prontuário Discente Pré-preenchido:} Recuperação automática
-    de nome, matrícula, curso e período via \texttt{obter-dados-discente};
-    \item \textbf{Objeto e Fundamentação Fática:} Exposição de motivos formulada
-    pelo estudante em linguagem natural e estruturada formalmente pelo assistente;
-    \item \textbf{Parecer Circunstanciado de Admissibilidade:} Checklist normativo
-    exibindo a checagem dos artigos pertinentes do ROD e a tempestividade no calendário;
-    \item \textbf{Campo de Despacho Administrativo:} Espaço reservado para
-    deferimento e assinatura eletrônica pela autoridade acadêmica competente.
-\end{enumerate}
+Para ampliar a legibilidade e a usabilidade da interface, adotaram-se critérios
+selecionados inspirados nas diretrizes WCAG 2.2 Nível AA \cite{w3c2023wcag22}
+(\texttt{D-023}):
+razão de contraste cromático de 12,8:1 no texto principal (\texttt{\#0c326f}
+sobre branco, acima do mínimo de 4,5:1), alvos interativos com dimensão mínima
+de 44~px, fechamento de diálogo modal por teclado (\texttt{Escape}), atributos
+ARIA de estado (\texttt{role="status"} e \texttt{role="dialog"}) e remoção
+completa de emojis informais nos documentos exportados em PDF. A exportação
+segue estratégia híbrida (\texttt{D-007}, \texttt{D-020}): renderização no
+cliente via \texttt{html-to-image} e \texttt{jspdf}, sincronizada com o servidor
+por \texttt{POST /output/\allowbreak sync-pdf} para gravação dupla em
+\texttt{.pdf} e \texttt{.json}. A Figura~\ref{fig:minuta_a4_exemplo} apresenta
+um exemplo real de minuta em Folha Única A4 emitida no fluxo interativo sobre
+persona sintética.
 
-Essa abordagem concisa reduz a sobrecarga de inspeção visual pelo discente e
-oferece um documento limpo, auditável e padronizado para apreciação pela banca.
-
-\subsection{Ergonomia, Acessibilidade e Isolamento de Segurança da View}
-\label{sec:ergonomia_seguranca_view}
-
-A construção da View interativa (\texttt{painel-auditoria}) observou diretrizes
-rigorosas de engenharia e acessibilidade digital (DA-20 e DA-23). Para permitir
-a leitura confortável de documentos de alta densidade em telas compactas e
-dispositivos móveis, a interface incorpora a biblioteca \texttt{react-zoom-pan-pinch},
-dotada de contenção deliberada de eventos de rolagem (\textit{wheel events}). Esse
-controle impede que a ampliação da Folha A4 propague comandos involuntários de
-rolagem para a janela externa de chat do cliente hospedeiro (Claude Desktop).
-
-A interface atende aos critérios da norma WCAG 2.2 Nível AA, assegurando contraste
-cromático mínimo de $4{,}5:1$ nos elementos tipográficos, navegação completa por
-teclado com foco visual destacado e rótulos semânticos compatíveis com tecnologias
-assistivas.
-
-No tocante à segurança e estabilidade (DA-11 e DA-26), os clientes MCP Desktop
-executam as Views em um \textit{iframe sandboxed} sob restrições severas de
-\textit{Content Security Policy} (CSP), expressas pela diretiva \texttt{script-src}
-\allowbreak\texttt{'self'} \allowbreak\texttt{'unsafe-inline'}. O carregamento de
-múltiplos fragmentos de script (\textit{chunks}) ou recursos remotos resultava em
-bloqueio de execução. A engenharia do projeto solucionou o desafio configurando um
-processo de empacotamento em linha (\textit{single-file inline bundling}), que
-condensa a totalidade do código React, estilos CSS e ícones em um único arquivo HTML
-autocontido, prevenindo falhas de carregamento e eliminando oscilações visuais de
-redimensionamento (\textit{layout thrashing}).
-
-\subsection{Protocolo de Supervisão Humana (HITL) e Sincronização Cognitiva}
-\label{sec:hitl_model_context}
-
-A governança do sistema apoia-se no princípio de que a inteligência artificial
-atua exclusivamente na assessoria preparatória, sendo vedada qualquer emissão
-processual sem a supervisão e o consentimento explícito do estudante.
-
-Para operacionalizar a revisão, o componente reativo integra-se ao canal
-declarativo \texttt{<ModelContext>} (DA-24), devolvendo em tempo real o estado da
-minuta ao contexto de atenção do modelo. Caso o estudante identifique incorreções,
-o protocolo de supervisão humana (HITL, DA-25) disponibiliza um modal acessível
-estruturado na \textbf{Taxonomia de Três Intenções}:
-\begin{itemize}
-    \item \textbf{Ajustar:} Permite retificar pontualmente elementos da exposição
-    de motivos ou selecionar outro componente curricular para o pedido;
-    \item \textbf{Dúvida:} Estabelece um canal conversacional para esclarecer os
-    fundamentos fáticos que subsidiaram a análise preliminar;
-    \item \textbf{Explicar:} Solicita detalhamento exegético e citação literal
-    dos artigos e parágrafos do ROD aplicados à situação.
-\end{itemize}
-
-O retorno discente é transmitido através do canal \texttt{useSendFollowUp},
-padronizado para reiniciar o ciclo de orquestração de modo transparente.
-A decisão administrativa final permanece sob competência indelegável das
-instâncias acadêmicas regimentais (Coordenação de Curso e Registro Escolar).
-
-% ------------------------------------------------------------------
-\section{Rastreabilidade entre Requisitos, Componentes e Validação}
-\label{sec:rastreabilidade_solucao}
-% ------------------------------------------------------------------
-
-A garantia de que as demandas discentes e disposições regimentais foram
-efetivamente atendidas apoia-se em uma cadeia vertical de rastreabilidade.
-Essa amarração conecta cada necessidade do domínio levantada ao requisito
-correspondente, ao componente oficial do servidor e ao mecanismo de validação
-empregado (Tabela~\ref{tab:rastreabilidade_solucao}).
-
-\begin{table}[!htbp]
+\begin{figure}[!htbp]
 \centering
-\small
-\caption{Matriz de rastreabilidade entre necessidades, requisitos e validação}
-\label{tab:rastreabilidade_solucao}
-\begin{tabularx}{\textwidth}{@{}l X c >{\raggedright\arraybackslash}p{4.0cm} l@{}}
-\toprule
-\textbf{ID} & \textbf{Requisito / Regra} & \textbf{Prioridade} & \textbf{Componente Oficial} & \textbf{Mecanismo de Validação} \\
-\midrule
-RF-01 & Perfil cadastral discente & Must & Ferramenta discente & Identificação civil ($K_{\text{id}}$) \\
-RF-02 & Matrículas ativas do semestre & Must & Ferramenta discente & Caso 2 (Mariana) \\
-RF-07 & Consulta a normas do ROD & Must & Ferramenta de regras & Classificação ($K_{\text{class}}$) \\
-RF-08 & Consulta a marcos de calendário & Must & Ferramenta de calendário & Tempestividade ($K_{\text{restr}}$) \\
-RF-10 & Confronto prévio de impedimentos & Must & Ferramenta de validação & Caso 3 (Lucas) \\
-RF-11 & Elaboração de parecer normativo & Must & Ferramenta de validação & Justificativa legal ($K_{\text{just}}$) \\
-RF-12 & Emissão em Folha Única A4 & Must & View painel de auditoria & Inspeção visual discente \\
-RF-15 & Visualização interativa no chat & Must & View painel de auditoria & Protocolo \texttt{ui://} \\
-RF-18 & Modal HITL de retificação & Must & Modal de ajuste discente & Protocolo de supervisão \\
-RF-21 & Triagem dialógica preliminar & Must & Instruções do LLM & Diálogo pré-emissão \\
-\bottomrule
-\end{tabularx}
-\fonte{Elaborado pelo autor (2026).}
-\end{table}
+\caption{Exemplo de minuta em Folha Única A4 emitida no fluxo interativo (persona sintética)}
+\label{fig:minuta_a4_exemplo}
+\includegraphics[width=0.62\textwidth,keepaspectratio]{figuras/requerimento_claude_desktop_trancamento.pdf}
+\fonte{Elaborado pelo autor (2026), gerado pelo protótipo sobre persona sintética.}
+\end{figure}
 
-\FloatBarrier
-A matriz evidencia o encadeamento causal do projeto: o critério de fundamentação
-da justificativa ($K_{\text{just}}$) vincula-se diretamente ao confronto normativo
-e à emissão de parecer circunstanciado (RF-11), enquanto a conformidade cadastral
-($K_{\text{id}}$) ancora-se na recuperação fidedigna do prontuário (RF-01).
+% TODO (Opcional — Autor): Espaço previsto para eventual inclusão de captura de
+% tela do painel interativo (painel-auditoria.html) em execução no Claude Desktop.
+
+\subsection{Protocolo de supervisão humana e fluxos de interação}
+\label{sec:hitl_fluxos}
+
+A governança ética e operacional do sistema apoia-se no ciclo
+\textit{Human-in-the-Loop} (HITL): nenhuma minuta é considerada pronta para
+protocolo sem inspeção explícita do discente na interface visual. Para evitar
+que o modelo de linguagem perca consciência do documento exibido na tela ou
+alucine alterações após edições manuais no painel, utiliza-se o componente
+\texttt{<ModelContext>} estruturado em quatro blocos semânticos reativos
+(\texttt{D-024}), informando ao modelo o identificador do pleito, o resumo da
+auditoria normativa, o estado atual de revisão do usuário e a diretriz de
+atendimento.
+
+Quando o estudante solicita revisão no modal \texttt{RejectModal}, a interface
+categoriza o retorno em três intenções explícitas despachadas ao chat por meio
+do gancho \texttt{useSendFollowUp} (\texttt{D-025}): (i) retificar campos ou
+redação da minuta; (ii) esclarecer dúvida sobre dispositivo do ROD; ou (iii)
+obter explicação detalhada sobre eventual impedimento sinalizado. Antes mesmo da
+primeira emissão, a triagem dialógica proativa (\texttt{D-027}) orienta o
+modelo a consultar o contexto discente e normativo e a solicitar informações
+omitidas (como modalidade ou justificativa em pedidos fora do prazo).
+
+As interações estruturais e dinâmicas do sistema são sintetizadas em dois
+diagramas complementares. A Figura~\ref{fig:casos_uso} apresenta os casos de
+uso do assistente, evidenciando a atuação do discente sobre consultas, pedidos
+e supervisão HITL e os serviços determinísticos acionados internamente pelo
+servidor. Em sequência, a Figura~\ref{fig:diagrama_sequencia} detalha a troca
+temporal de mensagens entre interface web, orquestrador LLM, servidor MCP,
+provedor discente e motor normativo-temporal ao longo das três fases de um
+atendimento completo.
+
+\begin{figure}[!htbp]
+\centering
+\caption{Diagrama de casos de uso da solução proposta}
+\label{fig:casos_uso}
+\includegraphics[width=0.95\textwidth,height=7.2cm,keepaspectratio]{figuras/casos_uso.pdf}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\caption{Diagrama de sequência do fluxo completo com supervisão humana (HITL)}
+\label{fig:diagrama_sequencia}
+\includegraphics[width=\textwidth,height=9.2cm,keepaspectratio]{figuras/sequencia.pdf}
+\fonte{Elaborado pelo autor (2026).}
+\end{figure}
 
 % ------------------------------------------------------------------
-\section{Validação Técnica do Protótipo e Repositório de Artefatos}
+\section{Validação Técnica, Rastreabilidade e Disponibilização dos Artefatos}
 \label{sec:validacao_tecnica}
 \label{sec:repositorio_codigo}
 % ------------------------------------------------------------------
 
-A validação técnica do protótipo destinou-se a comprovar a integridade operacional
-e a viabilidade de engenharia da arquitetura implementada, distinguindo-se da
-avaliação experimental comparativa da hipótese científica (apresentada no
-Capítulo~\ref{cap:resultados}).
+\subsection{Teste de integração real com SUAP e homologação no Claude Desktop}
+\label{sec:teste_integracao_real}
 
-A bateria de testes técnicos executada contemplou:
-\begin{enumerate}
-    \item \textbf{Conectividade e Protocolo:} Validação do aperto de mãos
-    (\textit{handshake}) MCP sobre STDIO e resposta síncrona às operações
-    \texttt{tools/\allowbreak list} e \texttt{tools/\allowbreak call};
-    \item \textbf{Alternância Transparente de Provedores:} Comprovação de que a
-    interface abstrata \texttt{IAlunoDataProvider} opera indistintamente sobre a
-    API real do SUAP e sobre o repositório de \textit{Golden Personas};
-    \item \textbf{Integridade da Emissão Documental:} Geração sistemática dos
-    arquivos finais, comprovando a criação do PDF canônico e do respectivo JSON
-    estruturado com 100\% de paridade cadastral;
-    \item \textbf{Validação Funcional da Interface:} Verificação dos recursos
-    ergonômicos de pan/zoom e acionamento íntegro do modal HITL no Claude Desktop.
-\end{enumerate}
+Para comprovar o funcionamento ponta a ponta dos adaptadores reais e da
+interface visual antes e fora da amostra experimental sintética, executou-se o
+\textit{Teste 1} (validação técnica de engenharia) em duas frentes. Na primeira,
+o script \texttt{testar-\allowbreak integracao-\allowbreak suap-\allowbreak real.ts}
+autenticou-se via \texttt{JWTAuth} (\texttt{/api/token/pair}) na API de
+produção do SUAP (\texttt{https://suap.ifs.edu.br}) utilizando exclusivamente
+as credenciais do pesquisador em \texttt{.env} local, sem armazenamento de
+registros pessoais no repositório. O provedor real recuperou o perfil discente
+(com CPF mascarado e sinalização explícita das lacunas de telefone e situação
+disciplinar) em 1.225~ms, classificou deterministicamente as disciplinas
+matriculadas em \texttt{2026.2} (\texttt{[OBRIGATORIA]} e \texttt{[TCC]}) pelo
+cruzamento com requisitos de conclusão e recuperou ao vivo o calendário oficial
+(\texttt{ID~138}) em 260~ms, reduzido para 97~ms em consultas subsequentes via
+cache de 30~s.
 
-Para assegurar a reprodutibilidade técnica e o compartilhamento de artefatos
-com a comunidade acadêmica, a implementação completa do servidor MCP, a interface
-visual, os esquemas JSON de regras e os casos de teste padronizados encontram-se
-disponibilizados em repositório público sob licença de código aberto:
-\begin{center}
-\small
-\url{https://github.com/JGustavoCN/tcc-mcp-server}
-\end{center}
-O repositório inclui instruções para execução local, scripts de simulação temporal
-e documentação detalhada das ferramentas implementadas.
+Na segunda frente, validou-se o fluxo completo no cliente Claude Desktop
+conectado ao servidor ativo em terminal (\texttt{npm run serve} e
+\texttt{npm run serve:suap}) por meio do utilitário \texttt{mcp-remote}
+configurado no \texttt{claude\_\allowbreak desktop\_\allowbreak config.json},
+empregando o roteiro parametrizado
+\texttt{demonstracao-\allowbreak trancamento}. Os registros do servidor
+confirmaram a sequência integral de chamadas MCP:
+\texttt{initialize}, \texttt{tools/list}, \texttt{prompts/get},
+\texttt{obter-\allowbreak dados-\allowbreak discente},
+\texttt{consultar-\allowbreak calendario-\allowbreak academico},
+\texttt{consultar-\allowbreak regras-\allowbreak rod},
+\texttt{resources/read} da \textit{View} A4,
+\texttt{gerar-\allowbreak requerimento} (111~ms) e
+\texttt{POST /output/\allowbreak sync-pdf} (68~ms), além do funcionamento do
+ciclo HITL em tela. Essa etapa comprovou a conectividade real e a integridade
+dos contratos, mantendo-se estritamente separada da avaliação comparativa com
+casos sintéticos apresentada no Capítulo~\ref{cap:resultados}.
+
+\subsection{Instrumentação da bancada automatizada de coleta}
+\label{sec:bancada_runner}
+
+Para viabilizar a execução sistemática e reproduzível do experimento fatorial
+delineado no Capítulo~\ref{cap:metodologia}, construiu-se o executor
+automatizado \texttt{runner-tcd.ts} sobre o SDK \texttt{@google/genai}
+(\texttt{v2.32.0}). O componente reutiliza os mesmos esquemas Zod do servidor
+via \texttt{z.to\allowbreak JSONSchema()} (\texttt{D-033}), aplica o isolamento
+das condições $C_1$ a $C_4$ na declaração de ferramentas, impõe pausas entre
+requisições e retomada por \textit{checkpoint} atômico em disco diante de
+limites diários do nível gratuito (\texttt{D-034}), e persiste os blocos
+\texttt{D1} a \texttt{D5} acompanhados de 28 metadados operacionais de
+auditoria. Como artefato complementar de calibração no piloto, desenvolveu-se
+também o script \texttt{gerar-\allowbreak painel-\allowbreak html-\allowbreak avaliacao.ts},
+responsável por gerar o painel de inspeção cega pareado aos oito documentos PDF
+padronizados (\texttt{D-035}).
+
+\subsection{Matriz de rastreabilidade bidirecional e reprodutibilidade}
+\label{sec:rastreabilidade_solucao}
+
+Fechando o ciclo demonstrativo proposto por \textcite{wiegers2013}, a
+rastreabilidade bidirecional vincula cada requisito especificado às decisões
+arquiteturais, aos módulos de código implementados e às evidências objetivas de
+verificação. A Tabela~\ref{tab:rastreabilidade_rf} consolida o rastreamento dos
+doze requisitos funcionais e a Tabela~\ref{tab:rastreabilidade_rnf} apresenta o
+rastreamento dos oito requisitos não funcionais.
+
+\begin{table}[!htbp]
+\centering
+\caption{Matriz de rastreabilidade dos requisitos funcionais (\texttt{RF-01} a \texttt{RF-12})}
+\label{tab:rastreabilidade_rf}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.35cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{ID} & \textbf{ADRs} & \textbf{Módulos Principais} & \textbf{Evidência de Verificação} \\
+\midrule
+\texttt{RF-01} & \texttt{D-012}–\texttt{D-014}, \texttt{D-017} & \texttt{SuapHttp*} / \texttt{MockAluno\allowbreak DataProvider}, \texttt{aluno.ts} & \texttt{test:suap-real}, \texttt{test:pipeline}, \textit{Teste 1} e coleta ($C_3$/$C_4$). \\
+\texttt{RF-02} & \texttt{D-005}, \texttt{D-016}, \texttt{D-029} & \texttt{RodEstruturado\allowbreak Service.ts}, \texttt{rodRegras.json} & \texttt{test:pipeline} (inclui \texttt{ROD-PROF-09}) e coleta ($C_2$/$C_4$). \\
+\texttt{RF-03} & \texttt{D-018} & \texttt{calendarioPrazo\allowbreak Helper.ts}, \texttt{calendario\allowbreak Lagarto.json} & \texttt{test:suap-real} (semestre \texttt{2026.2}), \texttt{test:pipeline} e coleta. \\
+\texttt{RF-04} & \texttt{D-015}, \texttt{D-022}, \texttt{D-036}, \texttt{D-037} & \texttt{index.ts}, \texttt{requerimento.ts}, \texttt{mcpResponse.ts} & \texttt{test:pipeline}, piloto ($N=8$) e coleta principal ($N=204$). \\
+\texttt{RF-05} & \texttt{D-007}, \texttt{D-021}, \texttt{D-030}, \texttt{D-038} & \texttt{requerimentoPdf\allowbreak Generator.ts}, \texttt{runner-tcd.ts} & 8 PDFs do piloto, 204 registros brutos e PDF do \textit{Teste 1}. \\
+\texttt{RF-06} & \texttt{D-027}, \texttt{D-039} & \texttt{server.instructions} em \texttt{index.ts} & Inspeção conversacional no Claude Desktop (\textit{Teste 1}). \\
+\texttt{RF-07} & \texttt{D-004}, \texttt{D-007}, \texttt{D-011}, \texttt{D-023}, \texttt{D-026} & \texttt{view.tsx}, \texttt{A4Paper\allowbreak Document.tsx}, \texttt{usePDFExport.ts} & \texttt{npm run build} e renderização/sync no Claude Desktop. \\
+\texttt{RF-08} & \texttt{D-024}, \texttt{D-025} & \texttt{view.tsx} (\texttt{ModelContext}), \texttt{RejectModal.tsx} & Verificação interativa do ciclo HITL no Claude Desktop. \\
+\texttt{RF-09} & \texttt{D-006}, \texttt{D-014}, \texttt{D-028}, \texttt{D-039} & \texttt{*Provider\allowbreak Factory.ts}, \texttt{demonstracao\allowbreak TrancamentoPrompt.ts} & \texttt{test:suap-real}, \texttt{serve:suap} e \texttt{prompts/get}. \\
+\texttt{RF-10} & Ext. \texttt{D-012}/\texttt{D-017} & Não implementado (planejado) & Especificado nas rotas de \texttt{L-001} (trabalhos futuros). \\
+\texttt{RF-11} & Ext. \texttt{D-005}/\texttt{D-016} & Não implementado (planejado) & Delimitado no Capítulo~\ref{cap:conclusao} (trabalhos futuros). \\
+\texttt{RF-12} & \texttt{D-018}, \texttt{D-019} & Não implementado (planejado) & Especificado em \texttt{D-019} e \texttt{L-002} (cache em disco/multi-campus). \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026), adaptado de \textcite{wiegers2013}.}
+\end{table}
+
+Complementando o mapeamento funcional, a Tabela~\ref{tab:rastreabilidade_rnf}
+rastreia os oito requisitos não funcionais da solução até seus respectivos
+mecanismos de verificação técnica.
+
+\begin{table}[!htbp]
+\centering
+\caption{Matriz de rastreabilidade dos requisitos não funcionais (\texttt{RNF-01} a \texttt{RNF-08})}
+\label{tab:rastreabilidade_rnf}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.35cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{ID} & \textbf{ADRs} & \textbf{Módulos Principais} & \textbf{Evidência de Verificação} \\
+\midrule
+\texttt{RNF-01} & \texttt{D-016}, \texttt{D-022}, \texttt{D-031}, \texttt{D-036} & \texttt{RodEstruturado\allowbreak Service.ts}, \texttt{requerimento.ts}, \texttt{view.tsx} & Auditoria da coleta ($N=204$) e trava opinativa \texttt{D5}. \\
+\texttt{RNF-02} & \texttt{D-002}, \texttt{D-015}, \texttt{D-021}, \texttt{D-037} & \texttt{src/types/*.ts}, \texttt{mcpResponse.ts}, \texttt{calendarioPrazo\allowbreak Helper.ts} & \texttt{npm run typecheck} (0 erros), \texttt{test:pipeline} e piloto ($N=8$). \\
+\texttt{RNF-03} & \texttt{D-021}, \texttt{D-023}, \texttt{D-025}, \texttt{D-035} & \texttt{view.css}, \texttt{PreviewToolbar.tsx}, \texttt{RejectModal.tsx} & Inspeção CSS/ARIA (\texttt{44px}, \texttt{\#0c326f}) e PDFs sem emojis. \\
+\texttt{RNF-04} & \texttt{D-009}, \texttt{D-011}, \texttt{D-014}, \texttt{D-026}, \texttt{D-039} & \texttt{SuapAuthClient.ts}, \texttt{SuapHttpAluno\allowbreak DataProvider.ts} & Auditoria \texttt{git grep} (0 exposições reais) e \texttt{test:suap-real}. \\
+\texttt{RNF-05} & \texttt{D-014}, \texttt{D-015}, \texttt{D-018}, \texttt{D-026} & \texttt{SuapAuthClient.ts}, \texttt{mcp-remote} / \texttt{claude-\allowbreak stdio-\allowbreak bridge.mjs} & Inspeção de \textit{timeout} (15~s / 20~s), \textit{fallback} e captura de erros. \\
+\texttt{RNF-06} & \texttt{D-012}, \texttt{D-030}, \texttt{D-033}, \texttt{D-034} & \texttt{SuapHttp*\allowbreak DataProvider.ts}, \texttt{index.ts} & Logs de latência do \textit{Teste 1} e telemetria do \textit{Teste 3}. \\
+\texttt{RNF-07} & \texttt{D-001}, \texttt{D-003}, \texttt{D-004}, \texttt{D-014}, \texttt{D-037} & \texttt{index.ts}, \texttt{mcp-remote}, \texttt{claude-\allowbreak stdio-\allowbreak bridge.mjs}, \texttt{view.tsx} & \textit{Handshake} e fluxo validados no Claude Desktop e SUAP real. \\
+\texttt{RNF-08} & \texttt{D-002}, \texttt{D-003}, \texttt{D-009}, \texttt{D-011}, \texttt{D-020} & \texttt{package.json}, \texttt{index.ts}, \texttt{view.tsx} & \texttt{npm run build} (\texttt{--inline}) sem dependências remotas. \\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelo autor (2026), adaptado de \textcite{wiegers2013}.}
+\end{table}
+
+Para assegurar reprodutibilidade aberta sem comprometer a evolução contínua do
+protótipo (\texttt{D-039}), os artefatos de código e dados da pesquisa encontram-se
+versionados em repositório Git com marcas imutáveis correspondentes aos marcos
+experimentais: \texttt{v1.0-piloto-n8} (estudo piloto),
+\texttt{v1.0-coleta-n204-codigo} (código da coleta principal) e
+\texttt{v1.0-coleta-n204-dossie} (dossiê consolidado dos ensaios), além da
+\textit{branch} dedicada \texttt{experimento/tcd-n204}. Dessa forma, qualquer
+avaliador pode inspecionar exatamente a versão avaliada de cada componente e
+reproduzir os testes técnicos e experimentais em ambiente local.

@@ -11,18 +11,18 @@ sequenceDiagram
     C->>L: Encaminha mensagem com catálogo de tools
     
     rect rgb(240, 248, 255)
-        Note over L,P: Fase 1: Recuperação Transacional de Prontuário
+        Note over L,P: Fase 1: Recuperação de Dados Discentes
         L->>M: Tool Call: obter-dados-discente() [Sessão Ativa]
         M->>P: Consulta histórico e disciplinas matriculadas
-        P-->>M: Retorna dados acadêmicos sintéticos da persona
-        M-->>L: Prontuário discente estruturado (JSON)
+        P-->>M: Retorna dados acadêmicos (Mock ou SUAP Real)
+        M-->>L: Contexto discente estruturado (JSON)
     end
 
     rect rgb(255, 250, 240)
         Note over L,R: Fase 2: Auditoria Normativa e Tempestividade
         L->>M: Tool Call: consultar-regras-rod(categoria: "TRANCAMENTO")
         M->>R: Recupera artigos 24 a 28 e vedações de ingresso
-        R-->>M: Regras com dupla camada semântica (JSON)
+        R-->>M: Regras em Dupla Camada Semântica (JSON)
         L->>M: Tool Call: consultar-calendario-academico(semestre: "2026.2", tipo: "TRANCAMENTO")
         M->>R: Verifica data limite regimental de trancamento
         R-->>M: Prazo confirmado tempestivo
@@ -31,10 +31,11 @@ sequenceDiagram
 
     rect rgb(240, 255, 240)
         Note over L,C: Fase 3: Geração da Minuta e Supervisão HITL
-        L->>M: Tool Call: gerar-requerimento(tipo: "TRANCAMENTO", disciplina, justificativa)
-        M-->>L: Minuta estruturada e protocolo gerado
-        L-->>C: Resposta explicativa e renderização da Folha A4 (MCP App)
-        C->>D: Exibição da minuta para inspeção visual discente
-        D->>C: Validação e confirmação humana (HITL)
-        C-->>D: Emissão final de protocolo e persistência dupla (PDF + JSON)
+        L->>M: Tool Call: gerar-requerimento(blocos D1 a D5)
+        M-->>L: Saída dual (content + structuredContent)
+        L-->>C: Hidratação da Folha Única A4 (MCP App)
+        C->>D: Inspeção visual, acessibilidade e ações HITL
+        D->>C: Aprovação ou retorno (ModelContext / useSendFollowUp)
+        C->>M: Exportação e sincronização (POST /output/sync-pdf)
+        C-->>D: Persistência dupla (PDF A4 + JSON)
     end

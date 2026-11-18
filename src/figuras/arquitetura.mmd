@@ -22,7 +22,7 @@ flowchart TB
             direction LR
             P1["IAlunoDataProvider<br>(Mock Sintético / SuapHttp)"]
             P4["PdfBuilderService<br>(Persistência Dupla PDF + JSON)"]
-            P3["ICalendarioDataProvider<br>(Snapshot Oficial 2026)"]
+            P3["ICalendarioDataProvider<br>(Mock / SuapHttp 2026)"]
             P2["IRodKnowledgeService<br>(Regras em Dupla Camada)"]
         end
 
@@ -32,14 +32,14 @@ flowchart TB
         T2 <--> P2
     end
 
-    subgraph GroundTruth ["Bases Institucionais de Referência (Ground Truth Sintético)"]
-        direction LR
-        D1[("fixtures-tcd-v0.2.json<br>Golden Personas Sintéticas")]
-        D3[("calendarioLagarto.json<br>Marcos 2026.1 / 2026.2")]
-        D2[("rodRegras.json<br>19 Regras em Dupla Camada")]
-        P1 <--> D1
-        P3 <--> D3
-        P2 <--> D2
-    end
+        subgraph GroundTruth ["Bases Institucionais (Simulador Sintético e API Real SUAP)"]
+            direction LR
+            D1[("fixtures-tcd-v0.2.json /<br>API SUAP (JWTAuth)")]
+            D3[("calendarioLagarto.json /<br>API Calendário SUAP")]
+            D2[("rodRegras.json<br>19 Regras em Dupla Camada")]
+            P1 <--> D1
+            P3 <--> D3
+            P2 <--> D2
+        end
 
-    LLM <--"Chamadas MCP (JSON-RPC sobre STDIO)"--> Tools
+        LLM <--"JSON-RPC (Streamable HTTP + Ponte STDIO)"--> Tools

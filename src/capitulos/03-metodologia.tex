@@ -222,9 +222,9 @@ quatro conjuntos complementares de fontes documentais e técnicas:
     \item \textbf{Especificações Técnicas Abertas:} Estudo da especificação do
     \textit{Model Context Protocol} \cite{mcp2024spec}, de suas revisões para
     transporte \textit{Streamable HTTP}, da proposta de extensão MCP Apps
-    (SEP-1865) e das diretrizes internacionais de acessibilidade WCAG 2.2 Nível
-    AA, somado aos testes exploratórios de parametrização da SDK oficial
-    \texttt{@google/genai}.
+    (SEP-1865) e de critérios selecionados das diretrizes internacionais de
+    acessibilidade WCAG 2.2 Nível AA, somado aos testes exploratórios de
+    parametrização da SDK oficial \texttt{@google/genai}.
 \end{enumerate}
 
 A delimitação do escopo apoiada na vivência do ambiente acadêmico e nos contatos
@@ -354,13 +354,15 @@ sintetizadas na Tabela~\ref{tab:priorizacao-requisitos}:
     em cinco blocos e emissão estruturada (\texttt{RF-04}), exportação em Folha
     Única A4 e registro de auditoria (\texttt{RF-05}), além dos atributos de
     segurança (\texttt{RNF-01}), integridade contratual (\texttt{RNF-02}) e
-    privacidade LGPD (\texttt{RNF-04});
+    segurança da informação com minimização de dados alinhada à LGPD
+    (\texttt{RNF-04});
     \item \textbf{\texttt{Alta-PROT} (9 requisitos):} Capacidades completas do
     protótipo interativo operantes na versão entregue, englobando triagem
     dialógica proativa (\texttt{RF-06}), painel embutido A4 via MCP Apps
     (\texttt{RF-07}), revisão humana HITL em três intenções (\texttt{RF-08}),
     chaveamento dual Mock/SUAP real com roteiro demonstrativo (\texttt{RF-09}) e
-    os atributos de usabilidade WCAG 2.2 AA (\texttt{RNF-03}), robustez
+    os atributos de usabilidade inspirados na WCAG 2.2 AA (\texttt{RNF-03}),
+    robustez
     (\texttt{RNF-05}), desempenho (\texttt{RNF-06}), interoperabilidade
     (\texttt{RNF-07}) e portabilidade local autocontida (\texttt{RNF-08});
     \item \textbf{\texttt{Média-FUT} (3 requisitos):} Extensões documentadas
@@ -627,8 +629,8 @@ técnica de conectividade} realizada no \textit{Teste 1} com credenciais própri
 do autor na API de produção do SUAP (destinada apenas a comprovar o contrato dos
 adaptadores reais fora da amostra avaliada) e os \textbf{ensaios experimentais
 fatoriais} (\textit{Testes 2 e 3}), conduzidos integralmente sobre dados
-sintéticos para resguardar reprodutibilidade e observância estrita à Lei Geral de
-Proteção de Dados Pessoais (LGPD, Lei nº~13.709/2018).
+sintéticos para resguardar reprodutibilidade e alinhamento às salvaguardas da
+Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº~13.709/2018).
 
 % ------------------------------------------------------------------
 \section{Casos de Teste Sintéticos e Padrão de Referência (\textit{Ground Truth})}
@@ -1085,11 +1087,12 @@ respectivas medidas de controle:
     construído.
 \end{itemize}
 
-\subsection{Aspectos éticos e conformidade com a LGPD}
+\subsection{Aspectos éticos e salvaguardas de proteção de dados}
 \label{sec:aspectos_eticos}
 
-A execução do trabalho observou integralmente os preceitos éticos de pesquisa e a
-Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº~13.709/2018):
+A execução do trabalho observou os preceitos éticos de pesquisa e salvaguardas
+técnicas de minimização de dados alinhadas às diretrizes da Lei Geral de
+Proteção de Dados Pessoais (LGPD, Lei nº~13.709/2018):
 \begin{enumerate}
     \item \textbf{Bancada Experimental 100\% Sintética:} Os experimentos
     fatoriais do estudo piloto ($N = 8$) e da coleta principal ($N = 204$)
