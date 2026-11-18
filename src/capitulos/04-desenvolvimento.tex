@@ -281,9 +281,9 @@ arquitetura dual por meio das fábricas de provedores
 \texttt{calendario\allowbreak ProviderFactory}.
 Quando configurado em modo simulado, o servidor consome exclusivamente as
 personas sintéticas em memória, sem qualquer tráfego externo. Quando configurado
-para operação real com o SUAP, a classe \texttt{SuapAuthClient} realiza
+para operação real com o SUAP, a classe \texttt{Suap\allowbreak Auth\allowbreak Client} realiza
 autenticação via \textit{JSON Web Token} (JWT) no \textit{endpoint} oficial
-\texttt{/api/token/pair}, mantendo credenciais e tokens restritos ao arquivo
+\texttt{/api/\allowbreak token/\allowbreak pair}, mantendo credenciais e tokens restritos ao arquivo
 \texttt{.env} local do servidor e renovando automaticamente a sessão diante de
 respostas HTTP~401, sem expor parâmetros de matrícula ou credenciais na
 assinatura da ferramenta \texttt{obter-\allowbreak dados-\allowbreak discente}.
@@ -478,14 +478,14 @@ impedindo que o modelo presuma regularidade não verificada.
 \label{sec:contratos_zod}
 
 Todos os esquemas de entrada e saída das ferramentas são definidos com a
-biblioteca Zod em \texttt{src/types/} (\texttt{aluno.ts}, \texttt{rod.ts},
-\texttt{calendario.ts} e \texttt{requerimento.ts}). Essa fonte única permite
+biblioteca Zod em \texttt{src/\allowbreak types/} (\texttt{aluno.ts}, \texttt{rod.ts},
+\texttt{calendario.\allowbreak ts} e \texttt{requerimento.\allowbreak ts}). Essa fonte única permite
 gerar automaticamente os esquemas JSON consumidos pelo servidor MCP e pela
 bancada experimental via \texttt{z.to\allowbreak JSONSchema()} (\texttt{D-033}),
 eliminando divergências entre ambientes.
 
-Na ferramenta \texttt{gerar-\allowbreak requerimento}, o esquema de entrada
-(\texttt{Gerar\allowbreak Requerimento\allowbreak InputSchema}) organiza a
+Na ferramenta \texttt{gerar-\allowbreak requerimento}, a definição do esquema
+de entrada (\texttt{Gerar\allowbreak Reque\allowbreak rimento\allowbreak Input\allowbreak Schema}) organiza a
 produção do modelo em cinco blocos estruturados, alinhados aos critérios do
 Capítulo~\ref{cap:metodologia}:
 \begin{enumerate}
@@ -506,10 +506,10 @@ Capítulo~\ref{cap:metodologia}:
     perspectiva do estudante (\texttt{texto\_\allowbreak minuta\_\allowbreak formulado},
     até 700 caracteres), vedando afirmações de regularidade disciplinar via SUAP;
     \item \textbf{Bloco \texttt{D5} (\texttt{conclusao\_\allowbreak admissibilidade}):}
-    registra o parecer técnico opinativo preliminar (entre
-    \texttt{PARECER\_\allowbreak FAVORAVEL\_\allowbreak ADMISSIVEL},
-    \texttt{PARECER\_\allowbreak DESFAVORAVEL\_\allowbreak IMPEDIDO} e
-    \texttt{PENDENCIA\_\allowbreak DADOS\_\allowbreak OU\_\allowbreak DOCUMENTOS}),
+    registra o parecer técnico opinativo preliminar nas seguintes categorias:
+    \texttt{PARECER\_\allowbreak FAVO\allowbreak RAVEL\_\allowbreak ADMIS\allowbreak SIVEL},
+    \texttt{PARECER\_\allowbreak DES\allowbreak FAVO\allowbreak RAVEL\_\allowbreak IMPEDIDO} ou
+    a sinalização \texttt{PEN\allowbreak DENCIA\_\allowbreak DADOS\_\allowbreak OU\_\allowbreak DOCU\allowbreak MENTOS},
     sua justificativa (até 350 caracteres), documentos exigidos e setor de
     encaminhamento.
 \end{enumerate}
@@ -798,14 +798,15 @@ conectado ao servidor ativo em terminal (\texttt{npm run serve} e
 configurado no \texttt{claude\_\allowbreak desktop\_\allowbreak config.json},
 empregando o roteiro parametrizado
 \texttt{demonstracao-\allowbreak trancamento}. Os registros do servidor
-confirmaram a sequência integral de chamadas MCP:
-\texttt{initialize}, \texttt{tools/list}, \texttt{prompts/get},
-\texttt{obter-\allowbreak dados-\allowbreak discente},
-\texttt{consultar-\allowbreak calendario-\allowbreak academico},
-\texttt{consultar-\allowbreak regras-\allowbreak rod},
-\texttt{resources/read} da \textit{View} A4,
-\texttt{gerar-\allowbreak requerimento} (111~ms) e
-\texttt{POST /output/\allowbreak sync-pdf} (68~ms), além do funcionamento do
+comprovaram o encadeamento integral das primitivas MCP na sessão:
+inicialização e descoberta (\texttt{initialize}, \texttt{tools/\allowbreak list},
+\texttt{prompts/\allowbreak get}), consultas ao provedor discente
+(\texttt{obter-\allowbreak dados-\allowbreak discente}), ao calendário
+(\texttt{consultar-\allowbreak calendario-\allowbreak academico}) e às normas
+(\texttt{consultar-\allowbreak regras-\allowbreak rod}), carregamento do recurso
+visual (\texttt{resources/\allowbreak read} da \textit{View} A4), emissão
+(\texttt{gerar-\allowbreak requerimento} em 111~ms) e sincronização
+(\texttt{POST /output/\allowbreak sync-pdf} em 68~ms), além do funcionamento do
 ciclo HITL em tela. Essa etapa comprovou a conectividade real e a integridade
 dos contratos, mantendo-se estritamente separada da avaliação comparativa com
 casos sintéticos apresentada no Capítulo~\ref{cap:resultados}.
@@ -843,7 +844,7 @@ rastreamento dos oito requisitos não funcionais.
 \label{tab:rastreabilidade_rf}
 \footnotesize
 \renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.35cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.35cm} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{4.05cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{ID} & \textbf{ADRs} & \textbf{Módulos Principais} & \textbf{Evidência de Verificação} \\
 \midrule
@@ -855,9 +856,9 @@ rastreamento dos oito requisitos não funcionais.
 \texttt{RF-06} & \texttt{D-027}, \texttt{D-039} & \texttt{server.instructions} em \texttt{index.ts} & Inspeção conversacional no Claude Desktop (\textit{Teste 1}). \\
 \texttt{RF-07} & \texttt{D-004}, \texttt{D-007}, \texttt{D-011}, \texttt{D-023}, \texttt{D-026} & \texttt{view.tsx}, \texttt{A4Paper\allowbreak Document.tsx}, \texttt{usePDFExport.ts} & \texttt{npm run build} e renderização/sync no Claude Desktop. \\
 \texttt{RF-08} & \texttt{D-024}, \texttt{D-025} & \texttt{view.tsx} (\texttt{ModelContext}), \texttt{RejectModal.tsx} & Verificação interativa do ciclo HITL no Claude Desktop. \\
-\texttt{RF-09} & \texttt{D-006}, \texttt{D-014}, \texttt{D-028}, \texttt{D-039} & \texttt{*Provider\allowbreak Factory.ts}, \texttt{demonstracao\allowbreak TrancamentoPrompt.ts} & \texttt{test:suap-real}, \texttt{serve:suap} e \texttt{prompts/get}. \\
-\texttt{RF-10} & Ext. \texttt{D-012}/\texttt{D-017} & Não implementado (planejado) & Especificado nas rotas de \texttt{L-001} (trabalhos futuros). \\
-\texttt{RF-11} & Ext. \texttt{D-005}/\texttt{D-016} & Não implementado (planejado) & Delimitado no Capítulo~\ref{cap:conclusao} (trabalhos futuros). \\
+\texttt{RF-09} & \texttt{D-006}, \texttt{D-014}, \texttt{D-028}, \texttt{D-039} & \texttt{*Provider\allowbreak Factory.ts}, \texttt{demonstracao\allowbreak Tranca\allowbreak mento\allowbreak Prompt.ts} & \texttt{test:suap-real}, \texttt{serve:suap} e \texttt{prompts/get}. \\
+\texttt{RF-10} & Ext. \texttt{D-012}/\allowbreak \texttt{D-017} & Não implementado (planejado) & Especificado nas rotas de \texttt{L-001} (trabalhos futuros). \\
+\texttt{RF-11} & Ext. \texttt{D-005}/\allowbreak \texttt{D-016} & Não implementado (planejado) & Delimitado no Capítulo~\ref{cap:conclusao} (trabalhos futuros). \\
 \texttt{RF-12} & \texttt{D-018}, \texttt{D-019} & Não implementado (planejado) & Especificado em \texttt{D-019} e \texttt{L-002} (cache em disco/multi-campus). \\
 \bottomrule
 \end{tabularx}
