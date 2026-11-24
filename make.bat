@@ -5,15 +5,21 @@ set SRC_DIR=src
 set MAIN_FILE=main.tex
 set BUILD_DIR=build
 set FIGURES_DIR=%SRC_DIR%\figuras
+set SLIDES_DIR=slides
+set SLIDES_FILE=apresentacao.tex
 
 if "%1"=="" goto build
 if "%1"=="build" goto build
 if "%1"=="figures" goto figures
 if "%1"=="check" goto check
 if "%1"=="verify" goto check
-if "%1"=="portal" goto portal
-if "%1"=="update" goto update
+if "%1"=="doctor" goto doctor
 if "%1"=="preview" goto preview
+if "%1"=="slides" goto slides
+if "%1"=="portal" goto portal
+if "%1"=="diff" goto diff
+if "%1"=="add-ref" goto addref
+if "%1"=="update" goto update
 if "%1"=="all" goto all
 if "%1"=="clean" goto clean
 if "%1"=="cleanall" goto cleanall
@@ -57,13 +63,15 @@ if %ERRORLEVEL% NEQ 0 (
 )
 
 set HAS_MMD=0
-for %%f in ("%FIGURES_DIR%\*.mmd") do (
-    set HAS_MMD=1
-    echo Compilando %%~nxf -^> %%~nf.pdf...
-    call npx -y @mermaid-js/mermaid-cli -i "%%f" -o "%%~dpnf.pdf" -b transparent
-    where pdfcrop >nul 2>nul
-    if %ERRORLEVEL% EQU 0 (
-        call pdfcrop "%%~dpnf.pdf" "%%~dpnf.pdf" >nul 2>nul
+for %%f in ("%FIGURES_DIR%\*.mmd" "%FIGURES_DIR%\diagramas\*.mmd") do (
+    if exist "%%f" (
+        set HAS_MMD=1
+        echo Compilando %%~nxf -^> %%~nf.pdf...
+        call npx -y @mermaid-js/mermaid-cli -i "%%f" -o "%%~dpnf.pdf" -b transparent
+        where pdfcrop >nul 2>nul
+        if %ERRORLEVEL% EQU 0 (
+            call pdfcrop "%%~dpnf.pdf" "%%~dpnf.pdf" >nul 2>nul
+        )
     )
 )
 
@@ -76,9 +84,10 @@ goto :eof
 
 :build
 echo Compilando %MAIN_FILE%...
+set max_print_line=10000
 latexmk -pdf -silent -interaction=nonstopmode -outdir=%BUILD_DIR% -cd %SRC_DIR%\%MAIN_FILE%
 if %ERRORLEVEL% NEQ 0 (
-    echo [ERRO] Falha na compilacao do LaTeX. Execute '.\make.bat check' para ver detalhes.
+    echo [ERRO] Falha na compilacao do LaTeX. Execute '.\make.bat check --no-build' para ver detalhes.
     exit /b %ERRORLEVEL%
 )
 echo Compilacao concluida. PDF gerado na pasta %SRC_DIR%\%BUILD_DIR%\
@@ -91,7 +100,38 @@ if %ERRORLEVEL% NEQ 0 (
     echo Para executar o diagnostico e auditoria ABNT, instale o Node.js: https://nodejs.org/
     exit /b 1
 )
-node scripts\check.js %2 %3 %4
+node scripts\check.js %2 %3 %4 %5 %6
+goto :eof
+
+:doctor
+where node >nul 2>nul
+if %ERRORLEVEL% NEQ 0 (
+    echo [AVISO] Node.js nao foi encontrado no sistema.
+    echo Para executar o diagnostico completo de dependencias, instale o Node.js: https://nodejs.org/
+    exit /b 1
+)
+node scripts\doctor.js %2 %3 %4 %5 %6
+goto :eof
+
+:preview
+where node >nul 2>nul
+if %ERRORLEVEL% NEQ 0 (
+    echo [AVISO] Node.js nao foi encontrado no sistema.
+    echo Para gerar previas em PNG, instale o Node.js: https://nodejs.org/
+    exit /b 1
+)
+node scripts\preview_page.js %2 %3 %4 %5 %6
+goto :eof
+
+:slides
+echo Compilando slides da banca (%SLIDES_DIR%\%SLIDES_FILE%)...
+set max_print_line=10000
+latexmk -pdf -silent -interaction=nonstopmode -outdir=%BUILD_DIR% -cd %SLIDES_DIR%\%SLIDES_FILE%
+if %ERRORLEVEL% NEQ 0 (
+    echo [ERRO] Falha na compilacao dos slides. Verifique %SLIDES_DIR%\%BUILD_DIR%\apresentacao.log.
+    exit /b %ERRORLEVEL%
+)
+echo Slides gerados com sucesso em: %SLIDES_DIR%\%BUILD_DIR%\apresentacao.pdf
 goto :eof
 
 :portal
@@ -104,6 +144,26 @@ if %ERRORLEVEL% NEQ 0 (
 node scripts\build_portal.js
 goto :eof
 
+:diff
+where node >nul 2>nul
+if %ERRORLEVEL% NEQ 0 (
+    echo [AVISO] Node.js nao foi encontrado no sistema.
+    echo Para gerar o relatorio de mudancas, instale o Node.js: https://nodejs.org/
+    exit /b 1
+)
+node scripts\diff_report.js %2 %3 %4 %5 %6
+goto :eof
+
+:addref
+where node >nul 2>nul
+if %ERRORLEVEL% NEQ 0 (
+    echo [AVISO] Node.js nao foi encontrado no sistema.
+    echo Para importar referencias via DOI, instale o Node.js: https://nodejs.org/
+    exit /b 1
+)
+node scripts\add_doi.js %2 %3 %4 %5 %6
+goto :eof
+
 :update
 where node >nul 2>nul
 if %ERRORLEVEL% NEQ 0 (
@@ -111,27 +171,20 @@ if %ERRORLEVEL% NEQ 0 (
     echo Para atualizar o template automaticamente, instale o Node.js: https://nodejs.org/
     exit /b 1
 )
-node scripts\update_template.js %2 %3 %4
-goto :eof
-
-:preview
-where node >nul 2>nul
-if %ERRORLEVEL% NEQ 0 (
-    echo [AVISO] Node.js nao foi encontrado no sistema.
-    exit /b 1
-)
-node scripts\preview_page.js %2 %3 %4 %5
+node scripts\update_template.js %2 %3 %4 %5 %6
 goto :eof
 
 :clean
 echo Limpando arquivos auxiliares...
 latexmk -c -outdir=%BUILD_DIR% -cd %SRC_DIR%\%MAIN_FILE%
+if exist "%SRC_DIR%\%BUILD_DIR%\*-SAVE-ERROR" del /q "%SRC_DIR%\%BUILD_DIR%\*-SAVE-ERROR" >nul 2>nul
 echo Limpeza de arquivos auxiliares concluida.
 goto :eof
 
 :cleanall
 echo Limpando todos os arquivos gerados (incluindo PDF)...
 latexmk -C -outdir=%BUILD_DIR% -cd %SRC_DIR%\%MAIN_FILE%
+if exist "%SRC_DIR%\%BUILD_DIR%\*-SAVE-ERROR" del /q "%SRC_DIR%\%BUILD_DIR%\*-SAVE-ERROR" >nul 2>nul
 echo Limpeza total concluida.
 goto :eof
 
@@ -141,11 +194,14 @@ echo  Opcoes do script make.bat:
 echo ========================================================
 echo   .\make.bat build    - Compila o LaTeX gerando o PDF final de forma enxuta.
 echo   .\make.bat figures  - Compila os diagramas .mmd em PDF em src\figuras\
-echo   .\make.bat check    - Executa o diagnostico de build, layout, espacamento e ABNT.
-echo   .\make.bat check --floats - Exibe catalogo completo de tabelas e figuras no PDF.
-echo   .\make.bat preview [pags] - Converte paginas em PNG (cache\previews\) para inspecao visual.
+echo   .\make.bat check    - Executa o diagnostico de build, layout, geometria do PDF e ABNT.
+echo   .\make.bat doctor   - Verifica todas as dependencias (LaTeX, Biber, Perl, Node, Poppler, Beamer).
+echo   .\make.bat preview  - Renderiza paginas do PDF em PNG (ex: .\make.bat preview 14 ou --issues).
+echo   .\make.bat slides   - Compila os slides Beamer da banca em slides\build\apresentacao.pdf.
 echo   .\make.bat portal   - Gera o portal web interativo em public\ (GitHub Pages).
-echo   .\make.bat update   - Verifica e sincroniza melhorias do template oficial.
+echo   .\make.bat diff     - Exibe word-diff por secao e gera relatorio visual (--html / --md).
+echo   .\make.bat add-ref  - Importa referencia ABNT via DOI para src\referencias.bib.
+echo   .\make.bat update   - Atualiza o template com seguranca (--auto / --wizard / --dry-run / --rollback).
 echo   .\make.bat all      - Executa figures -^> build -^> clean (pipeline completo)
 echo   .\make.bat clean    - Remove arquivos temporarios (.aux, .log, .bbl, etc).
 echo   .\make.bat cleanall - Remove todos os arquivos gerados (incluindo .pdf).

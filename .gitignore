@@ -53,3 +53,7 @@ cache/
 .DS_Store
 Thumbs.db
 example/
+
+# Adicionado automaticamente pelo update_template.js (Template TCC IFS)
+slides/build/
+docs/pdfs/*.pdf

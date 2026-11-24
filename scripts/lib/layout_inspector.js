@@ -1,12 +1,16 @@
 /**
- * layout_inspector.js - Módulo de Auditoria Inteligente de Flutuadores, Diagramação e PDF para TCC.
+ * layout_inspector.js - Módulo Genérico de Auditoria de Flutuadores, Diagramação e PDF para TCC.
  *
- * Analisa:
- * 1. Mapeamento de flutuadores (tabelas, quadros, figuras) no main.aux e no código LaTeX.
- * 2. Detecção de Float Drift (represamento e tabelas jogadas páginas à frente de suas seções).
- * 3. Detecção de Float Congestion (acúmulo de tabelas em cascata).
- * 4. Validação de proporções geométricas (MediaBox) dos PDFs vetoriais em src/figuras/ (evita efeito selo postal).
- * 5. Auditoria do preâmbulo (src/config.tex) para parâmetros de flutuadores e placeins.
+ * Analisa sem depender de convenções rígidas de nomes de \label:
+ * 1. Preâmbulo (src/config.tex): placeins, barreira de \subsection, frações de flutuadores,
+ *    \brokenpenalty, \pdfminorversion e incompatibilidade com o pacote caption.
+ * 2. Proporções geométricas (/MediaBox) de figuras PDF em src/figuras/ (recursivo, sem Python).
+ * 3. Cruzamento universal de main.toc + main.lot + main.lof + main.aux + arquivos .tex:
+ *    - Catálogo completo de flutuadores (tabelas, figuras, quadros) com arquivo/linha de origem
+ *    - Resolução exata de entradas de main.lot / main.lof -> arquivo .tex e linha do \caption
+ *    - Detecção de Float Drift (vazamento além da seção/subseção de origem)
+ *    - Detecção de Float Congestion (acúmulo de flutuadores em páginas consecutivas)
+ *    - Verificação de especificadores brandos ([htbp] sem '!')
  */
 
 const fs = require('fs');
@@ -19,6 +23,57 @@ class LayoutInspector {
     this.buildDir = path.join(this.srcDir, 'build');
     this.figurasDir = path.join(this.srcDir, 'figuras');
     this.configTexPath = path.join(this.srcDir, 'config.tex');
+
+    // Caches preenchidos por inspectFloats() para reuso no check.js
+    this.lotLineMap = new Map();
+    this.lofLineMap = new Map();
+    this.loqLineMap = new Map();
+    this.floatsByAnchor = new Map();
+    this.floatsByNumberAndType = new Map();
+  }
+
+  /**
+   * Localiza um arquivo auxiliar em src/build/ com fallback para src/ (CI/CD ou Overleaf).
+   */
+  resolveBuildArtifact(filename) {
+    const primary = path.join(this.buildDir, filename);
+    if (fs.existsSync(primary)) return primary;
+    const fallback = path.join(this.srcDir, filename);
+    if (fs.existsSync(fallback)) return fallback;
+    return null;
+  }
+
+  /**
+   * Lista recursivamente arquivos com determinada extensão dentro de um diretório.
+   */
+  walkFiles(dirPath, ext) {
+    const results = [];
+    if (!fs.existsSync(dirPath)) return results;
+    const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+    for (const entry of entries) {
+      const fullPath = path.join(dirPath, entry.name);
+      if (entry.isDirectory()) {
+        results.push(...this.walkFiles(fullPath, ext));
+      } else if (entry.name.toLowerCase().endsWith(ext)) {
+        results.push(fullPath);
+      }
+    }
+    return results;
+  }
+
+  /**
+   * Limpa comandos simples de LaTeX de um título para comparação normalizada.
+   */
+  normalizeTitle(raw) {
+    if (!raw) return '';
+    return raw
+      .replace(/\\ignorespaces\s*/g, '')
+      .replace(/\\(?:textit|textbf|texttt|emph|text|citeonline|cite|textcite)\*?\{([^}]*)\}/g, '$1')
+      .replace(/\\[a-zA-Z]+\s*/g, ' ')
+      .replace(/[{}~$]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
   }
 
   /**
@@ -29,11 +84,11 @@ class LayoutInspector {
       if (!fs.existsSync(filePath)) return null;
       const buf = fs.readFileSync(filePath);
       const content = buf.toString('latin1');
-      const mediaBoxRegex = /\/MediaBox\s*\[\s*([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)\s*\]/;
+      const mediaBoxRegex = /\/MediaBox\s*\[\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s+(-?[0-9.]+)\s+(-?[0-9.]+)\s*\]/;
       const match = content.match(mediaBoxRegex);
       if (match) {
-        const width = parseFloat(match[3]) - parseFloat(match[1]);
-        const height = parseFloat(match[4]) - parseFloat(match[2]);
+        const width = Math.abs(parseFloat(match[3]) - parseFloat(match[1]));
+        const height = Math.abs(parseFloat(match[4]) - parseFloat(match[2]));
         const ratio = width > 0 ? height / width : 1;
         return {
           width: Math.round(width),
@@ -47,54 +102,48 @@ class LayoutInspector {
   }
 
   /**
-   * Inspeciona figuras vetoriais em src/figuras/ e alerta sobre proporções perigosas.
+   * Inspeciona figuras vetoriais PDF em src/figuras/ (incluindo subpastas) e alerta sobre proporções perigosas.
    */
   inspectFigures() {
     const issues = [];
-    if (!fs.existsSync(this.figurasDir)) return issues;
+    const pdfPaths = this.walkFiles(this.figurasDir, '.pdf');
 
-    const files = fs.readdirSync(this.figurasDir);
-    const pdfs = files.filter(f => f.endsWith('.pdf'));
-
-    for (const pdfName of pdfs) {
-      const pdfPath = path.join(this.figurasDir, pdfName);
-      const mmdName = pdfName.replace(/\.pdf$/, '.mmd');
-      const mmdPath = path.join(this.figurasDir, mmdName);
+    for (const pdfPath of pdfPaths) {
+      const relPdf = path.relative(this.rootDir, pdfPath).replace(/\\/g, '/');
+      const mmdPath = pdfPath.replace(/\.pdf$/i, '.mmd');
       const hasMmd = fs.existsSync(mmdPath);
+      const relMmd = hasMmd ? path.relative(this.rootDir, mmdPath).replace(/\\/g, '/') : null;
 
       const dims = this.getPdfMediaBox(pdfPath);
       if (!dims) continue;
 
-      // Proporção excessivamente vertical (altura > 2.2x da largura)
-      // Causa o efeito 'selo postal' no LaTeX ao ser encaixada com restrição de altura
       if (dims.ratio > 2.2) {
         issues.push({
-          file: `src/figuras/${pdfName}`,
-          mmdFile: hasMmd ? `src/figuras/${mmdName}` : null,
+          file: relPdf,
+          mmdFile: relMmd,
           width: dims.width,
           height: dims.height,
           ratio: dims.ratio,
           type: 'SELO_POSTAL_RISK',
           severity: 'WARNING',
-          message: `Figura com proporção vertical extrema (1:${dims.ratio}). Ao ser diagramada em página A4, sua largura encolherá excessivamente para respeitar a altura útil, tornando textos microscópicos e ilegíveis.`,
+          message: `Figura com proporção vertical extrema (1:${dims.ratio}). Em página A4, sua largura pode encolher demais para respeitar a altura útil, tornando textos ilegíveis.`,
           suggestion: hasMmd
-            ? `Reestruture o arquivo ${mmdName} em layout multi-coluna ou grid 2x2 utilizando subgrafos balanceados.`
-            : 'Ajuste a imagem para um formato com largura proporcional (ex: 4:3 ou 16:9).'
+            ? `Reestruture ${relMmd} em layout horizontal/multi-coluna ou use width=\\textwidth, height=0.75\\textheight, keepaspectratio.`
+            : 'Ajuste a imagem para proporção equilibrada (ex: 4:3 ou 16:9) ou limite altura com height=0.75\\textheight, keepaspectratio.'
         });
       }
 
-      // Proporção excessivamente horizontal (largura > 3.8x da altura)
       if (dims.inverseRatio > 3.8) {
         issues.push({
-          file: `src/figuras/${pdfName}`,
-          mmdFile: hasMmd ? `src/figuras/${mmdName}` : null,
+          file: relPdf,
+          mmdFile: relMmd,
           width: dims.width,
           height: dims.height,
           ratio: dims.ratio,
           type: 'ULTRA_WIDE_RISK',
           severity: 'SUGGESTION',
-          message: `Figura com formato ultra-panorâmico (${dims.inverseRatio}:1). Pode gerar vazios verticais excessivos na página.`,
-          suggestion: 'Avalie agrupar elementos verticalmente ou ajustar a escala para manter o equilíbrio visual.'
+          message: `Figura com formato ultra-panorâmico (${dims.inverseRatio}:1). Pode gerar espaços vazios verticais excessivos.`,
+          suggestion: 'Avalie reorganizar os elementos verticalmente ou ajustar a escala para equilibrar a página.'
         });
       }
     }
@@ -103,7 +152,7 @@ class LayoutInspector {
   }
 
   /**
-   * Inspeciona parâmetros de flutuadores e pacotes no preâmbulo (src/config.tex).
+   * Inspeciona parâmetros de flutuadores, tipografia e pacotes no preâmbulo (src/config.tex).
    */
   inspectPreamble() {
     const issues = [];
@@ -118,60 +167,85 @@ class LayoutInspector {
     }
 
     const configContent = fs.readFileSync(this.configTexPath, 'utf-8');
+    // Remove comentários de linha para não dar falso positivo em linhas comentadas
+    const activeConfig = configContent
+      .split(/\r?\n/)
+      .map(l => l.replace(/(^|[^\\])%.*/, '$1'))
+      .join('\n');
 
-    // 1. Verifica presença do placeins com opção section
-    const hasPlaceins = /\\usepackage(\[[^\]]*\])?\{placeins\}/.test(configContent);
-    const hasPlaceinsSection = /\\usepackage\[[^\]]*section[^\]]*\]\{placeins\}/.test(configContent);
+    // 1. Pacote placeins com opção section
+    const hasPlaceins = /\\usepackage(\[[^\]]*\])?\{placeins\}/.test(activeConfig);
+    const hasPlaceinsSection = /\\usepackage\[[^\]]*section[^\]]*\]\{placeins\}/.test(activeConfig);
 
     if (!hasPlaceins) {
       issues.push({
         file: 'src/config.tex',
         type: 'MISSING_PLACEINS',
         severity: 'WARNING',
-        message: "Pacote 'placeins' não está carregado. Tabelas e figuras podem vazar para seções posteriores sem controle.",
-        suggestion: "Adicione '\\usepackage[section]{placeins}' em src/config.tex."
+        message: "Pacote 'placeins' não está carregado. Tabelas e figuras podem vazar para seções posteriores.",
+        suggestion: "Adicione '\\usepackage[section,below]{placeins}' em src/config.tex."
       });
     } else if (!hasPlaceinsSection) {
       issues.push({
         file: 'src/config.tex',
         type: 'PLACEINS_NO_SECTION',
         severity: 'SUGGESTION',
-        message: "O pacote 'placeins' está sem a opção '[section]'. As barreiras automáticas entre seções estão desativadas.",
-        suggestion: "Use '\\usepackage[section]{placeins}' para descarregar flutuadores automaticamente ao término de cada seção."
+        message: "O pacote 'placeins' está sem a opção '[section]'.",
+        suggestion: "Use '\\usepackage[section,below]{placeins}' para conter flutuadores por seção."
       });
     }
 
-    // 2. Verifica calibração de topfraction
-    const topFractionMatch = configContent.match(/\\renewcommand\{\\topfraction\}\{([0-9.]+)\}/);
+    // 2. Barreira automática em \subsection
+    if (!/\\pretocmd\{\\subsection\}\{\\FloatBarrier\}/.test(activeConfig)) {
+      issues.push({
+        file: 'src/config.tex',
+        type: 'NO_SUBSECTION_BARRIER',
+        severity: 'SUGGESTION',
+        message: 'Sem barreira automática de flutuadores em \\subsection; tabelas podem invadir a subseção seguinte.',
+        suggestion: "Adicione '\\usepackage{etoolbox}' e '\\pretocmd{\\subsection}{\\FloatBarrier}{}{}' em src/config.tex."
+      });
+    }
+
+    // 3. Calibração de \topfraction
+    const topFractionMatch = activeConfig.match(/\\renewcommand\{\\topfraction\}\{([0-9.]+)\}/);
     if (!topFractionMatch) {
       issues.push({
         file: 'src/config.tex',
         type: 'DEFAULT_TOPFRACTION',
         severity: 'WARNING',
-        message: "\\topfraction nativo do LaTeX (0.70) pode rejeitar tabelas altas em páginas mistas, causando represamento em cascata.",
-        suggestion: "Adicione '\\renewcommand{\\topfraction}{0.85}' no src/config.tex."
+        message: '\\topfraction padrão do LaTeX (0.70) pode rejeitar tabelas altas em páginas com texto, causando represamento.',
+        suggestion: "Adicione '\\renewcommand{\\topfraction}{0.85}' em src/config.tex."
       });
-    } else {
-      const val = parseFloat(topFractionMatch[1]);
-      if (val < 0.80) {
-        issues.push({
-          file: 'src/config.tex',
-          type: 'LOW_TOPFRACTION',
-          severity: 'SUGGESTION',
-          message: `\\topfraction configurado como ${val}. Recomenda-se >= 0.85 para acomodar tabelas densas em páginas com texto.`,
-          suggestion: "Ajuste para '\\renewcommand{\\topfraction}{0.85}'."
-        });
-      }
+    } else if (parseFloat(topFractionMatch[1]) < 0.80) {
+      issues.push({
+        file: 'src/config.tex',
+        type: 'LOW_TOPFRACTION',
+        severity: 'SUGGESTION',
+        message: `\\topfraction configurado como ${topFractionMatch[1]}. Recomenda-se >= 0.85 para acomodar tabelas densas.`,
+        suggestion: "Ajuste para '\\renewcommand{\\topfraction}{0.85}'."
+      });
     }
 
-    // 3. Verifica se o pacote proibido caption está presente (conflita com memoir)
-    if (/\\usepackage(\[[^\]]*\])?\{caption\}/.test(configContent)) {
+    // 4. \brokenpenalty (evita hifenização cortando virada de página)
+    const brokenPenaltyMatch = activeConfig.match(/\\brokenpenalty\s*=\s*(\d+)/);
+    if (!brokenPenaltyMatch || parseInt(brokenPenaltyMatch[1], 10) < 10000) {
+      issues.push({
+        file: 'src/config.tex',
+        type: 'MISSING_BROKENPENALTY',
+        severity: 'SUGGESTION',
+        message: '\\brokenpenalty=10000 não configurado; palavras hifenizadas podem ser partidas entre páginas.',
+        suggestion: "Adicione '\\brokenpenalty=10000' junto de \\widowpenalty e \\clubpenalty em src/config.tex."
+      });
+    }
+
+    // 5. Pacote proibido caption (conflita com memoir/abntex2)
+    if (/\\usepackage(\[[^\]]*\])?\{caption\}/.test(activeConfig)) {
       issues.push({
         file: 'src/config.tex',
         type: 'PROHIBITED_CAPTION_PACKAGE',
         severity: 'ERROR',
-        message: "O pacote 'caption' é incompatível com a classe 'memoir' e quebra o layout nativo ABNT do template.",
-        suggestion: "Remova '\\usepackage{caption}' e utilize as macros nativas do memoir (\\captionnamefont, \\captiontitlefont, etc.)."
+        message: "O pacote 'caption' é incompatível com a classe 'memoir'/'abntex2' e quebra o layout ABNT.",
+        suggestion: "Remova '\\usepackage{caption}' e use as macros nativas do memoir (\\captionnamefont, \\captiontitlefont)."
       });
     }
 
@@ -179,69 +253,231 @@ class LayoutInspector {
   }
 
   /**
-   * Realiza a auditoria cruzada de flutuadores:
-   * main.aux (página real no PDF) vs src/capitulos/*.tex (declaração, especificador e referências).
+   * Extrai todas as entradas de main.toc (capítulos, seções e subseções com página exata).
+   */
+  parseTocFile() {
+    const tocFile = this.resolveBuildArtifact('main.toc');
+    if (!tocFile) return [];
+
+    const sections = [];
+    const lines = fs.readFileSync(tocFile, 'utf-8').split(/\r?\n/);
+
+    // Ex: \contentsline {section}{\numberline {4.6}Modelagem...}{67}{section.4.6}%
+    // Ex: \contentsline {chapter}{\chapternumberline {4}Desenvolvimento...}{55}{chapter.4}%
+    const tocRegex = /\\contentsline\s*\{(chapter|section|subsection)\}\{(?:\\(?:chapter)?numberline\s*\{([^}]*)\})?(.*)\}\{(\d+)\}\{([^}]*)\}/;
+
+    for (const line of lines) {
+      const m = line.match(tocRegex);
+      if (m) {
+        const level = m[1];
+        const number = (m[2] || '').trim();
+        const rawTitle = (m[3] || '').trim();
+        const page = parseInt(m[4], 10);
+        const anchor = (m[5] || '').trim();
+        sections.push({
+          level,
+          number,
+          title: rawTitle,
+          normTitle: this.normalizeTitle(rawTitle),
+          page,
+          anchor,
+          label: null
+        });
+      }
+    }
+
+    return sections;
+  }
+
+  /**
+   * Extrai entradas de main.lot ou main.lof preservando o número exato da linha no arquivo!
+   */
+  parseListFile(filename, defaultType) {
+    const listFile = this.resolveBuildArtifact(filename);
+    const lineMap = new Map();
+    if (!listFile) return lineMap;
+
+    const lines = fs.readFileSync(listFile, 'utf-8').split(/\r?\n/);
+    // Ex: \contentsline {table}{\numberline {13}{\ignorespaces Regras...}}{68}{table.4.13}%
+    const entryRegex = /\\contentsline\s*\{([^}]+)\}\{\\numberline\s*\{([^}]+)\}\{(.*)\}\}\{(\d+)\}\{([^}]*)\}/;
+
+    lines.forEach((line, idx) => {
+      const m = line.match(entryRegex);
+      if (m) {
+        lineMap.set(idx + 1, {
+          listFile: filename,
+          listLine: idx + 1,
+          envKind: m[1].trim(),
+          type: defaultType,
+          number: m[2].trim(),
+          title: m[3].replace(/\\ignorespaces\s*/g, '').trim(),
+          page: parseInt(m[4], 10),
+          anchor: m[5].trim()
+        });
+      }
+    });
+
+    return lineMap;
+  }
+
+  /**
+   * Resolve uma linha de main.lot, main.lof ou main.loq para a tabela/figura/quadro e o arquivo .tex de origem.
+   */
+  resolveListEntry(listKind, lineNum) {
+    const map = listKind === 'lot' ? this.lotLineMap : (listKind === 'loq' ? this.loqLineMap : this.lofLineMap);
+    if (!map || map.size === 0) return null;
+
+    const entry = map.get(lineNum);
+    if (!entry) return null;
+
+    const floatInfo =
+      (entry.anchor && this.floatsByAnchor.get(entry.anchor)) ||
+      this.floatsByNumberAndType.get(`${entry.type}:${entry.number}`) ||
+      null;
+
+    return {
+      ...entry,
+      label: floatInfo ? floatInfo.label : null,
+      sourceFile: floatInfo ? floatInfo.sourceFile : null,
+      declLine: floatInfo ? floatInfo.declLine : null,
+      captionLine: floatInfo ? floatInfo.captionLine : null
+    };
+  }
+
+  /**
+   * Realiza auditoria cruzada 100% genérica de flutuadores:
+   * main.toc + main.lot + main.lof + main.aux vs código .tex.
    */
   inspectFloats() {
-    let auxFile = path.join(this.buildDir, 'main.aux');
-    if (!fs.existsSync(auxFile)) {
-      const altAux = path.join(this.srcDir, 'main.aux');
-      if (fs.existsSync(altAux)) {
-        auxFile = altAux;
-      } else {
-        return {
-          hasAux: false,
-          floats: [],
-          drifts: [],
-          congestions: [],
-          specifierIssues: []
-        };
-      }
+    this.lotLineMap = this.parseListFile('main.lot', 'Tabela');
+    this.lofLineMap = this.parseListFile('main.lof', 'Figura');
+    this.loqLineMap = this.parseListFile('main.loq', 'Quadro');
+    this.floatsByAnchor = new Map();
+    this.floatsByNumberAndType = new Map();
+
+    const auxFile = this.resolveBuildArtifact('main.aux');
+    if (!auxFile) {
+      return {
+        hasAux: false,
+        floats: [],
+        drifts: [],
+        congestions: [],
+        specifierIssues: []
+      };
     }
 
     const auxContent = fs.readFileSync(auxFile, 'utf-8');
     const auxLines = auxContent.split(/\r?\n/);
 
-    // 1. Extrair seções do aux com hierarquia e rótulos
-    const sections = [];
-    auxLines.forEach(line => {
-      const secMatch = line.match(/\\newlabel\{(sec:[^}]+|chap:[^}]+|subsec:[^}]+)\}\{\{([^}]*)\}\{([^}]*)\}\{([^}]*)\}/);
-      if (secMatch) {
-        sections.push({
-          label: secMatch[1],
-          number: secMatch[2],
-          page: parseInt(secMatch[3], 10),
-          title: secMatch[4]
-        });
-      }
-    });
-    sections.sort((a, b) => a.page - b.page);
+    // 1. Carrega todas as seções/subseções reais do main.toc (independente de \label)
+    const sections = this.parseTocFile();
 
-    // 2. Extrair flutuadores do aux
-    const floatsMap = new Map();
-    auxLines.forEach(line => {
-      const floatMatch = line.match(/\\newlabel\{((?:tab|quadro|fig):[^}]+)\}\{\{([^}]*)\}\{([^}]*)\}\{([^}]*)\}/);
-      if (floatMatch) {
-        const label = floatMatch[1];
-        floatsMap.set(label, {
+    // 2. Mapeia TODOS os \newlabel do main.aux (sem restringir prefixo de nome!)
+    // Formato hyperref: \newlabel{nome}{{num}{pag}{titulo}{ancora}{}}
+    const labelsByName = new Map();
+    const labelsByAnchor = new Map();
+    const newlabelRegex = /\\newlabel\{([^}]+)\}\{\{([^}]*)\}\{([^}]*)\}\{(.*)\}\{([^}]*)\}\{[^}]*\}\}/;
+
+    for (const line of auxLines) {
+      const m = line.match(newlabelRegex);
+      if (!m) continue;
+      const label = m[1].trim();
+      const number = m[2].trim();
+      const page = parseInt(m[3], 10);
+      const title = m[4].trim();
+      const anchor = m[5].trim();
+      if (isNaN(page)) continue;
+
+      const info = { label, number, page, title, anchor };
+      labelsByName.set(label, info);
+      if (anchor) {
+        labelsByAnchor.set(anchor, info);
+      }
+
+      // Vincula label à seção correspondente do ToC, se existir
+      if (/^(chapter|section|subsection)\./.test(anchor)) {
+        const sec = sections.find(s => s.anchor === anchor);
+        if (sec) sec.label = label;
+      }
+    }
+
+    // Se main.toc não existia, faz fallback para seções presentes no main.aux
+    if (sections.length === 0) {
+      for (const info of labelsByName.values()) {
+        if (/^(chapter|section|subsection)\./.test(info.anchor)) {
+          const level = info.anchor.split('.')[0];
+          sections.push({
+            level,
+            number: info.number,
+            title: info.title,
+            normTitle: this.normalizeTitle(info.title),
+            page: info.page,
+            anchor: info.anchor,
+            label: info.label
+          });
+        }
+      }
+    }
+
+    // 3. Monta o registro mestre de flutuadores a partir de main.lot + main.lof + âncoras do main.aux
+    const floatsByKey = new Map();
+
+    const registerFloat = (entry) => {
+      const anchor = entry.anchor || '';
+      const auxInfo = anchor ? labelsByAnchor.get(anchor) : null;
+      const label = entry.label || (auxInfo ? auxInfo.label : null);
+      const mapKey = label || anchor || `${entry.type}:${entry.number}`;
+
+      if (!floatsByKey.has(mapKey)) {
+        const fl = {
           label,
-          number: floatMatch[2],
-          page: parseInt(floatMatch[3], 10),
-          title: floatMatch[4].replace(/\\citeonline\{[^}]+\}/g, '').replace(/\\cite\{[^}]+\}/g, '').trim(),
-          type: label.startsWith('fig:') ? 'Figura' : (label.startsWith('quadro:') ? 'Quadro' : 'Tabela'),
+          anchor,
+          number: entry.number,
+          page: entry.page,
+          title: entry.title || (auxInfo ? auxInfo.title : ''),
+          type: entry.type,
           sourceFile: null,
           declLine: null,
+          captionLine: null,
           specifier: null,
-          sectionLabel: null,
+          sectionLevel: null,
           sectionTitle: null,
+          sectionLabel: null,
           sectionPage: null,
+          sectionIndex: -1,
           references: []
+        };
+        floatsByKey.set(mapKey, fl);
+        if (anchor) this.floatsByAnchor.set(anchor, fl);
+        this.floatsByNumberAndType.set(`${fl.type}:${fl.number}`, fl);
+      }
+    };
+
+    for (const e of this.lotLineMap.values()) registerFloat(e);
+    for (const e of this.lofLineMap.values()) registerFloat(e);
+    for (const e of this.loqLineMap.values()) registerFloat(e);
+
+    // Garante inclusão de flutuadores presentes no .aux mesmo se .lot/.lof não tiverem sido gerados
+    for (const info of labelsByName.values()) {
+      if (/^(table|figure|quadro)\./.test(info.anchor)) {
+        const type = info.anchor.startsWith('figure.')
+          ? 'Figura'
+          : (info.anchor.startsWith('quadro.') ? 'Quadro' : 'Tabela');
+        registerFloat({
+          label: info.label,
+          anchor: info.anchor,
+          number: info.number,
+          page: info.page,
+          title: info.title,
+          type
         });
       }
-    });
+    }
 
-    // 3. Escanear arquivos .tex para correlacionar declaração com a seção local
+    // 4. Escaneia arquivos .tex para correlacionar declaração, linha do \caption, especificador e seção
     const texFiles = this.getTexFiles();
+    const envCounters = { figure: 0, table: 0, quadro: 0 };
+
     for (const filePath of texFiles) {
       const content = fs.readFileSync(filePath, 'utf-8');
       const relPath = path.relative(this.rootDir, filePath).replace(/\\/g, '/');
@@ -250,104 +486,128 @@ class LayoutInspector {
       let currentSec = null;
 
       for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
+        const rawLine = lines[i];
+        const trimmed = rawLine.trim();
+        if (trimmed.startsWith('%')) continue;
+        const line = rawLine.replace(/(^|[^\\])%.*/, '$1');
 
-        // Atualiza seção corrente no arquivo .tex
-        const secHeader = line.match(/\\(chapter|section|subsection)\{([^}]+)\}/);
+        // Atualiza seção/subseção corrente
+        const secHeader = line.match(/\\(chapter|section|subsection)\*?(?:\[[^\]]*\])?\{(.+)\}/);
         if (secHeader) {
-          // Busca rótulo associado na próxima linha se houver
+          const level = secHeader[1];
+          const title = secHeader[2].trim();
           let secLabel = null;
-          if (i + 1 < lines.length) {
-            const nextLabel = lines[i + 1].match(/\\label\{([^}]+)\}/);
-            if (nextLabel) secLabel = nextLabel[1];
+          for (let k = i; k <= Math.min(i + 2, lines.length - 1); k++) {
+            const lm = lines[k].match(/\\label\{([^}]+)\}/);
+            if (lm) {
+              secLabel = lm[1].trim();
+              break;
+            }
           }
-          currentSec = {
-            level: secHeader[1],
-            title: secHeader[2].trim(),
-            label: secLabel,
-            line: i + 1
-          };
+          currentSec = { level, title, normTitle: this.normalizeTitle(title), label: secLabel, line: i + 1 };
         }
 
         // Procura início de ambiente flutuante
-        const envBegin = line.match(/\\begin\{(figure|table)\}(?:\[([^\]]*)\])?/);
+        const envBegin = line.match(/\\begin\{(figure|table|quadro)\}(?:\[([^\]]*)\])?/);
         if (envBegin) {
+          const envKind = envBegin[1];
+          envCounters[envKind]++;
           const specifier = envBegin[2] || '';
+          const typeName = envKind === 'figure' ? 'Figura' : (envKind === 'quadro' ? 'Quadro' : 'Tabela');
+
           let foundLabel = null;
-          for (let j = i; j < Math.min(i + 30, lines.length); j++) {
-            const labelMatch = lines[j].match(/\\label\{([^}]+)\}/);
-            if (labelMatch) {
-              foundLabel = labelMatch[1];
-              break;
-            }
-            if (lines[j].includes(`\\end{${envBegin[1]}}`)) break;
+          let captionLine = i + 1;
+          for (let j = i; j < Math.min(i + 80, lines.length); j++) {
+            const lm = lines[j].match(/\\label\{([^}]+)\}/);
+            if (lm && !foundLabel) foundLabel = lm[1].trim();
+            if (/\\caption(?:\[[^\]]*\])?\{/.test(lines[j])) captionLine = j + 1;
+            if (lines[j].includes(`\\end{${envKind}}`)) break;
           }
 
-          if (foundLabel && floatsMap.has(foundLabel)) {
-            const fl = floatsMap.get(foundLabel);
+          // Encontra o registro correspondente (por label ou fallback por tipo+sequência)
+          let fl = (foundLabel && floatsByKey.get(foundLabel)) || null;
+          if (!fl) {
+            fl = this.floatsByNumberAndType.get(`${typeName}:${envCounters[envKind]}`) || null;
+          }
+
+          if (fl) {
             fl.sourceFile = relPath;
             fl.declLine = i + 1;
+            fl.captionLine = captionLine;
             fl.specifier = specifier;
+            if (foundLabel && !fl.label) fl.label = foundLabel;
+
             if (currentSec) {
-              fl.sectionLabel = currentSec.label;
+              fl.sectionLevel = currentSec.level;
               fl.sectionTitle = currentSec.title;
-              // Busca a página exata da seção no mapeamento do aux
+              fl.sectionLabel = currentSec.label;
+
+              let secIdx = -1;
               if (currentSec.label) {
-                const sObj = sections.find(s => s.label === currentSec.label);
-                if (sObj) fl.sectionPage = sObj.page;
+                secIdx = sections.findIndex(s => s.label === currentSec.label);
               }
-              if (!fl.sectionPage) {
-                const sObj = sections.find(s => s.title && s.title.toLowerCase() === currentSec.title.toLowerCase());
-                if (sObj) fl.sectionPage = sObj.page;
+              if (secIdx === -1) {
+                secIdx = sections.findIndex(
+                  s => s.level === currentSec.level && s.normTitle === currentSec.normTitle
+                );
+              }
+              if (secIdx !== -1) {
+                fl.sectionIndex = secIdx;
+                fl.sectionPage = sections[secIdx].page;
               }
             }
           }
         }
 
-        // Procura referências cruzadas
-        const refMatch = line.matchAll(/\\(?:ref|autoref)\{([^}]+)\}/g);
-        for (const rm of refMatch) {
-          const refKey = rm[1];
-          if (floatsMap.has(refKey)) {
-            floatsMap.get(refKey).references.push({
-              file: relPath,
-              line: i + 1
-            });
+        // Referências cruzadas
+        const refMatches = line.matchAll(/\\(?:ref|autoref|cref|Cref)\{([^}]+)\}/g);
+        for (const rm of refMatches) {
+          const fl = floatsByKey.get(rm[1].trim());
+          if (fl) {
+            fl.references.push({ file: relPath, line: i + 1 });
           }
         }
       }
     }
 
-    const floatsList = Array.from(floatsMap.values());
-    floatsList.sort((a, b) => a.page - b.page);
+    const floatsList = Array.from(floatsByKey.values()).sort((a, b) => a.page - b.page);
 
-    // 4. Análise de Float Drift (Represamento)
+    // 5. Análise de Float Drift e Especificadores
     const drifts = [];
     const specifierIssues = [];
 
     floatsList.forEach(fl => {
-      // Verifica especificadores brandos em tabelas
-      if (fl.specifier && !fl.specifier.includes('!')) {
+      if (fl.specifier && !fl.specifier.includes('!') && !fl.specifier.includes('H')) {
         specifierIssues.push({
           label: fl.label,
           number: fl.number,
+          type: fl.type,
           file: fl.sourceFile,
           line: fl.declLine,
           specifier: fl.specifier,
-          message: `${fl.type} ${fl.number} (${fl.label}) utiliza especificador brando '[${fl.specifier}]'. Recomenda-se '[!htbp]' para conceder maior tolerância ao compilador.`
+          message: `${fl.type} ${fl.number}${fl.label ? ` (${fl.label})` : ''} usa especificador brando '[${fl.specifier}]'. Prefira '[!htbp]' para maior flexibilidade de encaixe.`
         });
       }
 
-      // Se temos a página de início da seção onde ela foi declarada
-      if (fl.sectionPage) {
-        // Encontra onde começa a seção SUBSEQUENTE de mesmo nível ou superior
-        const nextSec = sections.find(s => s.page > fl.sectionPage);
+      if (fl.sectionPage !== null && fl.sectionIndex !== -1) {
+        // Encontra o próximo cabeçalho de mesmo nível ou superior no main.toc
+        const levelRank = { chapter: 1, section: 2, subsection: 3 };
+        const myRank = levelRank[fl.sectionLevel] || 2;
+        let nextBoundary = null;
+        for (let s = fl.sectionIndex + 1; s < sections.length; s++) {
+          const candRank = levelRank[sections[s].level] || 2;
+          if (candRank <= myRank) {
+            nextBoundary = sections[s];
+            break;
+          }
+        }
+
         const pageDiff = fl.page - fl.sectionPage;
+        // Vazou para página ESTRITAMENTE posterior ao início da próxima seção/subseção
+        const leakedBeyondBoundary = nextBoundary && fl.page > nextBoundary.page;
 
-        // Se a tabela caiu 4 ou mais páginas à frente do início da seção, ou se vazou além da próxima seção
-        const leakedBeyondNextSection = nextSec && fl.page > nextSec.page + 1;
-
-        if (leakedBeyondNextSection || pageDiff >= 4) {
+        if (leakedBeyondBoundary || pageDiff >= 5) {
+          const where = fl.sourceFile ? `${fl.sourceFile}:${fl.declLine}` : fl.sectionTitle;
           drifts.push({
             label: fl.label,
             number: fl.number,
@@ -359,15 +619,19 @@ class LayoutInspector {
             sectionPage: fl.sectionPage,
             pdfPage: fl.page,
             pageDiff,
-            severity: pageDiff >= 6 ? 'ERROR' : 'WARNING',
-            message: `${fl.type} ${fl.number} declarada na Seção '${fl.sectionTitle}' (pág. ${fl.sectionPage}), mas impressa na pág. ${fl.page} do PDF (deslocamento de +${pageDiff} páginas).`,
-            suggestion: "Possível represamento na fila de flutuadores. Adicione '\\FloatBarrier' ou '\\clearpage' antes da seção subsequente ou use '[!htbp]'."
+            nextSection: nextBoundary ? `${nextBoundary.number} ${nextBoundary.title}` : null,
+            nextSectionPage: nextBoundary ? nextBoundary.page : null,
+            severity: (leakedBeyondBoundary || pageDiff >= 6) ? 'ERROR' : 'WARNING',
+            message: leakedBeyondBoundary
+              ? `${fl.type} ${fl.number} (${where}) declarada em '${fl.sectionTitle}' (pág. ${fl.sectionPage}) vazou para pág. ${fl.page}, após o início de '${nextBoundary.number} ${nextBoundary.title}' (pág. ${nextBoundary.page}).`
+              : `${fl.type} ${fl.number} (${where}) declarada em '${fl.sectionTitle}' (pág. ${fl.sectionPage}), mas impressa na pág. ${fl.page} (+${pageDiff} págs).`,
+            suggestion: "Adicione '\\FloatBarrier' após o elemento ou ajuste sua altura/especificador '[!htbp]'."
           });
         }
       }
     });
 
-    // 5. Análise de Float Congestion (páginas consecutivas com múltiplos flutuadores)
+    // 6. Análise de Float Congestion (4 ou mais páginas seguidas contendo flutuadores)
     const pageFloatCounts = new Map();
     floatsList.forEach(fl => {
       pageFloatCounts.set(fl.page, (pageFloatCounts.get(fl.page) || 0) + 1);
@@ -386,13 +650,12 @@ class LayoutInspector {
         if (runStart === null) runStart = curPage;
         runLength++;
       } else {
-        // Alerta quando 4 ou mais páginas seguidas tiverem tabelas
-        if (runLength >= 4) {
+        if (runLength >= 3) { // 4+ páginas contínuas
           congestions.push({
             startPage: runStart,
             endPage: curPage,
             count: runLength + 1,
-            message: `Sequência de ${runLength + 1} páginas contínuas com flutuadores (páginas ${runStart} a ${curPage}). Verifique se as tabelas estão distribuídas junto ao texto ou acumuladas em bloco.`
+            message: `Sequência de ${runLength + 1} páginas contínuas com flutuadores (páginas ${runStart} a ${curPage}). Verifique se há acúmulo excessivo de tabelas/figuras com pouco texto entre elas.`
           });
         }
         runStart = null;
