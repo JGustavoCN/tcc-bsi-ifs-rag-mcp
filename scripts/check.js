@@ -437,7 +437,7 @@ class TCCChecker {
           const nomeEnv = envType === 'figure' ? 'Figura' : 'Tabela';
           const lineNum = content.slice(0, match.index).split('\n').length;
 
-          const hasCaption = /\\caption\{/.test(body);
+          const hasCaption = /\\caption(?:\[[^\]]*\])?\{/.test(body);
           const hasFonte = /\\fonte\{/.test(body);
           const hasLabel = /\\label\{/.test(body);
 
@@ -531,7 +531,7 @@ class TCCChecker {
             const cleanLine = codePart
               .replace(/\\cite[a-zA-Z]*(\[[^\]]*\])?\{[^}]*\}/g, ' ')
               .replace(/\b\d+\s*--\s*\d+\b/g, ' ')
-              .replace(/\\caption\{[^}]*\}/g, ' ') // legendas já têm formatação própria
+              .replace(/\\caption(?:\[[^\]]*\])?\{[^}]*\}/g, ' ') // legendas já têm formatação própria
               .replace(/\\fonte\{[^}]*\}/g, ' ');
 
             const dashMatch = cleanLine.match(/(\s+---\s+|\s+--\s+|\b\w+---\w+\b|\b\w+--\w+\b)/);
