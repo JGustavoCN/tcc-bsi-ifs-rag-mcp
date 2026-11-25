@@ -20,18 +20,33 @@ anteriores no setor público educacional investigaram o uso de assistentes
 conversacionais para facilitar o acesso da comunidade acadêmica a informações
 institucionais \cite{feitoza2021,silva2022}.
 
-No Instituto Federal de Sergipe (IFS), a tramitação de requerimentos acadêmicos
-envolve o uso do Sistema Unificado de Administração Pública (SUAP)
-\cite{ifs2026suap}, a observância das disposições do ROD \cite{ifs2016rod} e o
-cumprimento dos prazos previstos nos calendários acadêmicos institucionais.
-Entre os procedimentos regulamentados, destacam-se o Trancamento de Matrícula
-e o Exame de Proficiência, cuja análise depende de critérios normativos e
-janelas temporais específicas. A seleção desses dois processos decorreu do
-exame do fluxo administrativo de requerimentos e de contatos preliminares, de
-caráter informal, com a Coordenação do curso e com a Coordenadoria de Registro
-Escolar (CRE), realizados durante a delimitação do tema. Nesse cenário, esta
-pesquisa investiga como a disponibilização de informações normativas e de dados
-acadêmicos discentes ao modelo de linguagem influencia a conformidade das
+No âmbito administrativo das IFEs, o \textbf{requerimento discente} corresponde
+à solicitação formal protocolada pelo estudante (ou por seu responsável legal)
+junto ao setor de registro escolar para pleitear ato previsto em regulamento,
+devendo ser instruído com a identificação do solicitante, o objeto do pedido e
+a respectiva justificativa \cite{ifs2016rod}. No Instituto Federal de Sergipe
+(IFS), essa tramitação ocorre por intermédio da Coordenadoria de Registro
+Escolar (CRE) no Sistema Unificado de Administração Pública (SUAP)
+\cite{ifs2026suap}, sob observância das disposições do ROD \cite{ifs2016rod} e
+dos prazos fixados nos calendários acadêmicos institucionais. Quando esses
+pedidos são registrados sem validação prévia de requisitos ou em campos de
+texto livre sem padronização \cite{souza2024suap}, eleva-se o risco de omissões
+cadastrais, protocolo intempestivo ou enquadramento em hipóteses vedadas.
+
+Nesse contexto, adota-se operacionalmente como \textbf{conformidade documental}
+a aderência objetiva e verificável da minuta gerada aos requisitos formais e
+normativos aplicáveis ao ato pleiteado. Essa conformidade compreende a exatidão
+da identificação cadastral, a classificação correta da modalidade, a observância
+das restrições e dos prazos do ROD e a citação do amparo normativo pertinente,
+mantendo caráter opinativo sem substituir a deliberação final da autoridade
+institucional. Entre os procedimentos regulamentados, destacam-se o Trancamento
+de Matrícula e o Exame de Proficiência, cuja análise depende de critérios
+normativos e janelas temporais específicas. A seleção desses dois processos
+decorreu do exame do fluxo administrativo de requerimentos e de contatos
+preliminares, de caráter informal, com a Coordenação do curso e com a CRE,
+realizados durante a delimitação do tema. Nesse cenário, esta pesquisa investiga
+como a disponibilização de informações normativas e de dados acadêmicos
+discentes ao modelo de linguagem influencia a conformidade documental das
 minutas geradas para tais requerimentos.
 
 O avanço dos Modelos de Linguagem de Grande Escala (LLMs) ampliou as
@@ -128,52 +143,32 @@ específicos, organizados conforme as etapas de execução da pesquisa:
 
 \textbf{Etapa de Engenharia e Construção do Protótipo:}
 \begin{enumerate}
-    \item \textbf{Realizar} levantamento documental do Regulamento da Organização
-    Didática (ROD), do calendário acadêmico e do formulário institucional da
-    Coordenadoria de Registro Escolar, a fim de identificar e sistematizar as
-    regras, os prazos e os campos aplicáveis aos requerimentos de Trancamento
-    de Matrícula e Exame de Proficiência.
+    \item \textbf{Levantar} as regras regimentais, os prazos acadêmicos e a
+    estrutura do formulário institucional aplicáveis aos requerimentos de
+    Trancamento de Matrícula e Exame de Proficiência.
 
-    \item \textbf{Implementar} um protótipo conversacional que integre um
-    modelo de linguagem a ferramentas de consulta às informações normativas
-    do Regulamento da Organização Didática (ROD) e do calendário acadêmico,
-    bem como a ferramentas de acesso a dados acadêmicos discentes,
-    disponibilizadas por meio do \textit{Model Context Protocol} (MCP).
+    \item \textbf{Implementar} um protótipo conversacional baseado no
+    \textit{Model Context Protocol} (MCP) para integrar o modelo de linguagem às
+    fontes normativas, temporais e discentes.
 
-    \item \textbf{Validar} tecnicamente a comunicação autenticada com a API
-    real do SUAP e o funcionamento das ferramentas MCP em cliente
-    conversacional compatível, por meio de testes de integração realizados pelo
-    pesquisador com sua própria conta institucional, distinguindo essa
-    verificação técnica da avaliação experimental conduzida com dados
-    sintéticos.
+    \item \textbf{Validar} tecnicamente a integração autenticada com a API do
+    SUAP e a operação das ferramentas MCP em cliente conversacional compatível.
 
-    \item \textbf{Modelar} a orquestração das fontes de informação e as
-    descrições das ferramentas (\textit{tool descriptions}), de modo a
-    controlar a disponibilização do contexto normativo-temporal e do contexto
-    cadastral e acadêmico do discente em cada condição experimental, mantendo
-    ativa a ferramenta de emissão estruturada da minuta.
+    \item \textbf{Modelar} a orquestração e o controle de exposição das
+    ferramentas contextuais entre as condições experimentais.
 
-    \item \textbf{Desenvolver} um módulo de apresentação e geração documental
-    capaz de exibir a minuta estruturada em painel visual interativo para
-    conferência sob supervisão humana e exportá-la em folha única A4 no formato
-    PDF, com base no formulário institucional adotado.
+    \item \textbf{Desenvolver} um módulo de apresentação interativa e geração de
+    minutas em formato PDF aderente ao modelo institucional.
 \end{enumerate}
 
 \textbf{Etapa de Avaliação Experimental:}
 \begin{enumerate}[resume]
-    \item \textbf{Construir} um conjunto de dados de avaliação
-    (\textit{dataset}) composto por casos de teste sintéticos para
-    requerimentos de Trancamento de Matrícula (total e parcial) e Exame de
-    Proficiência, contemplando situações relevantes para a aplicação das regras
-    institucionais e a verificação da consistência dos dados acadêmicos.
+    \item \textbf{Construir} um conjunto de casos de teste sintéticos para
+    avaliação dos requerimentos de Trancamento de Matrícula (total e parcial) e
+    Exame de Proficiência.
 
-    \item \textbf{Mensurar e comparar} a Taxa de Conformidade do Documento
-    (TCD), acompanhada dos indicadores complementares de detecção de pendências
-    (TDP) e de falhas críticas (TFC), nas quatro condições experimentais do
-    desenho fatorial $2 \times 2$ (linha de base sem ferramentas de consulta,
-    contexto normativo-temporal isolado, contexto cadastral e acadêmico do
-    discente isolado e contexto integrado), utilizando os mesmos casos de teste
-    e uma rubrica de avaliação calibrada em estudo piloto.
+    \item \textbf{Mensurar e comparar} a conformidade documental e os
+    indicadores de segurança decisória entre as condições experimentais.
 \end{enumerate}
 
 % ------------------------------------------------------------------

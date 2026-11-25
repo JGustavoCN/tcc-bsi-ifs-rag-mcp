@@ -2,7 +2,7 @@
 
 Este diretório centraliza o acervo em PDF das obras bibliográficas do TCC, organizado em **5 subpastas temáticas sem espaços nem acentos** e padronizado no formato `<chave_bibtex>-<titulo-curto>.pdf` em cruzamento com [`src/referencias.bib`](../../src/referencias.bib).
 
-- **Total de PDFs organizados:** `42` arquivos (`35` mapeados diretamente a chaves de `src/referencias.bib` + `7` trabalhos complementares de triagem em IFEs).
+- **Total de PDFs organizados:** `43` arquivos (`36` mapeados diretamente a chaves de `src/referencias.bib` + `7` trabalhos complementares de triagem em IFEs).
 - **Documentos normativos institucionais (`ifs2016rod`):** arquivados em [`resources/institucional/normas/`](../institucional/normas/).
 
 ---
@@ -41,10 +41,11 @@ Este diretório centraliza o acervo em PDF das obras bibliográficas do TCC, org
 
 ---
 
-## 3. Metodologia Científica e Engenharia de Requisitos (`metodologia-e-engenharia/` — 3 PDFs)
+## 3. Metodologia Científica e Engenharia de Requisitos (`metodologia-e-engenharia/` — 4 PDFs)
 
 | Chave BibTeX | Referência | Arquivo PDF Local |
 | :--- | :--- | :--- |
+| `brasil2026cne1` | Brasil / CNE/CP (2026) — Resolução CNE/CP nº 1/2026 (IA na Educação) | [`brasil2026cne1-diretrizes-ia-educacao.pdf`](./metodologia-e-engenharia/brasil2026cne1-diretrizes-ia-educacao.pdf) |
 | `lakatos2003` | Lakatos & Marconi (2003, 5. ed.) — Fundamentos de Metodologia Científica | [`lakatos2003-fundamentos-metodologia-cientifica.pdf`](./metodologia-e-engenharia/lakatos2003-fundamentos-metodologia-cientifica.pdf) |
 | `severino2017` | Severino (2017, 24. ed.) — Metodologia do Trabalho Científico | [`severino2017-metodologia-trabalho-cientifico-24ed.pdf`](./metodologia-e-engenharia/severino2017-metodologia-trabalho-cientifico-24ed.pdf) |
 | `wiegers2013` | Wiegers & Beatty (2013, 3. ed.) — Software Requirements | [`wiegers2013-software-requirements-3ed.pdf`](./metodologia-e-engenharia/wiegers2013-software-requirements-3ed.pdf) |

@@ -221,4 +221,25 @@ continuidade:
     validação humana para atualizar continuamente portarias e resoluções
     modificativas no arquivo estruturado de regras, reduzindo o esforço manual
     de curadoria e garantindo rastreabilidade entre normas vigentes e revogadas.
+
+    \item \textbf{Abertura e padronização de interfaces institucionais pelo IFS:}
+    os entraves enfrentados durante a implementação do servidor MCP evidenciam
+    cinco melhorias estruturais necessárias para que o próprio IFS viabilize
+    integrações oficiais e seguras por clientes conversacionais: (i)~adoção de
+    fluxo OAuth~2.0 com registro dinâmico de clientes e escopos granulares de
+    leitura no SUAP, superando a autenticação pontual via \textit{JSON Web
+    Token} (\texttt{JWTAuth}) com credenciais locais adotada no \textit{Teste~1};
+    (ii)~disponibilização de rotas agregadoras do perfil acadêmico discente,
+    evitando a orquestração paralela de cinco \textit{endpoints} fragmentados
+    para compor o estado completo de matrícula, histórico e integralização
+    (\texttt{D-012}); (iii)~exposição segura de indicadores booleanos de
+    impedimento disciplinar e de histórico prévio de exames de proficiência
+    atualmente restritos ao SIPAC (\texttt{D-013}), preservando o sigilo dos
+    autos sem bloquear a pré-triagem; (iv)~consolidação de \textit{endpoint}
+    estruturado para o calendário acadêmico com contagem explícita de dias
+    letivos e feriados por \textit{campus}, eliminando a fragilidade inicial
+    observada em tentativas de extração HTML sobre o portal público
+    (\texttt{D-018}); e (v)~publicação oficial das normas acadêmicas em formato
+    legível por máquina com controle explícito de dispositivos vigentes e
+    revogados.
 \end{enumerate}

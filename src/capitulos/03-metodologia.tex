@@ -624,6 +624,43 @@ de emissão estruturada (presente em todas as condições):
     preservando o isolamento estrito entre as condições experimentais.
 \end{enumerate}
 
+A orquestração dessas quatro ferramentas apoiou-se na modelagem explícita das
+descrições das ferramentas (\textit{tool descriptions}), das instruções do
+servidor e dos contratos de entrada e saída em esquema JSON gerados a partir de
+esquemas Zod (\texttt{toJSONSchema}), de modo a orientar a invocação autônoma em
+modo \texttt{AUTO} conforme o contexto liberado em cada célula. Embora o filtro
+de exposição mantivesse isoladas as ferramentas de consulta entre $C_1$ e $C_4$,
+os metadados descritivos dos parâmetros de \texttt{gerar-requerimento}
+permaneceram visíveis ao modelo nas quatro condições. Essa característica
+motivou a auditoria forense sobre efeitos de ancoragem lexical (\textit{Schema
+Leakage}, decisão \texttt{D-038}) e a separação pós-coleta entre o contrato
+experimental preservado e a higienização das instruções do servidor interativo
+(\texttt{D-039}), conforme detalhado na Seção~\ref{sec:ameacas_validade} e no
+Capítulo~\ref{cap:resultados}.
+
+No fluxo interativo do protótipo, o módulo de apresentação e geração documental
+recebe os cinco blocos estruturados e exibe a minuta em um painel visual
+integrado (via extensão MCP Apps) para conferência sob supervisão humana antes
+da exportação em folha única A4 no formato PDF, estruturada com base no
+formulário oficial da CRE. Em contrapartida, na bancada experimental em escala,
+a conformidade é aferida diretamente sobre os blocos submetidos à ferramenta
+emissora, reservando-se a geração dos PDFs cegos ao estudo piloto para
+calibração do instrumento avaliativo.
+
+A adoção transversal do formato JSON nos repositórios locais de regras e prazos,
+nos contratos das ferramentas gerados via Zod (\texttt{toJSONSchema}), no
+transporte do protocolo MCP (\texttt{JSON-RPC~2.0}) e nos registros da coleta
+experimental decorreu de três exigências metodológicas complementares: (i)~interoperabilidade
+nativa com as interfaces de chamada de função da SDK utilizada e dos clientes
+MCP compatíveis, evitando conversões intermediárias frágeis; (ii)~determinismo
+estrutural e validação tipada antes da exposição dos dados ao modelo e da
+pontuação dos blocos da minuta, o que não seria assegurado por documentos
+textuais livres sem heurísticas de extração; e (iii)~auditabilidade e controle
+experimental, uma vez que arquivos JSON legíveis e versionados permitem congelar
+\textit{snapshots} idênticos entre as condições $C_1$ a $C_4$ e segregar
+explicitamente o contexto de entrada (\texttt{model\_input}) do gabarito de
+referência (\texttt{reference}).
+
 Ressalta-se de modo taxativo a separação metodológica entre a \textbf{verificação
 técnica de conectividade} realizada no \textit{Teste 1} com credenciais próprias
 do autor na API de produção do SUAP (destinada apenas a comprovar o contrato dos
@@ -1112,6 +1149,41 @@ Proteção de Dados Pessoais (LGPD, Lei nº~13.709/2018):
     laudos opinativos sujeitos à revisão do requerente e à autoridade soberana da
     CRE e das coordenações de curso.
 \end{enumerate}
+
+% ------------------------------------------------------------------
+\subsection{Declaração de transparência no uso de Inteligência Artificial}
+\label{sec:uso_ia_metodologia}
+% ------------------------------------------------------------------
+
+Em observância aos princípios de integridade científica e transparência
+metodológica estabelecidos no art.~28 da Resolução CNE/CP nº~1/2026
+\cite{brasil2026cne1}, registra-se que, para além dos modelos explicitamente
+avaliados como objeto técnico no \textit{Teste~1} (\textit{Claude Haiku~5.5} no
+cliente \textit{Claude Desktop}) e na bancada experimental dos \textit{Testes~2
+e~3} (\texttt{gemini-3.6-flash} no estudo piloto e
+\texttt{gemini-3.5-flash-lite} na coleta principal), o autor utilizou sistemas
+de Inteligência Artificial generativa como apoio instrumental ao longo do
+desenvolvimento da pesquisa. Esse uso concentrou-se nas ferramentas disponíveis no
+ambiente integrado \textit{Antigravity} durante o ano de 2026, abrangendo
+modelos das famílias \textit{Gemini} (3.8 Flash e geração 4) e \textit{Claude}
+(\textit{Sonnet}~5.5 e \textit{Opus}~5.5), além de consultas auxiliares via
+\textit{Claude Desktop} e interface \textit{web} do \textit{GPT}. Tais recursos
+apoiaram a depuração de código TypeScript e de \textit{scripts} da bancada
+experimental, a estruturação de registros de decisões técnicas, a inspeção de
+arquivos de referência e a revisão linguística e normativa de trechos redigidos
+em LaTeX.
+
+Todo artefato produzido com auxílio dessas ferramentas foi submetido a revisão
+crítica e validação determinística pelo autor antes da incorporação ao trabalho.
+Na camada de \textit{software}, os módulos e contratos foram verificados por
+tipagem estrita em TypeScript/Zod, suítes automatizadas de integração
+(\texttt{test:pipeline} e \texttt{test:suap-real}) e compilação monitorada do
+documento (\texttt{make check}). O levantamento das normas do ROD, a modelagem
+da rubrica avaliativa (TCD, TDP e TFC), a curadoria dos 17 casos sintéticos e a
+análise dos 204 ensaios experimentais foram conferidos integralmente frente às
+fontes primárias e aos registros brutos de execução, permanecendo sob inteira
+responsabilidade e autoria intelectual do pesquisador, conforme o parágrafo
+único do art.~28 da referida resolução \cite{brasil2026cne1}.
 
 Delineados a caracterização metodológica, os requisitos do sistema, o arranjo
 fatorial $2 \times 2$, a rubrica avaliativa e os procedimentos experimentais, o
