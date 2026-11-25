@@ -244,7 +244,7 @@ a topologia completa dos componentes e o fluxo de dados entre as camadas.
 \centering
 \caption{Arquitetura do sistema e integração entre cliente, servidor MCP e bases institucionais}
 \label{fig:diagrama_arquitetura}
-\includegraphics[width=0.92\textwidth,height=14cm,keepaspectratio]{figuras/arquitetura.pdf}
+\includegraphics[width=0.92\textwidth,height=14cm,keepaspectratio]{figuras/diagramas/arquitetura.pdf}
 \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
@@ -707,21 +707,19 @@ completa de emojis informais nos documentos exportados em PDF. A exportação
 segue estratégia híbrida (\texttt{D-007}, \texttt{D-020}): renderização no
 cliente via \texttt{html-to-image} e \texttt{jspdf}, sincronizada com o servidor
 por \texttt{POST /output/\allowbreak sync-pdf} para gravação dupla em
-\texttt{.pdf} e \texttt{.json}. A Figura~\ref{fig:minuta_a4_exemplo} apresenta
-um exemplo real de minuta em Folha Única A4 emitida no fluxo interativo sobre
-persona sintética.
+\texttt{.pdf} e \texttt{.json}. A Figura~\ref{fig:painel_auditoria_split} apresenta
+o painel interativo em execução no cliente Claude Desktop (modo \textit{Split}),
+exibindo simultaneamente a barra de ações, a minuta em Folha Única A4 sobre
+persona sintética e o painel lateral de auditoria normativa e prontuário.
 
 \begin{figure}[!htbp]
 \centering
-\caption{Exemplo de minuta em Folha Única A4 emitida no fluxo interativo (persona sintética)}
-\label{fig:minuta_a4_exemplo}
-\includegraphics[width=0.62\textwidth,keepaspectratio]{figuras/requerimento_claude_desktop_trancamento.pdf}
-\fonte{Elaborado pelo autor (2026), gerado pelo protótipo sobre persona sintética.}
+\caption{Painel interativo em modo \textit{Split} no Claude Desktop: Folha Única A4, barra de ações e auditoria do ROD}
+\label{fig:painel_auditoria_split}
+\includegraphics[width=0.88\textwidth,keepaspectratio]{figuras/capturas/print_painel_split.png}
+\fonte{Elaborado pelo autor (2026), capturado em execução no Claude Desktop sobre persona sintética.}
 \end{figure}
 \FloatBarrier
-
-% TODO (Opcional — Autor): Espaço previsto para eventual inclusão de captura de
-% tela do painel interativo (painel-auditoria.html) em execução no Claude Desktop.
 
 \subsection{Protocolo de supervisão humana e fluxos de interação}
 \label{sec:hitl_fluxos}
@@ -743,7 +741,17 @@ redação da minuta; (ii) esclarecer dúvida sobre dispositivo do ROD; ou (iii)
 obter explicação detalhada sobre eventual impedimento sinalizado. Antes mesmo da
 primeira emissão, a triagem dialógica proativa (\texttt{D-027}) orienta o
 modelo a consultar o contexto discente e normativo e a solicitar informações
-omitidas (como modalidade ou justificativa em pedidos fora do prazo).
+omitidas (como modalidade ou justificativa em pedidos fora do prazo). A
+Figura~\ref{fig:modal_hitl_revisao} ilustra a janela modal \texttt{RejectModal}
+com as três intenções estruturadas e os atalhos rápidos de interação.
+
+\begin{figure}[!htbp]
+\centering
+\caption{Modal de supervisão humana (\texttt{RejectModal}) com seleção de intenção e atalhos de interação}
+\label{fig:modal_hitl_revisao}
+\includegraphics[width=0.80\textwidth,keepaspectratio]{figuras/capturas/print_modal_hitl.png}
+\fonte{Elaborado pelo autor (2026), capturado no fluxo de supervisão humana (HITL) sobre persona sintética.}
+\end{figure}
 
 As interações estruturais e dinâmicas do sistema são sintetizadas em dois
 diagramas complementares. A Figura~\ref{fig:casos_uso} apresenta os casos de
@@ -758,7 +766,7 @@ atendimento completo.
 \centering
 \caption{Diagrama de casos de uso da solução proposta}
 \label{fig:casos_uso}
-\includegraphics[width=0.95\textwidth,height=7.2cm,keepaspectratio]{figuras/casos_uso.pdf}
+\includegraphics[width=0.95\textwidth,height=7.2cm,keepaspectratio]{figuras/diagramas/casos_uso.pdf}
 \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
@@ -766,7 +774,7 @@ atendimento completo.
 \centering
 \caption{Diagrama de sequência do fluxo completo com supervisão humana (HITL)}
 \label{fig:diagrama_sequencia}
-\includegraphics[width=\textwidth,height=9.2cm,keepaspectratio]{figuras/sequencia.pdf}
+\includegraphics[width=\textwidth,height=9.2cm,keepaspectratio]{figuras/diagramas/sequencia.pdf}
 \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
@@ -811,7 +819,17 @@ visual (\texttt{resources/\allowbreak read} da \textit{View} A4), emissão
 (\texttt{POST /output/\allowbreak sync-pdf} em 68~ms), além do funcionamento do
 ciclo HITL em tela. Essa etapa comprovou a conectividade real e a integridade
 dos contratos, mantendo-se estritamente separada da avaliação comparativa com
-casos sintéticos apresentada no Capítulo~\ref{cap:resultados}.
+casos sintéticos apresentada no Capítulo~\ref{cap:resultados}. A
+Figura~\ref{fig:minuta_suap_real} apresenta a minuta em Folha Única A4 emitida
+nessa validação sobre dados reais anonimizados da API do SUAP.
+
+\begin{figure}[!htbp]
+\centering
+\caption{Minuta em Folha Única A4 emitida no \textit{Teste 1} sobre dados reais anonimizados da API do SUAP}
+\label{fig:minuta_suap_real}
+\includegraphics[width=0.62\textwidth,keepaspectratio]{figuras/capturas/requerimento_suap_real_trancamento.pdf}
+\fonte{Elaborado pelo autor (2026), gerado pelo protótipo sobre dados reais anonimizados (LGPD).}
+\end{figure}
 
 \subsection{Instrumentação da bancada automatizada de coleta}
 \label{sec:bancada_runner}
