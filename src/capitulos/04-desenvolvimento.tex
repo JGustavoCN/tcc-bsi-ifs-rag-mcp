@@ -469,10 +469,14 @@ aplica filtragem e mascaramento antes de compor a carga de retorno, exibindo o
 CPF em formato parcialmente oculto (por exemplo, \texttt{***.456.789-**},
 ilustração fictícia) e mantendo senhas e tokens JWT restritos às variáveis de
 ambiente locais. Quando um atributo não é disponibilizado pela API estudantil
-do SUAP, como telefone opcional ou situação disciplinar no SIPAC, o adaptador
-registra marcadores explícitos (\texttt{null} ou
-\texttt{NAO\_\allowbreak DISPONIVEL\_\allowbreak NA\_\allowbreak API\_\allowbreak SUAP}),
-impedindo que o modelo presuma regularidade não verificada.
+do SUAP, como telefone opcional, situação disciplinar ou histórico prévio de
+exames de proficiência mantidos no SIPAC (\texttt{D-013}), o adaptador real
+registra marcadores explícitos (\texttt{null},
+\texttt{NAO\_\allowbreak DISPONIVEL\_\allowbreak NA\_\allowbreak API\_\allowbreak SUAP}
+ou ausência do campo opcional), impedindo que o modelo presuma regularidade não
+verificada; indicadores impeditivos restritos ao SIPAC no ambiente real são
+simulados exclusivamente nas \textit{fixtures} experimentais de estresse
+normativo (\texttt{TRANC-05}, \texttt{TRANC-06} e \texttt{PROF-05}).
 
 \subsection{Contratos tipados e estruturação dos blocos documentais}
 \label{sec:contratos_zod}
