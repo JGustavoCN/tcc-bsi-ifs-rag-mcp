@@ -53,8 +53,10 @@ e na citação jurídica). Nos sete casos de Exame de Proficiência, o modelo
 compacto invariante alcançou $100{,}00\%$ de fundamentação normativa
 ($K_{\text{just}}$), mas estacionou em $71{,}43\%$ de $\text{TCD}_{\text{final}}$
 ($\text{TFC} = 28{,}57\%$) devido a duas falhas residuais de borda aritmética e
-de subcampo (\texttt{PROF-05\_C4} e \texttt{PROF-07\_C4}), sob estabilidade
-intra-célula de $98{,}53\%$ ($67/68$ células unânimes).
+de subcampo (\texttt{PROF-05\_C4} e \texttt{PROF-07\_C4}). No conjunto completo
+do experimento, esses padrões mostraram-se altamente reprodutíveis, com
+estabilidade intra-célula global de $98{,}53\%$ ($67/68$ células unânimes nas
+três repetições).
 
 No tocante ao Objetivo Geral e aos sete Objetivos Específicos delimitados na
 Seção~\ref{sec:objetivos}, verifica-se o cumprimento integral de todas as
@@ -144,12 +146,14 @@ quatro eixos principais de contribuição:
     as marcas experimentais da monografia. Complementarmente, produziram-se dois
     subprodutos tecnológicos de auxílio à condução da pesquisa que não compõem o
     sistema experimental principal, mas apoiam o fluxo científico e editorial em
-    repositórios próprios passíveis de reutilização e registro institucional: o
-    \textbf{Template TCC IFS LaTeX} (\texttt{template-\allowbreak tcc-\allowbreak ifs-\allowbreak latex}, em
+    repositórios próprios passíveis de reutilização e registro institucional. O
+    primeiro é o \textbf{Template TCC IFS LaTeX}
+    (\texttt{template-\allowbreak tcc-\allowbreak ifs-\allowbreak latex}, em
     \url{https://github.com/JGustavoCN/template-tcc-ifs-latex}), modelo LaTeX em
     padrão ABNT dotado de auditoria automatizada de compilação e diagramação
-    (\texttt{make check}) e geração de portal \textit{web}; e o
-    \textbf{MCP-GDocs-LaTeX} (\texttt{mcp-\allowbreak gdocs-\allowbreak latex}, em
+    (\texttt{make check}) e geração de portal \textit{web}. O segundo é o
+    \textbf{MCP-GDocs-LaTeX}
+    (\texttt{mcp-\allowbreak gdocs-\allowbreak latex}, em
     \url{https://github.com/JGustavoCN/mcp-gdocs-latex}), servidor MCP para
     sincronização bidirecional entre repositórios LaTeX e Google Docs nos ciclos
     de revisão acadêmica.
@@ -248,23 +252,23 @@ continuidade:
     credenciais locais adotada no \textit{Teste~1}, e (ii)~a disponibilização de
     rotas agregadoras do perfil acadêmico discente, evitando a orquestração
     paralela de cinco \textit{endpoints} fragmentados para compor matrícula,
-    histórico e integralização. No plano de dados administrativos e normativos,
-    recomendam-se (iii)~a exposição segura de indicadores booleanos de
-    impedimento disciplinar e de histórico prévio de exames de proficiência
-    atualmente restritos ao SIPAC, preservando o sigilo dos autos sem bloquear a
-    pré-triagem; (iv)~a consolidação de um \textit{endpoint} estruturado para o
-    calendário acadêmico com contagem explícita de dias letivos e feriados por
-    \textit{campus}, eliminando a fragilidade inicial observada em tentativas de
-    extração HTML sobre o portal público
-    (Seção~\ref{sec:analise_oposicao_adrs}); e (v)~a publicação oficial das
-    normas acadêmicas em formato legível por máquina com controle explícito de
-    dispositivos vigentes e revogados.
+    histórico e integralização. No plano de dados administrativos, recomenda-se
+    (iii)~a exposição segura de indicadores booleanos de impedimento disciplinar
+    e de histórico prévio de exames de proficiência atualmente restritos ao
+    SIPAC, preservando o sigilo dos autos sem bloquear a pré-triagem. Por fim,
+    no plano normativo e temporal, propõem-se (iv)~a consolidação de um
+    \textit{endpoint} estruturado para o calendário acadêmico com contagem
+    explícita de dias letivos e feriados por \textit{campus}, eliminando a
+    fragilidade inicial observada em tentativas de extração HTML sobre o portal
+    público (Seção~\ref{sec:analise_oposicao_adrs}); e (v)~a publicação oficial
+    das normas acadêmicas em formato legível por máquina com controle explícito
+    de dispositivos vigentes e revogados.
 \end{enumerate}
 
-Em síntese, os resultados deste trabalho demonstram que a adoção de Modelos de
-Linguagem em rotinas administrativas de Instituições Federais de Ensino só
-alcança confiabilidade documental quando sustentada por engenharia de contexto
-rigorosa. A combinação entre recuperação estruturada de normas e dados discentes
+Em conclusão, o conjunto das evidências reunidas nesta monografia demonstra que
+a adoção de Modelos de Linguagem em rotinas administrativas de Instituições
+Federais de Ensino só alcança confiabilidade documental quando sustentada por
+engenharia de contexto rigorosa. A combinação entre recuperação estruturada de normas e dados discentes
 via MCP, pré-condições determinísticas no servidor e supervisão humana ativa
 oferece um caminho técnico viável, auditável e economicamente acessível para
 qualificar o atendimento acadêmico sem transferir à inteligência artificial a

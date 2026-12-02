@@ -148,10 +148,13 @@ nas quatro células do experimento.
 \fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
 \end{table}
 
-Para facilitar a leitura visual dos contrastes entre mérito parcial, penalização
-por falsos confiantes e decomposição por subcritério estrutural, a
-Figura~\ref{fig:tcd_tfc_global} dispõe graficamente os resultados globais das
-quatro condições experimentais.
+Os indicadores reunidos na Tabela~\ref{tab:resultados_globais_204} revelam um
+salto expressivo entre a linha de base ($C_1$) e a arquitetura integrada ($C_4$),
+acompanhado de forte oscilação na taxa de falsos confiantes nas condições
+intermediárias. Para facilitar a leitura visual desses contrastes entre mérito
+parcial, penalização por falsos confiantes e decomposição por subcritério
+estrutural, a Figura~\ref{fig:tcd_tfc_global} dispõe graficamente os resultados
+globais das quatro condições experimentais.
 
 \begin{figure}[!htbp]
 \centering
@@ -201,6 +204,14 @@ decompostos nas seções seguintes.
 % ------------------------------------------------------------------
 \section{Efeitos Fatoriais Pareados, Interação \texorpdfstring{$N \times D$}{N x D} e Estabilidade Intra-Célula}
 \label{sec:contrastes_estabilidade}
+
+Para decompor os mecanismos que explicam tanto a vantagem global de $C_4$ quanto
+o comportamento não linear observado em $C_3$, esta seção organiza-se em duas
+etapas complementares: primeiro, mensuram-se os seis contrastes fatoriais
+pareados e o efeito de interação $N \times D$ sobre a mesma base de casos
+(Seção~\ref{sec:contrastes_pareados}); em seguida, avalia-se a consistência
+intra-célula das três repetições independentes para aferir a estabilidade dos
+pareceres emitidos (Seção~\ref{sec:estabilidade_intra_celula}).
 
 \subsection{Análise dos Contrastes Fatoriais Pareados e Efeito de Interação}
 \label{sec:contrastes_pareados}
@@ -281,11 +292,14 @@ $47{,}06\%$ para $11{,}76\%$), evidenciado na Figura~\ref{fig:interacao_nx_d}(b)
 \subsection{Estabilidade Intra-Célula (\texorpdfstring{$k = 3$}{k = 3})}
 \label{sec:estabilidade_intra_celula}
 
-A replicação independente de três ensaios por célula ($17 \times 4 = 68$ células
-experimentais) revelou consistência determinística elevada na emissão dos
-pareceres estruturados: $67$ das $68$ células ($98{,}53\%$) apresentaram
-unanimidade completa nas três repetições. Nas condições $C_1$, $C_2$ e $C_4$, a
-estabilidade atingiu $100{,}00\%$ ($17/17$ células unânimes em cada condição).
+Para verificar se os contrastes médios analisados na subseção anterior decorrem
+de comportamento sistemático do protótipo e não de flutuação aleatória entre
+execuções, avaliou-se a replicação independente de três ensaios por célula
+($17 \times 4 = 68$ células experimentais). Os registros revelaram consistência
+determinística elevada na emissão dos pareceres estruturados: $67$ das $68$
+células ($98{,}53\%$) apresentaram unanimidade completa nas três repetições, com
+estabilidade de $100{,}00\%$ ($17/17$ células unânimes) nas condições $C_1$,
+$C_2$ e $C_4$.
 
 A única divergência intra-célula ocorreu em $C_3$ ($16/17$, equivalente a
 $94{,}12\%$), especificamente no caso \texttt{TRANC-10}, cuja
@@ -341,9 +355,12 @@ e condição experimental.
 \fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
 \end{table}
 
-Na Figura~\ref{fig:estratificacao_modalidade}, observa-se visualmente o contraste
-entre as duas modalidades tanto na evolução da $\text{TCD}_{\text{final}}$
-quanto no perfil de ocorrência da $\text{TFC}$.
+Os percentuais da Tabela~\ref{tab:estratificacao_modalidade} evidenciam um
+descolamento acentuado entre os dois processos, especialmente quanto à
+persistência de falsos confiantes no Exame de Proficiência. Esse contraste entre
+as duas modalidades, tanto na evolução da $\text{TCD}_{\text{final}}$ quanto no
+perfil de ocorrência da $\text{TFC}$, é ilustrado na
+Figura~\ref{fig:estratificacao_modalidade}.
 
 \begin{figure}[!htbp]
 \centering
@@ -500,16 +517,17 @@ A ativação de $N_1$ ($C_2$ e $C_4$) eliminou integralmente essa deriva,
 elevando $K_{\text{just}}$ em Proficiência de $0{,}00\%$ para $100{,}00\%$
 ($42/42$) com citação precisa de caput, incisos, alíneas e parágrafos.
 
-Registra-se ainda um erro tipográfico pontual de tokenização
-(\textit{tokenization typo}, com supressão de caractere no marcador) no campo
+Conforme registrado no Eixo~5 de governança experimental
+(Seção~\ref{sec:eixos_adrs}), os quatro focos de ancoragem identificados em F1 e
+F2 foram preservados sem alteração posterior (\textit{post hoc}) para manter a
+integridade da coleta $N = 204$, servindo de evidência empírica contra o uso de
+exemplos normativos em metadados de ferramentas MCP. Como registro acessório de
+auditoria sem impacto sobre a $\text{TDP}$, observou-se ainda um erro
+tipográfico pontual de tokenização (\textit{tokenization typo}, com supressão de
+caractere no marcador) no campo
 \texttt{status\_\allowbreak dados\_\allowbreak cadastrais} em
-\texttt{TRANC-03\_C1} (rep.~1) e \texttt{PROF-04\_C1} (rep.~1), sem impacto
-sobre a $\text{TDP}$ por ter sido preservado o marcador textual de dado
-pendente. Conforme registrado no Eixo~5 de governança experimental
-(Seção~\ref{sec:eixos_adrs}), os quatro focos de ancoragem foram preservados
-sem alteração pós-hoc para manter a integridade da coleta $N = 204$, servindo de
-evidência empírica contra o uso de exemplos normativos em metadados de
-ferramentas MCP.
+\texttt{TRANC-03\_C1} (rep.~1) e \texttt{PROF-04\_C1} (rep.~1), tendo sido
+preservado o marcador textual de dado pendente.
 
 \subsection{Omissão de Chaves em Chamadas de Ferramenta e Deslizes Aritméticos de Borda}
 \label{sec:omissoes_erros_borda}
@@ -601,10 +619,14 @@ médias observadas nas quatro condições experimentais.
 \fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
 \end{table}
 
-Para evidenciar o compromisso entre o volume de contexto injetado no
-\textit{prompt} e a redução do esforço de raciocínio interno do modelo, a
-Figura~\ref{fig:consumo_tokens_latencia} decompõe os \textit{tokens} por
-categoria e contrapõe os \textit{thoughts tokens} à latência média.
+A Tabela~\ref{tab:telemetria_custos_204} indica que todas as condições com
+ferramentas de consulta ($C_2$, $C_3$ e $C_4$) estabilizaram-se em exatamente
+$2{,}00$ turnos médios, mas apresentaram comportamentos distintos na relação
+entre volume de entrada e tempo de resposta. Para evidenciar esse compromisso
+entre o contexto injetado no \textit{prompt} e a redução do esforço de
+raciocínio interno do modelo, a Figura~\ref{fig:consumo_tokens_latencia}
+decompõe os \textit{tokens} por categoria e contrapõe os \textit{thoughts tokens}
+à latência média.
 
 \begin{figure}[!htbp]
 \centering
@@ -722,10 +744,11 @@ calibração de $100{,}0\%$ sobre o estudo piloto reforça a estratégia preconi
 por \textcite{barr2015oracle} de ancorar oráculos automatizados em inspeção
 humana auditável antes de escalar a coleta empírica.
 
-Em síntese, a conjunção entre os acertos em Trancamento ($97{,}50\%$) e os
-dois deslizes residuais de borda em Proficiência (\texttt{PROF-05\_C4} e
-\texttt{PROF-07\_C4}) sustenta três implicações arquiteturais para sistemas
-críticos apoiados por MCP:
+Consolidando esse confronto teórico no plano das implicações arquiteturais
+anunciadas nesta seção, a conjunção entre os acertos em Trancamento
+($97{,}50\%$) e os dois deslizes residuais de borda em Proficiência
+(\texttt{PROF-05\_C4} e \texttt{PROF-07\_C4}) sustenta três diretrizes para
+sistemas críticos apoiados por MCP:
 \begin{enumerate}
     \item \textbf{Deslocamento de aritmética estrita para pré-condições determinísticas:}
     validações baseadas em contadores exatos ou proporções de teto (como

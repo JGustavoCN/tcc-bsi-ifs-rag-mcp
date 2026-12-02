@@ -78,10 +78,10 @@ avaliação experimental de um servidor MCP acoplado a ferramentas estruturadas
 para mitigar omissões cadastrais, erros regimentais e intempestividade na
 preparação de requerimentos acadêmicos em uma Instituição Federal de Ensino.
 
-\textbf{Quanto aos Objetivos:} Articulação entre caráter \textbf{exploratório e
-descritivo}, voltado ao mapeamento do domínio institucional, à especificação de
-requisitos e à verificação técnica da integração com sistemas corporativos
-\cite{severino2017}, e caráter \textbf{explicativo e experimental}, orientado a
+\textbf{Quanto aos Objetivos:} A pesquisa articula o caráter \textbf{exploratório
+e descritivo}, voltado ao mapeamento do domínio institucional, à especificação
+de requisitos e à verificação técnica da integração com sistemas corporativos
+\cite{severino2017}, com o caráter \textbf{explicativo e experimental}, orientado a
 investigar como a disponibilização controlada de contextos normativo-temporais e
 cadastrais afeta a conformidade das minutas emitidas por um modelo de linguagem
 \cite{lakatos2003}.
@@ -121,15 +121,15 @@ complementares:
 \label{sec:contexto}
 % ------------------------------------------------------------------
 
-O estudo situa-se no Instituto Federal de Educação, Ciência e Tecnologia de
-Sergipe (IFS), no \textit{Campus} Lagarto, tomando como referência operacional os
-processos de atendimento acadêmico do curso de Bacharelado em Sistemas de
-Informação (BSI).
-
-A recepção, a conferência preliminar de admissibilidade e a instrução formal dos
-requerimentos discentes são intermediadas pela Coordenadoria de Registro Escolar
-(CRE). No fluxo institucional analisado, o enquadramento correto de uma
-solicitação exige articular três fontes de informação:
+Com base nessa caracterização documental e experimental, o estudo situa-se no
+Instituto Federal de Educação, Ciência e Tecnologia de Sergipe (IFS), no
+\textit{Campus} Lagarto, tomando como referência operacional os processos de
+atendimento acadêmico do curso de Bacharelado em Sistemas de Informação (BSI).
+Nesse contexto, a recepção, a conferência preliminar de admissibilidade e a
+instrução formal dos requerimentos discentes são intermediadas pela
+Coordenadoria de Registro Escolar (CRE). No fluxo institucional analisado, o
+enquadramento correto de uma solicitação exige articular três fontes de
+informação:
 \begin{enumerate}
     \item \textbf{Sistema Unificado de Administração Pública (SUAP):} Sistema
     corporativo de gestão acadêmica que armazena o contexto cadastral e
@@ -147,13 +147,15 @@ solicitação exige articular três fontes de informação:
     2026.1 e 2026.2 do \textit{Campus} Lagarto.
 \end{enumerate}
 
-A delimitação inicial do problema partiu das dificuldades observadas na
-experiência acadêmica com o preenchimento livre de requerimentos e de contatos
-informais preliminares com a Coordenação do curso de BSI e com a CRE
-\cite{severino2017}. Conforme já estabelecido na Introdução, esses contatos
-ocorreram antes da definição do delineamento experimental para compreender o
-fluxo operacional da secretaria e não constituem procedimento de coleta de dados
-nem integram a avaliação da arquitetura.
+Para além da inspeção dessas três fontes formais, a delimitação inicial do
+problema partiu das dificuldades observadas na experiência acadêmica com o
+preenchimento livre de requerimentos e de contatos informais preliminares com a
+Coordenação do curso de BSI e com a CRE \cite{severino2017}. Conforme já
+estabelecido na Introdução, esses contatos ocorreram antes da definição do
+delineamento experimental apenas para compreender o fluxo operacional da
+secretaria, não constituindo coleta de dados nem integrando a avaliação da
+arquitetura. Essa compreensão preliminar permitiu definir um recorte temático
+viável sobre o conjunto de atos normatizados no regulamento.
 
 Diante da amplitude do ROD, restringiu-se a investigação experimental a dois
 procedimentos administrativos cuja análise de admissibilidade depende do
@@ -232,13 +234,13 @@ quatro conjuntos complementares de fontes documentais e técnicas:
 \end{enumerate}
 
 Os relatórios analíticos produzidos nessas quatro frentes de levantamento
-permanecem arquivados no repositório do projeto para consulta e auditoria.
-A delimitação do escopo apoiada na vivência do ambiente acadêmico e nos contatos
-informais preliminares \cite{severino2017} estabeleceu cinco exclusões
-explícitas fora da versão avaliada (\texttt{OUT-01} a \texttt{OUT-05}),
-conforme o princípio de fronteiras de escopo de \textcite{wiegers2013}:
-(\texttt{OUT-01}) pedidos de segunda chamada e leitura óptica (OCR) ou
-validação pericial de atestados médicos digitalizados; (\texttt{OUT-02})
+permanecem arquivados no repositório do projeto para consulta e auditoria. A
+partir dessa base documental, e em coerência com a delimitação preliminar
+apresentada na Seção~\ref{sec:contexto}, estabeleceram-se cinco exclusões
+explícitas fora da versão avaliada (\texttt{OUT-01} a \texttt{OUT-05}), conforme
+o princípio de fronteiras de escopo de \textcite{wiegers2013}. Permaneceram fora
+do escopo: (\texttt{OUT-01}) pedidos de segunda chamada e leitura óptica (OCR)
+ou validação pericial de atestados médicos digitalizados; (\texttt{OUT-02})
 análise semântica automatizada de equivalência entre ementas cursadas em outras
 instituições; (\texttt{OUT-03}) protocolo eletrônico automático ou roteamento
 administrativo interno no SUAP; (\texttt{OUT-04}) alterações de matriz
@@ -401,7 +403,10 @@ sintetizadas na Tabela~\ref{tab:priorizacao-requisitos}:
 A matriz de rastreabilidade conectando cada requisito aos eixos de decisões
 arquiteturais, aos módulos de código implementados e às evidências de validação
 encontra-se detalhada no Capítulo~\ref{cap:desenvolvimento}
-(Seção~\ref{sec:rastreabilidade_solucao}).
+(Seção~\ref{sec:rastreabilidade_solucao}). Com o núcleo prioritário da faixa
+\texttt{Alta-TCD} formalmente especificado e delimitado, a seção seguinte
+detalha o delineamento experimental fatorial concebido para avaliar seu efeito
+sobre a conformidade documental.
 
 % ------------------------------------------------------------------
 \section{Delineamento Experimental Fatorial \texorpdfstring{$2 \times 2$}{2x2}}
@@ -647,10 +652,11 @@ higienização das instruções do servidor interativo (Eixo~5,
 Seção~\ref{sec:eixos_adrs}), conforme detalhado na
 Seção~\ref{sec:ameacas_validade} e no Capítulo~\ref{cap:resultados}.
 
-A adoção transversal do formato JSON nos repositórios locais de regras e prazos,
-nos contratos das ferramentas gerados via Zod (\texttt{toJSONSchema}), no
-transporte do protocolo MCP (\texttt{JSON-RPC~2.0}) e nos registros da coleta
-experimental decorreu de três exigências metodológicas complementares: (i)~interoperabilidade
+Em continuidade a essa padronização contratual, o formato JSON foi adotado
+transversalmente nos repositórios locais de regras e prazos, nos esquemas das
+ferramentas gerados via Zod (\texttt{to\allowbreak JSON\allowbreak Schema}), no
+transporte do protocolo MCP (\texttt{JSON-RPC 2.0}) e nos registros da coleta
+experimental. Essa escolha atende a três exigências metodológicas complementares: (i)~interoperabilidade
 nativa com as interfaces de chamada de função da SDK utilizada e dos clientes
 MCP compatíveis, evitando conversões intermediárias frágeis; (ii)~determinismo
 estrutural e validação tipada antes da exposição dos dados ao modelo e da
@@ -670,13 +676,14 @@ a conformidade é aferida diretamente sobre os blocos submetidos à ferramenta
 emissora, reservando-se a geração dos PDFs cegos ao estudo piloto para
 calibração do instrumento avaliativo.
 
-Ressalta-se de modo taxativo a separação metodológica entre a \textbf{verificação
-técnica de conectividade} realizada no \textit{Teste 1} com credenciais próprias
-do autor na API de produção do SUAP (destinada apenas a comprovar o contrato dos
-adaptadores reais fora da amostra avaliada) e os \textbf{ensaios experimentais
-fatoriais} (\textit{Testes 2 e 3}), conduzidos integralmente sobre dados
-sintéticos para resguardar reprodutibilidade e alinhamento às salvaguardas da
-Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº~13.709/2018).
+Mantém-se, assim, a separação estrita entre a \textbf{verificação técnica de
+conectividade} do \textit{Teste 1} (realizada com credenciais próprias do autor
+na API de produção do SUAP apenas para comprovar os adaptadores reais fora da
+amostra avaliada) e os \textbf{ensaios experimentais fatoriais} dos
+\textit{Testes 2 e 3}, conduzidos integralmente sobre dados sintéticos em
+alinhamento à Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº~13.709/2018).
+A construção desses casos sintéticos e de seu padrão de referência é detalhada
+na seção a seguir.
 
 % ------------------------------------------------------------------
 \section{Casos de Teste Sintéticos e Padrão de Referência (\textit{Ground Truth})}
@@ -774,7 +781,9 @@ Para impedir contaminação entre entrada e gabarito (\textit{data leakage}), ca
 caso segrega o texto de solicitação e os metadados entregues ao modelo
 (\texttt{model\_\allowbreak input}) do objeto de referência reservado ao oráculo
 avaliador (\texttt{reference}), contendo o parecer esperado, a classe do pedido,
-a identificação da persona e os dispositivos aplicáveis do ROD.
+a identificação da persona e os dispositivos aplicáveis do ROD. Esse gabarito
+estruturado fornece a base objetiva contra a qual cada minuta é pontuada pela
+rubrica operacional definida na Seção~\ref{sec:rubrica_tcd}.
 
 % ------------------------------------------------------------------
 \section{Rubrica, Trava Não Compensatória \texorpdfstring{$D_5$}{D5} e Indicadores Complementares}
@@ -863,6 +872,12 @@ binárias implementadas no avaliador programático da rubrica.
 \fonte{Elaborado pelo autor (2026).}
 \end{table}
 
+Conforme evidenciado na Tabela~\ref{tab:rubrica_operacional}, os critérios
+$K_{\text{id}}$ e $K_{\text{restr}}$ demandam tratamento específico nas
+condições em que o contexto discente é suprimido ($C_1$ e $C_2$). Essas
+particularidades de pontuação, bem como os gatilhos exatos da trava de falha
+crítica, são formalizadas na subseção seguinte.
+
 \subsection{Regras operacionais de abstenção segura e falhas críticas}
 \label{sec:regras_especiais}
 
@@ -913,10 +928,13 @@ em arquivo PDF identificado apenas por código neutro (\texttt{DOC-P01.pdf} a
 \texttt{DOC-P08.pdf}), removendo qualquer indicação de condição experimental ou
 caso de teste, enquanto a correspondência secreta permaneceu isolada no arquivo
 \texttt{mapa-cegamento.json}. Na Coleta Principal ($N = 204$), uma vez
-calibrado e congelado o instrumento no piloto, a pontuação das 204 execuções foi
-executada de forma determinística pelo oráculo algorítmico diretamente sobre os
-cinco blocos JSON gerados, preservando também fichas anonimizadas em Markdown
-para conferência e auditoria pós-coleta.
+calibrado e congelado o instrumento no piloto (conforme os procedimentos e taxas
+de concordância relatados na Seção~\ref{sec:piloto}), a pontuação das 204
+execuções foi executada de forma determinística pelo oráculo algorítmico
+diretamente sobre os cinco blocos JSON gerados, preservando também fichas
+anonimizadas em Markdown para conferência e auditoria pós-coleta. Definido o
+instrumento avaliativo, a Seção~\ref{sec:procedimentos_execucao} detalha a
+sequência operacional de execução e registro dos ensaios.
 
 % ------------------------------------------------------------------
 \section{Procedimentos de Execução, Estudo Piloto e Registro}
@@ -1191,23 +1209,25 @@ Todo artefato produzido com auxílio dessas ferramentas foi submetido a revisão
 crítica e validação determinística pelo autor antes da incorporação ao trabalho.
 Na camada de \textit{software}, os módulos e contratos foram verificados por
 tipagem estrita em TypeScript/Zod e pelas suítes automatizadas de integração da
-bancada (\mbox{\texttt{test-runner-pipeline.ts}}, via
-\texttt{test:pipeline}) e de conectividade real com o SUAP
-(\texttt{testar-\allowbreak integracao-\allowbreak suap-\allowbreak real.ts}, via
-\texttt{test:suap-real}). Na camada documental, a monografia foi estruturada
-sobre o \textit{Template TCC IFS LaTeX} (\texttt{template-\allowbreak tcc-\allowbreak ifs-\allowbreak latex}),
-subproduto de apoio de autoria própria em padrão ABNT equipado com rotina
-automatizada de auditoria (\texttt{make check}) para verificação de erros de
-compilação, referências e diagramação, complementado pelo servidor
-\textit{MCP-GDocs-LaTeX} (\texttt{mcp-\allowbreak gdocs-\allowbreak latex}), subproduto auxiliar igualmente
-desenvolvido pelo autor para sincronizar o texto entre o repositório LaTeX e o
-Google Docs durante as revisões com a orientação. O
-levantamento das normas do ROD, a modelagem da rubrica avaliativa (TCD, TDP e
-TFC), a curadoria dos 17 casos sintéticos e a análise dos 204 ensaios
-experimentais foram conferidos integralmente frente às fontes primárias e aos
-registros brutos de execução, permanecendo sob inteira responsabilidade e
-autoria intelectual do pesquisador, conforme o parágrafo único do art.~28 da
-referida resolução \cite{brasil2026cne1}.
+bancada (\mbox{\texttt{test-runner-pipeline.ts}}, via \texttt{test:pipeline}) e
+de conectividade real com o SUAP
+(\texttt{testar-\allowbreak integracao-\allowbreak suap-\allowbreak real.ts},
+via \texttt{test:suap-real}). Na camada documental, a monografia apoiou-se em
+dois subprodutos auxiliares de autoria própria: o \textit{Template TCC IFS
+LaTeX} (\texttt{template-\allowbreak tcc-\allowbreak ifs-\allowbreak latex}),
+equipado com rotina automatizada de auditoria (\texttt{make check}) para
+verificação de compilação, referências e diagramação ABNT, e o servidor
+\textit{MCP-GDocs-LaTeX} (\texttt{mcp-\allowbreak gdocs-\allowbreak latex}),
+empregado para sincronizar o texto entre o repositório LaTeX e o Google Docs
+durante as revisões com a orientação.
+
+Adicionalmente, o levantamento das normas do ROD, a modelagem da rubrica
+avaliativa (TCD, TDP e TFC), a curadoria dos 17 casos sintéticos e a análise dos
+204 ensaios experimentais foram conferidos integralmente frente às fontes
+primárias e aos registros brutos de execução. Dessa forma, o conteúdo científico
+e os resultados apresentados permanecem sob inteira responsabilidade e autoria
+intelectual do pesquisador, conforme o parágrafo único do art.~28 da referida
+resolução \cite{brasil2026cne1}.
 
 Encerrados a caracterização metodológica, os requisitos do sistema, o arranjo
 fatorial $2 \times 2$, a rubrica avaliativa, os procedimentos experimentais e

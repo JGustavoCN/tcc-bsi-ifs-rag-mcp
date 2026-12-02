@@ -45,9 +45,10 @@ durante a delimitação do tema. Nesse cenário, torna-se relevante investigar
 mecanismos computacionais capazes de articular normas institucionais e dados
 discentes para apoiar a conformidade documental dessas minutas.
 
-Para apoiar o atendimento à comunidade acadêmica, iniciativas anteriores no
-setor público educacional investigaram o uso de assistentes conversacionais
-voltados ao acesso a informações institucionais \cite{feitoza2021,silva2022}.
+Na busca por soluções computacionais voltadas ao atendimento da comunidade
+acadêmica, iniciativas anteriores no setor público educacional investigaram o
+uso de assistentes conversacionais para facilitar o acesso a informações
+institucionais \cite{feitoza2021,silva2022}.
 Mais recentemente, o avanço dos Modelos de Linguagem de Grande Escala (LLMs)
 ampliou as possibilidades de automação desse atendimento por meio de interfaces
 em linguagem natural. Entre as abordagens empregadas para fundamentar as
@@ -68,28 +69,32 @@ Para responder aos desafios de integração entre modelos neurais e sistemas
 corporativos, emergiu a especificação aberta do \textit{Model Context Protocol}
 (MCP) \cite{mcp2024spec}. O protocolo define uma interface padronizada para a
 descoberta e a invocação de ferramentas (\textit{tools}), viabilizando o acesso
-interoperável a fontes de dados externas \cite{ray2025}. Neste trabalho, o
-servidor MCP atua como camada de mediação e expõe quatro capacidades ao modelo:
-três ferramentas de consulta (regras estruturadas do ROD, prazos do calendário
-acadêmico e dados cadastrais e acadêmicos do discente em interface compatível
-com a API do SUAP) e uma ferramenta de emissão estruturada da minuta
-documental. Para mensurar o efeito dessa disponibilização informacional, a
-avaliação experimental mantém ativa a ferramenta de emissão nas quatro
-configurações e compara quatro condições em delineamento fatorial $2 \times 2$:
-linha de base sem ferramentas de consulta aos contextos normativo e discente
-($C_1$), contexto normativo-temporal isolado ($C_2$), contexto cadastral e
-acadêmico do discente isolado ($C_3$) e contexto integrado completo ($C_4$). O
-modelo de linguagem foi mantido constante para controlar essa fonte de variação.
-As saídas geradas foram avaliadas quantitativamente pela Taxa de Conformidade do
-Documento (TCD), acompanhada pelos indicadores de detecção de pendências (TDP)
-e de falhas críticas (TFC).
+interoperável a fontes de dados externas \cite{ray2025}.
+
+Neste trabalho, o servidor MCP atua como camada de mediação e expõe quatro
+capacidades ao modelo: três ferramentas de consulta (regras estruturadas do ROD,
+prazos do calendário acadêmico e dados cadastrais e acadêmicos do discente em
+interface compatível com a API do SUAP) e uma ferramenta de emissão estruturada
+da minuta documental. Para mensurar o efeito dessa disponibilização
+informacional, a avaliação experimental mantém ativa a ferramenta de emissão nas
+quatro configurações e compara quatro condições em delineamento fatorial
+$2 \times 2$: linha de base sem ferramentas de consulta aos contextos normativo
+e discente ($C_1$), contexto normativo-temporal isolado ($C_2$), contexto
+cadastral e acadêmico do discente isolado ($C_3$) e contexto integrado completo
+($C_4$). Mantendo-se o modelo de linguagem constante para controlar essa fonte
+de variação, avaliam-se quantitativamente as saídas pela Taxa de Conformidade do
+Documento (TCD), acompanhada pela Taxa de Detecção de Pendência (TDP) e pela
+Taxa de Falha Crítica (TFC). Essa formulação permite investigar empiricamente o
+impacto do acesso integrado a normas e dados discentes sobre a qualidade formal
+das minutas geradas.
 
 % ------------------------------------------------------------------
 \section{Problema de Pesquisa}
 \label{sec:problema}
 % ------------------------------------------------------------------
 
-Em que medida a disponibilização integrada de informações normativas e dados
+Diante do cenário apresentado, esta pesquisa busca responder à seguinte questão:
+em que medida a disponibilização integrada de informações normativas e dados
 acadêmicos discentes influencia a conformidade documental das saídas geradas
 para requerimentos de Trancamento de Matrícula (total e parcial) e Exame de
 Proficiência, em comparação com a disponibilização isolada dessas informações e
@@ -111,12 +116,11 @@ e acadêmico do discente.
 As variáveis independentes da pesquisa correspondem à disponibilidade do
 contexto normativo-temporal e à disponibilidade do contexto cadastral e
 acadêmico do discente, cuja combinação define as quatro condições experimentais
-($C_1$ a $C_4$), enquanto a conformidade documental das saídas representa a
-variável dependente, mensurada quantitativamente por meio da Taxa de
-Conformidade do Documento (TCD) e complementada por indicadores de detecção de
-pendências (TDP) e de falhas críticas na elaboração das minutas (TFC). Para
-permitir a comparação entre as condições experimentais, foram utilizados os
-mesmos casos de teste e uma rubrica de avaliação calibrada por estudo piloto.
+($C_1$ a $C_4$). A variável dependente corresponde à conformidade documental das
+saídas, mensurada quantitativamente pela TCD e complementada pelos indicadores
+TDP e TFC. Para permitir a comparação entre as condições experimentais,
+utilizam-se os mesmos casos de teste e uma rubrica de avaliação calibrada por
+estudo piloto.
 
 % ------------------------------------------------------------------
 \section{Objetivos}
@@ -218,29 +222,27 @@ amplia a relevância da investigação para além da automatização de uma tare
 administrativa, embora a avaliação experimental deste trabalho permaneça
 delimitada à conformidade dos documentos gerados.
 
-Para concretizar essa avaliação experimental de forma controlada, a seleção dos
-requerimentos de Trancamento de Matrícula e Exame de Proficiência baseou-se em
-três critérios complementares: a exigência de observar dispositivos do ROD e
-prazos do calendário acadêmico, a dependência de dados acadêmicos individuais
-para verificar as condições aplicáveis a cada pedido e a possibilidade de
-avaliar esses casos sem depender de reconhecimento óptico de caracteres (OCR)
-nem de validação pericial de anexos externos. Essas características oferecem um
-cenário delimitado para comparar a conformidade documental quando as informações
-normativas e os dados discentes são disponibilizados isoladamente ou de forma
-integrada, concentrando a avaliação em regras previamente mapeadas para a
-construção do conjunto de testes.
+No plano metodológico, a seleção dos requerimentos de Trancamento de Matrícula e
+Exame de Proficiência baseou-se em três critérios complementares: a exigência de
+observar dispositivos do ROD e prazos do calendário acadêmico, a dependência de
+dados acadêmicos individuais para verificar as condições aplicáveis a cada
+pedido e a possibilidade de avaliar esses casos sem depender de reconhecimento
+óptico de caracteres (OCR) nem de validação pericial de anexos externos. Essas
+características asseguram viabilidade e controle comparativo à investigação,
+oferecendo um cenário delimitado para confrontar a conformidade documental
+quando as informações normativas e os dados discentes são disponibilizados
+isoladamente ou de forma integrada, concentrando a avaliação em regras
+previamente mapeadas para a construção do conjunto de testes.
 
-No plano metodológico, a pesquisa adota casos de teste sintéticos e uma rubrica
-calibrada em estudo piloto para apoiar o avaliador automatizado na mensuração da
-Taxa de Conformidade do Documento (TCD) e dos indicadores complementares de
-detecção de pendências (TDP) e de falhas críticas (TFC). A comparação entre as
-condições experimentais foi conduzida para produzir evidências empíricas sobre a
-influência da disponibilização integrada de informações na conformidade
-documental das saídas geradas. Além disso, a geração de minutas em fluxo
-interativo com supervisão humana delimita o papel do protótipo como ferramenta
-de apoio, sem substituir a análise e a deliberação dos responsáveis
-institucionais, enquanto a restrição aos dois tipos de requerimento assegura
-viabilidade e controle comparativo à investigação.
+Complementarmente, na dimensão avaliativa, a pesquisa adota casos de teste
+sintéticos e uma rubrica calibrada em estudo piloto para apoiar o avaliador
+automatizado na mensuração da TCD e dos indicadores complementares TDP e TFC. A
+comparação entre as condições experimentais foi conduzida para produzir
+evidências empíricas sobre a influência da disponibilização integrada de
+informações na conformidade documental das saídas geradas. Além disso, a geração
+de minutas em fluxo interativo com supervisão humana delimita o papel do
+protótipo como ferramenta de apoio, sem substituir a análise e a deliberação dos
+responsáveis institucionais.
 
 % ------------------------------------------------------------------
 \section{Delimitação da Pesquisa}
@@ -277,8 +279,9 @@ Geração de Requerimentos    & Verificação normativa e emissão estruturada d
 \end{table}
 
 Para delimitar o fenômeno investigado e favorecer a comparabilidade e a
-repetibilidade do procedimento experimental, a pesquisa estrutura-se nos
-seguintes eixos:
+repetibilidade do procedimento experimental, a pesquisa estrutura-se em dois
+eixos, detalhados a seguir: o escopo funcional do protótipo e o escopo
+experimental da avaliação.
 
 \subsection{Escopo Funcional}
 \begin{itemize}
@@ -299,27 +302,25 @@ seguintes eixos:
 \begin{itemize}
     \item A avaliação quantitativa da pesquisa concentra-se
     \textbf{exclusivamente} na geração de minutas de requerimentos acadêmicos,
-    mensurada por meio da Taxa de Conformidade do Documento (TCD) e
-    complementada pela Taxa de Detecção de Pendência (TDP) e pela Taxa de
-    Falha Crítica (TFC).
+    mensurada por meio da TCD e complementada pelos indicadores TDP e TFC.
     \item A avaliação abrange \textbf{apenas dois tipos} de requerimentos:
     Trancamento de Matrícula (total e parcial) e Exame de Proficiência,
     descartando solicitações que demandem leitura óptica (OCR) ou validação
     pericial externa de documentos anexados pelo requerente (como pedidos de
     segunda chamada de avaliações e análise comparativa de ementas para
     equivalência de estudos).
-    \item A pesquisa adota um único modelo de linguagem como variável de controle
-    invariante na coleta experimental principal para controlar essa fonte de
-    variação e comparar o efeito da disponibilidade dos contextos informacionais
-    nas condições experimentais; portanto, \textbf{não} compara diferentes
-    modelos fundacionais em larga escala, \textbf{não} utiliza busca vetorial
-    baseada em \textit{embeddings} para recuperar as regras institucionais,
-    \textbf{não} avalia técnicas de reconhecimento óptico de caracteres (OCR) em
-    digitalizações e \textbf{não} automatiza a assinatura final nem a
-    tramitação decisória do documento. A recuperação das regras ocorre por meio
-    de ferramentas que consultam informações previamente estruturadas, conforme
-    os parâmetros recebidos. O estudo concentra-se no efeito da disponibilidade
-    dessas ferramentas de consulta sobre a conformidade das minutas geradas.
+    \item A pesquisa adota um único modelo de linguagem como variável de
+    controle invariante na coleta experimental principal para isolar o efeito da
+    disponibilidade dos contextos informacionais entre as condições. Portanto, o
+    estudo \textbf{não} compara diferentes modelos fundacionais em larga escala,
+    \textbf{não} utiliza busca vetorial baseada em \textit{embeddings} para
+    recuperar as regras institucionais, \textbf{não} avalia técnicas de
+    reconhecimento óptico de caracteres (OCR) em digitalizações e \textbf{não}
+    automatiza a assinatura final nem a tramitação decisória do documento. A
+    recuperação das regras ocorre por meio de ferramentas que consultam
+    informações previamente estruturadas, conforme os parâmetros recebidos. O
+    estudo concentra-se no efeito da disponibilidade dessas ferramentas de
+    consulta sobre a conformidade das minutas geradas.
 \end{itemize}
 
 % ------------------------------------------------------------------
