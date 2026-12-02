@@ -65,8 +65,8 @@ etapas planejadas:
     dispositivos do Regulamento da Organização Didática (incluindo alterações
     até a Resolução CS/IFS n\textordmasculine~67/2021),
     os marcos do calendário acadêmico do \textit{Campus} Lagarto ($2026.1$ e
-    $2026.2$) e a estrutura do formulário institucional da CRE nos estudos
-    \texttt{L-001} a \texttt{L-009}.
+    $2026.2$) e a estrutura do formulário institucional da CRE nos levantamentos
+    documentais e de sistemas realizados (Seção~\ref{sec:fontes}).
 
     \item \textbf{Implementação do protótipo MCP (OE2):} construiu-se o servidor
     \texttt{tcc-server} sobre o \textit{framework} \texttt{mcp-use}, expondo
@@ -83,7 +83,7 @@ etapas planejadas:
     controlou-se a exposição das ferramentas entre $C_1$ e $C_4$ com adesão
     integral do modelo ($0/204$ omissões de chamada obrigatória e $0/204$
     encerramentos forçados), revelando e remediando arquiteturalmente o risco de
-    ancoragem lexical em contratos Zod (\texttt{D-038} e \texttt{D-039}).
+    ancoragem lexical em contratos Zod (Eixo~5, Seção~\ref{sec:auditoria_forense}).
 
     \item \textbf{Painel visual interativo HITL e exportação PDF (OE5):}
     implementou-se a Folha Única A4 via extensão MCP Apps com Trava~$D_5$
@@ -109,7 +109,7 @@ etapas planejadas:
 % ------------------------------------------------------------------
 
 A articulação entre o artefato construído e os resultados empíricos consolida
-três eixos principais de contribuição:
+quatro eixos principais de contribuição:
 
 \begin{itemize}
     \item \textbf{Contribuição arquitetural para sistemas acadêmicos:} o estudo
@@ -136,6 +136,23 @@ três eixos principais de contribuição:
     regulamentos de Instituições Federais de Ensino e uma bancada experimental
     (\texttt{runner-tcd.ts}) com estado congelado por \textit{tags} Git
     imutáveis, permitindo verificação independente por futuros pesquisadores.
+
+    \item \textbf{Artefatos de engenharia e subprodutos de apoio à pesquisa:}
+    como desdobramentos práticos do desenvolvimento, consolidou-se a base
+    evolutiva da ferramenta principal na \textit{branch} principal do
+    repositório (\texttt{mcp-ifs}, em \texttt{server/}), preservando intactas
+    as marcas experimentais da monografia. Complementarmente, produziram-se dois
+    subprodutos tecnológicos de auxílio à condução da pesquisa que não compõem o
+    sistema experimental principal, mas apoiam o fluxo científico e editorial em
+    repositórios próprios passíveis de reutilização e registro institucional: o
+    \textbf{Template TCC IFS LaTeX} (\texttt{template-\allowbreak tcc-\allowbreak ifs-\allowbreak latex}, em
+    \url{https://github.com/JGustavoCN/template-tcc-ifs-latex}), modelo LaTeX em
+    padrão ABNT dotado de auditoria automatizada de compilação e diagramação
+    (\texttt{make check}) e geração de portal \textit{web}; e o
+    \textbf{MCP-GDocs-LaTeX} (\texttt{mcp-\allowbreak gdocs-\allowbreak latex}, em
+    \url{https://github.com/JGustavoCN/mcp-gdocs-latex}), servidor MCP para
+    sincronização bidirecional entre repositórios LaTeX e Google Docs nos ciclos
+    de revisão acadêmica.
 \end{itemize}
 
 % ------------------------------------------------------------------
@@ -169,15 +186,14 @@ similares:
     servidor MCP impede que omissões estruturais como a suprimida chave
     \texttt{identificacao\_\allowbreak discente} passem despercebidas, ao passo
     que a remoção de regras jurídicas literais de descrições e de
-    \texttt{server.instructions} (\texttt{D-039}) preserva a separação de
+    \texttt{server.instructions} preserva a separação de
     responsabilidades com as ferramentas de consulta.
 
     \item \textbf{Manter o paradigma assistivo sob supervisão humana (HITL):}
     a aplicação institucional deve preservar o caráter opinativo da Trava~$D_5$,
     exigindo conferência da Folha Única A4 pelo requerente e análise definitiva
     pela CRE e pelas coordenações de curso, inclusive para suprir lacunas de
-    integração como a consulta ao histórico disciplinar no SIPAC
-    (\texttt{D-013}).
+    integração como a consulta ao histórico disciplinar no SIPAC.
 \end{enumerate}
 
 % ------------------------------------------------------------------
@@ -193,8 +209,8 @@ continuidade:
 \begin{enumerate}
     \item \textbf{Ciclo experimental descontaminado (\textit{clean-room}) e
     comparação multimodelo:} executar um segundo ciclo fatorial após higienização
-    integral dos quatro focos de ancoragem lexical documentados em \texttt{D-038}
-    e \texttt{D-039} (\texttt{requerimento.ts}, \texttt{runner-tcd.ts} e caso
+    integral dos quatro focos de ancoragem lexical documentados na
+    Seção~\ref{sec:auditoria_forense} (\texttt{requerimento.\allowbreak ts}, \texttt{runner-\allowbreak tcd.ts} e caso
     \texttt{TRANC-09}), ampliando o comparativo para incluir modelos fundacionais
     de maior capacidade e modos de raciocínio estendido frente à linha de base
     compacta.
@@ -225,21 +241,31 @@ continuidade:
     \item \textbf{Abertura e padronização de interfaces institucionais pelo IFS:}
     os entraves enfrentados durante a implementação do servidor MCP evidenciam
     cinco melhorias estruturais necessárias para que o próprio IFS viabilize
-    integrações oficiais e seguras por clientes conversacionais: (i)~adoção de
-    fluxo OAuth~2.0 com registro dinâmico de clientes e escopos granulares de
-    leitura no SUAP, superando a autenticação pontual via \textit{JSON Web
-    Token} (\texttt{JWTAuth}) com credenciais locais adotada no \textit{Teste~1};
-    (ii)~disponibilização de rotas agregadoras do perfil acadêmico discente,
-    evitando a orquestração paralela de cinco \textit{endpoints} fragmentados
-    para compor o estado completo de matrícula, histórico e integralização
-    (\texttt{D-012}); (iii)~exposição segura de indicadores booleanos de
+    integrações oficiais e seguras por clientes conversacionais. No plano de
+    acesso e integração ao SUAP, destacam-se (i)~a adoção de fluxo OAuth~2.0 com
+    registro dinâmico de clientes e escopos granulares de leitura, superando a
+    autenticação pontual via \textit{JSON Web Token} (\texttt{JWTAuth}) com
+    credenciais locais adotada no \textit{Teste~1}, e (ii)~a disponibilização de
+    rotas agregadoras do perfil acadêmico discente, evitando a orquestração
+    paralela de cinco \textit{endpoints} fragmentados para compor matrícula,
+    histórico e integralização. No plano de dados administrativos e normativos,
+    recomendam-se (iii)~a exposição segura de indicadores booleanos de
     impedimento disciplinar e de histórico prévio de exames de proficiência
-    atualmente restritos ao SIPAC (\texttt{D-013}), preservando o sigilo dos
-    autos sem bloquear a pré-triagem; (iv)~consolidação de \textit{endpoint}
-    estruturado para o calendário acadêmico com contagem explícita de dias
-    letivos e feriados por \textit{campus}, eliminando a fragilidade inicial
-    observada em tentativas de extração HTML sobre o portal público
-    (\texttt{D-018}); e (v)~publicação oficial das normas acadêmicas em formato
-    legível por máquina com controle explícito de dispositivos vigentes e
-    revogados.
+    atualmente restritos ao SIPAC, preservando o sigilo dos autos sem bloquear a
+    pré-triagem; (iv)~a consolidação de um \textit{endpoint} estruturado para o
+    calendário acadêmico com contagem explícita de dias letivos e feriados por
+    \textit{campus}, eliminando a fragilidade inicial observada em tentativas de
+    extração HTML sobre o portal público
+    (Seção~\ref{sec:analise_oposicao_adrs}); e (v)~a publicação oficial das
+    normas acadêmicas em formato legível por máquina com controle explícito de
+    dispositivos vigentes e revogados.
 \end{enumerate}
+
+Em síntese, os resultados deste trabalho demonstram que a adoção de Modelos de
+Linguagem em rotinas administrativas de Instituições Federais de Ensino só
+alcança confiabilidade documental quando sustentada por engenharia de contexto
+rigorosa. A combinação entre recuperação estruturada de normas e dados discentes
+via MCP, pré-condições determinísticas no servidor e supervisão humana ativa
+oferece um caminho técnico viável, auditável e economicamente acessível para
+qualificar o atendimento acadêmico sem transferir à inteligência artificial a
+autoridade decisória institucional.

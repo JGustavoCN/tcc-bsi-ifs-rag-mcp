@@ -77,12 +77,15 @@ Sempre utilize o Makefile (ou `make.bat` no Windows). **Nunca execute comandos m
 
 ---
 
-## 💻 Repositório da Implementação (`mcp-tcc` / `tcc-server`)
+## 💻 Repositório da Implementação (`mcp-ifs` / `server` na `main`; `tcc-server` congelado em `v1.0-*`)
 
 O protótipo funcional, a bancada experimental e os dados primários concluídos residem no repositório irmão acessível diretamente em leitura:
-- **Repositório local:** `c:/Projetos/react/mcp-tcc/` (`branch main`, commit `082f5dc`; tags imutáveis `v1.0-piloto-n8`, `v1.0-coleta-n204-codigo`, `v1.0-coleta-n204-dossie`).
-- **Servidor MCP e bancada (`c:/Projetos/react/mcp-tcc/tcc-server/`):**
-  - [`index.ts`](file:///c:/Projetos/react/mcp-tcc/tcc-server/index.ts) — registra 4 *tools* MCP (`obter-dados-discente`, `consultar-calendario-academico`, `consultar-regras-rod`, `gerar-requerimento`), 1 View inline (`ui://views/painel-auditoria.html`), 1 prompt (`demonstracao-trancamento`) e rota `POST /output/sync-pdf`.
+- **Repositório remoto (GitHub privado):** `https://github.com/JGustavoCN/mcp-ifs` (`origin`).
+- **Repositório local:** `c:/Projetos/react/mcp-tcc/`
+  - **`branch main` (commit `885da9e`):** reorganizada sob identidade `mcp-ifs` com o servidor migrado para `server/`.
+  - **Estado congelado avaliado no TCC (imutável, preservando `tcc-server/`):** `branch experimento/tcd-n204` (`4929216`) e tags `v1.0-piloto-n8` (`7b21687`), `v1.0-coleta-n204-codigo` (`8f40eb9`) e `v1.0-coleta-n204-dossie` (`4929216`).
+- **Servidor MCP e bancada (`c:/Projetos/react/mcp-tcc/server/` na `main`; `tcc-server/` nas tags `v1.0-*`):**
+  - [`index.ts`](file:///c:/Projetos/react/mcp-tcc/server/index.ts) — registra 4 *tools* MCP (`obter-dados-discente`, `consultar-calendario-academico`, `consultar-regras-rod`, `gerar-requerimento`), 1 View inline (`ui://views/painel-auditoria.html`), 1 prompt (`demonstracao-trancamento`) e rota `POST /output/sync-pdf`.
   - `src/data/` — `alunosMock.json` (6 *Golden Personas*), `calendarioLagarto.json` (prazos `2026.1`/`2026.2`) e `rodRegras.json` (19 regras em Dupla Camada Semântica: 18 ativas + 1 revogada `ROD-PROF-07`).
   - `src/services/` — `aluno/`, `calendario/`, `knowledge/RodEstruturadoService.ts`, `pdf/`, `scenario/ScenarioManagerService.ts`, `suap/SuapAuthClient.ts` (`JWTAuth`).
   - `src/types/` — schemas Zod (`aluno.ts`, `calendario.ts`, `requerimento.ts`, `rod.ts`).

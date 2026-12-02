@@ -14,11 +14,8 @@ A gestão acadêmica em Instituições Federais de Ensino (IFEs) envolve
 informações cadastrais e acadêmicas dos estudantes, como históricos e notas,
 além de documentos institucionais, como o Regulamento da Organização Didática
 (ROD) e os calendários acadêmicos. Em determinados requerimentos discentes, a
-análise da solicitação depende da relação entre as informações acadêmicas
-pertinentes e as normas institucionais aplicáveis. Nesse contexto, iniciativas
-anteriores no setor público educacional investigaram o uso de assistentes
-conversacionais para facilitar o acesso da comunidade acadêmica a informações
-institucionais \cite{feitoza2021,silva2022}.
+análise da solicitação depende diretamente da articulação entre esses dados
+individuais do estudante e as normas institucionais aplicáveis.
 
 No âmbito administrativo das IFEs, o \textbf{requerimento discente} corresponde
 à solicitação formal protocolada pelo estudante (ou por seu responsável legal)
@@ -43,28 +40,29 @@ institucional. Entre os procedimentos regulamentados, destacam-se o Trancamento
 de Matrícula e o Exame de Proficiência, cuja análise depende de critérios
 normativos e janelas temporais específicas. A seleção desses dois processos
 decorreu do exame do fluxo administrativo de requerimentos e de contatos
-preliminares, de caráter informal, com a Coordenação do curso e com a CRE,
-realizados durante a delimitação do tema. Nesse cenário, esta pesquisa investiga
-como a disponibilização de informações normativas e de dados acadêmicos
-discentes ao modelo de linguagem influencia a conformidade documental das
-minutas geradas para tais requerimentos.
+preliminares, de caráter informal, com a Coordenação do curso e com a CRE
+durante a delimitação do tema. Nesse cenário, torna-se relevante investigar
+mecanismos computacionais capazes de articular normas institucionais e dados
+discentes para apoiar a conformidade documental dessas minutas.
 
-O avanço dos Modelos de Linguagem de Grande Escala (LLMs) ampliou as
-possibilidades de automação do atendimento no setor educacional por meio de
-interfaces conversacionais. Entre as abordagens empregadas para fundamentar as
-respostas do modelo em fontes externas, destaca-se a Geração Aumentada por
-Recuperação (\textit{Retrieval-Augmented Generation}, RAG), que combina a recuperação
-de informações relevantes com a geração de texto condicionado ao contexto
-recuperado \cite{lewis2020}. No ambiente acadêmico brasileiro, pesquisas recentes
-investigam a aplicação dessa abordagem para responder a dúvidas e consultar
-documentos institucionais \cite{oliveira2025} ou regulamentos didáticos
-\cite{cabral2025}. Entretanto, a consulta restrita a documentos normativos não
-assegura o acesso aos registros acadêmicos individuais e tempestivos dos estudantes.
-A análise e a formalização de requerimentos complexos, a exemplo do Trancamento de
-Matrícula e do Exame de Proficiência, exigem o cruzamento articulado entre os
-dispositivos do Regulamento da Organização Didática (ROD) \cite{ifs2016rod}, os prazos
-do calendário acadêmico e os registros cadastrais e acadêmicos do discente,
-demandando a recuperação e a integração coordenada dessas diferentes fontes de informação.
+Para apoiar o atendimento à comunidade acadêmica, iniciativas anteriores no
+setor público educacional investigaram o uso de assistentes conversacionais
+voltados ao acesso a informações institucionais \cite{feitoza2021,silva2022}.
+Mais recentemente, o avanço dos Modelos de Linguagem de Grande Escala (LLMs)
+ampliou as possibilidades de automação desse atendimento por meio de interfaces
+em linguagem natural. Entre as abordagens empregadas para fundamentar as
+respostas de um modelo em fontes externas, destaca-se a Geração Aumentada por
+Recuperação (\textit{Retrieval-Augmented Generation}, RAG), que combina a
+recuperação de informações relevantes com a geração de texto condicionada ao
+contexto recuperado \cite{lewis2020}. No ambiente acadêmico brasileiro,
+pesquisas recentes investigam essa abordagem para responder a dúvidas e
+consultar documentos institucionais \cite{oliveira2025} ou regulamentos
+didáticos \cite{cabral2025}. Entretanto, a consulta restrita a documentos
+normativos não assegura o acesso aos registros acadêmicos individuais e
+tempestivos dos estudantes. A análise e a formalização de requerimentos
+complexos, como o Trancamento de Matrícula e o Exame de Proficiência, exigem o
+cruzamento articulado entre os dispositivos do ROD \cite{ifs2016rod}, os prazos
+do calendário acadêmico e os registros cadastrais e acadêmicos do discente.
 
 Para responder aos desafios de integração entre modelos neurais e sistemas
 corporativos, emergiu a especificação aberta do \textit{Model Context Protocol}
@@ -74,18 +72,17 @@ interoperável a fontes de dados externas \cite{ray2025}. Neste trabalho, o
 servidor MCP atua como camada de mediação e expõe quatro capacidades ao modelo:
 três ferramentas de consulta (regras estruturadas do ROD, prazos do calendário
 acadêmico e dados cadastrais e acadêmicos do discente em interface compatível
-com a API do SUAP) e uma ferramenta de emissão estruturada da minuta documental. Para mensurar o efeito
-dessa disponibilização informacional, a avaliação experimental mantém ativa a
-ferramenta de emissão estruturada da minuta nas quatro configurações e compara
-quatro condições em delineamento fatorial $2 \times 2$: linha de base sem
-ferramentas de consulta aos contextos normativo e discente (C1), contexto
-normativo-temporal isolado (C2), contexto cadastral e acadêmico do discente
-isolado (C3) e contexto integrado completo (C4). Mantendo o modelo de linguagem
-constante para controlar essa fonte de variação e comparar o efeito da
-disponibilização dos contextos informacionais nas quatro condições
-experimentais, as saídas foram avaliadas quantitativamente pela Taxa de
-Conformidade do Documento (TCD), acompanhada de indicadores de detecção de
-pendências (TDP) e de falhas críticas (TFC).
+com a API do SUAP) e uma ferramenta de emissão estruturada da minuta
+documental. Para mensurar o efeito dessa disponibilização informacional, a
+avaliação experimental mantém ativa a ferramenta de emissão nas quatro
+configurações e compara quatro condições em delineamento fatorial $2 \times 2$:
+linha de base sem ferramentas de consulta aos contextos normativo e discente
+($C_1$), contexto normativo-temporal isolado ($C_2$), contexto cadastral e
+acadêmico do discente isolado ($C_3$) e contexto integrado completo ($C_4$). O
+modelo de linguagem foi mantido constante para controlar essa fonte de variação.
+As saídas geradas foram avaliadas quantitativamente pela Taxa de Conformidade do
+Documento (TCD), acompanhada pelos indicadores de detecção de pendências (TDP)
+e de falhas críticas (TFC).
 
 % ------------------------------------------------------------------
 \section{Problema de Pesquisa}
@@ -167,8 +164,9 @@ específicos, organizados conforme as etapas de execução da pesquisa:
     avaliação dos requerimentos de Trancamento de Matrícula (total e parcial) e
     Exame de Proficiência.
 
-    \item \textbf{Mensurar e comparar} a conformidade documental e os
-    indicadores de segurança decisória entre as condições experimentais.
+    \item \textbf{Mensurar e comparar} a conformidade documental (TCD) e os
+    indicadores de segurança decisória (TDP e TFC) entre as condições
+    experimentais.
 \end{enumerate}
 
 % ------------------------------------------------------------------
@@ -179,16 +177,16 @@ específicos, organizados conforme as etapas de execução da pesquisa:
 Do ponto de vista científico e tecnológico, esta pesquisa investiga a
 integração entre modelos de linguagem, informações normativas
 institucionais e dados acadêmicos estruturados. Trabalhos relacionados,
-como o MINERVA, exploraram o uso de modelos de linguagem no atendimento
-a dúvidas acadêmicas e apontaram como perspectiva futura a integração
-com sistemas de gestão acadêmica institucional \cite{honorato2026}.
-Nesse contexto, o presente trabalho contribui para a investigação de
-assistentes acadêmicos ao avaliar experimentalmente a conformidade
-documental das saídas geradas em diferentes condições de disponibilização
-de informações normativas e dados acadêmicos discentes, acessíveis por
-meio de ferramentas disponibilizadas via \textit{Model Context Protocol}
-(MCP). Os resultados da avaliação experimental fornecem subsídios para estudos e
-desenvolvimentos futuros de assistentes acadêmicos no setor público
+como o assistente conversacional acadêmico MINERVA, exploraram o uso de modelos
+de linguagem no atendimento a dúvidas acadêmicas e apontaram como perspectiva
+futura a integração com sistemas de gestão acadêmica institucional
+\cite{honorato2026}. Nesse contexto, o presente trabalho contribui para a
+investigação de assistentes acadêmicos ao avaliar experimentalmente a
+conformidade documental das saídas geradas em diferentes condições de
+disponibilização de informações normativas e dados acadêmicos discentes,
+acessíveis por meio de ferramentas disponibilizadas via \textit{Model Context
+Protocol} (MCP). Os resultados da avaliação experimental fornecem subsídios para
+estudos e desenvolvimentos futuros de assistentes acadêmicos no setor público
 educacional.
 
 No âmbito operacional e institucional, a pesquisa parte de dificuldades
@@ -198,19 +196,17 @@ a Coordenação do curso de Bacharelado em Sistemas de Informação e com a
 Coordenadoria de Registro Escolar (CRE) contribuíram para orientar a
 delimitação do problema. Esses contatos ocorreram antes da definição do
 delineamento experimental e não constituem procedimento de coleta de dados,
-tampouco integram a avaliação da arquitetura. A pesquisa concentra-se, assim, na
-investigação de mecanismos de apoio à verificação prévia da conformidade
-normativa e factual das minutas, considerando regras regimentais, prazos
-acadêmicos e informações necessárias à instrução dos requerimentos.
+tampouco integram a avaliação da arquitetura. A pesquisa concentra-se, assim, em
+mecanismos de apoio à verificação prévia da conformidade normativa e factual das
+minutas antes do protocolo.
 
-A análise da conformidade dos requerimentos exige articular regras institucionais
-derivadas do Regulamento da Organização Didática (ROD), marcos temporais do calendário
-acadêmico e informações cadastrais individuais dos discentes. No protótipo
-desenvolvido, essas informações são disponibilizadas por ferramentas de consulta
-que retornam dados estruturados, permitindo ao modelo de linguagem recuperar os
-elementos pertinentes à solicitação e utilizá-los na elaboração do documento.
-Essa abordagem possibilita investigar como a ampliação do contexto informacional
-disponível ao modelo influencia a conformidade das minutas geradas.
+Para viabilizar essa verificação prévia de forma controlada, o protótipo expõe
+ferramentas de consulta que retornam dados estruturados do ROD, marcos
+temporais do calendário acadêmico e registros individuais do estudante. O modelo
+de linguagem recupera os elementos pertinentes à solicitação e os utiliza
+na elaboração do documento. Essa abordagem permite investigar com precisão como
+a ampliação do contexto informacional influencia a conformidade das minutas
+geradas.
 
 Além da aplicação específica à elaboração de requerimentos, a disponibilização
 estruturada de informações e funcionalidades institucionais pode favorecer o
@@ -222,32 +218,29 @@ amplia a relevância da investigação para além da automatização de uma tare
 administrativa, embora a avaliação experimental deste trabalho permaneça
 delimitada à conformidade dos documentos gerados.
 
-A seleção dos requerimentos de Trancamento de Matrícula e Exame de
-Proficiência foi orientada por critérios relacionados ao escopo
-experimental: a necessidade de observar os dispositivos do Regulamento
-da Organização Didática (ROD) e os prazos do calendário acadêmico, a
-relevância dos dados acadêmicos individuais para verificar as condições
-aplicáveis a cada solicitação e a possibilidade de avaliar esses casos
-sem depender da leitura automatizada (OCR) ou validação pericial de arquivos
-externos anexados pelo requerente. Essas características oferecem um cenário
-delimitado para comparar a conformidade documental das saídas geradas quando as
-informações normativas e os dados acadêmicos são disponibilizados isoladamente
-ou de forma integrada, concentrando a avaliação em regras previamente
-identificadas para a construção do conjunto de testes.
+Para concretizar essa avaliação experimental de forma controlada, a seleção dos
+requerimentos de Trancamento de Matrícula e Exame de Proficiência baseou-se em
+três critérios complementares: a exigência de observar dispositivos do ROD e
+prazos do calendário acadêmico, a dependência de dados acadêmicos individuais
+para verificar as condições aplicáveis a cada pedido e a possibilidade de
+avaliar esses casos sem depender de reconhecimento óptico de caracteres (OCR)
+nem de validação pericial de anexos externos. Essas características oferecem um
+cenário delimitado para comparar a conformidade documental quando as informações
+normativas e os dados discentes são disponibilizados isoladamente ou de forma
+integrada, concentrando a avaliação em regras previamente mapeadas para a
+construção do conjunto de testes.
 
-Do ponto de vista metodológico, a pesquisa adota uma avaliação
-experimental baseada em casos de teste sintéticos e em uma rubrica calibrada
-em estudo piloto para apoiar o avaliador automatizado na mensuração da Taxa de
-Conformidade do Documento (TCD) e dos indicadores complementares de detecção de
-pendências (TDP) e de falhas críticas (TFC). A comparação entre as condições
-experimentais foi conduzida para produzir evidências empíricas sobre a
+No plano metodológico, a pesquisa adota casos de teste sintéticos e uma rubrica
+calibrada em estudo piloto para apoiar o avaliador automatizado na mensuração da
+Taxa de Conformidade do Documento (TCD) e dos indicadores complementares de
+detecção de pendências (TDP) e de falhas críticas (TFC). A comparação entre as
+condições experimentais foi conduzida para produzir evidências empíricas sobre a
 influência da disponibilização integrada de informações na conformidade
-documental das saídas geradas. A geração de minutas em fluxo interativo com
-supervisão humana delimita o papel do protótipo como ferramenta de apoio, sem
-substituir a análise e a decisão dos responsáveis institucionais. A restrição
-aos dois tipos de requerimento constitui uma delimitação metodológica destinada
-a tornar a avaliação viável e a favorecer a comparação controlada entre as
-condições investigadas.
+documental das saídas geradas. Além disso, a geração de minutas em fluxo
+interativo com supervisão humana delimita o papel do protótipo como ferramenta
+de apoio, sem substituir a análise e a deliberação dos responsáveis
+institucionais, enquanto a restrição aos dois tipos de requerimento assegura
+viabilidade e controle comparativo à investigação.
 
 % ------------------------------------------------------------------
 \section{Delimitação da Pesquisa}
@@ -275,9 +268,9 @@ experimental em relação ao escopo total do protótipo desenvolvido.
 \toprule
 \textbf{Dimensão Funcional} & \textbf{Descrição do Escopo no Protótipo} & \textbf{Papel na Avaliação Experimental} \\
 \midrule
-Dúvidas Institucionais      & Consultas sobre dispositivos mapeados do ROD e Calendário Acadêmico & Não avaliada isoladamente; suas fontes normativo-temporais integram C2 e C4 \\
-Consulta de Dados Discentes     & Recuperação de dados cadastrais, integralização e matrículas & Não avaliada isoladamente; integra as condições C3 e C4 \\
-Geração de Requerimentos    & Verificação normativa e emissão estruturada da minuta em folha única A4 (Trancamento e Proficiência) & \textbf{Objeto central da investigação em C1 a C4 (TCD, TDP e TFC)} \\
+Dúvidas Institucionais      & Consultas sobre dispositivos mapeados do ROD e Calendário Acadêmico & Não avaliada isoladamente; suas fontes normativo-temporais integram $C_2$ e $C_4$ \\
+Consulta de Dados Discentes     & Recuperação de dados cadastrais, integralização e matrículas & Não avaliada isoladamente; integra as condições $C_3$ e $C_4$ \\
+Geração de Requerimentos    & Verificação normativa e emissão estruturada da minuta em Folha Única A4 (Trancamento e Proficiência) & \textbf{Objeto central da investigação em $C_1$ a $C_4$ (TCD, TDP e TFC)} \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
@@ -299,7 +292,7 @@ seguintes eixos:
     matrícula.
     \item \textbf{Geração de requerimentos:} Permite estruturar pedidos
     administrativos, conferi-los em interface visual interativa sob supervisão
-    humana e exportá-los em folha única A4 em formato PDF.
+    humana e exportá-los em Folha Única A4 em formato PDF.
 \end{itemize}
 
 \subsection{Escopo Experimental}
@@ -311,7 +304,7 @@ seguintes eixos:
     Falha Crítica (TFC).
     \item A avaliação abrange \textbf{apenas dois tipos} de requerimentos:
     Trancamento de Matrícula (total e parcial) e Exame de Proficiência,
-    descartando solicitações que demandem leitura ótica (OCR) ou validação
+    descartando solicitações que demandem leitura óptica (OCR) ou validação
     pericial externa de documentos anexados pelo requerente (como pedidos de
     segunda chamada de avaliações e análise comparativa de ementas para
     equivalência de estudos).
@@ -335,9 +328,11 @@ seguintes eixos:
 % ------------------------------------------------------------------
 
 Estruturalmente, este trabalho organiza-se em seis capítulos: após esta
-introdução, o Capítulo~2 apresenta a fundamentação teórica e a revisão de
-trabalhos correlatos; o Capítulo~3 formaliza os procedimentos metodológicos, a
-caracterização da pesquisa e o delineamento experimental; o Capítulo~4 descreve
-o desenvolvimento da solução, decisões arquiteturais e componentes do protótipo;
-o Capítulo~5 reporta e discute os resultados empíricos da avaliação experimental;
-e, por fim, o Capítulo~6 apresenta as considerações finais.
+introdução, o Capítulo~\ref{cap:fundamentacao} apresenta a fundamentação
+teórica e a revisão de trabalhos correlatos; o Capítulo~\ref{cap:metodologia}
+formaliza os procedimentos metodológicos, a caracterização da pesquisa e o
+delineamento experimental; o Capítulo~\ref{cap:desenvolvimento} descreve o
+desenvolvimento da solução, decisões arquiteturais e componentes do protótipo;
+o Capítulo~\ref{cap:resultados} reporta e discute os resultados empíricos da
+avaliação experimental; e, por fim, o Capítulo~\ref{cap:conclusao} apresenta a
+conclusão, as contribuições alcançadas e os trabalhos futuros.

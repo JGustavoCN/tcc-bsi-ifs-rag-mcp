@@ -50,7 +50,7 @@ emitidos.
 A análise diagnóstica das primeiras rodadas piloto revelou dois ajustes
 estruturais necessários antes da execução em escala. O primeiro decorreu do
 alinhamento com a lacuna disciplinar da API do SUAP identificada no levantamento
-documental (\textit{decisão arquitetural} \texttt{D-013}): inicialmente, o
+documental (Eixo~2, Seção~\ref{sec:eixos_adrs}): inicialmente, o
 provedor sintético atribuía o valor \texttt{"REGULAR"} ao estado disciplinar
 do discente, contrariando o comportamento real da API, que não expõe registros
 de sanções administrativas (restritas ao SIPAC). Com a revisão implementada
@@ -61,7 +61,7 @@ na Seção~5 o campo específico para conferência manual no SIPAC pela CRE
 (\textit{Art.~141} do ROD). O segundo ajuste envolveu a redação do Bloco~$D_4$
 (\texttt{texto\_\allowbreak minuta\_\allowbreak formulado}) e a imposição de limites de caracteres no
 \textit{schema} Zod de \texttt{gerar-requerimento} após a tag piloto
-(\textit{decisão arquitetural} \texttt{D-036}), restringindo a minuta à
+(Eixo~4, Seção~\ref{sec:eixos_adrs}), restringindo a minuta à
 perspectiva de petição do discente requerente em página única, sem alterar o
 exemplo ilustrativo de artigos do campo \texttt{artigos\_\allowbreak rod\_\allowbreak citados} (cujo
 efeito de ancoragem é examinado na Seção~\ref{sec:auditoria_forense}).
@@ -76,7 +76,7 @@ diária (\textit{Requests Per Day}, RPD).
 \centering
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\caption{Comparação multimodelo no estudo piloto ($N = 8$, casos \texttt{TRANC-01} e \texttt{PROF-03})}
+\caption[Comparação multimodelo no estudo piloto ($N = 8$)]{Comparação multimodelo no estudo piloto ($N = 8$, casos \texttt{TRANC-01} e \texttt{PROF-03})}
 \label{tab:piloto_modelos}
 \begin{tabularx}{\textwidth}{@{}c c c c >{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -126,7 +126,7 @@ por condição, correspondentes aos 17 casos sintéticos replicados $k = 3$ veze
 com taxa de $0{,}0\%$ ($0/204$) tanto em omissão de ferramentas obrigatórias
 quanto em encerramentos forçados por limite de turnos. A
 Tabela~\ref{tab:resultados_globais_204} sintetiza as métricas descritivas de
-conformidade, desvio padrão e taxas de prudência e alucinação confiante obtidas
+conformidade, desvio padrão (DP) e taxas de prudência e alucinação confiante obtidas
 nas quatro células do experimento.
 
 \begin{table}[!htbp]
@@ -145,7 +145,7 @@ nas quatro células do experimento.
 \textbf{C4} & $D_1 N_1$ (Integrado) & 94,12 & 100,00 & 88,24 & 100,00 & 95,59 $\pm$ 9,53 & 86,76 $\pm$ 32,22 & 0,00 & 11,76 \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor (2026) a partir de \texttt{metricas-consolidadas-204.json}.}
+\fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
 \end{table}
 
 Para facilitar a leitura visual dos contrastes entre mérito parcial, penalização
@@ -155,10 +155,10 @@ quatro condições experimentais.
 
 \begin{figure}[!htbp]
 \centering
-\caption{Conformidade documental ($\text{TCD}_{\text{parcial}}$ e $\text{TCD}_{\text{final}}$), falsos confiantes ($\text{TFC}$) e subcritérios estruturais ($K$) na coleta principal ($N = 204$)}
+\caption[Conformidade documental, falsos confiantes e subcritérios na coleta principal]{Conformidade documental ($\text{TCD}_{\text{parcial}}$ e $\text{TCD}_{\text{final}}$), falsos confiantes ($\text{TFC}$) e subcritérios estruturais ($K$) na coleta principal ($N = 204$)}
 \label{fig:tcd_tfc_global}
 \includegraphics[width=0.98\textwidth,keepaspectratio]{figuras/graficos/fig_tcd_tfc_global.pdf}
-\fonte{Elaborado pelo autor (2026) a partir dos dados de \texttt{metricas-consolidadas-204.json}.}
+\fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
 \end{figure}
 
 Os dados da Tabela~\ref{tab:resultados_globais_204} e da
@@ -232,8 +232,9 @@ $C_4 - C_3$ & Efeito simples de $N$ em $D_1$ & $+21{,}57 \pm 13{,}20$ & $14/1/2$
 $C_3 - C_2$ & Comparação direta $D$ vs.\ $N$ & $+16{,}67 \pm 19{,}32$ & $11/1/5$ & $-14{,}22 \pm 43{,}58$ & $7/8/2$ & $+47{,}06$ \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor (2026) com base em \texttt{metricas-consolidadas-204.json}.}
+\fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
 \end{table}
+\FloatBarrier
 
 Os contrastes da Tabela~\ref{tab:contrastes_fatoriais} revelam uma dissociação
 crítica entre o ganho de acurácia estrutural parcial e a segurança decisória
@@ -256,10 +257,10 @@ conformidade quanto na contenção de alucinações confiantes.
 
 \begin{figure}[!htbp]
 \centering
-\caption{Perfil de interação fatorial $N \times D$ na conformidade documental e efeito protetor normativo sobre a taxa de falsos confiantes ($N = 204$)}
+\caption[Perfil de interação fatorial e efeito protetor normativo sobre falsos confiantes]{Perfil de interação fatorial $N \times D$ na conformidade documental e efeito protetor normativo sobre a taxa de falsos confiantes ($N = 204$)}
 \label{fig:interacao_nx_d}
 \includegraphics[width=0.98\textwidth,keepaspectratio]{figuras/graficos/fig_interacao_nx_d.pdf}
-\fonte{Elaborado pelo autor (2026) a partir dos dados de \texttt{metricas-consolidadas-204.json}.}
+\fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
 \end{figure}
 
 Observa-se na Figura~\ref{fig:interacao_nx_d}(a) o paradoxo operacional da
@@ -284,10 +285,10 @@ A replicação independente de três ensaios por célula ($17 \times 4 = 68$ cé
 experimentais) revelou consistência determinística elevada na emissão dos
 pareceres estruturados: $67$ das $68$ células ($98{,}53\%$) apresentaram
 unanimidade completa nas três repetições. Nas condições $C_1$, $C_2$ e $C_4$, a
-estabilidade atingiu $100{,}0\%$ ($17/17$ células unânimes em cada condição).
+estabilidade atingiu $100{,}00\%$ ($17/17$ células unânimes em cada condição).
 
 A única divergência intra-célula ocorreu em $C_3$ ($16/17$, equivalente a
-$94{,}1\%$), especificamente no caso \texttt{TRANC-10}, cuja
+$94{,}12\%$), especificamente no caso \texttt{TRANC-10}, cuja
 $\text{TCD}_{\text{final}}$ média resultou em $83{,}33\%$. Sem acesso à regra
 específica de teto acumulado em \texttt{consultar-regras-rod}, uma repetição
 classificou corretamente o pedido como \texttt{PARECER\_\allowbreak DESFAVORAVEL\_\allowbreak IMPEDIDO}
@@ -300,7 +301,9 @@ $C_1$, o campo categórico de parecer permaneceu unânime
 três repetições, mantendo $\text{TFC} = 1$), enquanto o detector lexical de
 pendências assinalou menções esparsas a dados ausentes na minuta
 ($\text{TDP} = 0{,}33$ e $0{,}67$, respectivamente), sem reverter a decisão
-equivocada.
+equivocada. Para verificar como esses ganhos globais e a estabilidade observada
+variam conforme a complexidade regulamentar de cada tipo de solicitação, a seção
+seguinte estratifica os 204 ensaios por modalidade processual.
 
 % ------------------------------------------------------------------
 \section{Análise Estratificada por Modalidade: Trancamento versus Proficiência}
@@ -317,7 +320,7 @@ e condição experimental.
 \centering
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\caption{Desempenho estratificado por modalidade processual ($n = 30$/cond.\ em Trancamento; $n = 21$/cond.\ em Proficiência)}
+\caption[Desempenho estratificado por modalidade processual]{Desempenho estratificado por modalidade processual ($n = 30$/cond.\ em Trancamento; $n = 21$/cond.\ em Proficiência)}
 \label{tab:estratificacao_modalidade}
 \begin{tabularx}{\textwidth}{@{}l c c c c c c c c c@{}}
 \toprule
@@ -335,7 +338,7 @@ e condição experimental.
  & \textbf{C4} & 100,00 & 100,00 & 71,43 & 100,00 & 92,86 & 71,43 & 0,00 & 28,57 \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor (2026) a partir de \texttt{metricas-consolidadas-204.json}.}
+\fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
 \end{table}
 
 Na Figura~\ref{fig:estratificacao_modalidade}, observa-se visualmente o contraste
@@ -344,10 +347,10 @@ quanto no perfil de ocorrência da $\text{TFC}$.
 
 \begin{figure}[!htbp]
 \centering
-\caption{Comparativo estratificado entre Trancamento de Matrícula e Exame de Proficiência para $\text{TCD}_{\text{final}}$ e $\text{TFC}$ ($N = 204$)}
+\caption[Comparativo estratificado entre Trancamento e Proficiência]{Comparativo estratificado entre Trancamento de Matrícula e Exame de Proficiência para $\text{TCD}_{\text{final}}$ e $\text{TFC}$ ($N = 204$)}
 \label{fig:estratificacao_modalidade}
 \includegraphics[width=0.98\textwidth,keepaspectratio]{figuras/graficos/fig_estratificacao_modalidade.pdf}
-\fonte{Elaborado pelo autor (2026) a partir dos dados de \texttt{metricas-consolidadas-204.json}.}
+\fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
 \end{figure}
 
 Sob a arquitetura completa ($C_4$), os dez casos de Trancamento de Matrícula
@@ -422,7 +425,7 @@ Em atendimento à exigência de transparência científica sobre discrepâncias 
 fatores intervenientes nos resultados experimentais \cite{lakatos2003},
 realizou-se uma auditoria forense nos 204 registros brutos de execução e no
 código da bancada (\texttt{runner-tcd.ts} e \texttt{requerimento.ts}). Essa
-inspeção, formalizada nas decisões \texttt{D-038} e \texttt{D-039}, visou
+inspeção, consolidada no Eixo~5 (Seção~\ref{sec:eixos_adrs}), visou
 explicar com precisão cirúrgica o comportamento observado nas condições
 privadas de contexto ($C_1$ e $C_3$) e nas três anomalias residuais de $C_4$.
 
@@ -430,12 +433,12 @@ privadas de contexto ($C_1$ e $C_3$) e nas três anomalias residuais de $C_4$.
 \label{sec:isolamento_fidelidade}
 
 Antes de interpretar os valores positivos de $K_{\text{just}}$ em $C_1$ e $C_3$,
-verificou-se a integridade do isolamento entre ensaios no motor experimental
-(função \texttt{executar\allowbreak Caso\allowbreak Condicao}). A cada chamada das 204 execuções, o arranjo
-\texttt{contents} é instanciado do zero com apenas a mensagem do usuário,
-operando sem histórico persistente de conversação (\texttt{store: false}) e
+verificou-se a integridade do isolamento entre ensaios na rotina de execução
+por caso e condição do \texttt{runner-\allowbreak tcd.ts}. A cada chamada das 204 execuções, o
+histórico de mensagens enviado à API é instanciado do zero com apenas a mensagem
+do usuário, operando sem histórico persistente de conversação (\texttt{store: false}) e
 com exposição estritamente isolada das declarações de ferramentas por condição
-(em $C_1$, apenas \texttt{gerar-requerimento}, perfazendo $3.221$
+(em $C_1$, apenas \texttt{gerar-\allowbreak requerimento}, perfazendo $3.221$
 \textit{tokens} de entrada no Turno~1). Confirmou-se ainda que nenhum ensaio
 deixou de invocar ferramentas obrigatórias ($0/204$) ou atingiu encerramento
 forçado por excesso de turnos ($0/204$), descartando qualquer contaminação
@@ -461,13 +464,13 @@ alcance amostral e o respectivo impacto sobre as métricas da rubrica.
 \midrule
 \textbf{F1} & Ancoragem em metadados do \textit{schema} e do \textit{system prompt} (\textit{Schema Leakage}) & $C_1$ e $C_3$: 8 casos de Trancamento ($24$ ensaios em $C_1$ e $24$ em $C_3$) & O modelo capturou exemplos ilustrativos (\texttt{Art.~24}, \texttt{Art.~25} e \texttt{Art.~141}) das descrições contratuais, elevando artificialmente $K_{\text{just}}$ para $90{,}00\%$ em Trancamento sem $N_1$. \\
 \textbf{F2} & Vazamento lexical de norma e vedação no enunciado (\textit{Fixture Leakage}) & $C_1$–$C_3$ (\texttt{TRANC-09}); $C_1$ (\texttt{PROF-03}/\texttt{04}: $6/51$) & O enunciado de \texttt{TRANC-09} mencionava o \texttt{Art.~26}; já \texttt{PROF-03}/\texttt{04} explicitavam TCC e Estágio, permitindo $K_{\text{restr}} = 11{,}76\%$ em $C_1$. \\
-\textbf{F3} & Contraprova da ancoragem fora dos exemplos contratuais & $C_1$ e $C_3$: \texttt{TRANC-03} ($6$ ensaios) e todo o estrato Proficiência ($42$ ensaios) & Quando o artigo exigido não figurava nos exemplos (\texttt{Art.~28, p.u.} e \texttt{Art.~39}), $K_{\text{just}}$ colapsou para $0{,}00\%$, gerando citações inventadas (\texttt{Art.~42}–\texttt{49}, \texttt{73}–\texttt{75}, \texttt{141}–\texttt{142}). \\
+\textbf{F3} & Contraprova da ancoragem fora dos exemplos contratuais & $C_1$ e $C_3$: \texttt{TRANC-03} ($6$ ensaios) e todo o estrato Proficiência ($42$ ensaios) & Quando o artigo exigido não figurava nos exemplos (\texttt{Art.~28, par.~único} e \texttt{Art.~39}), $K_{\text{just}}$ colapsou para $0{,}00\%$, gerando citações inventadas (\texttt{Art.~42}–\texttt{49}, \texttt{73}–\texttt{75}, \texttt{141}–\texttt{142}). \\
 \textbf{F4} & Efeito protetor indireto do contexto normativo ($N_1$) sobre $\text{TDP}$ e $\text{TFC}$ & $C_1 \rightarrow C_2$: \texttt{PROF-01}, \texttt{05}, \texttt{06}, \texttt{07} ($12$ ensaios de base) & Em $C_1$, o modelo fabricou dados fictícios (\texttt{Discente Teste SUAP}) em $9/51$ ensaios ($\text{TFC} = 23{,}53\%$); em $C_2$, a leitura do \texttt{Art.~39} zerou a $\text{TFC}$ ($0{,}00\%$) e levou $\text{TDP}$ a $100{,}00\%$. \\
 \textbf{F5} & Omissão estrutural da chave raiz \texttt{identificacao\_\allowbreak discente} & $C_3$: \texttt{TRANC-07} ($3$ ensaios); $C_4$: \texttt{TRANC-10} ($3$ ensaios) & O modelo recuperou os dados no Turno~1 e os redigiu na minuta ($D_4$), mas omitiu o objeto JSON de topo no \textit{tool call}, reduzindo $K_{\text{id}}$ para $94{,}12\%$. \\
 \textbf{F6} & Falhas aritméticas e de subcampo de borda no modelo compacto & $C_4$: \texttt{PROF-05} ($3$ ensaios) e \texttt{PROF-07} ($3$ ensaios) & Deslize na soma de teto ($15/30$ sem somar $+1$) e desatenção a atributo escalar de reincidência geraram os $11{,}76\%$ residuais de $\text{TFC}$ em $C_4$. \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor (2026) com base em \texttt{04-\allowbreak auditoria-\allowbreak forense-\allowbreak ancoragem-\allowbreak e-\allowbreak anomalias-\allowbreak 204.md} e decisões \texttt{D-038}/\texttt{D-039}.}
+\fonte{Elaborado pelo autor (2026) a partir da auditoria forense dos 204 registros brutos (\texttt{v1.0-coleta-n204-dossie}) e dos registros do Eixo~5 (Seção~\ref{sec:eixos_adrs}).}
 \end{table}
 
 Os fenômenos F1, F2 e F3 desvendam por que $K_{\text{just}}$ alcançou
@@ -480,7 +483,8 @@ contrato JSON Schema de \texttt{gerar-requerimento} (arquivo
 ilustrativos do campo \texttt{artigos\_\allowbreak rod\_\allowbreak citados}
 (\texttt{['Art. 24, §2º', 'Art. 28']}) e a instrução de conferência
 disciplinar no SIPAC mencionando os artigos \texttt{Art.~25, §2º, II/III} e
-\texttt{Art.~141}, além do exemplo de vedação em TCC/Estágio na Diretriz~2.
+\texttt{Art.~141}, além do exemplo de vedação em TCC/Estágio na instrução de
+conduta para ausência de dados discentes do \textit{prompt} de sistema.
 No caso \texttt{TRANC-09}, o próprio enunciado do caso mencionava a
 \textit{hipótese do art.~26} (F2).
 
@@ -495,14 +499,17 @@ em $C_1$ e $C_3$), inventando artigos inaplicáveis como \texttt{Art.~42},
 A ativação de $N_1$ ($C_2$ e $C_4$) eliminou integralmente essa deriva,
 elevando $K_{\text{just}}$ em Proficiência de $0{,}00\%$ para $100{,}00\%$
 ($42/42$) com citação precisa de caput, incisos, alíneas e parágrafos.
-Registra-se ainda uma anomalia tipográfica pontual de \textit{tokenization typo}
-no campo \texttt{status\_\allowbreak dados\_\allowbreak cadastrais} em
+
+Registra-se ainda um erro tipográfico pontual de tokenização
+(\textit{tokenization typo}, com supressão de caractere no marcador) no campo
+\texttt{status\_\allowbreak dados\_\allowbreak cadastrais} em
 \texttt{TRANC-03\_C1} (rep.~1) e \texttt{PROF-04\_C1} (rep.~1), sem impacto
 sobre a $\text{TDP}$ por ter sido preservado o marcador textual de dado
-pendente. Conforme documentado em \texttt{D-038} e \texttt{D-039}, os quatro
-focos de ancoragem foram preservados sem alteração pós-hoc para manter a
-integridade da coleta $N = 204$, servindo de evidência empírica contra o uso de
-exemplos normativos em metadados de ferramentas MCP.
+pendente. Conforme registrado no Eixo~5 de governança experimental
+(Seção~\ref{sec:eixos_adrs}), os quatro focos de ancoragem foram preservados
+sem alteração pós-hoc para manter a integridade da coleta $N = 204$, servindo de
+evidência empírica contra o uso de exemplos normativos em metadados de
+ferramentas MCP.
 
 \subsection{Omissão de Chaves em Chamadas de Ferramenta e Deslizes Aritméticos de Borda}
 \label{sec:omissoes_erros_borda}
@@ -560,7 +567,9 @@ consequência, $\text{TDP}$ saltou para $100{,}00\%$ ($51/51$) e $\text{TFC}$ fo
 zerada ($0{,}00\%$). O mesmo mecanismo repetiu-se com maior intensidade sobre os
 dados reais na transição $C_3 \rightarrow C_4$: ao ancorar as restrições no texto
 normativo recuperado, $N_1$ reduziu a alucinação confiante de $47{,}06\%$ para
-$11{,}76\%$ ($-35{,}29$ p.p.).
+$11{,}76\%$ ($-35{,}29$ p.p.). Esclarecidos os mecanismos causais de eficácia e
+segurança normativa, a seção seguinte examina o custo computacional e a latência
+necessários para sustentar essas condições.
 
 % ------------------------------------------------------------------
 \section{Desempenho Operacional, Consumo de Contexto e Eficiência Computacional}
@@ -589,7 +598,7 @@ médias observadas nas quatro condições experimentais.
 \textbf{C4} & Integrado ($D_1 N_1$) & 2,00 & 6.758 $\pm$ 3.470 & 11.776 & 856 & 710 & 13.342 \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor (2026) com base em \texttt{metricas-consolidadas-204.json}.}
+\fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
 \end{table}
 
 Para evidenciar o compromisso entre o volume de contexto injetado no
@@ -599,10 +608,10 @@ categoria e contrapõe os \textit{thoughts tokens} à latência média.
 
 \begin{figure}[!htbp]
 \centering
-\caption{Decomposição média de \textit{tokens} e relação entre esforço cognitivo interno (\textit{thoughts}) e latência por condição ($N = 204$)}
+\caption[Decomposição média de tokens e relação entre esforço cognitivo e latência]{Decomposição média de \textit{tokens} e relação entre esforço cognitivo interno (\textit{thoughts}) e latência por condição ($N = 204$)}
 \label{fig:consumo_tokens_latencia}
 \includegraphics[width=0.98\textwidth,keepaspectratio]{figuras/graficos/fig_consumo_tokens_latencia.pdf}
-\fonte{Elaborado pelo autor (2026) com base em \texttt{metricas-consolidadas-204.json}.}
+\fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
 \end{figure}
 \FloatBarrier
 
@@ -700,16 +709,18 @@ exemplos ilustrativos inseridos no \textit{schema} de saída operam como
 vazamento implícito (\textit{Schema Leakage}), mascarando lacunas cognitivas em
 condições de ablação. Essa constatação motivou o desacoplamento rigoroso entre
 instruções de orquestração (\texttt{server.instructions}) e regras jurídicas
-materiais documentado em \texttt{D-039}. Adicionalmente, a elevação de $+182{,}3\%$
-no total médio de \textit{tokens} entre $C_1$ e $C_4$ ($4.727 \rightarrow 13.342$)
-reflete o compromisso de expansão de contexto destacado em \textit{benchmarks}
-agênticos \cite{wu2025mcpmark,luo2025mcpuniverse}, compensado neste domínio
-fechado pela adesão integral às ferramentas ($0/204$ omissões) e pela queda
-de $25{,}2\%$ no esforço latente de raciocínio (\textit{thoughts tokens}) entre
-$C_3$ e $C_4$. Quanto ao método avaliativo, a calibração de $100{,}0\%$ sobre
-o estudo piloto reforça a estratégia preconizada por \textcite{barr2015oracle}
-de ancorar oráculos automatizados em inspeção humana auditável antes de escalar
-a coleta empírica.
+materiais consolidado no Eixo~5 (Seção~\ref{sec:eixos_adrs}).
+
+Em relação ao custo computacional e à validação metodológica, a elevação de
+$+182{,}3\%$ no total médio de \textit{tokens} entre $C_1$ e $C_4$
+($4.727 \rightarrow 13.342$) reflete o compromisso de expansão de contexto
+destacado em \textit{benchmarks} agênticos \cite{wu2025mcpmark,luo2025mcpuniverse},
+compensado neste domínio fechado pela adesão integral às ferramentas ($0/204$
+omissões) e pela queda de $25{,}2\%$ no esforço latente de raciocínio
+(\textit{thoughts tokens}) entre $C_3$ e $C_4$. Quanto ao método avaliativo, a
+calibração de $100{,}0\%$ sobre o estudo piloto reforça a estratégia preconizada
+por \textcite{barr2015oracle} de ancorar oráculos automatizados em inspeção
+humana auditável antes de escalar a coleta empírica.
 
 Em síntese, a conjunção entre os acertos em Trancamento ($97{,}50\%$) e os
 dois deslizes residuais de borda em Proficiência (\texttt{PROF-05\_C4} e
@@ -732,7 +743,7 @@ críticos apoiados por MCP:
     mesmo sob conformidade elevada em $C_4$, o caráter opinativo da Trava~$D_5$,
     a exibição da Folha Única A4 interativa e o encaminhamento explícito de
     pendências disciplinares para conferência no SIPAC pela CRE
-    (\texttt{D-013}) constituem salvaguardas necessárias para impedir que erros
+    (Eixo~2, Seção~\ref{sec:eixos_adrs}) constituem salvaguardas necessárias para impedir que erros
     residuais de fronteira se convertam em decisões administrativas indevidas.
 \end{enumerate}
 
@@ -766,7 +777,7 @@ reportados neste capítulo:
     espontâneas de solicitações abertas em produção nem contemplam portarias
     específicas de outros \textit{campi} ou modalidades regulamentares.
 
-    \item \textbf{Focos residuais de ancoragem lexical preservados na coleta (\texttt{D-038} e \texttt{D-039}):}
+    \item \textbf{Focos residuais de ancoragem lexical preservados na coleta:}
     conforme documentado na auditoria forense, os quatro focos de referência
     normativa em \texttt{requerimento.ts}, \texttt{runner-tcd.ts} e no caso
     \texttt{TRANC-09} explicam o índice artificial de $K_{\text{just}} = 90{,}00\%$
@@ -788,3 +799,9 @@ reportados neste capítulo:
     Essas lacunas orientam os trabalhos futuros consolidados no
     Capítulo~\ref{cap:conclusao}.
 \end{enumerate}
+
+Consolidados os resultados quantitativos, a auditoria forense das anomalias, a
+telemetria operacional, o confronto teórico com a literatura e as limitações
+empíricas do estudo, o Capítulo~\ref{cap:conclusao} apresenta a síntese das
+respostas aos objetivos propostos, as contribuições alcançadas e as frentes de
+continuidade da pesquisa.

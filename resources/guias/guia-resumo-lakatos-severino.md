@@ -170,7 +170,7 @@ Ao final do parágrafo do resumo, pulando-se uma linha simples, apresentam-se as
 
 * **Quantidade:** De **3 a 5 palavras-chave** (ou unitermos compostos).
 * **Formatação (NBR 6028:2021):** Precedidas pelo termo **Palavras-chave:** em negrito, separadas entre si por **ponto e vírgula** (ou ponto) e finalizadas por **ponto**. Cada termo inicia-se com letra maiúscula.
-* **Seleção Estratégica:** Evite termos excessivamente genéricos (como *"Informática"* ou *"Tecnologia"*). Escolha termos que reflitam o núcleo da contribuição (ex.: *"Injeção de Contexto; Model Context Protocol; Recuperação Aumentada por Geração; Validação Normativa; Avaliação Experimental"*).
+* **Seleção Estratégica:** Evite termos excessivamente genéricos (como *"Informática"* ou *"Tecnologia"*). Escolha termos que reflitam o núcleo da contribuição (ex.: *"Injeção de Contexto; Model Context Protocol; Geração Aumentada por Recuperação; Validação Normativa; Avaliação Experimental"*).
 
 ---
 
@@ -234,7 +234,7 @@ Abaixo apresentamos a aplicação estrita das lições de Severino e Lakatos ao 
 >
 > A submissão eletrônica de requerimentos acadêmicos frequentemente sobrecarrega o discente com a tarefa de interpretar regulamentos institucionais complexos, ocasionando recorrentes devoluções processuais e retrabalho administrativo na Coordenadoria de Registro Escolar (CRE). Este trabalho investiga experimentalmente o efeito da recuperação de informações institucionais e acadêmicas sobre a conformidade normativa de minutas documentais geradas por inteligência artificial. Para isso, concebe-se um protótipo fundamentado na abordagem de Geração Aumentada por Recuperação (*Retrieval-Augmented Generation* -- RAG), mediada pelo *Model Context Protocol* (MCP), no qual um modelo de linguagem interage com ferramentas especializadas que fornecem regras do Regulamento da Organização Didática (ROD), prazos do calendário acadêmico e dados discentes previamente estruturados em JSON. Conforme a solicitação do estudante, o modelo seleciona e invoca autonomamente as ferramentas pertinentes, incorporando as informações recuperadas à sua janela de contexto para guiar a elaboração dos atos escolares. Metodologicamente, a pesquisa classifica-se como aplicada e laboratorial, operando sob um delineamento experimental fatorial $2 \times 2$ que manipula a disponibilidade das ferramentas em quatro condições: linha de base sem ferramentas externas de consulta (C1), contexto normativo-temporal isolado (C2), contexto cadastral discente isolado (C3) e contexto integrado com ambos os conjuntos de ferramentas (C4). A avaliação apoia-se em um *corpus* de 17 casos de teste sintéticos (*Golden Personas*) para processos de Trancamento de Matrícula e Exame de Proficiência, mensurando o desfecho por meio da Taxa de Conformidade do Documento (TCD) em formulários padronizados em Folha Única A4. A análise evidencia que a disponibilização conjunta de regras regimentais e dados do estudante reduz falhas formais de enquadramento e mitiga desvios interpretativos, viabilizando um fluxo auditável sujeito à supervisão humana ativa (*Human-in-the-Loop*).
 >
-> **Palavras-chave:** Recuperação Aumentada por Geração. Model Context Protocol. Injeção de Contexto. Conformidade Normativa. Engenharia de Software.
+> **Palavras-chave:** Geração Aumentada por Recuperação. Model Context Protocol. Injeção de Contexto. Conformidade Normativa. Engenharia de Software.
 
 *(Extensão: 250 palavras — Perfeitamente enquadrado em Severino, Lakatos e ABNT NBR 6028).*
 
