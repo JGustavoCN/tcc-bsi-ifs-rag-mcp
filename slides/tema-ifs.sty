@@ -40,8 +40,8 @@
 \setbeamercolor{subsection in toc}{fg=IFSCinzaTexto}
 
 % Tipografia limpa (100% pdflatex, sem avisos de fontes externas)
-\setbeamerfont{title}{size=\LARGE, series=\bfseries}
-\setbeamerfont{subtitle}{size=\normalsize, series=\mdseries}
+\setbeamerfont{title}{size=\Large, series=\bfseries}
+\setbeamerfont{subtitle}{size=\small, series=\mdseries}
 \setbeamerfont{frametitle}{size=\Large, series=\bfseries}
 \setbeamerfont{framesubtitle}{size=\small, series=\mdseries}
 \setbeamerfont{block title}{size=\normalsize, series=\bfseries}
@@ -72,25 +72,62 @@
 % Cabeçalho de cada slide (Frametitle com faixa institucional e linha divisória)
 \setbeamertemplate{frametitle}{%
   \nointerlineskip%
-  \begin{beamercolorbox}[wd=\paperwidth, ht=1.15cm, dp=0.25cm, leftskip=1.0cm, rightskip=1.0cm]{frametitle}%
-    \usebeamerfont{frametitle}\insertframetitle%
+  \begin{beamercolorbox}[wd=\paperwidth, sep=0pt, leftskip=1.0cm, rightskip=1.0cm]{frametitle}%
+    \vspace*{0.22cm}%
+    {\usebeamerfont{frametitle}\insertframetitle\par}%
     \ifx\insertframesubtitle\@empty\else%
-      \par\vspace{1pt}{\usebeamerfont{framesubtitle}\color{IFSCinzaTexto}\insertframesubtitle}%
+      \vspace{2pt}%
+      {\usebeamerfont{framesubtitle}\color{IFSCinzaTexto}\insertframesubtitle\par}%
     \fi%
+    \vspace*{0.16cm}%
   \end{beamercolorbox}%
   \nointerlineskip%
-  \begin{tikzpicture}[remember picture]
-    \fill[IFSVerde] (0,0) rectangle (2.6cm, 1.8pt);
-    \fill[IFSCinzaClaro] (2.6cm,0) rectangle (\paperwidth, 0.8pt);
-  \end{tikzpicture}%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=2pt, dp=0pt]{frametitle}%
+    \begin{tikzpicture}
+      \fill[IFSVerde] (0,0) rectangle (2.6cm, 1.8pt);
+      \fill[IFSCinzaClaro] (2.6cm,0) rectangle (\paperwidth, 0.8pt);
+    \end{tikzpicture}%
+  \end{beamercolorbox}%
 }
+
+% Controle de slides de backup (congela o total de quadros principais no rodapé)
+\newif\ififsbackup
+\ifsbackupfalse
+\newif\ififsrefs
+\ifsrefsfalse
+\newcommand{\ifsmainframenumber}{\inserttotalframenumber}
+\newcommand{\backupbegin}{%
+  \ifsbackuptrue%
+  \ifsrefsfalse%
+  \immediate\write\@auxout{\string\gdef\string\ifsmainframenumber{\arabic{framenumber}}}%
+  \setcounter{framenumber}{0}%
+}
+\newcommand{\refsbegin}{\ifsrefstrue}
+\newcommand{\backupend}{\ifsbackupfalse\ifsrefsfalse}
 
 % Rodapé minimalista com barra de progresso e numeração (oculto no slide de título)
 \setbeamertemplate{footline}{%
-  \ifnum\theframenumber>1\relax%
+  \ififsbackup%
     \leavevmode%
     \hbox{\begin{tikzpicture}%
-      \pgfmathsetmacro{\progress}{min(1, (\insertframenumber - 1) / max(1, \inserttotalframenumber - 1))}%
+      \fill[IFSVerdeClaro] (0,0) rectangle (\paperwidth, 1.5pt);%
+    \end{tikzpicture}}%
+    \par\nointerlineskip%
+    \hbox{%
+      \begin{beamercolorbox}[wd=0.38\paperwidth, ht=0.38cm, dp=0.14cm, leftskip=1.0cm]{footline}%
+        \color{IFSCinzaTexto}\insertshortauthor%
+      \end{beamercolorbox}%
+      \begin{beamercolorbox}[wd=0.47\paperwidth, ht=0.38cm, dp=0.14cm, center]{footline}%
+        \hyperlink{fim}{\color{IFSCinzaTexto}$\leftarrow$\,Voltar ao encerramento}%
+      \end{beamercolorbox}%
+      \begin{beamercolorbox}[wd=0.15\paperwidth, ht=0.38cm, dp=0.14cm, rightskip=1.0cm]{footline}%
+        \hfill\ififsrefs\textbf{\color{IFSVerde}Referências}\else\textbf{\color{IFSVerde}Backup~B\insertframenumber}\fi%
+      \end{beamercolorbox}%
+    }%
+  \else\ifnum\theframenumber>1\relax%
+    \leavevmode%
+    \hbox{\begin{tikzpicture}%
+      \pgfmathsetmacro{\progress}{min(1, (\insertframenumber - 1) / max(1, \ifsmainframenumber - 1))}%
       \fill[IFSCinzaClaro] (0,0) rectangle (\paperwidth, 1.5pt);%
       \fill[IFSVerdeClaro] (0,0) rectangle (\progress*\paperwidth, 1.5pt);%
     \end{tikzpicture}}%
@@ -103,10 +140,10 @@
         \color{IFSCinzaTexto}\insertshorttitle%
       \end{beamercolorbox}%
       \begin{beamercolorbox}[wd=0.15\paperwidth, ht=0.38cm, dp=0.14cm, rightskip=1.0cm]{footline}%
-        \hfill\textbf{\color{IFSVerde}\insertframenumber}\color{IFSCinzaTexto}\,/\,\inserttotalframenumber%
+        \hfill\textbf{\color{IFSVerde}\insertframenumber}\color{IFSCinzaTexto}\,/\,\ifsmainframenumber%
       \end{beamercolorbox}%
     }%
-  \fi%
+  \fi\fi%
 }
 
 % Slide de Capa Institucional do IFS (Faixa verde à esquerda + painel elegante)
@@ -120,29 +157,29 @@
     \fill[IFSVerde, opacity=0.22] ([xshift=-4.2cm]current page.north east) -- (current page.north east) -- ([yshift=-4.2cm]current page.north east) -- cycle;
     \fill[IFSVerdeClaro, opacity=0.14] ([xshift=-2.4cm]current page.north east) -- (current page.north east) -- ([yshift=-2.4cm]current page.north east) -- cycle;
   \end{tikzpicture}%
-  \vspace{0.3cm}%
+  \vspace{0.15cm}%
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.76\textwidth}
       {\footnotesize\bfseries\color{IFSVerdeClaro}\insertinstitute\par}%
-      \vspace{0.65cm}%
-      {\usebeamerfont{title}\color{IFSFundo}\inserttitle\par}%
+      \vspace{0.35cm}%
+      {\usebeamerfont{title}\raggedright\color{IFSFundo}\inserttitle\par}%
       \ifx\insertsubtitle\@empty\else%
-        \vspace{0.25cm}%
-        {\usebeamerfont{subtitle}\color{IFSCinzaClaro}\insertsubtitle\par}%
+        \vspace{0.20cm}%
+        {\usebeamerfont{subtitle}\raggedright\color{IFSCinzaClaro}\insertsubtitle\par}%
       \fi%
-      \vspace{0.45cm}%
+      \vspace{0.30cm}%
       \begin{tikzpicture}
         \fill[IFSVerdeClaro] (0,0) rectangle (3.2cm, 2pt);
       \end{tikzpicture}\par%
-      \vspace{0.35cm}%
-      {\normalsize\color{IFSFundo}\textbf{\insertauthor}\par}%
       \vspace{0.25cm}%
+      {\normalsize\color{IFSFundo}\textbf{\insertauthor}\par}%
+      \vspace{0.18cm}%
       {\small\color{IFSCinzaClaro}\insertdate\par}%
     \end{column}
     \begin{column}{0.22\textwidth}
       \centering
       \IfFileExists{../src/logo_ifs.png}{%
-        \vspace{0.2cm}%
+        \vspace{0.15cm}%
         \begin{tikzpicture}
           \node[fill=white, rounded corners=6pt, inner sep=8pt] {%
             \includegraphics[width=0.78\linewidth]{../src/logo_ifs.png}%
