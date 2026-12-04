@@ -300,14 +300,14 @@
 * **Arquivo:** `complementar-souza-wfv2025-ifbot-rag-iff.pdf` (8 páginas, Anais da SBC).
 * **Relevância:** Propõe o uso de RAG (citando formalmente **Lewis et al., 2020**) sobre documentos públicos do IFF, discutindo os impactos da **LGPD** e o tratamento ético de dados discentes.
 
-### TC-04: Jacione Borges de Souza (2024) — Gestão Documental e LGPD no SUAP (UFRN/IFRN)
-* **Arquivo:** `souza2024suap-gestao-documentos-lai-lgpd-ifrn.pdf` (143 páginas, Mestrado Profissional).
+### TC-04: Jacione Borges de Souza (2025) — Gestão Documental e LGPD no SUAP (UFRN/IFRN)
+* **Arquivo:** `souza2025suap-gestao-documentos-lai-lgpd-ifrn.pdf` (143 páginas, Relatório Técnico de Mestrado Profissional).
 * **Diagnóstico Empírico no SUAP (Pág. Doc. Resumo, 8, 73–76 / Pág. PDF 8, 74–77):**
   > *"O Relatório Técnico analisa a aplicação da LGPD na produção de documentos no SUAP [...]. Constatou-se a presença de dados pessoais (CPF, nome, endereço) em documentos públicos, alternâncias indevidas na classificação de sigilo e ausência de padronização nas minutas criadas livremente pelos usuários."*
 * **Importância Capital:** Comprova com dados reais de 2019 a 2024 que a criação manual despadronizada de requerimentos e processos no SUAP gera riscos jurídicos severos, justificando a automação com validação de conformidade.
 
-### TC-05: Raquel Gomes Welter et al. (2023) — Auxílio Estudantil (IFC Camboriú)
-* **Arquivo:** `welter2023auxilio-ferramenta-auxilio-estudantil-ifc.pdf` (5 páginas).
+### TC-05: Raquel Gomes Welter et al. (2024) — Auxílio Estudantil (IFC Camboriú)
+* **Arquivo:** `welter2024auxilio-ferramenta-auxilio-estudantil-ifc.pdf` (5 páginas, XV FICE).
 * **Evidência Institucional (Pág. PDF 2):** Registra relatos empíricos de estudantes e servidores indicando que o principal motivo de indeferimento de pedidos estudantis em Institutos Federais é o preenchimento inadequado e a ausência da documentação comprobatória exigida em regulamento.
 
 ### TC-06: Paulo A. Sabaini et al. (2022/2025) — IFBot e Assistente Soberano (IFES/IFPA)

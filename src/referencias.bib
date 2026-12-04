@@ -94,30 +94,12 @@
 }
 
 @book{lakatos2003,
-  author    = {Eva Maria Lakatos and Marconi, Marina de Andrade},
+  author    = {Marconi, Marina de Andrade and Eva Maria Lakatos},
   title     = {Fundamentos de metodologia científica},
   year      = {2003},
   edition   = {5},
   publisher = {Atlas},
   address   = {São Paulo}
-}
-
-@book{sommerville2011,
-  author    = {Ian Sommerville},
-  title     = {Engenharia de Software},
-  year      = {2011},
-  edition   = {9},
-  publisher = {Pearson Prentice Hall},
-  address   = {São Paulo}
-}
-
-@book{pressman2021,
-  author    = {Roger S. Pressman and Bruce R. Maxim},
-  title     = {Engenharia de Software: Uma Abordagem Profissional},
-  year      = {2021},
-  edition   = {9},
-  publisher = {AMGH Editora},
-  address   = {Porto Alegre}
 }
 
 @book{wiegers2013,
@@ -127,22 +109,6 @@
   edition   = {3},
   publisher = {Microsoft Press},
   address   = {Redmond}
-}
-
-@manual{iso29148,
-  author       = {{ISO/IEC/IEEE}},
-  title        = {Systems and software engineering: Life cycle processes --- Requirements engineering},
-  year         = {2018},
-  organization = {International Organization for Standardization},
-  address      = {Geneva}
-}
-
-@inproceedings{clegg1994,
-  author    = {Dai Clegg and Richard Barker},
-  title     = {Case Method Fast-Track: A RAD Approach},
-  year      = {1994},
-  publisher = {Addison-Wesley},
-  address   = {Wokingham}
 }
 
 @book{severino2017,
@@ -231,36 +197,54 @@
   author  = {Yunfan Gao and Yun Xiong and Xinyu Gao and Kangxiang Jia and Jinliu Pan and Yuxi Bi and Yi Dai and Jiawei Sun and Meng Wang and Haofen Wang},
   title   = {Retrieval-Augmented Generation for Large Language Models: A Survey},
   journal = {arXiv preprint arXiv:2312.10997},
+  note    = {Vers{\~a}o 5 (27 mar. 2024); submiss{\~a}o inicial dez. 2023},
   year    = {2024}
 }
 
-@article{es2023ragas,
-  author  = {Shahul Es and Jithin James and Luis Espinosa-Anke and Steven Schockaert},
-  title   = {{RAGAS}: Automated Evaluation of Retrieval Augmented Generation},
-  journal = {arXiv},
-  note    = {Preprint arXiv:2309.15217},
-  year    = {2023}
+@inproceedings{es2024ragas,
+  author    = {Shahul Es and Jithin James and Luis Espinosa-Anke and Steven Schockaert},
+  title     = {{RAGAs}: Automated Evaluation of Retrieval Augmented Generation},
+  booktitle = {Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations},
+  month     = mar,
+  year      = {2024},
+  address   = {St. Julians, Malta},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2024.eacl-demo.16/},
+  doi       = {10.18653/v1/2024.eacl-demo.16},
+  pages     = {150--158}
 }
 
 @article{singh2025agentic,
-  author  = {Aditi Singh and Abul Ehtesham and Kevin Zhu and others},
+  author  = {Aditi Singh and Abul Ehtesham and Saket Kumar and Tala Talaei Khoei and Athanasios V. Vasilakos},
   title   = {Agentic Retrieval-Augmented Generation: A Survey on Agentic {RAG}},
   journal = {arXiv preprint arXiv:2501.09136},
   year    = {2025}
 }
 
-@article{huang2025knowledge,
-  author  = {Mingyue Cheng and Yucong Luo and Jie Ouyang and Qi Liu and Huijie Liu and Li Li and Shuo Yu and Bohou Zhang and Jiawei Cao and Jie Ma and Daoyu Wang and Enhong Chen},
-  title   = {A Survey on Knowledge-Oriented Retrieval-Augmented Generation},
-  journal = {arXiv preprint arXiv:2501.11425},
-  year    = {2025}
+@article{cheng2026knowledge,
+  author    = {Mingyue Cheng and Yucong Luo and Jie Ouyang and Qi Liu and Huijie Liu and Li Li and Shuo Yu and Bohou Zhang and Jiawei Cao and Jie Ma and Daoyu Wang and Enhong Chen},
+  title     = {A Survey on Knowledge-Oriented Retrieval-Augmented Generation},
+  journal   = {ACM Transactions on Information Systems},
+  year      = {2026},
+  month     = oct,
+  volume    = {44},
+  number    = {8},
+  articleno = {170},
+  pages     = {1--57},
+  issn      = {1046-8188},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  url       = {https://doi.org/10.1145/3833415},
+  doi       = {10.1145/3833415}
 }
 
-@article{soliman2025tabular,
-  author  = {Hassan Soliman and Iryna Gurevych},
-  title   = {A Survey on Advances in Retrieval-\hspace{0pt}Augmented Generation over Tabular Data and Table {QA}},
-  journal = {arXiv preprint arXiv:2412.04424},
-  year    = {2025}
+@inproceedings{soliman2025tabular,
+  author    = {Hassan Soliman and Iryna Gurevych},
+  title     = {A Survey on Advances in Retrieval-\hspace{0pt}Augmented Generation over Tabular Data and Table {QA}},
+  booktitle = {ELLIS Workshop on Representation Learning and Generative Models for Structured Data (RLGMSD)},
+  year      = {2025},
+  url       = {https://openreview.net/forum?id=AdDU2c4XfP},
+  urldate   = {2026-12-03}
 }
 
 @inproceedings{asai2024selfrag,
@@ -270,18 +254,26 @@
   year      = {2024}
 }
 
-@article{yan2024crag,
-  author  = {Shi-Qi Yan and Jia-Chen Gu and Yun Zhu and Zhen-Hua Ling},
-  title   = {Corrective Retrieval Augmented Generation},
-  journal = {arXiv preprint arXiv:2401.15884},
-  year    = {2024}
+@inproceedings{yan2026crag,
+  author    = {Shi-Qi Yan and Jia-Chen Gu and Yun Zhu and Zhen-Hua Ling},
+  title     = {Corrective Retrieval Augmented Generation},
+  booktitle = {Findings of the Association for Computational Linguistics: {IJCNLP}-{AACL} 2026},
+  month     = nov,
+  year      = {2026},
+  address   = {Hengqin, China},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2026.findings-aacl.151/},
+  doi       = {10.18653/2026.findings-aacl.151},
+  pages     = {2991--3003},
+  isbn      = {979-8-89176-444-6}
 }
 
 @inproceedings{jeong2024adaptiverag,
   author    = {Soyeong Jeong and Jinheon Baek and Sukmin Cho and Sung Ju Hwang and Jong C. Park},
   title     = {Adaptive-{RAG}: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity},
-  booktitle = {Proceedings of the NAACL},
-  pages     = {7015--7030},
+  booktitle = {Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)},
+  pages     = {7036--7050},
+  doi       = {10.18653/v1/2024.naacl-long.389},
   year      = {2024}
 }
 
@@ -305,11 +297,17 @@
   year      = {2017}
 }
 
-@article{zhao2023llm,
-  author  = {Wayne Xin Zhao and Kun Zhou and Junyi Li and Tianyi Tang and Xiaolei Wang and Yupeng Hou and Yingqian Min and Beichen Zhang and Junjie Zhang and Zican Dong and Yifan Du and Chen Yang and Zhipeng Chen and Zirun Chen and Wayne Che and Yang Deng and Ji-Rong Wen},
+@article{zhao2026llm,
+  author  = {Wayne Xin Zhao and Kun Zhou and Junyi Li and Tianyi Tang and Zican Dong and Yupeng Hou and Beichen Zhang and Yingqian Min and Junjie Zhang and Peiyu Liu and Xiaolei Wang and Yifan Du and Chen Yang and Yushuo Chen and Zhipeng Chen and Jinhao Jiang and Ruiyang Ren and Yifan Li and Xinyu Tang and Zikang Liu and Yiwen Hu and Jian-Yun Nie and Ji-Rong Wen},
   title   = {A Survey of Large Language Models},
-  journal = {arXiv preprint arXiv:2303.18223},
-  year    = {2023}
+  journal = {Frontiers of Computer Science},
+  year    = {2026},
+  volume  = {20},
+  number  = {12},
+  pages   = {2012627},
+  issn    = {2095-2236},
+  url     = {https://doi.org/10.1007/s11704-026-60308-3},
+  doi     = {10.1007/s11704-026-60308-3}
 }
 
 @monography{freire2024ifpbbot,
@@ -323,37 +321,27 @@
   urldate = {2026-10-15}
 }
 
-@mastersthesis{souza2024suap,
+@mastersthesis{souza2025suap,
   author  = {Jacione Borges de Souza},
   title   = {Gest{\~a}o da Informa{\c{c}}{\~a}o: Tratamento de Documentos Administrativos sob a {\'O}tica da {LAI} e da {LGPD} em uma Institui{\c{c}}{\~a}o Federal de Ensino},
-  year    = {2024},
-  type    = {Mestrado Profissional em Gest{\~a}o de Processos Institucionais},
+  year    = {2025},
+  type    = {Relat{\'o}rio T{\'e}cnico (Mestrado Profissional em Gest{\~a}o de Processos Institucionais)},
   school  = {Universidade Federal do Rio Grande do Norte},
   address = {Natal},
   url     = {https://repositorio.ufrn.br/items/9d77f2bc-e461-4545-bb74-03fb77777ca2},
   urldate = {2026-10-15}
 }
 
-@article{sabaini2025ia,
-  author  = {Paulo A. Sabaini and Bruno G. R. Clemente and Bruno C. Coutinho and others},
-  title   = {Intelig{\^e}ncia artificial na educa{\c{c}}{\~a}o: aplica{\c{c}}{\~a}o pr{\'a}tica de um assistente virtual inteligente em institui{\c{c}}{\~o}es p{\'u}blicas de ensino},
-  journal = {Revista Caderno Pedag{\'o}gico},
-  volume  = {22},
-  number  = {12},
-  pages   = {1--18},
-  year    = {2025}
-}
-
-@inproceedings{welter2023auxilio,
+@inproceedings{welter2024auxilio,
   author    = {Raquel Gomes Welter and Emanuella Pereira de Oliveira and Maria Helena Barbosa Lima Tompson and Varela, Daniel de Andrade and Daniel Shikanai Kerr},
   title     = {Desenvolvimento e implementa{\c{c}}{\~a}o de uma ferramenta automatizada para auxiliar nas inscri{\c{c}}{\~o}es do aux{\'i}lio estudantil},
-  booktitle = {Anais da Mostra Nacional de Inicia{\c{c}}{\~a}o Cient{\'i}fica e Tecnol{\'o}gica Interdisciplinar (MICTI)},
-  volume    = {1},
-  number    = {16},
+  booktitle = {Anais da Feira de Inicia{\c{c}}{\~a}o Cient{\'i}fica e Extens{\~a}o (FICE) Campus Cambori{\'u}},
   pages     = {1--5},
-  year      = {2023},
+  year      = {2024},
+  issn      = {2447-9454},
   publisher = {Instituto Federal Catarinense},
-  address   = {Cambori{\'u}}
+  address   = {Cambori{\'u}},
+  url       = {https://publicacoes.ifc.edu.br/index.php/fice/article/view/5986}
 }
 
 @online{mcp2024spec,
@@ -384,47 +372,31 @@
 }
 
 @article{hasan2026smelly,
-  author  = {Mohammed Mehedi Hasan and Hao Li and Gopi Krishnan Rajbahadur and Bram Adams and Ahmed E. Hassan},
-  title   = {Model Context Protocol ({MCP}) Tool Descriptions Are Smelly! Towards Improving {AI} Agent Efficiency with Augmented {MCP} Tool Descriptions},
-  journal = {arXiv preprint arXiv:2602.14878},
-  year    = {2026},
-  note    = {Vers{\~a}o 2 (19 fev. 2026), 43 p{\'a}ginas}
+  author    = {Mohammed Mehedi Hasan and Hao Li and Gopi Krishnan Rajbahadur and Bram Adams and Ahmed E. Hassan},
+  title     = {Model Context Protocol ({MCP}) Tool Descriptions Are Smelly! Towards Improving {AI} Agent Efficiency with Augmented {MCP} Tool Descriptions},
+  journal   = {ACM Transactions on Software Engineering and Methodology},
+  year      = {2026},
+  month     = oct,
+  issn      = {1049-331X},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  url       = {https://doi.org/10.1145/3858625},
+  doi       = {10.1145/3858625},
+  note      = {Just Accepted}
 }
 
 @article{taraghi2026faults,
-  author  = {Mina Taraghi and Mohammad Mehdi Morovati and Foutse Khomh},
-  title   = {Real Faults in Model Context Protocol ({MCP}) Software: A Comprehensive Taxonomy},
-  journal = {arXiv preprint arXiv:2603.05637},
-  year    = {2026},
-  note    = {Preprint arXiv:2603.05637v1 (mar. 2026)}
-}
-
-@article{ehtesham2025protocols,
-  author  = {Abul Ehtesham and Aditi Singh},
-  title   = {A Survey of Agent Interoperability Protocols: Model Context Protocol ({MCP}), Agent Communication Protocol ({ACP}), Agent-to-Agent Protocol ({A2A}), and Agent Network Protocol ({ANP})},
-  journal = {arXiv preprint arXiv:2505.02279},
-  year    = {2025}
-}
-
-@article{errico2025security,
-  author  = {Herman Errico and Jiquan Ngiam and Shanita Sojan},
-  title   = {Securing the Model Context Protocol ({MCP}): Risks, Controls, and Governance},
-  journal = {arXiv preprint arXiv:2511.20920},
-  year    = {2025}
-}
-
-@inproceedings{patil2023gorilla,
-  author    = {Shishir G. Patil and Tianjun Zhang and Xin Wang and Joseph E. Gonzalez},
-  title     = {Gorilla: Large Language Model Connected with Massive {APIs}},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
-  year      = {2024}
-}
-
-@article{qin2023toolllm,
-  author  = {Yujia Qin and Shihao Liang and Yining Ye and Kunlun Zhu and others},
-  title   = {{ToolLLM}: Facilitating Large Language Models to Master 16000+ Real-world {APIs}},
-  journal = {arXiv preprint arXiv:2307.16789},
-  year    = {2023}
+  author    = {Mina Taraghi and Mohammad Mehdi Morovati and Foutse Khomh},
+  title     = {Real Faults in Model Context Protocol ({MCP}) Software: A Comprehensive Taxonomy},
+  journal   = {ACM Transactions on Software Engineering and Methodology},
+  year      = {2026},
+  month     = sep,
+  issn      = {1049-331X},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  url       = {https://doi.org/10.1145/3850159},
+  doi       = {10.1145/3850159},
+  note      = {Just Accepted}
 }
 
 @article{luo2025mcpuniverse,
@@ -435,12 +407,14 @@
   note    = {Salesforce AI Research, 31 p{\'a}ginas}
 }
 
-@article{wu2025mcpmark,
-  author  = {Zijian Wu and Xiangyan Liu and Xinyuan Zhang and Lingjun Chen and Fanqing Meng and others},
-  title   = {{MCPMark}: A Benchmark for Stress-Testing Realistic and Comprehensive {MCP} Use},
-  journal = {arXiv preprint arXiv:2509.24002},
-  year    = {2025},
-  note    = {Vers{\~a}o 1, 42 p{\'a}ginas}
+@inproceedings{wu2026mcpmark,
+  author    = {Zijian Wu and Xiangyan Liu and Xinyuan Zhang and Lingjun Chen and Fanqing Meng and Lingxiao Du and Yiran Zhao and Fanshi Zhang and Yaoqi Ye and Jiawei Wang and Zirui Wang and Jinjie Ni and Yufan Yang and Arvin Xu and Michael Qizhe Shieh},
+  title     = {{MCPMark}: A Benchmark for Stress-Testing Realistic and Comprehensive {MCP} Use},
+  booktitle = {Proceedings of the International Conference on Learning Representations ({ICLR})},
+  volume    = {2026},
+  pages     = {79852--79895},
+  year      = {2026},
+  url       = {https://proceedings.iclr.cc/paper_files/paper/2026/file/8138d211ce8790fdfbeeeb9781838a37-Paper-Conference.pdf}
 }
 
 @online{zullo2025mcpuse,
@@ -458,42 +432,6 @@
   year    = {2010},
   url     = {https://www.jsonrpc.org/specification},
   urldate = {2026-10-18}
-}
-
-@book{russell2022,
-  author    = {Stuart Russell and Peter Norvig},
-  title     = {Intelig{\^e}ncia Artificial: uma abordagem moderna},
-  edition   = {4},
-  publisher = {GEN LTC},
-  address   = {Rio de Janeiro},
-  year      = {2022}
-}
-
-@article{cohen1960,
-  author  = {Jacob Cohen},
-  title   = {A Coefficient of Agreement for Nominal Scales},
-  journal = {Educational and Psychological Measurement},
-  volume  = {20},
-  number  = {1},
-  pages   = {37--46},
-  year    = {1960}
-}
-
-@inproceedings{wobbrock2011,
-  author    = {Jacob O. Wobbrock and Leah Findlater and Darren Gergle and James J. Higgins},
-  title     = {The Aligned Rank Transform for Nonparametric Factorial Analyses Using Only {ANOVA} Procedures},
-  booktitle = {Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '11)},
-  pages     = {143--146},
-  publisher = {ACM},
-  address   = {New York},
-  year      = {2011}
-}
-
-@article{hou2026mcp,
-  author  = {Xinyi Hou and Yanjie Zhao and Shenao Wang and Haoyu Wang},
-  title   = {Model Context Protocol ({MCP}): Landscape, Security Threats, and Future Research Directions},
-  journal = {arXiv preprint arXiv:2603.02456},
-  year    = {2026}
 }
 
 @online{w3c2023wcag22,

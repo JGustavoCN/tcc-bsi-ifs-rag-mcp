@@ -695,7 +695,7 @@ Trancamento) e a conformidade final para $86{,}76\%$, respondendo empiricamente
 \textcite{honorato2026}, executando em código funcional a articulação proposta
 conceitualmente por \textcite{neves2024} e estruturando minutas formais em
 alinhamento às demandas de padronização documental discutidas por
-\textcite{souza2024suap}.
+\textcite{souza2025suap}.
 
 No tocante ao fenômeno das alucinações e à recuperação aumentada por contexto,
 o comportamento observado em $C_1$ e $C_3$ confirma a distinção estabelecida
@@ -710,13 +710,13 @@ a $43{,}14\%$) comprova que expor dados pessoais e históricos reais a um LLM
 sem o arcabouço jurídico atualizado amplia o risco de deferimentos temerários,
 pois o acesso parcial aos fatos induz o abandono da cautela ($\text{TDP} = 0{,}00\%$).
 Por outro lado, a recuperação estruturada do ROD em $C_2$ e $C_4$ corroborou as
-vantagens da preservação de esquema apontadas por \textcite{huang2025knowledge}
+vantagens da preservação de esquema apontadas por \textcite{cheng2026knowledge}
 e \textcite{soliman2025tabular}: diferentemente do fatiamento vetorial
 convencional suscetível à perda de contexto entre exceções \cite{gao2024rag},
 a base estruturada manteve íntegra a relação entre regras gerais, exceções
 médicas (\texttt{TRANC-09}) e revogações históricas (\texttt{PROF-06}),
 atuando em consonância com mecanismos de verificação corretiva e agêntica
-descritos na literatura \cite{asai2024selfrag,yan2024crag,jeong2024adaptiverag,singh2025agentic}.
+descritos na literatura \cite{asai2024selfrag,yan2026crag,jeong2024adaptiverag,singh2025agentic}.
 
 Os achados forenses da Seção~\ref{sec:auditoria_forense} estabelecem ainda
 diálogo direto com os estudos recentes sobre engenharia de servidores MCP. A
@@ -737,14 +737,14 @@ materiais consolidado no Eixo~5 (Seção~\ref{sec:eixos_adrs}).
 
 Em relação ao custo computacional e à validação metodológica, a elevação de
 $+182{,}3\%$ no total médio de \textit{tokens} entre $C_1$ e $C_4$
-($4.727 \rightarrow 13.342$) reflete o compromisso de expansão de contexto
-destacado em \textit{benchmarks} agênticos \cite{wu2025mcpmark,luo2025mcpuniverse},
+($4.727 \rightarrow 13.342$) reflete o desafio de crescimento do contexto (\textit{long-context challenge})
+destacado em \textit{benchmarks} agênticos \cite{wu2026mcpmark,luo2025mcpuniverse},
 compensado neste domínio fechado pela adesão integral às ferramentas ($0/204$
 omissões) e pela queda de $25{,}2\%$ no esforço latente de raciocínio
 (\textit{thoughts tokens}) entre $C_3$ e $C_4$. Quanto ao método avaliativo, a
-calibração de $100{,}0\%$ sobre o estudo piloto reforça a estratégia preconizada
-por \textcite{barr2015oracle} de ancorar oráculos automatizados em inspeção
-humana auditável antes de escalar a coleta empírica.
+calibração de $100{,}0\%$ sobre o estudo piloto alinha-se à discussão de
+\textcite{barr2015oracle} sobre a complementaridade entre oráculos automatizados e verificação
+humana auditável em domínios dependentes de normas.
 
 Consolidando esse confronto teórico no plano das implicações arquiteturais
 anunciadas nesta seção, a conjunção entre os acertos em Trancamento

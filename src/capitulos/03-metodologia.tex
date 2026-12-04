@@ -693,9 +693,9 @@ na seção a seguir.
 A construção do padrão de referência (\textit{ground truth} ou oráculo
 especificado de teste) apoia-se no princípio de que a resposta emitida por um
 agente inteligente deve ser aferida por uma medida de desempenho externa
-objetiva \cite{russell2013ia}, exigindo oráculos de teste derivados de fontes
-normativas e revisados antes da coleta de resultados
-\cite{barr2015oracle,lakatos2003}.
+objetiva \cite{russell2013ia}, empregando oráculos de teste derivados de fontes
+normativas \cite{barr2015oracle} e validados previamente à coleta definitiva de resultados
+\cite{lakatos2003}.
 
 \subsection{Composição do corpus de teste}
 \label{sec:corpus_teste}
@@ -796,8 +796,7 @@ revocação, F1, MAP e NDCG avaliam a relevância de documentos ranqueados para
 uma consulta \cite{manning2008ir}, não verificando elegibilidade normativa,
 cálculo temporal ou preenchimento cadastral em uma minuta administrativa. Da
 mesma forma, métricas automatizadas de avaliação de RAG como o framework RAGAS
-\cite{es2023ragas} medem fidelidade e relevância textual frente ao trecho
-recuperado, podendo atribuir escore elevado a uma resposta fiel a contexto
+\cite{es2024ragas} medem a fidelidade da resposta ao contexto recuperado e sua relevância frente à consulta, podendo atribuir escore elevado a uma resposta fiel a contexto
 incompleto que ainda assim autorize pedido ilegal. Diante dessa lacuna e da
 necessidade de oráculos especificados por domínio \cite{barr2015oracle},
 operacionalizou-se um instrumento próprio composto por quatro critérios binários

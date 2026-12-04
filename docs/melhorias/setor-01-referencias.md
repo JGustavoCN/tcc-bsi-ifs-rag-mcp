@@ -39,12 +39,12 @@ Cada alerta listado neste documento referencia um ou mais códigos abaixo (`PO-1
 
 | Status | Etapa | Foco Principal | Itens (`REF-XX`) | Impacto / Prioridade | Esforço Est. |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| `[ ]` | **Etapa 1.1** | Erros críticos de identificadores (`arXiv` trocados e chaves quebradas) | `REF-01`, `REF-02`, `REF-03` | **CRÍTICO** (elimina *DOI/arXiv mismatch*) | ~15 min |
-| `[ ]` | **Etapa 1.2** | Correção de metadados objetivos citados + citação faltante | `REF-04` a `REF-10` | **CRÍTICO** (erros de autor, páginas, ano e ABNT) | ~20 min |
-| `[ ]` | **Etapa 1.3** | Upgrade de 7 preprints arXiv para publicações revisadas por pares | `REF-01`, `REF-10` a `REF-15` | **ALTO** (+8 a +12 pts em `LitReviewQuality`) | ~20 min |
-| `[ ]` | **Etapa 1.4** | Higienização das 13 referências órfãs e erros estruturais BibTeX | `REF-16` (+ decisão `REF-03`) | **MÉDIO** (`.bib` limpo, 0 erros estruturais) | ~10 min |
-| `[ ]` | **Etapa 1.5** | Auditoria das 29 afirmações `INCONCLUSIVE` nos 18 PDFs locais | `REF-17` | **MÉDIO** (garantia factual pré-banca) | ~25 min |
-| `[ ]` | **Etapa 1.6** | *(Opcional — Nota Máxima)* Lacunas bibliográficas no Cap. 2 | `REF-18`, `REF-19` | **OPCIONAL** (+5 a +8 pts em `LitReviewQuality`) | ~45 min |
+| `[x]` | **Etapa 1.1** | Erros críticos de identificadores (`arXiv` trocados e chaves quebradas) | `REF-01`, `REF-02`, `REF-03` | **CRÍTICO** (elimina *DOI/arXiv mismatch*) | ~15 min |
+| `[x]` | **Etapa 1.2** | Correção de metadados objetivos citados + citação faltante | `REF-04` a `REF-10` | **CRÍTICO** (erros de autor, páginas, ano e ABNT) | ~20 min |
+| `[x]` | **Etapa 1.3** | Upgrade de 7 preprints arXiv para publicações revisadas por pares | `REF-01`, `REF-10` a `REF-15` | **ALTO** (+8 a +12 pts em `LitReviewQuality`) | ~20 min |
+| `[x]` | **Etapa 1.4** | Higienização das 13 referências órfãs e erros estruturais BibTeX | `REF-16` (+ decisão `REF-03`) | **MÉDIO** (`.bib` limpo, 0 erros estruturais) | ~10 min |
+| `[x]` | **Etapa 1.5** | Auditoria das 29 afirmações `INCONCLUSIVE` nos 18 PDFs locais | `REF-17` | **MÉDIO** (garantia factual pré-banca) | ~25 min |
+| `[x]` | **Etapa 1.6** | *(Escopo Enxuto)* Síntese avaliativa `RAGAS` vs. oráculos normativos na Seção 2.5 *(demais acréscimos dispensados)* | `REF-19` | **CONCLUÍDA** (preserva recorte e concisão) | ~5 min |
 
 ---
 
@@ -78,7 +78,7 @@ Cada alerta listado neste documento referencia um ou mais códigos abaixo (`PO-1
 
 ### Etapa 1.1 — Erros Críticos de Identificadores (`arXiv` trocados e chaves quebradas)
 
-- **Status:** `[ ] Pendente`
+- **Status:** `[x] Concluída (03/12/2026)` — *(Nota: `\hspace{0pt}` foi mantido no título de `soliman2025tabular` porque a remoção causou `Overfull \hbox` de `6.33pt` na p. 112; com ele, `make.bat check` zerou erros e warnings.)*
 - **Itens cobertos:** `REF-01` (`huang2025knowledge`), `REF-02` (`soliman2025tabular`), `REF-03` (`hou2026mcp`)
 - **O que explicar ao usuário antes do `/plan`:**
   - Estes são os **erros silenciosos mais graves** ("DOI/arXiv mismatch"): dois artigos **citados no texto** (`huang2025knowledge` e `soliman2025tabular`) apontam para `arXiv` IDs de papers completamente diferentes (*Agent-R* e *Florence-VL*), e uma referência órfã (`hou2026mcp`) aponta para um paper de economia do MIT.
@@ -98,8 +98,7 @@ Cada alerta listado neste documento referencia um ou mais códigos abaixo (`PO-1
 
 ### Etapa 1.2 — Correção de Metadados Objetivos Citados no Texto + Citação Faltante
 
-- **Status:** `[ ] Pendente`
-- **Itens cobertos:** `REF-04` (`singh2025agentic`), `REF-05` (`jeong2024adaptiverag`), `REF-06` (`lakatos2003`), `REF-07` (`souza2024suap`), `REF-08` (`welter2023auxilio`), `REF-09` (`gao2024rag`), `REF-10` (citação faltante em `02-referencial.tex:L118`)
+- **Status:** `[x] Concluída` (`03/12/2026`), `REF-05` (`jeong2024adaptiverag`), `REF-06` (`lakatos2003`), `REF-07` (`souza2024suap`), `REF-08` (`welter2023auxilio`), `REF-09` (`gao2024rag`), `REF-10` (citação faltante em `02-referencial.tex:L118`)
 - **O que explicar ao usuário antes do `/plan`:**
   - `singh2025agentic` (`L245–250`): remover autor incorreto `Kevin Zhu` e listar os 5 autores reais (`Aditi Singh and Abul Ehtesham and Saket Kumar and Tala Talaei Khoei and Athanasios V. Vasilakos`).
   - `jeong2024adaptiverag` (`L280–286`): corrigir `pages = {7015--7030}` → `pages = {7036--7050}` e adicionar `doi = {10.18653/v1/2024.naacl-long.389}` (conferir antes na página oficial da ACL Anthology).
@@ -116,8 +115,8 @@ Cada alerta listado neste documento referencia um ou mais códigos abaixo (`PO-1
 
 ### Etapa 1.3 — Upgrade dos 7 Preprints arXiv para Publicações Revisadas por Pares
 
-- **Status:** `[ ] Pendente`
-- **Itens cobertos:** `REF-01` (`cheng2025knowledge`), `REF-10` (`es2023ragas`), `REF-11` (`hasan2026smelly`), `REF-12` (`taraghi2026faults`), `REF-13` (`wu2025mcpmark`), `REF-14` (`yan2024crag`), `REF-15` (`zhao2023llm`)
+- **Status:** `[x] Concluída` (`03/12/2026`)
+- **Itens cobertos:** `REF-01` (`cheng2026knowledge`), `REF-10` (`es2024ragas`), `REF-11` (`hasan2026smelly`), `REF-12` (`taraghi2026faults`), `REF-13` (`wu2026mcpmark`), `REF-14` (`yan2026crag`), `REF-15` (`zhao2026llm`)
 - **O que explicar ao usuário antes do `/plan`:**
   - Esta etapa elimina a principal crítica do `LitReviewQuality` (excesso de preprints arXiv na fundamentação), convertendo 7 preprints já aceitos/publicados para seus veículos oficiais revisados por pares, com DOI completo:
     1. `cheng2025knowledge`: `@article`, *ACM Transactions on Information Systems* (TOIS), `2026`, `doi = {10.1145/3833415}`. *(Atenção: mudança de ano `2025` → `2026` no texto!)*
@@ -136,8 +135,8 @@ Cada alerta listado neste documento referencia um ou mais códigos abaixo (`PO-1
 
 ### Etapa 1.4 — Higienização das 13 Referências Órfãs e Erros Estruturais BibTeX
 
-- **Status:** `[ ] Pendente`
-- **Itens cobertos:** `REF-16` (+ decisão de `REF-03`)
+- **Status:** `[x] Concluída` (`04/12/2026`)
+- **Itens cobertos:** `REF-16` (+ decisão final de `REF-03`: todas as 13 órfãs removidas)
 - **Tabela completa das 13 órfãs reais em [referencias.bib](file:///c:/Projetos/latex/project-tcc/src/referencias.bib)** (de 55 entradas, 42 são citadas e exatamente estas 13 têm 0 citações):
 
 | # | Chave `.bib` | Linhas | Problema Estrutural Detectado (`ARS-1`) | Recomendação no `/plan` |
@@ -163,7 +162,7 @@ Cada alerta listado neste documento referencia um ou mais códigos abaixo (`PO-1
 
 ### Etapa 1.5 — Auditoria das 29 Afirmações `INCONCLUSIVE`
 
-- **Status:** `[ ] Pendente`
+- **Status:** `[x] Concluída` (`04/12/2026`)
 - **Itens cobertos:** `REF-17`
 - **Contexto:** Das 263 afirmações checadas pelo plugin *Scientific Literature* (`SL-1`), **0 foram contraditas**, **61 foram `SUPPORTED`** (incluindo todos os números de *Hasan et al.* e *Taraghi et al.*) e **29 ficaram `INCONCLUSIVE`**.
 - **Mapa completo das 29 afirmações agrupadas por referência** (para inspeção rápida nos PDFs já baixados em [paper-orchestra/previews/pdfs/](file:///c:/Projetos/repo-stars/paper-orchestra/previews/pdfs)):
@@ -192,8 +191,8 @@ Cada alerta listado neste documento referencia um ou mais códigos abaixo (`PO-1
 
 ### Etapa 1.6 *(Opcional — Nota Máxima)* — Fechamento de Lacunas Bibliográficas no Cap. 2
 
-- **Status:** `[ ] Pendente (Opcional)`
-- **Itens cobertos:** `REF-18`, `REF-19`
+- **Status:** `[x] Concluída (escopo enxuto — Opção B)` (`04/12/2026`)
+- **Itens cobertos:** `REF-19` *(contraste sintético `es2024ragas` vs. `barr2015oracle` aplicado em `02-referencial.tex:L149`; acréscimos de Segurança MCP, Automation Bias e artigos estrangeiros de compliance dispensados em alinhamento ao orientador)*
 - **O que explicar ao usuário antes do `/plan`:**
   - Acrescentar, de forma cirúrgica em [02-referencial.tex](file:///c:/Projetos/latex/project-tcc/src/capitulos/02-referencial.tex) (sem inflar o texto):
     1. **1 parágrafo de Segurança em MCP** (*tool poisoning*, *indirect prompt injection*, isolamento de credenciais), integrando `errico2025security` e `hou2025mcp` (`ARS-1:L77`).
@@ -248,9 +247,9 @@ Localizados em [c:\Projetos\repo-stars\academic-research-skills\scripts](file://
 | Data | Etapa | Responsável (Humano / IA) | Resumo das Alterações | Evidência de Verificação |
 | :--- | :---: | :--- | :--- | :--- |
 | 03/12/2026 | Setup | Antigravity | Criação do dossiê mestre rastreável do Setor 1 (0 alterações em `src/`). | Cobertura 100% de `PO-1`, `PO-2`, `SL-1`, `ARS-1` e `AUD-LOCAL`. |
-| — | 1.1 | *Aguardando `/plan`* | — | — |
-| — | 1.2 | *Aguardando `/plan`* | — | — |
-| — | 1.3 | *Aguardando `/plan`* | — | — |
-| — | 1.4 | *Aguardando `/plan`* | — | — |
-| — | 1.5 | *Aguardando `/plan`* | — | — |
-| — | 1.6 | *Aguardando `/plan` (Opcional)* | — | — |
+| 03/12/2026 | 1.1 | Antigravity | `huang2025knowledge` → `cheng2025knowledge` (`arXiv:2503.10677`) em `.bib` + 4 citações; `soliman2025tabular` atualizado para OpenReview `AdDU2c4XfP` (ELLIS RLGMSD, preservando `\hspace{0pt}` para evitar *overflow*); `hou2026mcp` → `hou2025mcp` (`arXiv:2503.23278`). | DataCite + OpenReview API2; `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` warnings, `0` citações indefinidas/quebradas). |
+| 03/12/2026 | 1.2 | Antigravity | `singh2025agentic` (removido `Kevin Zhu`, 5 autores reais); `jeong2024adaptiverag` (`pages = 7036--7050`, `booktitle` NAACL completo e `doi`); `lakatos2003` (`Marconi, Marina de Andrade and Eva Maria Lakatos`, 16 citações); `souza2025suap` (`year = 2025`, `type = Relatório Técnico`, 3 citações); `welter2024auxilio` (XV FICE 2024, ISSN `2447-9454`, URL e `Varela, Daniel de Andrade`); `gao2024rag` (`note` v1/v5); inserido `\cite{es2023ragas}` em `02-referencial.tex:L118`. | DataCite + CrossRef + OpenAlex + PDFs locais (`lakatos2003`, `souza2025`, `welter2024`); `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` warnings, `0` citações quebradas; PDF validado com `(Marconi; Lakatos, 2003)` e `VARELA, Daniel de Andrade`). |
+| 03/12/2026 | 1.3 | Antigravity | Upgrade completo dos 7 artigos publicados após conferência dos PDFs de `resources/novos/`: `es2024ragas` (EACL 2024), `cheng2026knowledge` (ACM TOIS 2026), `yan2026crag` (Findings IJCNLP-AACL 2026, reposicionado do bloco Modular RAG para Agentic RAG em `02-referencial.tex:L58-L62`), `zhao2026llm` (Frontiers of Computer Science 2026, 23 autores), `hasan2026smelly` (ACM TOSEM 2026, com correção `pass@1` → `task success rate` em `02-referencial.tex:L83`), `taraghi2026faults` (ACM TOSEM 2026) e `wu2026mcpmark` (ICLR 2026, 15 autores); substituição dos 7 PDFs em `resources/references/` e sincronização de `README.md` e `resources/correlatos/`. | PDFs oficiais conferidos integralmente + CrossRef + OpenAlex (`is_retracted: False`); `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` warnings, `0` citações quebradas, `0` `pass@1` residual, `0` chaves antigas residuais). |
+| 04/12/2026 | 1.4 | Antigravity | Remoção integral das 13 entradas órfãs de `src/referencias.bib` (`sommerville2011`, `pressman2021`, `iso29148`, `clegg1994`, `sabaini2025ia`, `ehtesham2025protocols`, `errico2025security`, `patil2023gorilla`, `qin2023toolllm`, `russell2022`, `cohen1960`, `wobbrock2011`, `hou2025mcp`), zerando erros estruturais e deixando 42/42 entradas citadas; alinhamento dos PDFs e links da Etapa 1.2 (`souza2025suap`, `welter2024auxilio`) e atualização de `resources/references/README.md` + `resources/correlatos/`. | Verificador Python (`Total: 42 \| Citadas: 42 \| Orfas: [] \| Quebradas: set()`, `0` links quebrados nos READMEs); `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` warnings). |
+| 04/12/2026 | 1.5 | Antigravity | Auditoria integral das 29 afirmações `INCONCLUSIVE` do `SL-1` contra os PDFs reais atualizados: 10 mantidas como paráfrases válidas / falsos negativos e 19 tratadas em 11 ajustes cirúrgicos (`02-referencial.tex:L23,L54,L56,L60,L75,L77,L79,L83,L85`, `03-metodologia.tex:L696-698,L798-800`, `05-resultados.tex:L738-748`) + correção da citação literal de `soliman2025tabular` em `matriz-fichamento-rag-e-orquestracao.md:L94`. | PDFs locais conferidos (`soliman2025tabular`, `gao2024rag`, `ray2025`, `es2024ragas`, `wu2026mcpmark`, `barr2015oracle`, `welter2024auxilio`); `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` warnings, `0` `Overfull \hbox`). |
+| 04/12/2026 | 1.6 | Antigravity | Inserção cirúrgica da frase-ponte ao final da Seção 2.5 (`02-referencial.tex:L149`) contrastando métricas textuais como `RAGAS` (`es2024ragas`) com oráculos especificados por domínio (`barr2015oracle`); demais acréscimos de `REF-18`/`REF-19` dispensados para preservar recorte e concisão recomendados pelo orientador. | `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` warnings, `42/42` citações íntegras, `0` órfãs). |

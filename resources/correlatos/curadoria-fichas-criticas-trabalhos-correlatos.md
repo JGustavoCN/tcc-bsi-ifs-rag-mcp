@@ -172,7 +172,7 @@ Ao inspecionar a seção de referências bibliográficas dos PDFs na pasta `reso
    * **Ovadia et al. (2024):** *Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs* (arXiv:2312.05934).
    * **Zhao et al. (2024):** *Retrieval-Augmented Generation for AI-Generated Content: A Survey* (arXiv:2402.19473).
 2. **No TCC de Cabral (2025) (Páginas 56 e 57 do PDF):**
-   * **Es et al. (2023):** *RAGAS: Automated Evaluation of Retrieval Augmented Generation* (arXiv:2309.15217). É o artigo que introduz o framework RAGAS adotado no seu TCC.
+   * **Es et al. (2024):** *RAGAs: Automated Evaluation of Retrieval Augmented Generation* (EACL 2024 System Demonstrations, pp. 150–158, DOI `10.18653/v1/2024.eacl-demo.16`). É o artigo que introduz o framework RAGAS adotado no seu TCC.
 3. **Nas Publicações Nacionais da SBC (do Amaral et al. 2025, De Sousa & Soares 2026, Souza et al. 2025):**
    * Todos citam formalmente **Lewis et al. (2020)** como a referência seminal primária de Geração Aumentada por Recuperação.
 
@@ -214,9 +214,9 @@ Ao inspecionar a seção de referências bibliográficas dos PDFs na pasta `reso
 3. **Herman Errico & Jiquan Ngiam (2025) — `errico2025security-securing-mcp.pdf`**  
    *Título:* *Securing the Model Context Protocol (MCP): Risks, Controls, and Governance* (Vanta, 17 páginas). Trata de segurança e LGPD em chamadas de ferramentas.
 4. **Mohammed Mehedi Hasan et al. (2026) — `hasan2026smelly-mcp-tool-descriptions.pdf`**  
-   *Título:* *Model Context Protocol (MCP) Tool Descriptions Are Smelly! Towards Improving AI Agent Efficiency with Augmented MCP Tool Descriptions* (Queen's University, Canadá, 43 páginas). Fundamenta o rigor na descrição de *Tool Descriptions* para evitar chamadas errôneas no servidor SUAP.
+   *Título:* *Model Context Protocol (MCP) Tool Descriptions Are Smelly! Towards Improving AI Agent Efficiency with Augmented MCP Tool Descriptions* (*ACM Transactions on Software Engineering and Methodology*, 53 páginas, DOI `10.1145/3858625`). Fundamenta o rigor na descrição de *Tool Descriptions* para evitar chamadas errôneas no servidor SUAP.
 5. **Mina Taraghi et al. (2026) — `taraghi2026faults-real-faults-mcp.pdf`**  
-   *Título:* *Real Faults in Model Context Protocol (MCP) Software: a Comprehensive Taxonomy* (Polytechnique Montreal, 40 páginas).
+   *Título:* *Real Faults in Model Context Protocol (MCP) Software: A Comprehensive Taxonomy* (*ACM Transactions on Software Engineering and Methodology*, 46 páginas, DOI `10.1145/3850159`).
 
 ---
 
@@ -230,13 +230,13 @@ Ao inspecionar a seção de referências bibliográficas dos PDFs na pasta `reso
 11. **William Costa de Souza (2023) — `complementar-souza-wc2026-flaychat-ifrn.pdf` (60 pág., IFRN)**  
 12. **Arla Figueiredo (2022) — `IFBot – Um Chatbot como ferramenta de apoio...` (20 pág., IFBA)**  
 13. **Paulo A. Sabaini et al. — `Proposta de assistente virtual inteligente para estudantes das instituições federais...` (8 pág.)**  
-14. **`welter2023auxilio-ferramenta-auxilio-estudantil-ifc.pdf` (5 pág.)**
+14. **`welter2024auxilio-ferramenta-auxilio-estudantil-ifc.pdf` (5 pág., XV FICE)**
 
 ---
 
 ### 🛡️ Grupo C: Governança, Dados e o SUAP
 
-15. **Jacione Borges de Souza (2024) — `souza2024suap-gestao-documentos-lai-lgpd-ifrn.pdf` (143 pág., Mestrado Profissional UFRN/IFRN)**  
+15. **Jacione Borges de Souza (2025) — `souza2025suap-gestao-documentos-lai-lgpd-ifrn.pdf` (143 pág., Relatório Técnico de Mestrado Profissional UFRN/IFRN)**  
     Analisa os processos no **SUAP** do IFRN à luz da **LGPD** e LAI, comprovando documentalmente que a submissão de processos livres gera retrabalho, inconsistências e erros de triagem para a equipe da secretaria.
 
 ---
