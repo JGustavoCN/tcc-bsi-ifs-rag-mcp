@@ -37,11 +37,11 @@ Para executar qualquer etapa `2.X`, siga obrigatoriamente os 6 passos abaixo:
 
 | Status | Etapa | Foco Principal | Itens (`DAT-XX`) | Impacto / Prioridade | Esforço Est. |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| `[ ]` | **Etapa 2.1** | Correção das 2 inconsistências objetivas de métricas (DP e TDP) | `DAT-01`, `DAT-02` | **CRÍTICO** (fecha Stage 2.5 Modo 1 do ARS) | ~20 min |
-| `[ ]` | **Etapa 2.2** | Inclusão de inferência não paramétrica ($n=17$), pseudorreplicação e interação $N \times D$ | `DAT-03`, `DAT-04`, `DAT-05` | **CRÍTICO / ALTO** (+0,5 a +1,0 pt em `AgentReview`) | ~25 min |
-| `[ ]` | **Etapa 2.3** | Ajustes cirúrgicos de precisão técnica (F5, "determinístico" e `ROD-PROF-07/09`) | `DAT-06`, `DAT-07`, `DAT-08` | **ALTO** (elimina 3 críticas técnicas fáceis) | ~15 min |
-| `[ ]` | **Etapa 2.4** | Delimitações arquiteturais e éticas (RAG vetorial/híbrido e LGPD vs camada gratuita) | `DAT-09`, `DAT-10` | **ALTO** (blinda os contra-argumentos do *Devil's Advocate*) | ~20 min |
-| `[ ]` | **Etapa 2.5** | Fechamento documental da auditoria dos logs brutos (Stage 2.5 Modos 3 e 6) | `DAT-11` | **MÉDIO** (documenta evidência verificada dos 204 logs) | ~10 min |
+| `[x]` | **Etapa 2.1** | Correção das 2 inconsistências objetivas de métricas (DP e TDP) | `DAT-01`, `DAT-02` | **CRÍTICO** (fecha Stage 2.5 Modo 1 do ARS) | ~20 min |
+| `[x]` | **Etapa 2.2** | Inclusão de inferência não paramétrica ($n=17$), pseudorreplicação e interação $N \times D$ | `DAT-03`, `DAT-04`, `DAT-05` | **CRÍTICO / ALTO** (+0,5 a +1,0 pt em `AgentReview`) | ~25 min |
+| `[x]` | **Etapa 2.3** | Ajustes cirúrgicos de precisão técnica (F5, "determinístico" e `ROD-PROF-07/09`) | `DAT-06`, `DAT-07`, `DAT-08` | **ALTO** (elimina 3 críticas técnicas fáceis) | ~15 min |
+| `[x]` | **Etapa 2.4** | Delimitações arquiteturais e éticas (RAG vetorial/híbrido e LGPD vs camada gratuita) | `DAT-09`, `DAT-10` | **ALTO** (blinda os contra-argumentos do *Devil's Advocate*) | ~20 min |
+| `[x]` | **Etapa 2.5** | Fechamento documental da auditoria dos logs brutos (Stage 2.5 Modos 3 e 6) | `DAT-11` | **MÉDIO** (documenta evidência verificada dos 204 logs) | ~10 min |
 | `[ ]` | **Etapa 2.6** | *(Opcional — Nota Máxima / Artigo)* Micro-confirmação 2º modelo e Kappa no piloto $N=8$ | `DAT-12` | **OPCIONAL** (+0,5 a +1,0 pt em Validade Externa/Construto) | ~30–40 min |
 
 ---
@@ -69,7 +69,7 @@ Para executar qualquer etapa `2.X`, siga obrigatoriamente os 6 passos abaixo:
 
 ### Etapa 2.1 — Correção das 2 Inconsistências Objetivas de Métricas (DP e TDP)
 
-- **Status:** `[ ] Pendente`
+- **Status:** `[x] Concluída` (Opção A — DP amostral intercasos $n=17$ + alinhamento ortogonal da TDP)
 - **Itens cobertos:** `DAT-01` (Desvio-Padrão), `DAT-02` (Definição da TDP)
 - **O que explicar ao usuário antes do `/plan`:**
   1. **Desvio-Padrão (`DAT-01`) — Escolher entre Opção A (recomendada) e Opção B:**
@@ -94,7 +94,7 @@ Para executar qualquer etapa `2.X`, siga obrigatoriamente os 6 passos abaixo:
 
 ### Etapa 2.2 — Inferência Não Paramétrica Pareada ($n=17$), Pseudorreplicação e Interação $N \times D$
 
-- **Status:** `[ ] Pendente`
+- **Status:** `[x] Concluída` (Nível 2 Enxuto — Friedman + Wilcoxon pareado exato com Holm-Bonferroni sobre $n=17$, sem McNemar)
 - **Itens cobertos:** `DAT-03`, `DAT-04`, `DAT-05`
 - **Tabela de Resultados Estatísticos Já Calculados e Auditados sobre os $n=17$ Casos Independentes (`AUD-LOCAL`):**
 
@@ -136,7 +136,7 @@ Para executar qualquer etapa `2.X`, siga obrigatoriamente os 6 passos abaixo:
 
 ### Etapa 2.3 — Ajustes Cirúrgicos de Precisão Técnica (F5, "Determinístico" e `ROD-PROF-07/09`)
 
-- **Status:** `[ ] Pendente`
+- **Status:** `[x] Concluída` (alinhamento fino "planta" vs. "catraca" em F5, fronteira determinístico/probabilístico e `ROD-PROF-07/09`)
 - **Itens cobertos:** `DAT-06`, `DAT-07`, `DAT-08`
 - **O que explicar ao usuário antes do `/plan`:**
   1. **F5 (`DAT-06`):** Em [05-resultados.tex:L544](file:///c:/Projetos/latex/project-tcc/src/capitulos/05-resultados.tex#L544), adicionar 3–4 linhas contrastando o comportamento do **servidor interativo** (`tcc-server` via `mcp-use`, onde o parser Zod bloqueia chamadas malformadas em *runtime*) com a **bancada *headless*** (`runner-tcd.ts` via `@google/genai`, que avalia os argumentos brutos para medir aderência nativa ao esquema sem mascarar erros por retentativas silenciosas).
@@ -149,7 +149,7 @@ Para executar qualquer etapa `2.X`, siga obrigatoriamente os 6 passos abaixo:
 
 ### Etapa 2.4 — Delimitações Arquiteturais e Éticas (RAG Vetorial/Híbrido e LGPD vs. Camada Gratuita)
 
-- **Status:** `[ ] Pendente`
+- **Status:** `[x] Concluída` (Versão enxuta — 3 reformulações cirúrgicas preservando identidade client-side do servidor MCP)
 - **Itens cobertos:** `DAT-09`, `DAT-10`
 - **O que explicar ao usuário antes do `/plan`:**
   1. **RAG Vetorial e Escalabilidade (`DAT-09`):**
@@ -166,7 +166,7 @@ Para executar qualquer etapa `2.X`, siga obrigatoriamente os 6 passos abaixo:
 
 ### Etapa 2.5 — Fechamento Documental da Auditoria dos Logs Brutos (Stage 2.5 Modos 3 e 6)
 
-- **Status:** `[ ] Pendente`
+- **Status:** `[x] Concluída` (0 edições em `src/`; recibo técnico emitido para Stage 2.5 Modos 3 e 6)
 - **Itens cobertos:** `DAT-11`
 - **O que explicar ao usuário antes do `/plan`:**
   - No relatório `ARS-1`, os **Modos 3 e 6** do Stage 2.5 ficaram em `INSUFFICIENT EVIDENCE` apenas porque a auditoria não havia lido os 204 arquivos em `logs-brutos/` nem o código-fonte do repositório de software (`runner-tcd.ts`, `avaliarConformidadeTcd`, `fixtures-tcd-v0.2.json`).
@@ -217,9 +217,9 @@ cd c:\Projetos\repo-stars\paper-orchestra
 | Data | Etapa | Responsável (Humano / IA) | Resumo das Alterações | Evidência de Verificação |
 | :--- | :---: | :--- | :--- | :--- |
 | 03/12/2026 | Setup | Antigravity | Criação do dossiê mestre rastreável do Setor 2 (0 alterações em `src/`). | 204 logs brutos 100% auditados (`Modo 3 = CLEARED`); Friedman, Wilcoxon exato (+ Holm), Sinais, McNemar e Bootstrap calculados e indexados. |
-| — | 2.1 | *Aguardando `/plan`* | — | — |
-| — | 2.2 | *Aguardando `/plan`* | — | — |
-| — | 2.3 | *Aguardando `/plan`* | — | — |
-| — | 2.4 | *Aguardando `/plan`* | — | — |
-| — | 2.5 | *Aguardando `/plan`* | — | — |
+| 06/12/2026 | 2.1 | Antigravity | **DAT-01 (Opção A):** padronizados os 8 DPs da Tabela 5.2 e as 5 menções no texto corrido (`05-resultados.tex`) para DP amostral intercasos ($n=17$), com nota explicativa diferenciando do `pstdev` bruto ($n=51$) em `metricas-consolidadas-204.json`. **DAT-02:** ajustada a definição de $I_{\text{abst},i}$ (`eq:tdp_tfc`) e a Regra 1 (`03-metodologia.tex:L844-849,L889-898`) para formalizar que `TDP=1` é aferida no bloco cadastral de forma ortogonal a `TFC=1` (explicando os 3 casos `PROF-05_C1_rep1`, `PROF-07_C1_rep2/rep3`). | Scripts Python §5.1 e §5.2 (`100%` conforme); `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` warnings, `0` `Overfull \hbox`, `114` págs); auditoria PyMuPDF em `src/build/main.pdf` (`0` ocorrências de DPs antigos; todos os DPs novos, nota e definição TDP presentes). |
+| 06/12/2026 | 2.2 | Antigravity | **DAT-03 (Nível 2):** incluídos Teste de Friedman ($\chi^2_F=23{,}10; p=3{,}85\times 10^{-5}$ em $\text{TCD}_{\text{final}}$; $\chi^2_F=43{,}59; p=1{,}85\times 10^{-9}$ em $\text{TCD}_{\text{parcial}}$) e Wilcoxon *signed-rank* exato com Holm-Bonferroni na Tabela 5.3 (`tab:contrastes_fatoriais`) e texto de `03-metodologia.tex`, `05-resultados.tex` e `06-conclusao.tex` (sem McNemar). **DAT-04:** explicitada unidade independente $n=17$ ($k=3$ como estabilidade teste-reteste) e reuso controlado de `P-CARLOS` (10/17 casos). **DAT-05:** qualificada interação $N\times D$ como tendência descritiva não aditiva ($W=20{,}0$; $p=0{,}1367$). | Script puro-Python [`verify_etapa_2_2.py`](file:///C:/Users/joseg/.gemini/antigravity/brain/6b9eac90-cd37-44c8-8556-3519d2acd7fa/scratch/verify_etapa_2_2.py) (`100%` reprodutível); `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` warnings, `0` `Overfull \hbox`, `0` `prohibitedDashes`, `114` págs); inspeção visual de `src/build/previews/page-091.png` (Tabela 20) e auditoria PyMuPDF em `src/build/main.pdf`. |
+| 06/12/2026 | 2.3 | Antigravity | **DAT-06:** diferenciada a geração de JSON Schema (`z.toJSONSchema(GerarRequerimentoTcdInputSchema)`) da captura bruta sem bloqueio Zod na bancada *headless* (`runner-tcd.ts`) frente ao servidor interativo `mcp-use` (validação de tipos + *fallback* `obterDiscenteAutenticado` em `GerarRequerimentoInputSchema`), alinhando `04-desenvolvimento.tex:L574-576` e `05-resultados.tex` (§5.5.3 e §5.7 item 2). **DAT-07:** precisada a fronteira entre execução determinística de contratos MCP e orquestração/síntese probabilística do LLM (`04-desenvolvimento.tex:L14-17,L44-51`). **DAT-08:** explicitada `ROD-PROF-07` revogada junto a `ROD-PROF-09` na célula de `RF-02` (`tab:rastreabilidade_rf`, `04-desenvolvimento.tex:L945`). | `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` warnings, `0` `Overfull \hbox`, `0` `prohibitedDashes`, `0` refs indefinidas, `114` págs); auditoria PyMuPDF em `src/build/main.pdf` confirmando todos os 6 ajustes e `Seção 5.7`. |
+| 06/12/2026 | 2.4 | Antigravity | **Versão enxuta (`DAT-09`, `DAT-10`):** 3 reformulações cirúrgicas sem inflar escopo: (1) `05-resultados.tex:L694-700` trocou "implantação institucional gradual" por acoplamento direto pelo usuário no cliente de sua escolha sob revisão humana (ressalvando LGPD caso o IFS adote oferta corporativa futura); (2) `05-resultados.tex:L750-757` explicitou caráter conceitual do contraponto ao fatiamento vetorial (sem *baseline* empírico); (3) `06-conclusao.tex:L125-127` alinhou camada gratuita ao acoplamento pelo usuário sob dados sintéticos. | `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` warnings, `0` `Overfull \hbox`, `0` `prohibitedDashes`, `114` págs); auditoria `PyMuPDF` em `src/build/main.pdf` confirmando os 3 trechos novos e `0` ocorrências de "implantação institucional gradual". |
+| 06/12/2026 | 2.5 | Antigravity | **DAT-11 (0 alterações em `src/`):** auditoria computacional integral dos 204 logs JSON brutos, *fixtures* sintéticas, hashes SHA-256, tags Git congeladas e paridade código↔TCC (`runner-tcd.ts`), emitindo o recibo formal [recibo-integridade-dados-n204.md](file:///c:/Projetos/latex/project-tcc/docs/melhorias/recibo-integridade-dados-n204.md) (fechando Stage 2.5 Modos 3 e 6 como `CLEARED`). | Script [`audit_etapa_2_5.py`](file:///C:/Users/joseg/.gemini/antigravity/brain/6b9eac90-cd37-44c8-8556-3519d2acd7fa/scratch/audit_etapa_2_5.py): `0` divergências nos 204 logs, 68 células, estratificação e telemetrias; `runner-tcd.ts`, `fixtures-tcd-v0.2.json` e tags `v1.0-*` verificados. |
 | — | 2.6 | *Aguardando `/plan` (Opcional)* | — | — |

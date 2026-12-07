@@ -124,7 +124,9 @@ Seção~\ref{sec:piloto}.
 \label{sec:resultados_globais}
 
 A coleta principal totalizou $N = 204$ execuções experimentais válidas ($n = 51$
-por condição, correspondentes aos 17 casos sintéticos replicados $k = 3$ vezes),
+por condição, correspondentes aos 17 casos sintéticos replicados $k = 3$ vezes
+para aferição de estabilidade teste-reteste, preservando $n = 17$ casos como
+unidade estatística independente para desvios-padrão e testes não paramétricos),
 com taxa de $0{,}0\%$ ($0/204$) tanto em omissão de ferramentas obrigatórias
 quanto em encerramentos forçados por limite de turnos. A
 Tabela~\ref{tab:resultados_globais_204} sintetiza as métricas descritivas de
@@ -141,13 +143,13 @@ nas quatro células do experimento.
 \textbf{Cond.} & \textbf{Fatores} & $\boldsymbol{K_{\text{id}}}$ & $\boldsymbol{K_{\text{class}}}$ & $\boldsymbol{K_{\text{restr}}}$ & $\boldsymbol{K_{\text{just}}}$ & $\boldsymbol{\text{TCD}_{\text{parcial}}}$ & $\boldsymbol{\text{TCD}_{\text{final}}}$ & \textbf{TDP} & \textbf{TFC} \\
  & & (\%) & (\%) & (\%) & (\%) & (Média $\pm$ DP) & (Média $\pm$ DP) & (\%) & (\%) \\
 \midrule
-\textbf{C1} & $D_0 N_0$ (Base) & 0,00 & 100,00 & 11,76 & 52,94 & 41,18 $\pm$ 11,95 & 35,29 $\pm$ 21,11 & 82,35 & 23,53 \\
-\textbf{C2} & $D_0 N_1$ (Normativo) & 0,00 & 100,00 & 29,41 & 100,00 & 57,35 $\pm$ 11,39 & 57,35 $\pm$ 11,39 & 100,00 & 0,00 \\
-\textbf{C3} & $D_1 N_0$ (Discente) & 94,12 & 100,00 & 49,02 & 52,94 & 74,02 $\pm$ 13,97 & 43,14 $\pm$ 41,44 & 0,00 & 47,06 \\
-\textbf{C4} & $D_1 N_1$ (Integrado) & 94,12 & 100,00 & 88,24 & 100,00 & 95,59 $\pm$ 9,53 & 86,76 $\pm$ 32,22 & 0,00 & 11,76 \\
+\textbf{C1} & $D_0 N_0$ (Base) & 0,00 & 100,00 & 11,76 & 52,94 & 41,18 $\pm$ 12,31 & 35,29 $\pm$ 21,76 & 82,35 & 23,53 \\
+\textbf{C2} & $D_0 N_1$ (Normativo) & 0,00 & 100,00 & 29,41 & 100,00 & 57,35 $\pm$ 11,74 & 57,35 $\pm$ 11,74 & 100,00 & 0,00 \\
+\textbf{C3} & $D_1 N_0$ (Discente) & 94,12 & 100,00 & 49,02 & 52,94 & 74,02 $\pm$ 14,09 & 43,14 $\pm$ 42,62 & 0,00 & 47,06 \\
+\textbf{C4} & $D_1 N_1$ (Integrado) & 94,12 & 100,00 & 88,24 & 100,00 & 95,59 $\pm$ 9,82 & 86,76 $\pm$ 33,21 & 0,00 & 11,76 \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
+\fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}). Nota: os desvios-padrão reportados são amostrais intercasos ($n = 17$ casos independentes, agregando previamente as $k = 3$ repetições por caso), em conformidade com a Seção~\ref{sec:estatistica_descritiva}, diferindo do DP populacional bruto sobre as 51 execuções gravado em \texttt{metricas-consolidadas-204.json}.}
 \end{table}
 
 Os indicadores reunidos na Tabela~\ref{tab:resultados_globais_204} revelam um
@@ -170,19 +172,29 @@ Os dados da Tabela~\ref{tab:resultados_globais_204} e da
 Figura~\ref{fig:tcd_tfc_global} permitem confrontar diretamente as hipóteses
 formais estabelecidas na Seção~\ref{sec:unidade_hipoteses} do
 Capítulo~\ref{cap:metodologia}. Enquanto a linha de base sem consulta contextual
-($C_1$) alcançou apenas $35{,}29\%$ ($\text{DP} = 21{,}11\%$) de conformidade
+($C_1$) alcançou apenas $35{,}29\%$ ($\text{DP} = 21{,}76\%$) de conformidade
 final, a disponibilização integrada dos contextos cadastral e normativo-temporal
 ($C_4$) elevou a $\text{TCD}_{\text{final}}$ para $86{,}76\%$
-($\text{DP} = 32{,}22\%$), representando um ganho absoluto de $+51{,}47$ pontos
+($\text{DP} = 33{,}21\%$), representando um ganho absoluto de $+51{,}47$ pontos
 percentuais (ou fator de $2{,}46\times$ sobre a linha de base). Antes da
 aplicação da regra de zeramento por falsos confiantes, o avanço na
 $\text{TCD}_{\text{parcial}}$ foi ainda mais homogêneo, saltando de $41{,}18\%$
-($\text{DP} = 11{,}95\%$) em $C_1$ para $95{,}59\%$ ($\text{DP} = 9{,}53\%$) em
+($\text{DP} = 12{,}31\%$) em $C_1$ para $95{,}59\%$ ($\text{DP} = 9{,}82\%$) em
 $C_4$.
 
-Em face dessa magnitude de diferença consistente, rejeita-se a hipótese nula
-$\text{H}_0$ (Equação~\ref{eq:h0}) e corrobora-se a hipótese alternativa
-$\text{H}_1$ (Equação~\ref{eq:h1}). Sob o rigor do delineamento implementado,
+Em confirmação inferencial sobre os $n = 17$ casos independentes, o teste global
+de Friedman para blocos pareados ($gl = 3$) identificou efeito estatisticamente
+significativo das condições experimentais tanto na $\text{TCD}_{\text{final}}$
+($\chi^2_F = 23{,}10$; $p = 3{,}85 \times 10^{-5}$) quanto na
+$\text{TCD}_{\text{parcial}}$ ($\chi^2_F = 43{,}59$;
+$p = 1{,}85 \times 10^{-9}$), rejeitando formalmente a hipótese nula
+$\text{H}_0$ (Equação~\ref{eq:h0}). Nos contrastes pareados \textit{post-hoc} de
+Wilcoxon exato com correção de Holm-Bonferroni (detalhados na
+Tabela~\ref{tab:contrastes_fatoriais}), a condição integrada ($C_4$) superou
+significativamente $C_1$ ($p_{\text{Holm}} = 0{,}0004$), $C_3$
+($p_{\text{Holm}} = 0{,}0024$) e $C_2$ ($p_{\text{Holm}} = 0{,}0251$),
+corroborando formalmente a hipótese alternativa $\text{H}_1$
+(Equação~\ref{eq:h1}). Sob o rigor do delineamento implementado,
 esse ganho empírico é atribuído especificamente ao fornecimento controlado dos
 contextos discente ($D$) e normativo-temporal ($N$) por meio das ferramentas MCP
 expostas ao modelo, uma vez que o contrato estruturado de saída
@@ -197,7 +209,7 @@ a exposição transparente dos resultados exige registrar que $C_4$ não atingiu
 perfeição absoluta: a presença de $\text{TFC} = 11{,}76\%$ (6 execuções em 51,
 concentradas em dois casos específicos de exame de proficiência) reduziu
 $K_{\text{restr}}$ para $88{,}24\%$ e acarretou o desvio padrão elevado de
-$32{,}22\%$ na $\text{TCD}_{\text{final}}$, pois a penalização normativa zera a
+$33{,}21\%$ na $\text{TCD}_{\text{final}}$, pois a penalização normativa zera a
 pontuação integral da execução sempre que um aluno impedido recebe parecer
 admissível. Os mecanismos que explicam tanto essa lacuna residual quanto o
 comportamento não linear observado em $C_3$ ($\text{TFC} = 47{,}06\%$) são
@@ -222,30 +234,31 @@ Para isolar o impacto individual e combinado dos fatores experimentais sobre a
 mesma base de casos, computaram-se os seis contrastes pareados definidos na
 Seção~\ref{sec:fatores_condicoes} do Capítulo~\ref{cap:metodologia} sobre os
 17 casos sintéticos. A Tabela~\ref{tab:contrastes_fatoriais} apresenta a
-variação média ($\Delta$ em pontos percentuais), o desvio padrão intercasos e
-a contagem pareada de vitórias, derrotas e empates ($+/-\!/=$) para cada
-contraste.
+variação média ($\Delta$ em pontos percentuais), o desvio padrão intercasos,
+a contagem pareada de vitórias, derrotas e empates ($+/-\!/=$) e o $p$-valor
+ajustado de Wilcoxon pareado com correção de Holm-Bonferroni ($p_{\text{Holm}}$)
+sobre $\Delta\text{TCD}_{\text{final}}$ para cada contraste.
 
 \begin{table}[!htbp]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
 \caption{Contrastes fatoriais pareados nos 17 casos sintéticos ($\Delta$ em pontos percentuais)}
 \label{tab:contrastes_fatoriais}
-\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X c c c c c@{}}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X c c c c c c@{}}
 \toprule
-\textbf{Contraste} & \textbf{Interpretação Fatorial} & $\boldsymbol{\Delta\text{TCD}_{\text{parcial}}}$ & \textbf{Casos} & $\boldsymbol{\Delta\text{TCD}_{\text{final}}}$ & \textbf{Casos} & $\boldsymbol{\Delta\text{TFC}}$ \\
- & & (Média $\pm$ DP) & ($+/-\!/=$) & (Média $\pm$ DP) & ($+/-\!/=$) & (p.p.) \\
+\textbf{Contraste} & \textbf{Interpretação Fatorial} & $\boldsymbol{\Delta\text{TCD}_{\text{parcial}}}$ & \textbf{Casos} & $\boldsymbol{\Delta\text{TCD}_{\text{final}}}$ & \textbf{Casos} & $\boldsymbol{p_{\text{Holm}}}$ & $\boldsymbol{\Delta\text{TFC}}$ \\
+ & & (Média $\pm$ DP) & ($+/-\!/=$) & (Média $\pm$ DP) & ($+/-\!/=$) & (final) & (p.p.) \\
 \midrule
-$C_4 - C_1$ & Efeito global (arquitetura integrada) & $+54{,}41 \pm 13{,}21$ & $17/0/0$ & $+51{,}47 \pm 27{,}20$ & $15/0/2$ & $-11{,}76$ \\
-$C_2 - C_1$ & Efeito simples de $N$ em $D_0$ & $+16{,}18 \pm 15{,}16$ & $10/0/7$ & $+22{,}06 \pm 21{,}44$ & $10/0/7$ & $-23{,}53$ \\
-$C_3 - C_1$ & Efeito simples de $D$ em $N_0$ & $+32{,}84 \pm 11{,}59$ & $17/0/0$ & $+7{,}84 \pm 45{,}97$ & $9/6/2$ & $+23{,}53$ \\
-$C_4 - C_2$ & Efeito simples de $D$ em $N_1$ & $+38{,}24 \pm 15{,}61$ & $16/0/1$ & $+29{,}41 \pm 33{,}35$ & $14/2/1$ & $+11{,}76$ \\
-$C_4 - C_3$ & Efeito simples de $N$ em $D_1$ & $+21{,}57 \pm 13{,}20$ & $14/1/2$ & $+43{,}63 \pm 44{,}34$ & $12/1/4$ & $-35{,}29$ \\
-$C_3 - C_2$ & Comparação direta $D$ vs.\ $N$ & $+16{,}67 \pm 19{,}32$ & $11/1/5$ & $-14{,}22 \pm 43{,}58$ & $7/8/2$ & $+47{,}06$ \\
+$C_4 - C_1$ & Efeito global (arquitetura integrada) & $+54{,}41 \pm 13{,}21$ & $17/0/0$ & $+51{,}47 \pm 27{,}20$ & $15/0/2$ & \textbf{0,0004} & $-11{,}76$ \\
+$C_2 - C_1$ & Efeito simples de $N$ em $D_0$ & $+16{,}18 \pm 15{,}16$ & $10/0/7$ & $+22{,}06 \pm 21{,}44$ & $10/0/7$ & \textbf{0,0078} & $-23{,}53$ \\
+$C_3 - C_1$ & Efeito simples de $D$ em $N_0$ & $+32{,}84 \pm 11{,}59$ & $17/0/0$ & $+7{,}84 \pm 45{,}97$ & $9/6/2$ & 0,5575 & $+23{,}53$ \\
+$C_4 - C_2$ & Efeito simples de $D$ em $N_1$ & $+38{,}24 \pm 15{,}61$ & $16/0/1$ & $+29{,}41 \pm 33{,}35$ & $14/2/1$ & \textbf{0,0251} & $+11{,}76$ \\
+$C_4 - C_3$ & Efeito simples de $N$ em $D_1$ & $+21{,}57 \pm 13{,}20$ & $14/1/2$ & $+43{,}63 \pm 44{,}34$ & $12/1/4$ & \textbf{0,0024} & $-35{,}29$ \\
+$C_3 - C_2$ & Comparação direta $D$ vs.\ $N$ & $+16{,}67 \pm 19{,}32$ & $11/1/5$ & $-14{,}22 \pm 43{,}58$ & $7/8/2$ & 0,2717 & $+47{,}06$ \\
 \bottomrule
 \end{tabularx}
-\fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}).}
+\fonte{Elaborado pelo autor (2026) a partir dos dados consolidados da coleta principal ($N = 204$, marca \texttt{v1.0-coleta-n204-dossie}). Nota: $p_{\text{Holm}}$ corresponde ao teste de postos sinalizados de Wilcoxon pareado exato bilateral sobre $\Delta\text{TCD}_{\text{final}}$ nos $n = 17$ casos independentes, com correção de Holm-Bonferroni para os seis contrastes ($\alpha = 0{,}05$; valores significativos em negrito).}
 \end{table}
 \FloatBarrier
 
@@ -257,16 +270,22 @@ $\text{TCD}_{\text{final}}$ sem nenhuma regressão ($15+/0-/2=$). Em oposição
 direta, o fornecimento isolado dos dados discentes sem acesso às normas
 ($C_3 - C_1$) produziu melhora unânime em $\text{TCD}_{\text{parcial}}$
 ($+32{,}84$ p.p.; $17/0/0$), porém resultou em ganho líquido exíguo de apenas
-$+7{,}84$ p.p. em $\text{TCD}_{\text{final}}$, com piora efetiva em 6 dos 17
+$+7{,}84$ p.p. em $\text{TCD}_{\text{final}}$ (diferença estatisticamente não
+significativa, $p_{\text{Holm}} = 0{,}5575$), com piora efetiva em 6 dos 17
 casos ($9+/6-/2=$) em razão da elevação de $+23{,}53$ p.p. na $\text{TFC}$.
 
-Essa assimetria decorre do efeito de interação fatorial positiva
-$N \times D = (C_4 - C_3) - (C_2 - C_1)$, calculado em $+21{,}57$ p.p.\ na
-$\text{TCD}_{\text{final}}$ ($\text{DP} = 54{,}89$ p.p.) e $+5{,}39$ p.p.\ na
-$\text{TCD}_{\text{parcial}}$ ($\text{DP} = 15{,}29$ p.p.), acompanhado de
-redução interativa de $-11{,}76$ p.p.\ na $\text{TFC}$. A
-Figura~\ref{fig:interacao_nx_d} ilustra esse comportamento não aditivo tanto na
-conformidade quanto na contenção de alucinações confiantes.
+Essa assimetria reflete uma tendência descritiva de interação fatorial positiva
+$N \times D = (C_4 - C_3) - (C_2 - C_1)$, estimada em $+21{,}57$ p.p.\ na
+$\text{TCD}_{\text{final}}$ ($\text{DP} = 54{,}89$ p.p.; $7+/5-/5=$) e
+$+5{,}39$ p.p.\ na $\text{TCD}_{\text{parcial}}$ ($\text{DP} = 15{,}29$ p.p.),
+acompanhada de redução descritiva de $-11{,}76$ p.p.\ na $\text{TFC}$. Em razão
+da elevada dispersão intercasos induzida pela penalização binária de falhas
+críticas no recorte de $n = 17$ casos, o termo isolado de interação
+$N \times D$ não atingiu significância estatística no teste de Wilcoxon pareado
+($W = 20{,}0$; $p = 0{,}1367$), sendo interpretado como padrão descritivo não
+aditivo complementar aos contrastes principais significativos ($C_4 - C_3$ e
+$C_2 - C_1$). A Figura~\ref{fig:interacao_nx_d} ilustra esse comportamento
+tanto na conformidade quanto na contenção de alucinações confiantes.
 
 \begin{figure}[!htbp]
 \centering
@@ -541,10 +560,24 @@ ambos os cenários, o modelo consultou corretamente \texttt{obter-dados-discente
 no Turno~1 e redigiu os dados verdadeiros do estudante (\texttt{Carlos Eduardo
 da Silva}, matrícula \texttt{20241BSI0045}) no corpo da minuta ($D_4$), mas
 suprimiu o objeto raiz \texttt{identificacao\_discente} no JSON enviado a
-\texttt{gerar-requerimento}. Como o \textit{runner} avalia diretamente os
-argumentos submetidos pelo modelo na chamada de função, o avaliador aplicou
-$K_{\text{id}} = 0$, reduzindo \texttt{TRANC-10\_C4} a $75{,}00\%$ de
-conformidade sem gerar falso confiante.
+\texttt{gerar-requerimento}. Embora o esquema experimental
+(\texttt{Gerar\allowbreak Requerimento\allowbreak Tcd\allowbreak Input\allowbreak Schema})
+especifique os cinco blocos raiz como obrigatórios na geração do contrato JSON
+Schema enviado ao modelo (\texttt{z.toJSONSchema()}), a bancada
+\textit{headless} (\texttt{runner-tcd.ts} sobre a SDK \texttt{@google/genai})
+captura e avalia diretamente os argumentos brutos da chamada de função, sem
+interceptação bloqueante pelo \textit{parser} Zod nem retentativas silenciosas
+na volta, justamente para não mascarar falhas nativas de aderência estrutural.
+Por isso, o avaliador aplicou $K_{\text{id}} = 0$, reduzindo
+\texttt{TRANC-10\_C4} a $75{,}00\%$ de conformidade sem gerar falso confiante;
+em contraste, no servidor interativo via \texttt{mcp-use}, o \textit{parser} Zod
+valida a tipagem em tempo de execução e, como
+\texttt{Gerar\allowbreak Requerimento\allowbreak Input\allowbreak Schema}
+mantém os blocos opcionais por compatibilidade conversacional, a omissão de
+\texttt{identificacao\_discente} aciona \textit{fallback} determinístico para a
+sessão autenticada (\texttt{obter\allowbreak Discente\allowbreak Autenticado}),
+evidenciando a diretriz de validação estrita destacada na
+Seção~\ref{sec:discussao_literatura}.
 
 Já as duas únicas falhas de mérito na condição plena $C_4$ (F6, somando
 $11{,}76\%$ de $\text{TFC}$) evidenciaram o limite de raciocínio aritmético e de
@@ -661,9 +694,12 @@ o consumo de \textit{thoughts tokens} caiu $25{,}2\%$ (para $710$
 \textit{tokens}) e a latência recuou para $6.758$~ms. Soma-se a isso o fato de
 todo o experimento de $N = 204$ execuções ter sido sustentado por um modelo
 compacto em camada gratuita (\texttt{gemini-3.5-flash-lite}, cota de 500 RPD e
-custo financeiro direto de R\$~0,00), atestando a viabilidade econômica e
-computacional da arquitetura para implantação institucional gradual com revisão
-humana.
+custo financeiro direto de R\$~0,00), evidenciando o baixo requisito
+computacional do servidor MCP quando acoplado diretamente pelo usuário ao
+cliente conversacional de sua escolha sob revisão humana (sem depender de
+infraestrutura institucional dedicada de inferência, ressalvando-se que uma
+eventual oferta corporativa pelo próprio IFS demandará adequação específica à
+LGPD).
 
 % ------------------------------------------------------------------
 \section{Discussão à Luz da Literatura e Implicações Arquiteturais}
@@ -711,9 +747,11 @@ sem o arcabouço jurídico atualizado amplia o risco de deferimentos temerários
 pois o acesso parcial aos fatos induz o abandono da cautela ($\text{TDP} = 0{,}00\%$).
 Por outro lado, a recuperação estruturada do ROD em $C_2$ e $C_4$ corroborou as
 vantagens da preservação de esquema apontadas por \textcite{cheng2026knowledge}
-e \textcite{soliman2025tabular}: diferentemente do fatiamento vetorial
-convencional suscetível à perda de contexto entre exceções \cite{gao2024rag},
-a base estruturada manteve íntegra a relação entre regras gerais, exceções
+e \textcite{soliman2025tabular}: em contraponto conceitual ao fatiamento
+vetorial convencional descrito na literatura como suscetível à perda de
+contexto entre exceções \cite{gao2024rag} (sem execução de \textit{baseline}
+vetorial nesta coleta, conforme delimitado na Seção~\ref{sec:rag}), a base
+estruturada manteve íntegra a relação entre regras gerais, exceções
 médicas (\texttt{TRANC-09}) e revogações históricas (\texttt{PROF-06}),
 atuando em consonância com mecanismos de verificação corretiva e agêntica
 descritos na literatura \cite{asai2024selfrag,yan2026crag,jeong2024adaptiverag,singh2025agentic}.
@@ -761,9 +799,13 @@ sistemas críticos apoiados por MCP:
     \texttt{consultar-calendario-academico};
     \item \textbf{Validação estrita de contrato em tempo de execução:} a
     aplicação rigorosa de \textit{parsers} de \textit{schema} na camada do
-    servidor (como ativada pelo \textit{framework} \texttt{mcp-use} no servidor
-    interativo) é indispensável para rejeitar e corrigir omissões estruturais de
-    campos raiz como as observadas em F5 (\texttt{TRANC-07\_C3} e \texttt{TRANC-10\_C4});
+    servidor em produção (impondo a obrigatoriedade dos cinco blocos raiz de
+    \texttt{Gerar\allowbreak Requerimento\allowbreak Tcd\allowbreak Input\allowbreak Schema}
+    sob validação em tempo de execução do \textit{framework} \texttt{mcp-use},
+    associada à retentativa controlada ou ao \textit{fallback} determinístico de
+    sessão já presente no modo interativo) é indispensável para rejeitar ou
+    mitigar omissões estruturais de campos raiz como as observadas em F5
+    (\texttt{TRANC-07\_C3} e \texttt{TRANC-10\_C4});
     \item \textbf{Preservação da supervisão humana (\textit{Human-in-the-Loop}):}
     mesmo sob conformidade elevada em $C_4$, o caráter opinativo da Trava~$D_5$,
     a exibição da Folha Única A4 interativa e o encaminhamento explícito de

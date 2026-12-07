@@ -12,9 +12,10 @@ de requerimentos acadêmicos no Instituto Federal de Sergipe (IFS), \textit{Camp
 Lagarto. Conforme o delineamento metodológico apresentado no
 Capítulo~\ref{cap:metodologia}, o desenvolvimento materializa uma arquitetura
 baseada no \textit{Model Context Protocol} (MCP) e em \textit{MCP Apps} que
-articula recuperação determinística de dados e regras dentro de contratos
-implementados, geração textual pelo modelo de linguagem e revisão humana
-obrigatória antes da geração documental \cite{severino2017}.
+articula execução determinística das consultas e validações encapsuladas nos
+contratos MCP com orquestração de chamadas e síntese textual probabilística
+pelo modelo de linguagem, sob revisão humana obrigatória antes da geração
+documental \cite{severino2017}.
 
 O capítulo adota organização lógica em oito seções \cite{lakatos2003}: a
 Seção~\ref{sec:visao_geral_solucao} apresenta a visão geral do sistema e a
@@ -41,14 +42,16 @@ rastreabilidade e a reprodutibilidade do código.
 
 A solução concebe um assistente acadêmico inteligente que atua como
 intermediário auditável entre a manifestação do discente em linguagem natural e
-os ativos institucionais do IFS. Em vez de responder apenas a partir da memória
-paramétrica de um Modelo de Linguagem de Grande Escala (LLM), cuja geração
-textual é probabilística, o sistema recupera dados cadastrais e acadêmicos do
-estudante, consulta dispositivos vigentes do ROD \cite{ifs2016rod} e marcos do
-calendário letivo \cite{ifs2026suap} de forma determinística nos contratos das
-ferramentas, sinaliza eventuais impedimentos ou lacunas documentais e submete a
-minuta em Folha Única A4 à conferência explícita do usuário antes da exportação
-final.
+os ativos institucionais do IFS. Em vez de responder apenas a partir da memória paramétrica de um Modelo de
+Linguagem de Grande Escala (LLM), a solução separa responsabilidades: enquanto
+o modelo realiza de modo probabilístico a interpretação do pedido, a
+orquestração das chamadas e a redação da minuta, os provedores MCP executam de
+forma determinística, dentro de contratos tipados, a recuperação de dados
+cadastrais e acadêmicos do estudante, a consulta aos dispositivos vigentes do
+ROD \cite{ifs2016rod} e a aferição de prazos do calendário letivo
+\cite{ifs2026suap}, sinalizando eventuais impedimentos ou lacunas documentais e
+submetendo a Folha Única A4 à conferência explícita do usuário antes da
+exportação final.
 
 Do ponto de vista operacional, o atendimento interativo percorre seis etapas
 encadeadas: (i) recepção da solicitação discente em linguagem natural no cliente
@@ -572,8 +575,8 @@ O trecho a seguir apresenta a definição contratual estrita dos cinco blocos
 exigidos na bancada experimental de \texttt{gerar-\allowbreak requerimento}
 (\texttt{Gerar\allowbreak Requerimento\allowbreak Tcd\allowbreak Input\allowbreak Schema},
 em \texttt{src/types/\allowbreak requerimento.ts}), evidenciando como a
-obrigatoriedade estrutural e a separação de responsabilidades são impostas em
-tempo de execução. No mesmo arquivo, mantém-se a variante flexível
+obrigatoriedade estrutural e a separação de responsabilidades são especificadas
+no contrato JSON Schema enviado ao modelo. No mesmo arquivo, mantém-se a variante flexível
 \texttt{Gerar\allowbreak Requerimento\allowbreak Input\allowbreak Schema} (com
 os cinco blocos marcados como opcionais) apenas para preservar compatibilidade
 com chamadas simplificadas no chat interativo.
@@ -939,7 +942,7 @@ oito requisitos não funcionais.
 \textbf{ID} & \textbf{Eixos (Seção~\ref{sec:adrs})} & \textbf{Módulos Principais} & \textbf{Evidência de Verificação} \\
 \midrule
 \texttt{RF-01} & Eixos~2 e~3 & \texttt{SuapHttp\allowbreak Aluno\allowbreak DataProvider.ts}, \texttt{MockAluno\allowbreak DataProvider}, \texttt{aluno.ts} & \texttt{test:suap-real}, \texttt{test:pipeline}, \textit{Teste 1} e coleta ($C_3$/$C_4$). \\
-\texttt{RF-02} & Eixo~3 & \texttt{RodEstruturado\allowbreak Service.ts}, \texttt{rodRegras.json} & \texttt{test:pipeline} (inclui \texttt{ROD-PROF-09}) e coleta ($C_2$/$C_4$). \\
+\texttt{RF-02} & Eixo~3 & \texttt{RodEstruturado\allowbreak Service.ts}, \texttt{rodRegras.json} & \texttt{test:pipeline} (valida \texttt{ROD-PROF-09}), catálogo com \texttt{ROD-PROF-07} revogada e coleta ($C_2$/$C_4$). \\
 \texttt{RF-03} & Eixo~3 & \texttt{calendarioPrazo\allowbreak Helper.ts}, \texttt{calendario\allowbreak Lagarto.json} & \texttt{test:suap-real} (semestre \texttt{2026.2}), \texttt{test:pipeline} e coleta. \\
 \texttt{RF-04} & Eixos~1, 4 e~5 & \texttt{index.ts}, \texttt{requerimento.ts}, \texttt{mcpResponse.ts} & \texttt{test:pipeline}, piloto ($N=8$) e coleta principal ($N=204$). \\
 \texttt{RF-05} & Eixos~4 e~5 & \texttt{requerimentoPdf\allowbreak Generator.ts}, \texttt{runner-tcd.ts} & 8 PDFs do piloto, 204 registros brutos e PDF do \textit{Teste 1}. \\

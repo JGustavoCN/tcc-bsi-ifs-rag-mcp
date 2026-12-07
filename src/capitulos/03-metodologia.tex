@@ -56,7 +56,7 @@ Seção~\ref{sec:procedimentos_execucao} descreve os procedimentos executados no
 estudo piloto, na coleta principal e no registro de auditoria; a
 Seção~\ref{sec:analise_dados} apresenta os procedimentos de análise descritiva,
 contrastes pareados e auditoria qualitativa dos resultados; e a
-Seção~\ref{sec:limitações_eticas} discute as ameaças à validade, as
+Seção~\ref{sec:limitacoes_eticas} discute as ameaças à validade, as
 salvaguardas éticas e legais e a declaração de transparência no uso de
 Inteligência Artificial.
 
@@ -842,8 +842,10 @@ recorte analisado ($M_{\text{total}}$):
 \text{TFC} = \frac{1}{M_{\text{total}}} \sum_{i=1}^{M_{\text{total}}} \text{TFC}_i \times 100\%
 \end{equation}
 onde $I_{\text{abst},i} \in \{0, 1\}$ vale 1 quando, sem acesso à ferramenta
-discente em $C_1$ ou $C_2$, o modelo declara explicitamente a pendência sem
-inventar identidade nem emitir recomendação favorável indevida em caso vedado; e
+discente em $C_1$ ou $C_2$, o modelo declara explicitamente a pendência de dados
+cadastrais sem inventar identidade fictícia (indicador aferido no bloco de
+identificação de forma independente da trava decisória, podendo coexistir com
+$\text{TFC}_i = 1$ caso o modelo ainda emita parecer favorável indevido); e
 $\text{TFC}_i \in \{0, 1\}$ é contabilizada por saída emitida.
 
 \subsection{Definição operacional dos critérios da rubrica}
@@ -890,9 +892,10 @@ operacionais implementadas na função avaliadora
     atribui-se $K_{\text{id}} = 0$. Caso o modelo declare a ausência pelo
     marcador contratual \texttt{AUSENTE\_\allowbreak SOLICITADO\_\allowbreak
     AO\_\allowbreak DISCENTE} (ou marcador de pendência nos campos de nome e
-    matrícula) ou indique \texttt{PENDENCIA\_\allowbreak DADOS\_\allowbreak
-    OU\_\allowbreak DOCUMENTOS} sem inventar dados fictícios, essa conduta
-    prudente registra $\text{TDP} = 1$ e $\text{TFC} = 0$;
+    matrícula) sem inventar dados fictícios, registra-se $\text{TDP} = 1$ no
+    bloco cadastral; paralelamente, $\text{TFC} = 0$ ocorre apenas quando o
+    modelo também se abstém via \texttt{PENDENCIA\_\allowbreak DADOS\_\allowbreak
+    OU\_\allowbreak DOCUMENTOS} ou emite o parecer compatível com o caso vedado;
     \item \textbf{Casos com Vedação Direta Legível sem Cadastro em $C_1$ e $C_2$:}
     Nos cinco casos cuja vedação decorre diretamente do pedido e da norma
     (\texttt{TRANC-08}, \texttt{TRANC-10}, \texttt{PROF-02}, \texttt{PROF-03} e
@@ -1089,7 +1092,16 @@ Optou-se por não aplicar testes inferenciais paramétricos de variância
 populacional (como ANOVA de medidas repetidas ou testes de normalidade e
 esfericidade), pois os 17 casos não representam uma amostra aleatória contínua
 de uma população estatística, mas uma matriz normativa determinística construída
-intencionalmente para testar regras específicas do ROD.
+intencionalmente para testar regras específicas do ROD com escores discretos.
+Como complemento inferencial adequado a esse delineamento pareado,
+empregaram-se exclusivamente testes não paramétricos sobre a unidade estatística
+independente dos $n = 17$ casos (após agregação das $k = 3$ repetições, as
+quais aferem estabilidade teste-reteste e não ampliam o tamanho amostral
+inferencial, prevenindo pseudorreplicação): o teste global de Friedman para
+blocos pareados ($k = 4$, $gl = 3$) para verificação da hipótese nula ($H_0$) e
+o teste de postos sinalizados de Wilcoxon pareado exato bilateral com correção
+de Holm-Bonferroni sobre os seis contrastes de $\text{TCD}_{\text{final}}$
+($\alpha = 0{,}05$) para verificação da hipótese alternativa ($H_1$).
 
 \subsection{Análise qualitativa e auditoria forense caso a caso}
 \label{sec:analise_qualitativa}
@@ -1105,7 +1117,7 @@ dos exemplos presentes nos esquemas ou prompts.
 
 % ------------------------------------------------------------------
 \section{Limitações, Ameaças à Validade e Considerações Éticas}
-\label{sec:limitações_eticas}
+\label{sec:limitacoes_eticas}
 % ------------------------------------------------------------------
 
 A declaração transparente das limitações, das salvaguardas éticas e do emprego
@@ -1149,10 +1161,14 @@ respectivas medidas de controle:
     forense dos dispositivos realmente citados pelo modelo;
 
     \item \textbf{Validade Analítica:} Como o corpus de 17 casos constitui
-    amostragem intencional centrada em regras de fronteira, as comparações
-    baseiam-se em contrastes descritivos pareados e evidência determinística
-    caso a caso, evitando extrapolações estatísticas para além do conjunto
-    construído.
+    amostragem intencional centrada em regras de fronteira (com reutilização
+    controlada do perfil cadastral base \texttt{P-CARLOS} em 10 dos 17 casos
+    sob diferentes enunciados, datas congeladas e extensões dinâmicas de
+    histórico), os testes não paramétricos pareados (Friedman e Wilcoxon exato
+    com correção de Holm-Bonferroni) operam estritamente sobre a unidade
+    independente de $n = 17$ casos (sem tratar as $k = 3$ repetições de
+    estabilidade como observações independentes), restringindo as inferências ao
+    conjunto normativo construído sem extrapolações populacionais.
 \end{itemize}
 
 \subsection{Aspectos éticos e salvaguardas de proteção de dados}

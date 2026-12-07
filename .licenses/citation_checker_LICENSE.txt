@@ -1,0 +1,3 @@
+CrossRef REST API terms: https://www.crossref.org/documentation/retrieve-metadata/rest-api/tips-for-using-the-crossref-rest-api/
+OpenAlex help & terms: https://help.openalex.org/
+Notified on: 2026-12-04T01:06:30-03:00
