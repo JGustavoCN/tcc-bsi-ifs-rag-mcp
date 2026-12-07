@@ -50,13 +50,13 @@
 * **Formalização Matemática de Indicadores de Desempenho:**
   - **Taxa de Retenção de Atendimento ($TR_t$):**  
     $$TR_t = \frac{QA_t - QAT_t}{QA_t} \times 100$$  
-    *Simulação:* Em 6.000 atendimentos mensais com 200 transferências para servidores humanos, $TR_t = \mathbf{96,7\%}$;
+    *Exemplo ilustrativo:* Em 6.000 atendimentos mensais com 200 transferências para servidores humanos, $TR_t = \mathbf{96,7\%}$;
   - **Taxa de Acertos ($TA_t$):**  
     $$TA_t = \frac{QAC_t}{QA_t} \times 100$$  
-    *Simulação:* Em 5.000 atendimentos com 4.800 ações identificadas corretamente, $TA_t = \mathbf{96,0\%}$;
+    *Exemplo ilustrativo:* Em 5.000 atendimentos com 4.800 ações identificadas corretamente, $TA_t = \mathbf{96,0\%}$;
   - **Taxa de Satisfação ($TS$):**  
     $$TS = \frac{QAP_t}{QA_t} \times 100$$  
-    *Simulação:* Em 7.000 atendimentos com 6.850 avaliações positivas, $TS = \mathbf{97,9\%}$.
+    *Exemplo ilustrativo:* Em 7.000 atendimentos com 6.850 avaliações positivas, $TS = \mathbf{97,9\%}$.
 
 #### D. Limitações Declaradas (Pág. Doc. 81 / Pág. PDF 84):
 * **Inviabilidade de Testes Empíricos de Campo:** O fechamento físico da UFPB e as restrições sanitárias da COVID-19 impossibilitaram a execução de testes de usabilidade com discentes reais nos laboratórios do CCHLA;
@@ -112,7 +112,7 @@
 
 #### D. Limitações Declaradas e Epistemológicas (Pág. Doc. 52–53 / Pág. PDF 54–55):
 * **Respostas Estáticas Pré-Fabricadas:** Respostas pré-redigidas fixadas no JSON; não possui capacidade de geração livre ou contextualizada;
-* **Fragilidade a Variações Sintáticas:** Sentenças que fujam substancialmente dos padrões treinados falham na classificação e caem como mensagens não respondidas;
+* **Dependência de Padrões Prévios:** Sentenças não cobertas pelas intenções treinadas dependem de registro no painel administrativo para ampliação manual de padrões e novo ciclo de treinamento (p. 44); nos 13 testes de conversação tabulados, o bot respondeu às perguntas formuladas sem registro de falhas por vocabulário desconhecido;
 * **Gargalo de Manutenção Operacional:** Qualquer nova diretriz ou edital exige cadastramento manual de novos pares pergunta-resposta no painel e retreinamento completo de 1.000 épocas da rede neural;
 * **Ausência de Avaliação Estatística em Corpus Desacoplado:** Não foram calculadas métricas estatísticas formais (Precisão, Revocação e F1-Score) em partição cega de teste;
 * **Desconexão com Sistemas Corporativos (SUAP / Q-Acadêmico):** O sistema opera em anonimato total; não consulta dados de matrícula ou situação acadêmica;
@@ -210,7 +210,7 @@
 #### B. Metodologia e Arquitetura (Pág. Doc. 30–49 / Pág. PDF 31–50):
 * **Infraestrutura Serverless AWS:** API Gateway, AWS Lambda (Python), Amazon DynamoDB (logs e feedbacks), GitHub Actions (CI/CD) e Amazon Bedrock.
 * **Banco Vetorial e Embeddings:** **Qdrant** (similaridade de cosseno) com embeddings vetoriais gerados pelo modelo **Titan Text Embedding** da AWS.
-* **Segmentação Semântica por Artigo:** O Regulamento de Graduação da UFRN (Resolução nº 171/2013-CONSEPE) foi segmentado em **339 documentos individuais** (um para cada artigo), enriquecidos com metadados hierárquicos (*Título, Capítulo, Seção, Subseção, Artigo*).
+* **Segmentação Semântica por Artigo:** O Regulamento dos Cursos Regulares de Graduação da UFRN foi segmentado em **339 documentos individuais** (um para cada artigo), enriquecidos com metadados hierárquicos (*Título, Capítulo, Seção, Subseção, Artigo*).
 * **Dataset de Avaliação RAGAS:** 297 pares iniciais gerados com GPT-4o-mini e traduzidos para português; curadoria manual consolidando **112 pares de teste validados**.
 * **Recuperação e Roteamento:** Roteador semântico personalizado (`SemanticRouter`) no Qdrant; comparação empírica de *Multi-Query*, *HyDE* e *Reranking*.
 * **Modelos Generativos e Reranker:** **Amazon Rerank 1.0** e modelos da família **Amazon Nova** (**Nova Micro** e **Nova Lite**).
@@ -228,7 +228,7 @@
 * **Comportamento das Técnicas de Recuperação:**
   - *Segmentação Semântica:* Superior à divisão recursiva de caracteres por manter a unidade jurídica do artigo (p. 50 doc / p. 51 PDF);
   - *HyDE e Multi-Query:* Mostraram-se ineficazes no domínio normativo universitário (p. 50–51 doc / p. 51–52 PDF);
-  - *Reranking (Amazon Rerank 1.0):* Técnica decisiva para filtrar ruídos e elevar a fidelidade factual para 88%.
+  - *Reranking (Amazon Rerank 1.0):* Técnica decisiva para filtrar ruídos e elevar a precisão dos contextos recuperados frente à busca inicial (Fig. 5 vs. Fig. 7), atingindo fidelidade de até 88,03% ($k=20$) no pipeline combinado.
 
 #### D. Limitações Declaradas (Pág. Doc. 51, 54–55 / Pág. PDF 52, 55–56):
 * **Custos na AWS:** Custos adicionais de fragmentação no Bedrock quando consultas ultrapassam 100 blocos ou 512 tokens;
@@ -254,7 +254,7 @@
 #### B. Metodologia e Arquitetura (Pág. Doc. 15–18, 25–40 / Pág. PDF 27–30, 37–52):
 * **Linguagem e Framework:** Python e microframework Flask.
 * **Pipeline de IA:** Orquestração com **LangChain**, banco vetorial local **FAISS**, modelos da família **Google Gemini** (**Gemini 2.5 Flash** para geração e `models/embedding-001` para vetorização semântica).
-* **Conector Complementar:** **Google Sheets API** para consulta em tempo real a planilhas com avisos dinâmicos e FAQs mantidas pela coordenação no Google Drive.
+* **Conector Complementar:** **Google Sheets API** para consulta em tempo real a planilhas com FAQs, orientações práticas e projetos em andamento mantidas pela coordenação no Google Drive (p. 21).
 * **Interfaces de Mensageria:** **WhatsApp** (biblioteca de automação `wppconnect`) e bot dedicado no **Discord** (API nativa).
 * **Bases de Conhecimento:** Projeto Pedagógico do Curso (PPC de Engenharia de Computação) e Normas Didáticas do Ensino Superior do IFPB em formato PDF.
 
@@ -304,7 +304,7 @@
 * **Arquivo:** `souza2025suap-gestao-documentos-lai-lgpd-ifrn.pdf` (143 páginas, Relatório Técnico de Mestrado Profissional).
 * **Diagnóstico Empírico no SUAP (Pág. Doc. Resumo, 8, 73–76 / Pág. PDF 8, 74–77):**
   > *"O Relatório Técnico analisa a aplicação da LGPD na produção de documentos no SUAP [...]. Constatou-se a presença de dados pessoais (CPF, nome, endereço) em documentos públicos, alternâncias indevidas na classificação de sigilo e ausência de padronização nas minutas criadas livremente pelos usuários."*
-* **Importância Capital:** Comprova com dados reais de 2019 a 2024 que a criação manual despadronizada de requerimentos e processos no SUAP gera riscos jurídicos severos, justificando a automação com validação de conformidade.
+* **Importância Capital:** Comprova com dados reais de 2019 a 2024 que a edição textual sem estrutura padronizada obrigatória no módulo Documentos do SUAP gera riscos jurídicos e de conformidade, reforçando a relevância de validações estruturadas na instrução documental.
 
 ### TC-05: Raquel Gomes Welter et al. (2024) — Auxílio Estudantil (IFC Camboriú)
 * **Arquivo:** `welter2024auxilio-ferramenta-auxilio-estudantil-ifc.pdf` (5 páginas, XV FICE).

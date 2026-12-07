@@ -35,8 +35,8 @@ Este documento consolida a auditoria rigorosa de fontes primárias realizada sob
 * **4. Fontes de Dados Utilizadas:**  
   Documentos internos e histórico de solicitações da Secretaria Executiva do CCHLA, fluxos administrativos de processos físicos/eletrônicos e FAQs de atendimento a servidores e discentes.
 * **5. Tipo e Escopo da Avaliação:**  
-  *Avaliação teórica e modelagem de indicadores.*  
-  O autor formalizou fórmulas matemáticas para Taxa de Retenção ($TR$), Taxa de Acertos ($TA$) e Taxa de Satisfação ($TS$) com simulações hipotéticas (ex.: "se realizar 6.000 atendimentos...").  
+  *Definição de fórmulas de monitoramento futuro (sem execução de testes com usuários).*  
+  O autor apenas transcreveu fórmulas futuras da literatura para Taxa de Retenção ($TR$), Taxa de Adequação das ações ($TA$) e Taxa de Satisfação ($TS$) com exemplos numéricos ilustrativos (ex.: "se realizar 6.000 atendimentos..."), não tendo realizado modelagem matemática nem simulação de desempenho do sistema.  
   *Fato verificado no PDF:* O autor declara explicitamente que **não realizou testes de usabilidade com usuários reais** nos laboratórios de informática em razão das medidas restritivas e do fechamento presencial causado pela pandemia de COVID-19.
 * **6. Limitações Declaradas pelo Próprio Autor:**  
   - Ausência de pesquisa de satisfação empírica com usuários finais em virtude do distanciamento social.
@@ -62,7 +62,7 @@ Este documento consolida a auditoria rigorosa de fontes primárias realizada sob
   O autor executou 10 testes de conversação com perguntas simuladas confrontando a resposta institucional esperada com a resposta emitida pelo bot Yuri (alcançando acurácia de treinamento na rede de aproximadamente 78% a 81% em 1.000 épocas).
 * **6. Limitações e Trabalhos Futuros Declarados pelo Autor:**  
   - Cobertura temática restrita unicamente a ingressantes e assistência estudantil.
-  - Dificuldade em manter e atualizar a base caso o vocabulário divirja dos padrões manuais em JSON.
+  - Dependência de cadastro prévio de padrões em JSON, registro de mensagens não respondidas e retreinamento manual via painel administrativo a cada atualização de edital.
   - **Trecho Verificado no PDF (Trabalho Futuro):** O autor sugere expressamente expandir o Yuri para atender à **Coordenadoria de Registros Acadêmicos** e dúvidas sobre o **Regulamento de Organização Didática (ROD)** — lacuna exatamente explorada pelo seu TCC.
 
 ---
@@ -106,12 +106,12 @@ Este documento consolida a auditoria rigorosa de fontes primárias realizada sob
   - Canal de Comunicação: Bot no **Telegram** via Webhook integrado com AWS API Gateway.  
   - Validação Automatizada: Juiz sintético utilizando a API do **GPT-4o**.
 * **4. Fontes de Dados Utilizadas:**  
-  Regulamento dos Cursos de Graduação da UFRN (Resolução nº 171/2013-CONSEPE), com segmentação semântica estruturada.
+  Regulamento dos Cursos Regulares de Graduação da UFRN, com segmentação semântica estruturada.
 * **5. Tipo e Escopo da Avaliação:**  
   *Avaliação sistemática orientada a métricas de RAG com o framework RAGAS.*  
-  Métricas avaliadas: Fidelidade (*Faithfulness*), Relevância da Resposta (*Answer Relevancy*) e Precisão do Contexto (*Context Precision*). Comparou busca tradicional pura vs. *Multi-Query* vs. *HyDE* vs. Busca tradicional combinada com *Rerank*. O pipeline com *Rerank* (20 documentos recuperados) apresentou o melhor equilíbrio de precisão e fidelidade (tempo médio de resposta entre 1,83s e 1,98s).
+  Métricas avaliadas: Fidelidade (*Faithfulness*), Relevância da Resposta (*Answer Relevancy*) e Precisão do Contexto (*Context Precision*). Comparou busca tradicional pura vs. *Multi-Query* vs. *HyDE* vs. Busca tradicional combinada com *Rerank*. A etapa de *Rerank* elevou a precisão dos contextos recuperados em relação à busca inicial (Fig. 5 vs. Fig. 7), e o pipeline combinado variando $k \in \{20, 30, 50, 100\}$ atingiu fidelidade máxima de 0,880 para $k=20$ (tempo médio entre 1,83s e 1,98s).
 * **6. Limitações e Trabalhos Futuros Declarados no PDF (Págs. 54 e 55):**  
-  - Escopo restrito a um único documento normativo geral (Resolução nº 171/2013).
+  - Escopo restrito a um único documento normativo geral (Regulamento dos Cursos Regulares de Graduação da UFRN).
   - Elevado custo computacional associado à infraestrutura de múltiplos modelos na nuvem AWS e à etapa de *reranking*.
   - **Incapacidade de correlacionar normas com dados individuais:** A base é estritamente unidirecional sobre regras em tese; o sistema não acessa a base transacional do aluno no SIGAA para checar pré-requisitos ou notas.
 
@@ -132,7 +132,7 @@ Este documento consolida a auditoria rigorosa de fontes primárias realizada sob
   - Fonte de Dados Dinâmica Auxiliar: **Google Sheets API** (para consultas a tabelas de informações complementares mantidas manualmente pela coordenação).  
   - Interfaces: **WhatsApp** (via biblioteca `wppconnect`) e **Discord** (via API oficial do bot do Discord).
 * **4. Fontes de Dados Utilizadas:**  
-  Documentos institucionais oficiais em PDF: Projeto Pedagógico do Curso (PPC) de Engenharia de Computação e Normas Didáticas do Ensino Superior do IFPB, além de planilhas de perguntas frequentes e comunicados mantidas no Google Drive.
+  Documentos institucionais oficiais em PDF: Projeto Pedagógico do Curso (PPC) de Engenharia de Computação e Normas Didáticas do Ensino Superior do IFPB, além de planilhas de dúvidas recorrentes, orientações práticas e projetos em andamento mantidas no Google Drive (p. 21; notificações/avisos automáticos figuram apenas em Trabalhos Futuros, p. 49).
 * **5. Tipo e Escopo da Avaliação:**  
   *Avaliação em dois eixos (Testes Internos + Grupo Piloto).*  
   - *Eixo 1 (Interno):* Conjunto de **100 perguntas** estruturadas em 7 categorias (estágio, optativas, TCC, atividades complementares, matrícula, grade e laboratórios), obtendo **76% de respostas totalmente corretas**.  
@@ -192,10 +192,10 @@ Ao inspecionar a seção de referências bibliográficas dos PDFs na pasta `reso
 
 | Trabalho | Instituição | Tipo / Paradigma | Tecnologias Principais | Dados / Escopo | Avaliação | Conexão em Tempo Real com Sistema Acadêmico (SUAP/SIGAA)? |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
-| **Feitoza (2021)** | UFPB | Árvore de Decisão Clássica | Plataforma Neoron, BPMN, Ishikawa | Atendimento CCHLA | Modelagem Teórica (Sem teste empírico por COVID) | ❌ **Não** (Totalmente desconectado) |
+| **Feitoza (2021)** | UFPB | Árvore de Decisão Clássica | Plataforma Neoron, BPMN, Ishikawa | Atendimento CCHLA | Definição de fórmulas futuras (exemplos ilustrativos; sem teste empírico por COVID) | ❌ **Não** (Totalmente desconectado) |
 | **Silva (2022)** | IFES Cachoeiro | PLN Clássico + Rede Neural Rasa | Python, NLTK, TensorFlow, Keras, MongoDB | Ingressantes e Assistência Estudantil | 10 diálogos manuais (~80% acurácia treino) | ❌ **Não** (JSON estático isolado) |
 | **Oliveira (2025)** | UFAL Arapiraca | RAG Clássico em Documentos | Next.js, LangChain JS, GPT-4o-mini, pgvector | Manuais e Tutoriais do SIGAA (42 págs) | 15 perguntas de FAQ (93,3% nota máxima) | ❌ **Não** (Apenas lê PDFs de manuais) |
-| **Cabral (2025)** | UFRN | RAG Avançado com Reranker | Python, Bedrock, Qdrant, Rerank 1.0, RAGAS | Regulamento de Graduação CONSEPE | Métricas RAGAS com juiz sintético GPT-4o | ❌ **Não** (Apenas lê regulamento estático) |
+| **Cabral (2025)** | UFRN | RAG Avançado com Reranker | Python, Bedrock, Qdrant, Rerank 1.0, RAGAS | Regulamento dos Cursos Regulares de Graduação | Métricas RAGAS com juiz sintético GPT-4o | ❌ **Não** (Apenas lê regulamento estático) |
 | **Honorato (2026)** | IFPB Campina Grande | RAG Híbrido (PDFs + Planilhas) | Python, LangChain, Gemini, FAISS, Sheets API | PPC do curso e normas em PDF + Planilha | 100 perguntas internas (76% acerto) + 10 alunos | ❌ **Não** (Declarou como trabalho futuro para o HIFPB) |
 | **Neves (2024)** | UFRN | Proposta Conceitual de Plataforma | Bun JS, Elysia, RabbitMQ, LangChain, Vertex AI | Regulamento de Graduação UFRN | Teste de 1 pergunta conceitual | ❌ **Não** (Apenas proposta teórica) |
 | **SEU TCC (IFS 2026)** | **IFS Lagarto** | **Arquitetura Agêntica Híbrida: RAG + MCP** | **Python, LangChain/LlamaIndex, Servidor MCP, SUAP API, ROD/IFS** | **Regulamento ROD + Histórico/Vínculo do SUAP** | **Auditoria de Requerimentos Reais da CRE + RAGAS + Acurácia de Validação (TCD)** | ✅ **SIM (Via Model Context Protocol em Tempo Real)** |
