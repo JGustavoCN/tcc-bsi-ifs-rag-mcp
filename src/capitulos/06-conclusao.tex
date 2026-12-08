@@ -5,107 +5,82 @@
 \chapter{Considerações Finais}
 \label{cap:conclusao}
 
-Este trabalho investigou o efeito da disponibilização controlada de informações
-normativas e dados acadêmicos discentes sobre a conformidade documental de
-minutas de requerimentos geradas por Modelos de Linguagem de Grande Escala
-(LLMs) integrados ao \textit{Model Context Protocol} (MCP). Retomando o
-problema formulado no Capítulo~\ref{cap:introducao} e consolidando as evidências
-obtidas no Capítulo~\ref{cap:resultados}, este capítulo apresenta a síntese dos
-achados frente aos objetivos e hipóteses, as principais contribuições da
-pesquisa, recomendações práticas de engenharia e as diretrizes para trabalhos
-futuros.
+Este trabalho investigou o efeito da disponibilização controlada de normas e
+dados discentes sobre a conformidade documental de requerimentos gerados por
+Modelos de Linguagem de Grande Escala (LLMs) via \textit{Model Context Protocol}
+(MCP). Retomando o Capítulo~\ref{cap:introducao} e as evidências do
+Capítulo~\ref{cap:resultados}, este capítulo sintetiza as respostas aos objetivos
+e hipóteses, as contribuições, as recomendações práticas e os trabalhos futuros.
 
 % ------------------------------------------------------------------
 \section{Síntese dos Achados e Resposta aos Objetivos}
 \label{sec:conclusao_objetivos}
 % ------------------------------------------------------------------
 
-Em resposta à questão central de pesquisa
-(Seção~\ref{sec:problema}), os resultados da coleta fatorial $2 \times 2$
-($N = 204$, precedida de estudo piloto calibrado com $N = 8$) comprovaram que a
-disponibilização integrada do contexto cadastral discente ($D$) e do contexto
-normativo-temporal ($N$) elevou expressivamente a qualidade e a confiabilidade
-dos requerimentos gerados. Na condição integrada ($C_4$: $D_1 N_1$), a Taxa de
-Conformidade do Documento final ($\text{TCD}_{\text{final}}$) atingiu média de
-$86{,}76\%$ ($\text{TCD}_{\text{parcial}} = 95{,}59\%$), superando a linha de
-base sem ferramentas de consulta ($C_1 = 35{,}29\%$) em $+51{,}47$ pontos
-percentuais (fator de $2{,}46\times$), o contexto normativo isolado
-($C_2 = 57{,}35\%$) em $+29{,}41$ p.p.\ e o contexto discente isolado
-($C_3 = 43{,}14\%$) em $+43{,}63$ p.p. Rejeitou-se, portanto, a hipótese nula
-($\text{H}_0$) e corroborou-se a hipótese alternativa ($\text{H}_1$,
-Seção~\ref{sec:unidade_hipoteses}, confirmadas pelo teste de Friedman com
-$p < 0{,}001$ e pelos contrastes pareados de Wilcoxon com correção de
-Holm-Bonferroni em $n = 17$ casos), atribuindo os ganhos especificamente ao
-fornecimento estruturado das fontes contextuais sob a camada MCP, uma vez que a
-ferramenta de emissão (\texttt{gerar-requerimento}) permaneceu uniforme nas
-quatro condições.
+Em resposta à questão de pesquisa (Seção~\ref{sec:problema}), o experimento
+fatorial $2 \times 2$ ($N = 204$, precedido pelo piloto $N = 8$) comprovou que
+integrar contexto discente ($D$) e normativo-temporal ($N$) elevou a
+conformidade documental. Em $C_4$ ($D_1 N_1$), a $\text{TCD}_{\text{final}}$
+atingiu $86{,}76\%$ ($\text{TCD}_{\text{parcial}} = 95{,}59\%$). Esse índice
+superou a linha de base ($C_1 = 35{,}29\%$) em $+51{,}47$ p.p.\ ($2{,}46\times$),
+o contexto normativo isolado ($C_2 = 57{,}35\%$) em $+29{,}41$ p.p.\ e o
+discente isolado ($C_3 = 43{,}14\%$) em $+43{,}63$ p.p. Rejeitou-se $\text{H}_0$
+e corroborou-se $\text{H}_1$ (Seção~\ref{sec:unidade_hipoteses}), com suporte do
+teste de Friedman ($p < 0{,}001$) e de Wilcoxon-Holm em $n = 17$ casos. Como
+\texttt{gerar-requerimento} operou em todas as células, o ganho atribui-se às
+fontes contextuais sob a camada MCP.
 
-A análise dos contrastes pareados revelou ainda uma tendência descritiva de
-interação fatorial positiva ($+21{,}57$ p.p.; não significativa isoladamente em
-$n = 17$ devido à dispersão intercasos) que qualifica o papel de cada fonte informacional.
-O fornecimento isolado dos dados discentes sem o regulamento ($C_3$) elevou a
-pontuação estrutural parcial ($74{,}02\%$), mas desencadeou o maior índice de
-falsos confiantes do experimento ($\text{TFC} = 47{,}06\%$), derrubando a
-conformidade final para patamar inferior ao da condição puramente normativa
-($C_2$). Em sentido oposto, o acoplamento das regras do ROD e do calendário
-($N_1$) atuou como freio epistêmico contra juízos temerários: zerou a
-$\text{TFC}$ em $C_2$ ($\text{TDP} = 100{,}00\%$) e eliminou integralmente as
-falhas críticas nos dez casos de Trancamento de Matrícula em $C_4$
-($\text{TCD}_{\text{final}} = 97{,}50\%$, com $100{,}00\%$ de acerto no mérito
-e na citação jurídica). Nos sete casos de Exame de Proficiência, o modelo
-compacto invariante alcançou $100{,}00\%$ de fundamentação normativa
-($K_{\text{just}}$), mas estacionou em $71{,}43\%$ de $\text{TCD}_{\text{final}}$
-($\text{TFC} = 28{,}57\%$) devido a duas falhas residuais de borda aritmética e
-de subcampo (\texttt{PROF-05\_C4} e \texttt{PROF-07\_C4}). No conjunto completo
-do experimento, esses padrões mostraram-se altamente reprodutíveis, com
-estabilidade intra-célula global de $98{,}53\%$ ($67/68$ células unânimes nas
-três repetições).
+Os contrastes indicaram ainda tendência descritiva de interação positiva
+($+21{,}57$ p.p., não significativa isoladamente em $n = 17$), qualificando cada
+fator. Dados discentes sem norma ($C_3$) elevaram a nota parcial ($74{,}02\%$),
+mas produziram o pico de falsos confiantes ($\text{TFC} = 47{,}06\%$), ficando
+abaixo de $C_2$. Já o contexto normativo ($N_1$) atuou como freio epistêmico:
+zerou a $\text{TFC}$ em $C_2$ ($\text{TDP} = 100{,}00\%$) e no Trancamento em
+$C_4$ ($\text{TCD}_{\text{final}} = 97{,}50\%$; $100{,}00\%$ em mérito e
+citação). Em Proficiência, o modelo compacto obteve $100{,}00\%$ em
+$K_{\text{just}}$, mas ficou em $71{,}43\%$ ($\text{TFC} = 28{,}57\%$) por duas
+falhas residuais de borda (\texttt{PROF-05\_C4} e \texttt{PROF-07\_C4}). A
+estabilidade intra-célula atingiu $98{,}53\%$ ($67/68$ células unânimes).
 
-No tocante ao Objetivo Geral e aos sete Objetivos Específicos delimitados na
-Seção~\ref{sec:objetivos}, verifica-se o cumprimento integral de todas as
-etapas planejadas:
+O Objetivo Geral e os sete Objetivos Específicos (Seção~\ref{sec:objetivos})
+foram integralmente cumpridos:
 
 \begin{enumerate}
-    \item \textbf{Levantamento documental (OE1):} sistematizaram-se os
-    dispositivos do Regulamento da Organização Didática (incluindo alterações
-    até a Resolução CS/IFS n\textordmasculine~67/2021),
-    os marcos do calendário acadêmico do \textit{Campus} Lagarto ($2026.1$ e
-    $2026.2$) e a estrutura do formulário institucional da CRE nos levantamentos
-    documentais e de sistemas realizados (Seção~\ref{sec:fontes}).
+    \item \textbf{Levantamento documental (OE1):} sistematizaram-se o ROD (até a
+    Resolução n\textordmasculine~67/2021/CS/IFS), o calendário do
+    \textit{Campus} Lagarto ($2026.1$/$2026.2$) e o formulário da CRE
+    (Seção~\ref{sec:fontes}).
 
     \item \textbf{Implementação do protótipo MCP (OE2):} construiu-se o servidor
-    \texttt{tcc-server} sobre o \textit{framework} \texttt{mcp-use}, expondo
-    quatro ferramentas desacopladas por provedores duais (API SUAP real e base
-    sintética) e catálogo normativo em Dupla Camada Semântica com 19 regras.
+    \texttt{tcc-server} em \texttt{mcp-use}, com quatro ferramentas, provedores
+    duais (SUAP real e base sintética) e catálogo normativo em Dupla Camada
+    Semântica (19 regras).
 
-    \item \textbf{Validação técnica em ambiente real (OE3):} comprovou-se no
-    \textit{Teste~1} a comunicação autenticada via JWT com a API REST real do
-    SUAP ($1.225$~ms na consulta cadastral) e a operação completa no cliente
-    Claude Desktop via \texttt{mcp-remote}, mantendo-se a coleta experimental
-    isolada em dados sintéticos.
+    \item \textbf{Validação técnica em ambiente real (OE3):} comprovaram-se no
+    \textit{Teste~1} a autenticação JWT na API REST do SUAP ($1.225$~ms) e a
+    operação no Claude Desktop via \texttt{mcp-remote}, mantendo a coleta
+    experimental em base sintética.
 
-    \item \textbf{Modelagem fatorial das ferramentas e contratos (OE4):}
-    controlou-se a exposição das ferramentas entre $C_1$ e $C_4$ com adesão
-    integral do modelo ($0/204$ omissões de chamada obrigatória e $0/204$
-    encerramentos forçados), revelando e remediando arquiteturalmente o risco de
-    ancoragem lexical em contratos Zod (Eixo~5, Seção~\ref{sec:auditoria_forense}).
+    \item \textbf{Modelagem fatorial e contratos (OE4):} controlou-se a
+    exposição de ferramentas entre $C_1$ e $C_4$ com adesão integral ($0/204$
+    omissões e $0/204$ encerramentos forçados), documentando o risco de
+    ancoragem em contratos Zod e higienizando as instruções no servidor
+    interativo (Eixo~5, Seção~\ref{sec:auditoria_forense}).
 
-    \item \textbf{Painel visual interativo HITL e exportação PDF (OE5):}
-    implementou-se a Folha Única A4 via extensão MCP Apps com Trava~$D_5$
-    opinativa, fluxo de revisão humana interativa e geração vetorial de PDF
-    pronto para protocolo.
+    \item \textbf{Painel HITL e exportação PDF (OE5):} desenvolveu-se a Folha
+    Única A4 via MCP Apps com Trava~$D_5$ opinativa, revisão humana interativa e
+    exportação padronizada em PDF.
 
-    \item \textbf{Construção do \textit{dataset} sintético (OE6):} elaboraram-se
-    seis \textit{Golden Personas} e 17 casos controlados (\texttt{TRANC-01} a
+    \item \textbf{Construção do \textit{dataset} sintético (OE6):} criaram-se
+    seis personas sintéticas e 17 casos controlados (\texttt{TRANC-01} a
     \texttt{TRANC-10} e \texttt{PROF-01} a \texttt{PROF-07}), cobrindo casos
-    regulares, vedações disciplinares, exceções médicas, revogações
-    regulamentares e condições numéricas de fronteira.
+    regulares, vedações disciplinares, exceções médicas, revogações e fronteiras
+    numéricas.
 
     \item \textbf{Mensuração e calibração experimental (OE7):} calibrou-se o
-    oráculo programático por verificação interna cega pelo pesquisador
-    no piloto ($100{,}0\%$ de concordância em $32/32$ subcritérios e $16/16$
-    sinalizações auxiliares) e executou-se a bateria fatorial completa
-    ($N = 204$) com auditoria forense e telemetria discriminada de desempenho.
+    oráculo por verificação interna cega no piloto ($100{,}0\%$ em $32/32$
+    subcritérios e $16/16$ sinalizações) e executou-se a coleta principal
+    ($N = 204$) com auditoria forense e telemetria.
 \end{enumerate}
 
 % ------------------------------------------------------------------
@@ -118,48 +93,36 @@ quatro eixos principais de contribuição:
 
 \begin{itemize}
     \item \textbf{Contribuição arquitetural para sistemas acadêmicos:} o estudo
-    demonstra, mediante implementação funcional e mensuração objetiva, como o
-    pareamento via MCP entre recuperação estruturada de normas e consulta a
-    dados cadastrais supera as limitações de assistentes acadêmicos restritos a
-    orientações genéricas em manuais ou FAQs \cite{oliveira2025,cabral2025,honorato2026},
-    entregando minutas estruturadas em conformidade documental elevada mesmo
-    quando acoplada pelo usuário a um modelo compacto acessível em camada gratuita
-    ($6{,}8$~s de latência média em $C_4$ sob dados sintéticos).
+    demonstra como o pareamento via MCP entre normas estruturadas e dados
+    discentes supera assistentes restritos a manuais ou FAQs
+    \cite{oliveira2025,cabral2025,honorato2026}. O arranjo entrega minutas com
+    alta conformidade mesmo quando acoplado pelo usuário a um modelo compacto em
+    camada gratuita ($6{,}8$~s de latência média em $C_4$ sob dados sintéticos).
 
-    \item \textbf{Contribuição científica sobre segurança epistêmica e
-    contratos MCP:} as evidências experimentais estabelecem que o contexto
-    normativo ($N_1$) atua não apenas como fonte de citação legal, mas como
-    mecanismo protetor contra a complacência generativa e a invenção de dados
-    cadastrais. Complementarmente, a auditoria forense expõe de forma
-    quantitativa o fenômeno de \textit{Schema Leakage}, evidenciando que exemplos
-    ilustrativos em descrições Zod e \textit{prompts} de sistema induzem
-    ancoragem literal em cenários sem ferramentas de consulta.
+    \item \textbf{Segurança epistêmica e contratos MCP:} as evidências mostram
+    que o contexto normativo ($N_1$) atua como freio contra a complacência
+    generativa e a invenção de dados cadastrais. Além disso, a auditoria forense
+    quantifica o \textit{Schema Leakage}, revelando que exemplos em descrições
+    Zod e \textit{prompts} induzem ancoragem literal em cenários sem consulta.
 
     \item \textbf{Contribuição metodológica e reprodutibilidade:} a pesquisa
-    disponibiliza uma rubrica operacional auditável ($\text{TCD}$, $\text{TDP}$ e
-    $\text{TFC}$), um conjunto fechado de casos de borda representativos de
-    regulamentos de Instituições Federais de Ensino e uma bancada experimental
-    (\texttt{runner-tcd.ts}) com estado congelado por \textit{tags} Git
-    imutáveis, permitindo verificação independente por futuros pesquisadores.
+    oferece rubrica operacional auditável ($\text{TCD}$, $\text{TDP}$ e
+    $\text{TFC}$), conjunto fechado de casos de borda de Instituições Federais
+    de Ensino e bancada experimental (\texttt{runner-tcd.ts}) congelada em
+    \textit{tags} Git imutáveis para verificação independente.
 
-    \item \textbf{Artefatos de engenharia e subprodutos de apoio à pesquisa:}
-    como desdobramentos práticos do desenvolvimento, consolidou-se a base
-    evolutiva da ferramenta principal na \textit{branch} principal do
-    repositório (\texttt{mcp-ifs}, em \texttt{server/}), preservando intactas
-    as marcas experimentais da monografia. Complementarmente, produziram-se dois
-    subprodutos tecnológicos de auxílio à condução da pesquisa que não compõem o
-    sistema experimental principal, mas apoiam o fluxo científico e editorial em
-    repositórios próprios passíveis de reutilização e registro institucional. O
-    primeiro é o \textbf{Template TCC IFS LaTeX}
-    (\texttt{template-\allowbreak tcc-\allowbreak ifs-\allowbreak latex}, em
-    \url{https://github.com/JGustavoCN/template-tcc-ifs-latex}), modelo LaTeX em
-    padrão ABNT dotado de auditoria automatizada de compilação e diagramação
-    (\texttt{make check}) e geração de portal \textit{web}. O segundo é o
-    \textbf{MCP-GDocs-LaTeX}
+    \item \textbf{Artefatos de engenharia e subprodutos de apoio:} consolidou-se
+    a base evolutiva principal (\texttt{mcp-ifs}, em \texttt{server/}),
+    preservando as marcas experimentais da monografia. Produziram-se também dois
+    subprodutos de autoria própria para o fluxo científico e editorial,
+    passíveis de reutilização institucional. O primeiro é o \textbf{Template TCC
+    IFS LaTeX} (\texttt{template-\allowbreak tcc-\allowbreak ifs-\allowbreak
+    latex}, em \url{https://github.com/JGustavoCN/template-tcc-ifs-latex}), com
+    auditoria automatizada (\texttt{make check}) e portal \textit{web}. O
+    segundo é o \textbf{MCP-GDocs-LaTeX}
     (\texttt{mcp-\allowbreak gdocs-\allowbreak latex}, em
-    \url{https://github.com/JGustavoCN/mcp-gdocs-latex}), servidor MCP para
-    sincronização bidirecional entre repositórios LaTeX e Google Docs nos ciclos
-    de revisão acadêmica.
+    \url{https://github.com/JGustavoCN/mcp-gdocs-latex}), servidor MCP de
+    sincronização bidirecional entre LaTeX e Google Docs.
 \end{itemize}
 
 % ------------------------------------------------------------------
@@ -174,33 +137,28 @@ práticas para a engenharia e a eventual implantação institucional de assisten
 similares:
 
 \begin{enumerate}
-    \item \textbf{Proibir a exposição de dados discentes sem contexto normativo
-    pareado:} conforme evidenciado pelo pico de $\text{TFC} = 47{,}06\%$ na
-    condição $C_3$, arquiteturas em produção nunca devem conceder acesso a
-    prontuários acadêmicos sem acoplar simultaneamente os dispositivos
-    regulamentares e prazos vigentes à sessão do modelo.
+    \item {\sloppy \textbf{Proibir dados discentes sem contexto normativo pareado:} dado
+    o pico de $\text{TFC} = 47{,}06\%$ em $C_3$, arquiteturas em produção não
+    devem expor prontuários acadêmicos sem acoplar simultaneamente os
+    dispositivos regulamentares e prazos vigentes à sessão.\par}
 
-    \item \textbf{Deslocar verificações aritméticas e de contagem para
-    pré-condições determinísticas:} diante dos erros de borda observados em
-    \texttt{PROF-05\_C4} e \texttt{PROF-07\_C4}, cálculos estritos como teto de
-    integralização ($15 + 1 = 16 > 50\%$) e sinalizadores booleanos de
-    reincidência devem ser pré-computados pelo servidor MCP antes da etapa
-    generativa, seguindo o padrão adotado para a tempestividade em
-    \texttt{consultar-calendario-academico}.
+    \item \textbf{Deslocar aritmética e contagens para pré-condições
+    determinísticas:} ante os erros de borda em \texttt{PROF-05\_C4} e
+    \texttt{PROF-07\_C4}, cálculos de teto ($15 + 1 = 16 > 50\%$) e
+    sinalizadores de reincidência devem ser pré-computados no servidor MCP. Esse
+    padrão estende a checagem de tempestividade de
+    \texttt{consultar-\allowbreak calendario-\allowbreak academico}.
 
-    \item \textbf{Exigir validação estrita em tempo de execução e higiene de
-    metadados:} a manutenção de validadores Zod ativos no \textit{runtime} do
-    servidor MCP impede que omissões estruturais como a suprimida chave
-    \texttt{identificacao\_\allowbreak discente} passem despercebidas, ao passo
-    que a remoção de regras jurídicas literais de descrições e de
-    \texttt{server.instructions} preserva a separação de
-    responsabilidades com as ferramentas de consulta.
+    \item {\sloppy \textbf{Exigir validação estrita em \textit{runtime} e higiene de
+    metadados:} validadores Zod ativos no servidor barram omissões estruturais
+    como \texttt{identificacao\_\allowbreak discente}. Paralelamente, retirar
+    regras literais de descrições e de \texttt{server.instructions} preserva a
+    separação de responsabilidades com as ferramentas de consulta.\par}
 
     \item \textbf{Manter o paradigma assistivo sob supervisão humana (HITL):}
-    a aplicação institucional deve preservar o caráter opinativo da Trava~$D_5$,
-    exigindo conferência da Folha Única A4 pelo requerente e análise definitiva
-    pela CRE e pelas coordenações de curso, inclusive para suprir lacunas de
-    integração como a consulta ao histórico disciplinar no SIPAC.
+    a aplicação deve preservar o caráter opinativo da Trava~$D_5$, exigindo
+    conferência da Folha Única A4 pelo discente e decisão definitiva pela CRE e
+    coordenações, inclusive na consulta disciplinar ao SIPAC.
 \end{enumerate}
 
 % ------------------------------------------------------------------
@@ -214,65 +172,49 @@ Capítulo~\ref{cap:desenvolvimento}, delineiam-se cinco frentes prioritárias de
 continuidade:
 
 \begin{enumerate}
-    \item \textbf{Ciclo experimental descontaminado (\textit{clean-room}) e
-    comparação multimodelo:} executar um segundo ciclo fatorial após higienização
-    integral dos quatro focos de ancoragem lexical documentados na
-    Seção~\ref{sec:auditoria_forense} (módulos \texttt{requerimento.ts}, \texttt{runner-tcd.ts} e caso
-    \texttt{TRANC-09}), ampliando o comparativo para incluir modelos fundacionais
-    de maior capacidade e modos de raciocínio estendido frente à linha de base
-    compacta.
+    \item {\sloppy \textbf{Ciclo \textit{clean-room} e comparação multimodelo:} executar
+    novo ciclo fatorial após higienizar os quatro focos de ancoragem lexical da
+    Seção~\ref{sec:auditoria_forense} (\texttt{requerimento.\allowbreak ts},
+    \texttt{runner-\allowbreak tcd.\allowbreak ts} e \texttt{TRANC-09}). O comparativo pode incluir
+    modelos fundacionais maiores e raciocínio estendido frente à base compacta.\par}
 
-    \item \textbf{Validação empírica com usuários finais, acessibilidade e
-    auditoria LGPD:} conduzir avaliações de usabilidade com discentes e
-    servidores da CRE em fluxo interativo, executar auditorias automatizadas e
-    com tecnologias assistivas para verificação efetiva dos requisitos
-    WCAG~2.2~AA \cite{w3c2023wcag22} (\texttt{RNF-03}) e realizar auditoria
-    operacional e jurídica de conformidade com a Lei Geral de Proteção de Dados
-    Pessoais \cite{brasil2018lgpd} (\texttt{RNF-04}) em ambiente de produção.
+    \item \textbf{Validação com usuários, acessibilidade e auditoria LGPD:}
+    conduzir testes de usabilidade com discentes e servidores da CRE em fluxo
+    interativo. Cumpre também executar auditorias automatizadas e com
+    tecnologias assistivas para WCAG~2.2~AA \cite{w3c2023wcag22}
+    (\texttt{RNF-03}) e auditoria de LGPD \cite{brasil2018lgpd}
+    (\texttt{RNF-04}) em produção.
 
-    \item \textbf{Implementação dos requisitos planejados (\texttt{RF-10} a
-    \texttt{RF-12}):} expandir o servidor MCP para novas rotas discentes do SUAP
-    destinadas a simulador de aprovação, auditoria de atividades complementares e
-    recomendação de matrícula (\texttt{RF-10}); incorporar base normativa
-    multi-documento contemplando o ROD integral, Projetos Pedagógicos de Curso,
-    estágios e editais (\texttt{RF-11}); e adicionar cache local resiliente em
-    estratégia \textit{Stale-While-Revalidate} com suporte a calendários de
-    múltiplos \textit{campi} do IFS (\texttt{RF-12}).
+    \item \textbf{Requisitos planejados (\texttt{RF-10} a \texttt{RF-12}):}
+    ampliar o servidor para novas rotas do SUAP (simulador de aprovação,
+    atividades complementares e matrícula, \texttt{RF-10}) e base normativa
+    multi-documento (ROD integral, PPCs, estágios e editais, \texttt{RF-11}).
+    Incluem-se cache \textit{Stale-While-Revalidate} e calendários de múltiplos
+    \textit{campi} (\texttt{RF-12}).
 
     \item \textbf{Ingestão normativa semiautomática e grafos de conhecimento:}
-    investigar fluxos de extração assistida baseados em grafos de conhecimento e
-    validação humana para atualizar continuamente portarias e resoluções
-    modificativas no arquivo estruturado de regras, reduzindo o esforço manual
-    de curadoria e garantindo rastreabilidade entre normas vigentes e revogadas.
+    investigar fluxos de extração assistida por grafos de conhecimento e
+    validação humana para atualizar portarias e resoluções modificativas. Essa
+    abordagem reduz o esforço manual de curadoria e preserva a rastreabilidade
+    entre normas vigentes e revogadas.
 
-    \item \textbf{Abertura e padronização de interfaces institucionais pelo IFS:}
-    os entraves enfrentados durante a implementação do servidor MCP evidenciam
-    cinco melhorias estruturais necessárias para que o próprio IFS viabilize
-    integrações oficiais e seguras por clientes conversacionais. No plano de
-    acesso e integração ao SUAP, destacam-se (i)~a adoção de fluxo OAuth~2.0 com
-    registro dinâmico de clientes e escopos granulares de leitura, superando a
-    autenticação pontual via \textit{JSON Web Token} (\texttt{JWTAuth}) com
-    credenciais locais adotada no \textit{Teste~1}, e (ii)~a disponibilização de
-    rotas agregadoras do perfil acadêmico discente, evitando a orquestração
-    paralela de cinco \textit{endpoints} fragmentados para compor matrícula,
-    histórico e integralização. No plano de dados administrativos, recomenda-se
-    (iii)~a exposição segura de indicadores booleanos de impedimento disciplinar
-    e de histórico prévio de exames de proficiência atualmente restritos ao
-    SIPAC, preservando o sigilo dos autos sem bloquear a pré-triagem. Por fim,
-    no plano normativo e temporal, propõem-se (iv)~a consolidação de um
-    \textit{endpoint} estruturado para o calendário acadêmico com contagem
-    explícita de dias letivos e feriados por \textit{campus}, eliminando a
-    fragilidade inicial observada em tentativas de extração HTML sobre o portal
-    público (Seção~\ref{sec:analise_oposicao_adrs}); e (v)~a publicação oficial
-    das normas acadêmicas em formato legível por máquina com controle explícito
-    de dispositivos vigentes e revogados.
+    \item \textbf{Padronização de interfaces institucionais pelo IFS:} para
+    viabilizar integrações oficiais seguras, destacam-se cinco evoluções
+    estruturais. No acesso ao SUAP, propõem-se (i)~OAuth~2.0 com escopos
+    granulares, superando o \texttt{JWTAuth} local do \textit{Teste~1}, e
+    (ii)~rotas agregadoras do perfil discente em vez de cinco \textit{endpoints}
+    fragmentados. No plano administrativo, recomenda-se (iii)~expor indicadores
+    booleanos de impedimento disciplinar e proficiência prévia do SIPAC,
+    preservando o sigilo dos autos. Por fim, sugerem-se (iv)~\textit{endpoint}
+    estruturado de calendário com dias letivos por \textit{campus} (superando a
+    extração HTML, Seção~\ref{sec:analise_oposicao_adrs}) e (v)~publicação
+    oficial de normas legíveis por máquina com controle de vigência e revogação.
 \end{enumerate}
 
-Em conclusão, o conjunto das evidências reunidas nesta monografia demonstra que
-a adoção de Modelos de Linguagem em rotinas administrativas de Instituições
-Federais de Ensino só alcança confiabilidade documental quando sustentada por
-engenharia de contexto rigorosa. A combinação entre recuperação estruturada de normas e dados discentes
-via MCP, pré-condições determinísticas no servidor e supervisão humana ativa
-oferece um caminho técnico viável, auditável e economicamente acessível para
-qualificar o atendimento acadêmico sem transferir à inteligência artificial a
-autoridade decisória institucional.
+Em conclusão, as evidências desta monografia demonstram que a adoção de Modelos
+de Linguagem em rotinas administrativas de Instituições Federais de Ensino só
+alcança confiabilidade documental sob engenharia de contexto rigorosa. Combinar
+recuperação estruturada de normas e dados discentes via MCP, pré-condições
+determinísticas no servidor e supervisão humana ativa oferece um caminho viável,
+auditável e acessível para qualificar o atendimento acadêmico sem delegar à
+inteligência artificial a autoridade decisória institucional.
