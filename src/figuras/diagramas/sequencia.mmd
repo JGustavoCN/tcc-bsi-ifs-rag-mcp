@@ -26,7 +26,7 @@ sequenceDiagram
         L->>M: Tool Call: consultar-calendario-academico(semestre: "2026.2", tipo: "TRANCAMENTO")
         M->>R: Verifica data limite regimental de trancamento
         R-->>M: Prazo confirmado tempestivo
-        M-->>L: Parecer normativo e fundamentação legal
+        M-->>L: Regras e prazo tempestivo (JSON)
     end
 
     rect rgb(240, 255, 240)

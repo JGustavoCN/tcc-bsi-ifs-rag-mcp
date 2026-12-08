@@ -21,7 +21,7 @@ flowchart TB
         subgraph Providers ["Provedores de Domínio e Serviços Desacoplados"]
             direction LR
             P1["IAlunoDataProvider<br>(Mock Sintético / SuapHttp)"]
-            P4["PdfBuilderService<br>(Persistência Dupla PDF + JSON)"]
+            P4["requerimentoPdfGenerator.ts<br>(Persistência Dupla PDF + JSON)"]
             P3["ICalendarioDataProvider<br>(Mock / SuapHttp 2026)"]
             P2["IRodKnowledgeService<br>(Regras em Dupla Camada)"]
         end
