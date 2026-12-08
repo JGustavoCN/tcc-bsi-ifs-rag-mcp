@@ -39,14 +39,10 @@ normativos aplicáveis ao ato pleiteado. Essa conformidade compreende a exatidã
 da identificação cadastral, a classificação correta da modalidade, a observância
 das restrições e dos prazos do ROD e a citação do amparo normativo pertinente,
 mantendo caráter opinativo sem substituir a deliberação final da autoridade
-institucional. Entre os procedimentos regulamentados, destacam-se o Trancamento
-de Matrícula e o Exame de Proficiência, cuja análise depende de critérios
-normativos e janelas temporais específicas. A seleção desses dois processos
-decorreu do exame do fluxo administrativo de requerimentos e de contatos
-preliminares, de caráter informal, com a Coordenação do curso e com a CRE
-durante a delimitação do tema. Nesse cenário, torna-se relevante investigar
-mecanismos computacionais capazes de articular normas institucionais e dados
-discentes para apoiar a conformidade documental dessas minutas.
+institucional. Entre os procedimentos regulamentados, o Trancamento de Matrícula
+e o Exame de Proficiência exigem cruzar critérios regimentais, janelas temporais
+e registros discentes. Essa exigência motiva a investigação de mecanismos
+computacionais capazes de apoiar a conformidade documental dessas minutas.
 
 Na busca por soluções computacionais voltadas ao atendimento da comunidade
 acadêmica, iniciativas anteriores no setor público educacional investigaram o
@@ -74,22 +70,13 @@ corporativos, emergiu a especificação aberta do \textit{Model Context Protocol
 descoberta e a invocação de ferramentas (\textit{tools}), viabilizando o acesso
 interoperável a fontes de dados externas \cite{ray2025}.
 
-Neste trabalho, o servidor MCP atua como camada de mediação e expõe quatro
-capacidades ao modelo: três ferramentas de consulta (regras estruturadas do ROD,
-prazos do calendário acadêmico e dados cadastrais e acadêmicos do discente em
-interface compatível com a API do SUAP) e uma ferramenta de emissão estruturada
-da minuta documental. Para mensurar o efeito dessa disponibilização
-informacional, a avaliação experimental mantém ativa a ferramenta de emissão nas
-quatro configurações e compara quatro condições em delineamento fatorial
-$2 \times 2$: linha de base sem ferramentas de consulta aos contextos normativo
-e discente ($C_1$), contexto normativo-temporal isolado ($C_2$), contexto
-cadastral e acadêmico do discente isolado ($C_3$) e contexto integrado completo
-($C_4$). Mantendo-se o modelo de linguagem constante para controlar essa fonte
-de variação, avaliam-se quantitativamente as saídas pela Taxa de Conformidade do
-Documento (TCD), acompanhada pela Taxa de Detecção de Pendência (TDP) e pela
-Taxa de Falha Crítica (TFC). Essa formulação permite investigar empiricamente o
-impacto do acesso integrado a normas e dados discentes sobre a qualidade formal
-das minutas geradas.
+Neste trabalho, o servidor MCP atua como camada de mediação entre o modelo e as
+fontes institucionais. O servidor expõe três ferramentas de consulta (regras
+estruturadas do ROD, prazos do calendário acadêmico e dados discentes em
+interface compatível com a API do SUAP) e uma ferramenta para emissão
+estruturada da minuta documental. A partir dessa arquitetura, busca-se avaliar
+empiricamente o impacto do acesso integrado a esses contextos sobre a
+conformidade das minutas geradas.
 
 % ------------------------------------------------------------------
 \section{Problema de Pesquisa}
@@ -109,21 +96,19 @@ Sistemas de Informação do IFS, \textit{Campus} Lagarto?
 \label{sec:hipotese}
 % ------------------------------------------------------------------
 
-Parte-se da hipótese de que a condição experimental com disponibilização
-integrada de informações normativas e dados cadastrais e acadêmicos do
-discente apresentará Taxa de Conformidade do Documento (TCD) média superior à
-observada na linha de base sem ferramentas de consulta e nas condições com
-disponibilização isolada do contexto normativo-temporal ou do contexto cadastral
-e acadêmico do discente.
+Parte-se da hipótese de que o fornecimento integrado de normas institucionais e
+dados discentes resulta em Taxa de Conformidade do Documento (TCD) média
+superior à linha de base (sem ferramentas de consulta) e ao acesso isolado a uma
+dessas fontes.
 
-As variáveis independentes da pesquisa correspondem à disponibilidade do
-contexto normativo-temporal e à disponibilidade do contexto cadastral e
-acadêmico do discente, cuja combinação define as quatro condições experimentais
-($C_1$ a $C_4$). A variável dependente corresponde à conformidade documental das
-saídas, mensurada quantitativamente pela TCD e complementada pelos indicadores
-TDP e TFC. Para permitir a comparação entre as condições experimentais,
-utilizam-se os mesmos casos de teste e uma rubrica de avaliação calibrada por
-estudo piloto.
+O experimento manipula duas variáveis independentes (a disponibilidade do contexto
+normativo-temporal e a do contexto cadastral e acadêmico), cuja combinação
+define quatro condições experimentais ($C_1$ a $C_4$) em delineamento fatorial
+$2 \times 2$. A variável dependente é a conformidade documental, mensurada pela
+TCD e complementada pela Taxa de Detecção de Pendência (TDP) e pela Taxa de
+Falha Crítica (TFC). Para assegurar a comparabilidade entre as condições, todas
+são avaliadas sobre os mesmos casos de teste, utilizando uma rubrica calibrada
+previamente em estudo piloto.
 
 % ------------------------------------------------------------------
 \section{Objetivos}
@@ -142,10 +127,8 @@ Lagarto.
 
 \subsection{Objetivos Específicos}
 
-Para alcançar o objetivo geral, definem-se os seguintes objetivos
-específicos, organizados conforme as etapas de execução da pesquisa:
+Para alcançar o objetivo geral, definem-se os seguintes objetivos específicos:
 
-\textbf{Etapa de Engenharia e Construção do Protótipo:}
 \begin{enumerate}
     \item \textbf{Levantar} as regras regimentais, os prazos acadêmicos e a
     estrutura do formulário institucional aplicáveis aos requerimentos de
@@ -163,10 +146,7 @@ específicos, organizados conforme as etapas de execução da pesquisa:
 
     \item \textbf{Desenvolver} um módulo de apresentação interativa e geração de
     minutas em formato PDF aderente ao modelo institucional.
-\end{enumerate}
 
-\textbf{Etapa de Avaliação Experimental:}
-\begin{enumerate}[resume]
     \item \textbf{Construir} um conjunto de casos de teste sintéticos para
     avaliação dos requerimentos de Trancamento de Matrícula (total e parcial) e
     Exame de Proficiência.
@@ -182,18 +162,14 @@ específicos, organizados conforme as etapas de execução da pesquisa:
 % ------------------------------------------------------------------
 
 Do ponto de vista científico e tecnológico, esta pesquisa investiga a
-integração entre modelos de linguagem, informações normativas
-institucionais e dados acadêmicos estruturados. Trabalhos relacionados,
-como o assistente conversacional acadêmico MINERVA, exploraram o uso de modelos
-de linguagem no atendimento a dúvidas acadêmicas e apontaram como perspectiva
-futura a integração com sistemas de gestão acadêmica institucional
-\cite{honorato2026}. Nesse contexto, o presente trabalho contribui para a
-investigação de assistentes acadêmicos ao avaliar experimentalmente a
-conformidade documental das saídas geradas em diferentes condições de
-disponibilização de informações normativas e dados acadêmicos discentes,
-acessíveis por meio de ferramentas disponibilizadas via \textit{Model Context
-Protocol} (MCP). Os resultados da avaliação experimental fornecem subsídios para
-estudos e desenvolvimentos futuros de assistentes acadêmicos no setor público
+integração entre modelos de linguagem, informações normativas institucionais e
+dados acadêmicos estruturados. Trabalhos relacionados, como o assistente
+conversacional acadêmico MINERVA, exploraram o uso de modelos de linguagem no
+atendimento a dúvidas acadêmicas e apontaram como perspectiva futura a
+integração com sistemas de gestão acadêmica institucional \cite{honorato2026}.
+A avaliação experimental da conformidade documental sob diferentes condições de
+acesso a normas e dados discentes via \textit{Model Context Protocol} (MCP)
+fornece subsídios empíricos para novos assistentes acadêmicos no setor público
 educacional.
 
 No âmbito operacional e institucional, a pesquisa parte de dificuldades
@@ -207,44 +183,22 @@ tampouco integram a avaliação da arquitetura. A pesquisa concentra-se, assim, 
 mecanismos de apoio à verificação prévia da conformidade normativa e factual das
 minutas antes do protocolo.
 
-Para viabilizar essa verificação prévia de forma controlada, o protótipo expõe
-ferramentas de consulta que retornam dados estruturados do ROD, marcos
-temporais do calendário acadêmico e registros individuais do estudante. O modelo
-de linguagem recupera os elementos pertinentes à solicitação e os utiliza
-na elaboração do documento. Essa abordagem permite investigar com precisão como
-a ampliação do contexto informacional influencia a conformidade das minutas
-geradas.
+Além da aplicação específica à elaboração de requerimentos, expor regras, dados
+e serviços institucionais por meio de interfaces padronizadas favorece o
+desenvolvimento de novas soluções digitais baseadas em inteligência artificial
+pela própria comunidade acadêmica. Essa perspectiva amplia a relevância da
+investigação para além da automação pontual de uma tarefa administrativa, embora
+a avaliação experimental permaneça delimitada à conformidade dos documentos
+gerados.
 
-Além da aplicação específica à elaboração de requerimentos, a disponibilização
-estruturada de informações e funcionalidades institucionais pode favorecer o
-desenvolvimento de novas soluções digitais pela comunidade acadêmica. Quando
-regras, dados e serviços podem ser consultados por interfaces padronizadas,
-estudantes e pesquisadores dispõem de recursos para explorar aplicações que
-integrem inteligência artificial e informações institucionais. Essa possibilidade
-amplia a relevância da investigação para além da automatização de uma tarefa
-administrativa, embora a avaliação experimental deste trabalho permaneça
-delimitada à conformidade dos documentos gerados.
-
-No plano metodológico, a seleção dos requerimentos de Trancamento de Matrícula e
-Exame de Proficiência baseou-se em três critérios complementares: a exigência de
-observar dispositivos do ROD e prazos do calendário acadêmico, a dependência de
-dados acadêmicos individuais para verificar as condições aplicáveis a cada
-pedido e a possibilidade de avaliar esses casos sem depender de reconhecimento
-óptico de caracteres (OCR) nem de validação pericial de anexos externos. Essas
-características asseguram viabilidade e controle comparativo à investigação,
-oferecendo um cenário delimitado para confrontar a conformidade documental
-quando as informações normativas e os dados discentes são disponibilizados
-isoladamente ou de forma integrada, concentrando a avaliação em regras
-previamente mapeadas para a construção do conjunto de testes.
-
-Complementarmente, na dimensão avaliativa, a pesquisa adota casos de teste
-sintéticos e uma rubrica calibrada em estudo piloto para apoiar o avaliador
-automatizado na mensuração da TCD e dos indicadores complementares TDP e TFC. A
-comparação entre as condições experimentais foi conduzida para produzir
-evidências empíricas sobre a influência da disponibilização integrada de
-informações na conformidade documental das saídas geradas. Além disso, a geração
-de minutas em fluxo interativo com supervisão humana delimita o papel do
-protótipo como ferramenta de apoio, sem substituir a análise e a deliberação dos
+No plano metodológico, três critérios complementares orientaram a seleção do
+Trancamento de Matrícula e do Exame de Proficiência. Esses pedidos exigem: (i)
+observância do ROD e do calendário acadêmico; (ii) verificação de dados
+acadêmicos individuais; e (iii) avaliação independente de reconhecimento óptico
+de caracteres (OCR) ou perícia em anexos externos. Tais características
+asseguram controle comparativo sobre casos sintéticos e regras previamente
+mapeadas. Ademais, a geração da minuta em fluxo interativo com supervisão humana
+delimita o protótipo como ferramenta de apoio, sem substituir a deliberação dos
 responsáveis institucionais.
 
 % ------------------------------------------------------------------
@@ -252,17 +206,11 @@ responsáveis institucionais.
 \label{sec:delimitacao}
 % ------------------------------------------------------------------
 
-O protótipo desenvolvido possui natureza mais ampla do que o escopo
-experimental adotado neste trabalho, contemplando funcionalidades típicas de
-assistentes acadêmicos, como consultas a informações institucionais e
-recuperação de dados do discente. Entretanto, a presente pesquisa restringe
-sua avaliação aos processos de validação normativa e geração de requerimentos
-acadêmicos, por constituírem um cenário que exige simultaneamente
-interpretação de normas institucionais, acesso a dados individuais e
-produção de um artefato documental passível de verificação objetiva.
-
-A Tabela~\ref{tab:escopo_recorte} sintetiza o recorte adotado para a avaliação
-experimental em relação ao escopo total do protótipo desenvolvido.
+O protótipo desenvolvido possui escopo mais amplo do que a avaliação
+experimental, contemplando consultas institucionais e dados do discente.
+Entretanto, o experimento restringe-se à validação normativa e à geração de
+requerimentos acadêmicos. A Tabela~\ref{tab:escopo_recorte} sintetiza esse
+recorte.
 
 \begin{table}[!htbp]
 \centering
@@ -274,56 +222,27 @@ experimental em relação ao escopo total do protótipo desenvolvido.
 \textbf{Dimensão Funcional} & \textbf{Descrição do Escopo no Protótipo} & \textbf{Papel na Avaliação Experimental} \\
 \midrule
 Dúvidas Institucionais      & Consultas sobre dispositivos mapeados do ROD e Calendário Acadêmico & Não avaliada isoladamente; suas fontes normativo-temporais integram $C_2$ e $C_4$ \\
-Consulta de Dados Discentes     & Recuperação de dados cadastrais, integralização e matrículas & Não avaliada isoladamente; integra as condições $C_3$ e $C_4$ \\
-Geração de Requerimentos    & Verificação normativa e emissão estruturada da minuta em Folha Única A4 (Trancamento e Proficiência) & \textbf{Objeto central da investigação em $C_1$ a $C_4$ (TCD, TDP e TFC)} \\
+Consulta de Dados Discentes     & Recuperação de dados cadastrais, índice de rendimento acadêmico (IRA), integralização e matrículas & Não avaliada isoladamente; integra as condições $C_3$ e $C_4$ \\
+Geração de Requerimentos    & Verificação normativa, revisão sob supervisão humana e emissão estruturada da minuta em Folha Única A4 (Trancamento e Proficiência) & \textbf{Objeto central da investigação em $C_1$ a $C_4$ (TCD, TDP e TFC)} \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026).}
 \end{table}
 
-Para delimitar o fenômeno investigado e favorecer a comparabilidade e a
-repetibilidade do procedimento experimental, a pesquisa estrutura-se em dois
-eixos, detalhados a seguir: o escopo funcional do protótipo e o escopo
-experimental da avaliação.
-
-\subsection{Escopo Funcional}
+Para assegurar a comparabilidade e a repetibilidade do experimento, o recorte
+avaliativo observa ainda duas fronteiras explícitas:
 \begin{itemize}
-    \item \textbf{Resolução de dúvidas institucionais:} O assistente é capaz
-    de responder perguntas sobre os dispositivos mapeados do Regulamento da
-    Organização Didática (trancamento e aproveitamento/proficiência) e sobre o
-    Calendário Acadêmico do \textit{Campus} Lagarto.
-    \item \textbf{Consulta de dados acadêmicos:} Permite ao aluno verificar
-    seu perfil cadastral, índice de rendimento acadêmico (IRA),
-    integralização de carga horária, disciplinas matriculadas e situação de
-    matrícula.
-    \item \textbf{Geração de requerimentos:} Permite estruturar pedidos
-    administrativos, conferi-los em interface visual interativa sob supervisão
-    humana e exportá-los em Folha Única A4 em formato PDF.
-\end{itemize}
-
-\subsection{Escopo Experimental}
-\begin{itemize}
-    \item A avaliação quantitativa da pesquisa concentra-se
-    \textbf{exclusivamente} na geração de minutas de requerimentos acadêmicos,
-    mensurada por meio da TCD e complementada pelos indicadores TDP e TFC.
-    \item A avaliação abrange \textbf{apenas dois tipos} de requerimentos:
-    Trancamento de Matrícula (total e parcial) e Exame de Proficiência,
-    descartando solicitações que demandem leitura óptica (OCR) ou validação
-    pericial externa de documentos anexados pelo requerente (como pedidos de
-    segunda chamada de avaliações e análise comparativa de ementas para
-    equivalência de estudos).
-    \item A pesquisa adota um único modelo de linguagem como variável de
-    controle invariante na coleta experimental principal para isolar o efeito da
-    disponibilidade dos contextos informacionais entre as condições. Portanto, o
-    estudo \textbf{não} compara diferentes modelos fundacionais em larga escala,
-    \textbf{não} utiliza busca vetorial baseada em \textit{embeddings} para
-    recuperar as regras institucionais, \textbf{não} avalia técnicas de
-    reconhecimento óptico de caracteres (OCR) em digitalizações e \textbf{não}
-    automatiza a assinatura final nem a tramitação decisória do documento. A
-    recuperação das regras ocorre por meio de ferramentas que consultam
-    informações previamente estruturadas, conforme os parâmetros recebidos. O
-    estudo concentra-se no efeito da disponibilidade dessas ferramentas de
-    consulta sobre a conformidade das minutas geradas.
+    \item \textbf{Processos excluídos:} a avaliação abrange apenas Trancamento
+    de Matrícula (total e parcial) e Exame de Proficiência. Ficam excluídas
+    solicitações que exijam OCR ou validação pericial de anexos externos (como
+    segunda chamada e equivalência de estudos).
+    \item \textbf{Controles e fronteiras técnicas:} a coleta experimental
+    principal emprega um único modelo de linguagem invariante para isolar o
+    efeito dos contextos informacionais, recuperados por ferramentas sobre
+    regras previamente estruturadas. Assim, o estudo \textbf{não} compara
+    diferentes modelos fundacionais em larga escala, \textbf{não} utiliza busca
+    vetorial por \textit{embeddings} para recuperar normas e \textbf{não}
+    automatiza a assinatura final nem a tramitação decisória.
 \end{itemize}
 
 % ------------------------------------------------------------------
@@ -331,13 +250,10 @@ experimental da avaliação.
 \label{sec:estrutura}
 % ------------------------------------------------------------------
 
-Estruturalmente, este trabalho organiza-se em seis capítulos: após esta
-introdução, o Capítulo~\ref{cap:fundamentacao} apresenta a fundamentação
-teórica e a revisão de trabalhos correlatos; o Capítulo~\ref{cap:metodologia}
-formaliza os procedimentos metodológicos, a caracterização da pesquisa e o
+Este trabalho organiza-se em seis capítulos: após esta introdução, o
+Capítulo~\ref{cap:fundamentacao} apresenta a fundamentação teórica e os
+trabalhos correlatos; o Capítulo~\ref{cap:metodologia} detalha a metodologia e o
 delineamento experimental; o Capítulo~\ref{cap:desenvolvimento} descreve o
-desenvolvimento da solução, decisões arquiteturais e componentes do protótipo;
-o Capítulo~\ref{cap:resultados} reporta e discute os resultados empíricos da
-avaliação experimental; e, por fim, o Capítulo~\ref{cap:conclusao} apresenta as
-considerações finais, as contribuições alcançadas, as recomendações práticas e
-os trabalhos futuros.
+desenvolvimento do protótipo; o Capítulo~\ref{cap:resultados} discute os
+resultados experimentais; e o Capítulo~\ref{cap:conclusao} apresenta as
+considerações finais e os trabalhos futuros.
