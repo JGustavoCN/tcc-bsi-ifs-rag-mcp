@@ -208,7 +208,7 @@ ferramentas validadas em Zod (\texttt{4.6.5}), integradas aos provedores
 \texttt{IRod\allowbreak Knowledge\allowbreak Service},
 \texttt{ICalendario\allowbreak Data\allowbreak Provider} e ao gerador PDF/JSON.\par}
 
-{\sloppy Na camada inferior residem \texttt{rodRegras.json}, os marcos letivos
+{\sloppy Na camada inferior reside o catálogo \texttt{rod\allowbreak Regras.json}, além dos marcos letivos
 (\texttt{calendario\allowbreak Lagarto.json} ou API do SUAP) e as fontes
 discentes (personas de \texttt{fixtures-\allowbreak tcd-\allowbreak v0.2.json}
 ou SUAP real). Por ser \textit{stateless}, o servidor não guarda estado
@@ -420,7 +420,7 @@ Os esquemas de entrada e saída são definidos em Zod no diretório
 gerando automaticamente o JSON Schema do servidor e da bancada via
 \texttt{z.to\allowbreak JSONSchema()} (Eixo~5).
 
-{\sloppy Em \texttt{gerar-\allowbreak requerimento}, o contrato estrito da bancada
+{\sloppy Na ferramenta \texttt{gerar-\allowbreak requerimento}, o contrato estrito da bancada
 (\texttt{Gerar\allowbreak Requerimento\allowbreak Tcd\allowbreak
 Input\allowbreak Schema}) impõe cinco blocos obrigatórios (Código~\ref{lst:contrato_d1_d5}),
 alinhados ao Capítulo~\ref{cap:metodologia}:\par}
@@ -431,7 +431,7 @@ alinhados ao Capítulo~\ref{cap:metodologia}:\par}
     (\texttt{COMPLETO} ou \texttt{AUSENTE\_\allowbreak SOLICITADO\_\allowbreak
     AO\_\allowbreak DISCENTE});\par}
     \item {\sloppy \textbf{Bloco \texttt{D2} (\texttt{classificacao\_\allowbreak pedido}):}
-    modalidade normalizada (\texttt{TRANCAMENTO\_\allowbreak TOTAL},
+    indica a modalidade normalizada (\texttt{TRANCAMENTO\_\allowbreak TOTAL},
     \texttt{TRANCAMENTO\_\allowbreak PARCIAL}, \texttt{EXAME\_\allowbreak
     PROFICIENCIA} e equivalentes), semestre e componentes pleiteados;\par}
     \item \textbf{Bloco \texttt{D3} (\texttt{fundamentacao\_\allowbreak normativa}):}
@@ -454,7 +454,7 @@ alinhados ao Capítulo~\ref{cap:metodologia}:\par}
 Requerimento\allowbreak Input\allowbreak Schema} (blocos opcionais) apenas para
 compatibilidade com chamadas simplificadas no chat interativo.\par}
 
-\begin{lstlisting}[caption={Contrato Zod estrito dos cinco blocos documentais de \texttt{gerar-requerimento}},label={lst:contrato_d1_d5}]
+\begin{lstlisting}[caption={Contrato Zod estrito dos cinco blocos documentais de \texttt{gerar-requerimento}},label={lst:contrato_d1_d5},xrightmargin=6pt]
 export const GerarRequerimentoTcdInputSchema = z.object({
   identificacao_discente: IdentificacaoDiscenteInputSchema
     .describe("Bloco D1: Dados discentes ou pendencia em C1/C2."),
@@ -487,7 +487,7 @@ temporal dinâmica (\texttt{RN-TEMP-01}). No ROD, dez regras cobrem trancamento
 
 \begin{table}[!htbp]
 \centering
-\caption[Regras normativas de trancamento de matrícula e de disciplina]{Regras normativas de trancamento de matrícula e de disciplina (\texttt{rodRegras.json})}
+\caption[Regras normativas de trancamento de matrícula e de disciplina]{Regras normativas de trancamento de matrícula e de disciplina (\texttt{rod\allowbreak Regras.json})}
 \label{tab:rn_trancamento}
 \footnotesize
 \renewcommand{\arraystretch}{1.15}
@@ -704,7 +704,7 @@ anonimizados.\par}
 \label{sec:bancada_runner}
 
 {\sloppy Para executar o experimento fatorial do Capítulo~\ref{cap:metodologia},
-construiu-se \texttt{runner-tcd.ts} sobre \texttt{@google/genai}
+construiu-se \texttt{runner-\allowbreak tcd.ts} sobre \texttt{@google/\allowbreak genai}
 (\texttt{v2.32.0}), compartilhando os esquemas Zod do servidor via
 \texttt{z.to\allowbreak JSONSchema()} (Eixo~5). O executor aplica o isolamento
 de $C_1$ a $C_4$, gerencia pausas e \textit{checkpoint} atômico em disco e
