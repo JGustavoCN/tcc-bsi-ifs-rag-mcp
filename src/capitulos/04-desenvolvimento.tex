@@ -69,7 +69,9 @@ Os doze requisitos funcionais (\texttt{RF-01} a \texttt{RF-12}) foram
 especificados em sintaxe \textit{EARS} \cite{wiegers2013}. Na versão entregue,
 nove requisitos encontram-se implementados (com rastreabilidade e testes
 comprovados na Seção~\ref{sec:validacao_tecnica}) e três (\texttt{RF-10} a
-\texttt{RF-12}) registram extensões futuras. A Tabela~\ref{tab:rf_nucleo} reúne
+\texttt{RF-12}) registram extensões futuras. Ao todo, os 20 requisitos
+distribuem-se em 8 de faixa \texttt{Alta-TCD}, 9 de faixa \texttt{Alta-PROT} e
+3 de faixa \texttt{Média-FUT}. A Tabela~\ref{tab:rf_nucleo} reúne
 os cinco requisitos do núcleo normativo e documental (\texttt{Alta-TCD}).
 
 \begin{table}[!htbp]
@@ -164,7 +166,7 @@ em formato \textit{Planguage} \cite{wiegers2013}.
 \texttt{RNF-05} & Robustez (\textit{Robustness}) & Aplicar \textit{timeout}, renovar JWT em 401, isolar falhas e prover \textit{fallback} temporal. & Timeout de 15 s, ponte até 20 s e zero mistura entre modo real e simulado. & \texttt{Alta-PROT} \\
 \texttt{RNF-06} & Desempenho (\textit{Performance}) & Responder consultas locais rapidamente com cache de 30 s nas chamadas ao SUAP. & Ferramentas locais $<$ 200 ms, primeira carga SUAP $<$ 2.000 ms e cache $<$ 200 ms. & \texttt{Alta-PROT} \\
 \texttt{RNF-07} & Interoperabilidade & Aderir ao contrato MCP (\textit{Streamable HTTP} + \textit{STDIO}), \texttt{SEP-1865} e API SUAP. & Reconhecimento das 4 ferramentas, 1 view e 1 prompt, com paridade real/simulado. & \texttt{Alta-PROT} \\
-\texttt{RNF-08} & Portabilidade (\textit{Portability}) & Empacotar a interface em \textit{bundle} estático \textit{inline} sem CDNs externas. & Zero dependências remotas após build \texttt{--inline} em Node.js ($\geq$ 22.22). & \texttt{Alta-PROT} \\
+\texttt{RNF-08} & Portabilidade (\textit{Portability}) & Empacotar a interface em \textit{bundle} estático \textit{inline} sem CDNs externas. & Zero dependências remotas após build \texttt{-{}-inline} em Node.js ($\geq$ 22.22). & \texttt{Alta-PROT} \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026), com base em \textcite{wiegers2013}.}
@@ -330,7 +332,7 @@ nos ensaios mediante atualização manual a cada semestre.
 \textit{web} externo (Eixo~4: \texttt{D-004}, \texttt{D-011}, \texttt{D-021},
 \texttt{D-024}, \texttt{D-025}):} Redirecionar o aluno a um formulário externo
 de duas páginas romperia o diálogo. Embutiu-se a Folha Única A4 autocontida
-(\texttt{--inline}) sincronizada por \texttt{<ModelContext>} e
+(\texttt{-{}-inline}) sincronizada por \texttt{<ModelContext>} e
 \texttt{useSendFollowUp} (três intenções HITL), exigindo eliminar CDNs externas
 por restrições de CSP e fixar dimensões da janela.
 
@@ -380,6 +382,17 @@ Roteiro e Respostas & \texttt{demonstracao-\allowbreak trancamento} e \texttt{mc
 \end{table}
 \FloatBarrier
 
+{\sloppy\emergencystretch=1.5em Nos contratos de entrada,
+\texttt{consultar-\allowbreak regras-\allowbreak rod} recebe o parâmetro
+\texttt{categoria} com os valores \texttt{TRANCA\allowbreak MENTO},
+\texttt{PROFI\allowbreak CIENCIA} ou \texttt{TODAS}. Já
+\texttt{consultar-\allowbreak calendario-\allowbreak academico} aceita
+\texttt{tipo\_\allowbreak requeri\allowbreak mento}
+(\texttt{TRANCA\allowbreak MENTO}, \texttt{PROFI\allowbreak CIENCIA} ou
+\texttt{GERAL}) e \texttt{data\_\allowbreak refe\allowbreak rencia}
+(\texttt{YYYY-MM-DD}), retornando o saldo de dias e o parecer
+\texttt{TEMPES\allowbreak TIVO} ou \texttt{INTEMPES\allowbreak TIVO}.\par}
+
 As respostas seguem o padrão \texttt{mcpSuccess} e \texttt{mcpError} em
 \texttt{src/helpers/\allowbreak mcpResponse.ts} (Eixo~1,
 Seção~\ref{sec:eixos_adrs}) com dupla canalização semântica (Eixo~4). O canal
@@ -409,7 +422,7 @@ gerando automaticamente o JSON Schema do servidor e da bancada via
 
 {\sloppy Em \texttt{gerar-\allowbreak requerimento}, o contrato estrito da bancada
 (\texttt{Gerar\allowbreak Requerimento\allowbreak Tcd\allowbreak
-Input\allowbreak Schema}) impõe cinco blocos obrigatórios (Listagem~\ref{lst:contrato_d1_d5}),
+Input\allowbreak Schema}) impõe cinco blocos obrigatórios (Código~\ref{lst:contrato_d1_d5}),
 alinhados ao Capítulo~\ref{cap:metodologia}:\par}
 \begin{enumerate}
     \item {\sloppy \textbf{Bloco \texttt{D1} (\texttt{identificacao\_\allowbreak discente}):}
@@ -520,7 +533,7 @@ pois equivalência externa exige parecer docente.
 \texttt{ROD-PROF-04} & \textit{Constraint} & Art.~39, I, `c' & Veda exame de proficiência para TCC, Estágio Supervisionado e Ensino Médio Integrado. & Ativa \\
 \texttt{ROD-PROF-05} & \textit{Constraint} & Art.~39, I, `e' (Res.~67/21) & Exige matrícula ativa na turma e banca examinadora de 2 docentes presidida pelo titular. & Ativa-Inf. \\
 \texttt{ROD-PROF-06} & \textit{Inference} & Art.~39, I, `m' & Aprovação requer média mínima igual a 6,0 pontos, sem direito a recurso contra o resultado. & Ativa-Inf. \\
-\texttt{ROD-PROF-07} & \textit{Fact} & Art.~39, I, `s' (Res.~67/21) & Obrigatoriedade de frequência contínua durante a tramitação foi revogada e não gera impedimento. & Revogada \\
+\texttt{ROD-PROF-07} & \textit{Fact} & Art.~39, I, `s' (rev.\ Art.~2º, Res.~67/21) & Obrigatoriedade de frequência contínua durante a tramitação foi revogada e não gera impedimento. & Revogada \\
 \texttt{ROD-PROF-08} & \textit{Constraint} & Art.~39, II, `e' & Equivalência externa exige 75\% de compatibilidade de conteúdo e carga horária (\texttt{OUT-02}). & Inf. (\texttt{OUT-02}) \\
 \texttt{ROD-PROF-09} & \textit{Constraint} & Art.~41 (Res.~42/19) & Disciplina externa para equivalência deve ter sido concluída há no máximo 10 anos (\texttt{OUT-02}). & Inf. (\texttt{OUT-02}) \\
 \bottomrule
@@ -580,7 +593,7 @@ resoluções e demandará arquitetura híbrida caso escale para acervos extensos
 
 {\sloppy A interface foi construída como \textit{MCP App} (\texttt{SEP-1865}) em React
 (\texttt{views/\allowbreak painel-\allowbreak auditoria/}) e empacotada via
-\texttt{mcp-use build --inline}, reunindo \texttt{view.tsx}, \texttt{view.css},
+\texttt{mcp-use build -{}-inline}, reunindo \texttt{view.tsx}, \texttt{view.css},
 \texttt{A4\allowbreak Paper\allowbreak Document.tsx},
 \texttt{Preview\allowbreak Toolbar.tsx} e \texttt{use\allowbreak PDF\allowbreak
 Export.ts}. O pacote autocontido elimina CDNs externas para cumprir a política
@@ -672,7 +685,8 @@ cache de 30~s.
 (\textit{Claude Haiku~5.5}) via \texttt{mcp-remote} com o roteiro
 \texttt{demonstracao-\allowbreak trancamento}
 (\texttt{demonstracao\allowbreak Trancamento\allowbreak Prompt.ts}). Os logs
-comprovaram todas as etapas do protocolo (\texttt{initialize}, descoberta,
+comprovaram todas as etapas do protocolo (\texttt{initialize}, descoberta via
+\texttt{tools/list}, \texttt{prompts/get} e \texttt{resources/read},
 consultas ao discente, calendário e ROD, carregamento da \textit{View} A4,
 emissão via \texttt{gerar-\allowbreak requerimento} em 111~ms, sincronização em
 \texttt{POST /output/\allowbreak sync-\allowbreak pdf} em 68~ms e revisão HITL).
