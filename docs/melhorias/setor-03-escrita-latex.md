@@ -38,9 +38,9 @@ Para executar qualquer etapa `3.X`, siga obrigatoriamente os 6 passos abaixo:
 | Status | Etapa | Foco Principal | Itens (`ESC-XX`) | Impacto / Prioridade | Esforço Est. |
 | :---: | :--- | :--- | :--- | :--- | :---: |
 | `[x]` | **Etapa 3.1** | Correção técnica obrigatória de LaTeX (label não-ASCII) | `ESC-01` | **OBRIGATÓRIO** (segurança de compilação/refs) | ~5 min |
-| `[ ]` | **Etapa 3.2** | Higiene de siglas e atualização da Lista de Siglas (`main.tex`) | `ESC-04`, `ESC-05` | **MÉDIO** (consistência ABNT + fluidez de leitura) | ~20 min |
-| `[ ]` | **Etapa 3.3** | Enxugamento de estilo, redundâncias e citações metodológicas artificiais no Cap. 4 | `ESC-06`, `ESC-07`, `ESC-08` | **OPCIONAL / ALTO GANHO** (eleva Clareza/Apresentação) | ~35 min |
-| `[ ]` | **Etapa 3.4** | Preenchimento final de `metadados.tex` e `pre-textuais.tex` (pré-entrega) | `ESC-02`, `ESC-03` | **OBRIGATÓRIO PRÉ-ENTREGA** (assim que definir banca/data) | ~15 min |
+| `[x]` | **Etapa 3.2** | Higiene de siglas e atualização da Lista de Siglas (`main.tex`) | `ESC-04`, `ESC-05` | **MÉDIO** (consistência ABNT + fluidez de leitura) | ~20 min |
+| `[x]` | **Etapa 3.3** | Enxugamento de estilo, redundâncias e citações metodológicas artificiais no Cap. 4 | `ESC-06`, `ESC-07`, `ESC-08` | **OPCIONAL / ALTO GANHO** (eleva Clareza/Apresentação) | ~35 min |
+| `[x]` | **Etapa 3.4** | Preenchimento final de `metadados.tex` e `pre-textuais.tex` (pré-entrega) | `ESC-02`, `ESC-03` | **OBRIGATÓRIO PRÉ-ENTREGA** (banca, data e pré-textuais preenchidos) | ~15 min |
 | `[ ]` | **Etapa 3.5** | Auditoria final de compilação, ABNT/IBGE, floats e *diff* visual | `ESC-09` | **OBRIGATÓRIO PRÉ-ENTREGA** (0 erros, 0 avisos, 0 *overfull*) | ~15 min |
 
 ---
@@ -78,7 +78,7 @@ Para executar qualquer etapa `3.X`, siga obrigatoriamente os 6 passos abaixo:
 
 ### Etapa 3.2 — Higiene de Siglas e Atualização da Lista de Siglas (`main.tex`)
 
-- **Status:** `[ ] Pendente`
+- **Status:** `[x] Concluída` (`main.tex` com 68 siglas + higiene nos Caps. 1, 2, 3, 4 e 6)
 - **Itens cobertos:** `ESC-04`, `ESC-05`
 - **O que explicar ao usuário antes do `/plan`:**
   1. **Atualizar a Lista de Siglas oficial** em [main.tex:L53–99](file:///c:/Projetos/latex/project-tcc/src/main.tex#L53-L99) inserindo em ordem alfabética as 4 siglas faltantes usadas no texto:
@@ -94,7 +94,7 @@ Para executar qualquer etapa `3.X`, siga obrigatoriamente os 6 passos abaixo:
 
 ### Etapa 3.3 — Polimento de Estilo, Redundâncias e Citações Artificiais no Cap. 4
 
-- **Status:** `[ ] Pendente`
+- **Status:** `[x] Concluída` *(absorvida integralmente na revisão linear Caps. 1–6)*
 - **Itens cobertos:** `ESC-06`, `ESC-07`, `ESC-08`
 - **O que explicar ao usuário antes do `/plan`:**
   1. **Cap. 4 (`ESC-08`):** remover as 4 citações artificiais de `severino2017` (`L17`, `L347`) e `lakatos2003` (`L19`, `L383`) em [04-desenvolvimento.tex](file:///c:/Projetos/latex/project-tcc/src/capitulos/04-desenvolvimento.tex), mantendo o texto fluído e direto.
@@ -109,7 +109,7 @@ Para executar qualquer etapa `3.X`, siga obrigatoriamente os 6 passos abaixo:
 
 ### Etapa 3.4 — Pré-Textuais e Metadados Finais (Antes da Entrega Oficial)
 
-- **Status:** `[ ] Pendente (Aguardando definição da banca/data)`
+- **Status:** `[x] Concluída` (`metadados.tex` e `pre-textuais.tex` atualizados; revisões pessoais opcionais de Dedicatória/Agradecimentos/Epígrafe liberadas ao autor)
 - **Itens cobertos:** `ESC-02`, `ESC-03`
 - **O que explicar ao usuário antes do `/plan`:**
   1. Preencher em [metadados.tex:L31–35](file:///c:/Projetos/latex/project-tcc/src/metadados.tex#L31-L35): nomes completos dos avaliadores (`\bancaum`, `\bancadois` e respectivas instituições) e, após a defesa, a `\dataaprovacao` oficial.
@@ -161,7 +161,7 @@ cd c:\Projetos\repo-stars\paper-orchestra
 | :--- | :---: | :--- | :--- | :--- |
 | 04/12/2026 | Setup | Antigravity | Criação do dossiê mestre rastreável do Setor 3 (0 alterações em `src/`). | Varredura completa de labels, siglas (`main.tex` + 6 capítulos), conectivos e citações no Cap. 4. |
 | 06/12/2026 | 3.1 | Antigravity | **ESC-01:** substituído o único rótulo não-ASCII do repositório (`sec:limitações_eticas` → `sec:limitacoes_eticas`) em `03-metodologia.tex:L59` e `L1120`. | Varredura Python em `src\**\*.tex` (`Labels nao-ASCII: []`); `\newlabel{sec:limitacoes_eticas}` verificado em `src/build/main.aux`; `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` warnings, `0` `Overfull \hbox`, `missingReferences: []`, `114` págs). |
-| — | 3.2 | *Aguardando `/plan`* | — | — |
-| — | 3.3 | *Aguardando `/plan`* | — | — |
-| — | 3.4 | *Aguardando `/plan`* | — | — |
+| 08/12/2026 | 3.3 | Antigravity | **ESC-06, ESC-07, ESC-08:** absorvidos na redução linear dos Capítulos 1 a 6 (`96` → `71` páginas textuais), eliminando duplicação §2.1 vs. §2.5, 4 citações artificiais no Cap. 4 e parágrafos densos/conectivos repetidos. | `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` avisos). |
+| 08/12/2026 | 3.2 | Antigravity | **ESC-04, ESC-05:** Lista de Siglas em `main.tex` atualizada de `45` para `68` itens em ordem alfabética; expandidas 1ªs ocorrências (`NLTK`, `RAGAS`, `FAISS`, `SEP-1865`, `WCAG`, `JWT`, `RPM`, `ANOVA`, `ABNT`, `OAuth`) e removidas redefinições repetidas nos Caps. 1, 2, 3, 4 e 6. | Varredura Python (`68` listadas, `sorted: True`, `0` órfãs, `0` redefinições repetidas); `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` avisos, `89` págs totais / `71` textuais). |
+| 08/12/2026 | 3.4 | Antigravity | **ESC-02, ESC-03:** preenchidos orientador (`Prof. Me. Diego Armando de Oliveira Meneses`), banca (`Prof. Dr. Juno Vitorino Saraiva` e `Prof. Me. José Solenir Lima Figuerêdo`) e data da defesa (`07 de janeiro de 2027`) em `metadados.tex`; incluídos rascunhos de Dedicatória, Agradecimentos e Epígrafe e sincronizada significância estatística (Friedman $p < 0{,}001$ e Wilcoxon-Holm $p_{\text{Holm}} \le 0{,}0251$) no Resumo (`371` palavras) e Abstract (`332` palavras) em `pre-textuais.tex`. | `.\make.bat build` + `.\make.bat check --no-build --json` (`status: OK`, `0` erros, `0` avisos, `92` págs totais / `71` textuais) + inspeção visual via `.\make.bat preview` (`page-002.png` a `page-008.png`). |
 | — | 3.5 | *Aguardando `/plan`* | — | — |

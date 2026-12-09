@@ -7,11 +7,10 @@
 \label{sec:construcao}
 
 Este capítulo descreve a engenharia de software e a construção do artefato
-computacional proposto para apoiar requerimentos acadêmicos no Instituto Federal
-de Sergipe (IFS), \textit{Campus} Lagarto. Em alinhamento ao
-Capítulo~\ref{cap:metodologia}, a solução materializa uma arquitetura baseada no
-\textit{Model Context Protocol} (MCP) e em \textit{MCP Apps} sob supervisão
-humana obrigatória.
+computacional proposto para apoiar requerimentos acadêmicos no IFS,
+\textit{Campus} Lagarto. Em alinhamento ao Capítulo~\ref{cap:metodologia}, a
+solução materializa uma arquitetura baseada no MCP e em \textit{MCP Apps} sob
+supervisão humana obrigatória.
 
 O capítulo organiza-se em oito seções. As quatro primeiras apresentam a visão
 geral e trajetória técnica (Seção~\ref{sec:visao_geral_solucao}), os requisitos
@@ -32,19 +31,17 @@ detalham-se a implementação do servidor e contratos tipados
 
 A solução concebe um assistente acadêmico que atua como intermediário auditável
 entre o pedido discente em linguagem natural e os ativos institucionais do IFS.
-Em vez de depender apenas da memória paramétrica de um Modelo de Linguagem de
-Grande Escala (LLM), o projeto separa responsabilidades. O modelo realiza de
-modo probabilístico a interpretação do pedido, a orquestração de chamadas e a
-redação da minuta. Em paralelo, os provedores MCP recuperam deterministicamente
-dados do Sistema Unificado de Administração Pública (SUAP) \cite{ifs2026suap},
+Em vez de depender apenas da memória paramétrica de um LLM, o projeto separa
+responsabilidades. O modelo realiza de modo probabilístico a interpretação do
+pedido, a orquestração de chamadas e a redação da minuta. Em paralelo, os
+provedores MCP recuperam deterministicamente dados do SUAP \cite{ifs2026suap},
 regras do ROD \cite{ifs2016rod} e prazos letivos, submetendo a Folha Única A4 à
-revisão humana (\textit{Human-in-the-Loop}, HITL) antes da exportação em JSON e
-PDF.
+revisão HITL antes da exportação em JSON e PDF.
 
 A engenharia seguiu uma trajetória iterativa de redução de risco em quatro
-marcos \cite{wiegers2013}. Na fase exploratória, validaram-se a autenticação
-\textit{JSON Web Token} (JWT) na API do SUAP, um protótipo inicial em Python e a
-renderização via \textit{MCP Apps}. Na segunda etapa, a atualização do MCP para
+marcos \cite{wiegers2013}. Na fase exploratória, validaram-se a autenticação JWT
+na API do SUAP, um protótipo inicial em Python e a renderização via \textit{MCP
+Apps}. Na segunda etapa, a atualização do MCP para
 o paradigma \textit{stateless} (\texttt{2026-07-28}) motivou a migração para
 TypeScript com \texttt{mcp-use v2}, unificando servidor, Zod e interface React.
 
@@ -111,7 +108,7 @@ três planejados para evolução pós-TCC (\texttt{Média-FUT}).
 \midrule
 \texttt{RF-06} & Triagem Dialógica Proativa & \textbf{Se} o pedido interativo omitir modalidade, componente ou justificativa fática necessária ao enquadramento (\texttt{ROD-TRANC-06}), o sistema \textbf{deve} formular perguntas objetivas antes da emissão conclusiva. & \texttt{Alta-PROT} & Implem. \\
 \texttt{RF-07} & Painel A4 e Download & \textbf{Quando} gerada a minuta em cliente compatível, o sistema \textbf{deve} exibir o formulário A4 da CRE com critérios auditados, controles de ampliação e exportação do PDF sincronizada com o servidor. & \texttt{Alta-PROT} & Implem. \\
-\texttt{RF-08} & Supervisão Humana (HITL) & \textbf{Enquanto} a minuta estiver aberta no painel visual, o sistema \textbf{deve} permitir aprovação ou escolha entre três intenções de retorno (retificação, dúvida normativa ou explicação), mantendo o modelo sincronizado. & \texttt{Alta-PROT} & Implem. \\
+\texttt{RF-08} & Supervisão Humana & \textbf{Enquanto} a minuta estiver aberta no painel visual, o sistema \textbf{deve} permitir aprovação ou escolha entre três intenções de retorno (retificação, dúvida normativa ou explicação), mantendo o modelo sincronizado. & \texttt{Alta-PROT} & Implem. \\
 \texttt{RF-09} & Operação Dual e Roteiro & \textbf{Antes} de inicializar o servidor, o sistema \textbf{deve} permitir alternar entre base simulada e SUAP real via JWT com contratos idênticos, além de prover roteiro demonstrativo no cliente. & \texttt{Alta-PROT} & Implem. \\
 \texttt{RF-10} & Expansão de Rotas SUAP & \textbf{Em} evoluções futuras, o sistema \textbf{deve} incorporar ferramentas às demais rotas discentes para simulador de aprovação, auditor de atividades complementares e recomendador de matrícula. & \texttt{Média-FUT} & Planej. \\
 \texttt{RF-11} & RAG Multi-Documento & \textbf{Em} evoluções futuras, o sistema \textbf{deve} ampliar a base normativa para consultas cruzadas sobre o ROD integral, Projetos Pedagógicos de Curso (PPCs), estágios e editais. & \texttt{Média-FUT} & Planej. \\
@@ -181,9 +178,9 @@ em formato \textit{Planguage} \cite{wiegers2013}.
 \subsection{Camadas arquiteturais e servidor stateless}
 \label{sec:arquitetura_camadas}
 
-A solução adota uma arquitetura desacoplada em três camadas integradas pelo
-\textit{Model Context Protocol} (MCP) \cite{mcp2024spec}, separando o raciocínio
-do modelo de linguagem das regras institucionais e dos dados acadêmicos. A
+A solução adota uma arquitetura desacoplada em três camadas integradas pelo MCP
+\cite{mcp2024spec}, separando o raciocínio do modelo de linguagem das regras
+institucionais e dos dados acadêmicos. A
 Figura~\ref{fig:diagrama_arquitetura} ilustra a topologia dos componentes e o
 fluxo de dados entre essas camadas.
 
@@ -313,7 +310,7 @@ do SUAP separadamente elevaria o número de turnos e o risco de omissão
 curricular. Consolidou-se o contexto em \texttt{obter-\allowbreak
 dados-\allowbreak discente} sobre \texttt{IAluno\allowbreak Data\allowbreak
 Provider}, alternando entre personas sintéticas e SUAP real com cruzamento
-determinístico e sinalização de campos ausentes (SIPAC), ao custo de maior carga
+determinístico e sinalização de campos ausentes na API (restritos ao SIPAC), ao custo de maior carga
 por retorno.
 
 \textbf{Dupla Camada Semântica em JSON versus RAG vetorial (Eixo~3:
@@ -375,7 +372,7 @@ Ferramenta Discente & \texttt{obter-\allowbreak dados-\allowbreak discente} & Ag
 Ferramenta Normativa & \texttt{consultar-\allowbreak regras-rod} & Recupera dispositivos literais e regras operacionais do ROD por categoria ou artigo, sinalizando revogações. \\
 Ferramenta Temporal & \texttt{consultar-\allowbreak calendario-\allowbreak academico} & Consulta marcos letivos de 2026.1/2026.2 e calcula saldo de dias e tempestividade segundo \texttt{RN-TEMP-01}. \\
 Ferramenta Emissora & \texttt{gerar-\allowbreak requerimento} & Valida os cinco blocos (\texttt{D1}–\texttt{D5}), emite saída dual e hidrata a \textit{View} da Folha Única A4. \\
-Interface e Rota & \texttt{painel-\allowbreak auditoria.html} e \texttt{/output/\allowbreak sync-pdf} & Renderiza o formulário A4 interativo (HITL) e sincroniza o PDF exportado com o servidor. \\
+Interface e Rota & \texttt{painel-\allowbreak auditoria.html} e \texttt{/output/\allowbreak sync-pdf} & Renderiza o formulário A4 interativo sob fluxo HITL e sincroniza o PDF exportado com o servidor. \\
 Roteiro e Respostas & \texttt{demonstracao-\allowbreak trancamento} e \texttt{mcpResponse.ts} & Fornece roteiro demonstrativo guiado e padroniza envelopes \texttt{mcpSuccess} e \texttt{mcpError}. \\
 \bottomrule
 \end{tabularx}
@@ -574,7 +571,7 @@ resoluções e demandará arquitetura híbrida caso escale para acervos extensos
 (\texttt{RF-11}).
 
 % ------------------------------------------------------------------
-\section{Interface Visual MCP Apps e Supervisão Humana (HITL)}
+\section{Interface Visual MCP Apps e Supervisão Humana}
 \label{sec:interface_hitl}
 % ------------------------------------------------------------------
 
@@ -619,8 +616,8 @@ Figura~\ref{fig:painel_auditoria_split}.\par}
 \subsection{Protocolo de supervisão humana e fluxos de interação}
 \label{sec:hitl_fluxos}
 
-{\sloppy A governança operacional apoia-se no ciclo \textit{Human-in-the-Loop} (HITL),
-exigindo conferência explícita do discente antes da exportação. O componente
+{\sloppy A governança operacional apoia-se no ciclo HITL, exigindo conferência
+explícita do discente antes da exportação. O componente
 \texttt{<ModelContext>} sincroniza quatro blocos reativos com o modelo
 (identificador do pleito, resumo da auditoria, estado de revisão e diretriz de
 atendimento), evitando perda de contexto após edições no painel.\par}
@@ -636,7 +633,7 @@ dúvida sobre o ROD; ou (iii)~explicar impedimento sinalizado.
 \caption[Modal de supervisão humana com seleção de intenção]{Modal de supervisão humana (\texttt{RejectModal}) com seleção de intenção e atalhos de interação}
 \label{fig:modal_hitl_revisao}
 \includegraphics[width=0.80\textwidth,keepaspectratio]{figuras/capturas/print_modal_hitl.png}
-\fonte{Elaborado pelo autor (2026), capturado no fluxo de supervisão humana (HITL) sobre persona sintética.}
+\fonte{Elaborado pelo autor (2026), capturado no fluxo de supervisão HITL sobre persona sintética.}
 \end{figure}
 
 A Figura~\ref{fig:diagrama_sequencia} sintetiza a interação temporal completa
@@ -645,7 +642,7 @@ e motor normativo-temporal nas três fases do atendimento com supervisão HITL.
 
 \begin{figure}[!htbp]
 \centering
-\caption{Diagrama de sequência do fluxo completo com supervisão humana (HITL)}
+\caption{Diagrama de sequência do fluxo completo com supervisão HITL}
 \label{fig:diagrama_sequencia}
 \includegraphics[width=\textwidth,height=9.2cm,keepaspectratio]{figuras/diagramas/sequencia.pdf}
 \fonte{Elaborado pelo autor (2026).}
@@ -686,7 +683,7 @@ anonimizados.\par}
 \caption{Minuta em Folha Única A4 emitida no \textit{Teste 1} sobre dados reais anonimizados da API do SUAP}
 \label{fig:minuta_suap_real}
 \includegraphics[width=0.62\textwidth,keepaspectratio]{figuras/capturas/requerimento_suap_real_trancamento.pdf}
-\fonte{Elaborado pelo autor (2026), gerado pelo protótipo sobre dados reais anonimizados (LGPD).}
+\fonte{Elaborado pelo autor (2026), gerado pelo protótipo sobre dados reais anonimizados conforme a LGPD.}
 \end{figure}
 
 \subsection{Instrumentação da bancada automatizada de coleta}

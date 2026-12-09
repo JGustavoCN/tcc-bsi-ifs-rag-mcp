@@ -55,8 +55,7 @@ contextos normativo-temporais e cadastrais sobre a conformidade das minutas
 \cite{lakatos2003}.
 
 \textbf{Quanto à Abordagem do Problema:} Predomina a abordagem
-\textbf{quantitativa}, centrada na Taxa de Conformidade do Documento (TCD) e nos
-indicadores complementares de detecção de pendência (TDP) e falha crítica (TFC).
+\textbf{quantitativa}, centrada na TCD e nos indicadores complementares TDP e TFC.
 Essa mensuração é complementada pela \textbf{análise qualitativa e forense} das
 execuções, examinando omissões, alucinações normativas, erros aritméticos e
 ancoragem de esquema \cite{severino2017}.
@@ -82,21 +81,18 @@ modalidades complementares:
 \label{sec:contexto}
 % ------------------------------------------------------------------
 
-O estudo situa-se no Instituto Federal de Educação, Ciência e Tecnologia de
-Sergipe (IFS), \textit{Campus} Lagarto, tomando como referência os requerimentos
-acadêmicos do Bacharelado em Sistemas de Informação (BSI). Nesse ambiente, a
-Coordenadoria de Registro Escolar (CRE) intermedia a recepção e a conferência
-preliminar dos pedidos, cuja análise articula três fontes institucionais:
+O estudo situa-se no IFS, \textit{Campus} Lagarto, tomando como referência os
+requerimentos acadêmicos do Bacharelado em Sistemas de Informação (BSI). Nesse
+ambiente, a CRE intermedia a recepção e a conferência preliminar dos pedidos,
+cuja análise articula três fontes institucionais:
 \begin{enumerate}
-    \item \textbf{Sistema Unificado de Administração Pública (SUAP):} Sistema
-    corporativo que armazena o contexto cadastral e acadêmico do discente,
-    incluindo matrícula, período letivo, turmas ativas, índice de rendimento
-    acadêmico (IRA) e histórico escolar \cite{ifs2026suap};
-    \item {\sloppy \textbf{Regulamento da Organização Didática (ROD):}
-    Instituído pela Resolução nº~35/2016/\allowbreak CS/\allowbreak IFS e
-    alterado pelas Resoluções nº~43/2017, 23/2019, 42/2019 e
-    67/2021/\allowbreak CS/\allowbreak IFS, define requisitos de
-    elegibilidade, prazos e vedações \cite{ifs2016rod};\par}
+    \item \textbf{SUAP:} Sistema corporativo que armazena o contexto cadastral e
+    acadêmico do discente, incluindo matrícula, período letivo, turmas ativas,
+    IRA e histórico escolar \cite{ifs2026suap};
+    \item {\sloppy \textbf{ROD:} Instituído pela Resolução
+    nº~35/2016/\allowbreak CS/\allowbreak IFS e alterado pelas Resoluções
+    nº~43/2017, 23/2019, 42/2019 e 67/2021/\allowbreak CS/\allowbreak IFS,
+    define requisitos de elegibilidade, prazos e vedações \cite{ifs2016rod};\par}
     \item \textbf{Calendário Acadêmico Oficial da Graduação:} Documento
     semestral que fixa as datas limite de protocolo ordinário, adotando-se neste
     estudo os registros dos períodos 2026.1 e 2026.2 do \textit{Campus} Lagarto.
@@ -157,16 +153,17 @@ de fontes documentais e técnicas:
     digital em Folha Única A4;
     \item \textbf{Especificações Técnicas Abertas:} Estudo do \textit{Model
     Context Protocol} \cite{mcp2024spec}, do transporte \textit{Streamable
-    HTTP}, da extensão MCP Apps (SEP-1865), de critérios selecionados da WCAG
-    2.2 Nível AA e da SDK \texttt{@google/\allowbreak genai}.
+    HTTP}, da extensão MCP Apps (\textit{Specification Enhancement Proposal 1865},
+    SEP-1865), de critérios selecionados das \textit{Web Content Accessibility
+    Guidelines} (WCAG) 2.2 Nível AA e da SDK \texttt{@google/\allowbreak genai}.
 \end{enumerate}
 
 Com base nessas fontes e no princípio de fronteiras de escopo de
 \textcite{wiegers2013}, fixaram-se cinco exclusões explícitas (\texttt{OUT-01} a
 \texttt{OUT-05}). Ficaram fora da versão avaliada: (\texttt{OUT-01}) segunda
-chamada e leitura óptica (OCR) ou perícia em atestados; (\texttt{OUT-02})
-equivalência automatizada de ementas externas; e (\texttt{OUT-03}) protocolo
-automático no SUAP. Excluíram-se também (\texttt{OUT-04}) alterações
+chamada e OCR ou perícia em atestados; (\texttt{OUT-02}) equivalência
+automatizada de ementas externas; e (\texttt{OUT-03}) protocolo automático no
+SUAP. Excluíram-se também (\texttt{OUT-04}) alterações
 curriculares fora da competência da CRE e (\texttt{OUT-05}) consulta em tempo
 real ao SIPAC ou a feriados municipais não expostos na API do SUAP.
 
@@ -314,10 +311,9 @@ Matrícula e Exame de Proficiência, formulam-se as hipóteses de trabalho:
     \item \textbf{Hipótese Alternativa Principal ($H_1$):} A condição integrada
     ($C_4$) alcança conformidade documental final média superior à linha de
     base sem ferramentas de consulta ($C_1$) e às condições parciais
-    ($C_2$ e $C_3$), evidenciando ganho conjunto positivo e redução
-    substancial das falhas críticas (TFC), enquanto as condições sem
-    contexto discente ($C_1$ e $C_2$) preservam abstenção segura
-    mensurada pela TDP:
+    ($C_2$ e $C_3$), evidenciando ganho conjunto positivo e redução substancial
+    da TFC, enquanto as condições sem contexto discente ($C_1$ e $C_2$)
+    preservam abstenção segura mensurada pela TDP:
     \begin{equation}
     \label{eq:h1}
     H_1: \overline{\text{TCD}}_{\text{final}}(\text{C4}) > \max\big(\overline{\text{TCD}}_{\text{final}}(\text{C1}),\, \overline{\text{TCD}}_{\text{final}}(\text{C2}),\, \overline{\text{TCD}}_{\text{final}}(\text{C3})\big)
@@ -382,8 +378,8 @@ A execução da pesquisa adotou uma arquitetura dual para separar demonstração
 interativa e rigor experimental. No ambiente interativo (\textit{Teste~1}), o
 servidor MCP opera localmente em \textit{Streamable HTTP} com ponte
 \textit{STDIO} no cliente Claude Desktop e renderiza a Folha Única A4 via MCP
-Apps (SEP-1865) sob revisão HITL. A conectividade real com a API do SUAP foi
-validada nesse ambiente por autenticação JWT com a conta institucional do
+Apps sob revisão HITL. A conectividade real com a API do SUAP foi
+validada nesse ambiente por autenticação \textit{JSON Web Token} (JWT) com a conta institucional do
 pesquisador. Na bancada experimental (\textit{Testes~2 e~3}), o executor
 \texttt{runner-\allowbreak tcd.ts} instancia o \texttt{Scenario\allowbreak
 Manager\allowbreak Service}, os provedores sintéticos e os contratos Zod para
@@ -503,8 +499,7 @@ mesma forma, métricas automatizadas de avaliação de RAG como o framework RAGA
 incompleto que ainda assim autorize pedido ilegal. Diante dessa lacuna e da
 necessidade de oráculos especificados por domínio \cite{barr2015oracle},
 operacionalizou-se um instrumento próprio composto por quatro critérios binários
-documentais agregados em dois níveis, complementado pelas taxas de detecção de
-pendência (TDP) e de falha crítica (TFC).
+documentais agregados em dois níveis, complementado pela TDP e pela TFC.
 
 Na avaliação de cada minuta $i$ submetida nos cinco blocos estruturados
 ($D_1$ a $D_5$), calcula-se inicialmente a parcela bruta de conformidade,
@@ -653,7 +648,7 @@ da base normativa (\texttt{rodRegras.\allowbreak json}), das fixtures
 (\texttt{fixtures-tcd-v0.2.json}) e do executor (\texttt{runner-tcd.ts}),
 seguida pela calibração no Estudo Piloto (\textit{Teste~2}, $N = 8$). As duas
 finais executaram a coleta sistemática principal (\textit{Teste~3},
-$17 \times 4 \times 3 = 204$ ensaios com controle de RPM e \textit{checkpoint})
+$17 \times 4 \times 3 = 204$ ensaios com controle de requisições por minuto (RPM) e \textit{checkpoint})
 e a aplicação do oráculo congelado com auditoria forense.
 
 \subsection{Modelo híbrido em dois estágios, estudo piloto e seleção do modelo}
@@ -734,9 +729,8 @@ a $C_4$):
     $\text{TCD}_{\text{parcial}}$ e $\text{TCD}_{\text{final}}$;
     \item Proporção percentual de acertos desagregada por critério individual
     ($K_{\text{id}}$, $K_{\text{class}}$, $K_{\text{restr}}$ e $K_{\text{just}}$);
-    \item Frequência relativa da Taxa de Detecção de Pendência (TDP, apurada
-    especificamente nas condições $C_1$ e $C_2$ onde $D = 0$) e da Taxa de Falha
-    Crítica (TFC por condição);
+    \item Frequência relativa da TDP (apurada especificamente nas condições $C_1$
+    e $C_2$ onde $D = 0$) e da TFC (por condição);
     \item Estratificação comparativa das métricas por categoria de requerimento
     (Trancamento de Matrícula, $n = 30$ por condição, versus Exame de
     Proficiência, $n = 21$ por condição);
@@ -750,8 +744,9 @@ a $C_4$):
 \end{itemize}
 
 Optou-se por não aplicar testes inferenciais paramétricos de variância
-populacional (como ANOVA de medidas repetidas ou testes de normalidade e
-esfericidade), pois os 17 casos não representam uma amostra aleatória contínua
+populacional (como Análise de Variância, ANOVA, de medidas repetidas ou testes de
+normalidade e esfericidade), pois os 17 casos não representam uma amostra
+aleatória contínua
 de uma população estatística, mas uma matriz normativa determinística construída
 intencionalmente para testar regras específicas do ROD com escores discretos.
 Como complemento inferencial adequado a esse delineamento pareado,
@@ -881,8 +876,8 @@ determinística pelo autor. No \textit{software}, aplicaram-se tipagem estrita e
 TypeScript/Zod e as suítes automatizadas \texttt{test:pipeline} e
 \texttt{test:suap-real}. Na monografia, empregaram-se dois subprodutos de
 autoria própria: o template LaTeX de organização do projeto (com o comando
-\texttt{make check} para verificação de compilação, referências e formatação
-ABNT) e o servidor \texttt{mcp-\allowbreak gdocs-\allowbreak latex} para
+\texttt{make check} para verificação de compilação, referências e formatação no
+padrão da Associação Brasileira de Normas Técnicas, ABNT) e o servidor \texttt{mcp-\allowbreak gdocs-\allowbreak latex} para
 sincronização durante revisões com a orientação. A análise do ROD, a
 rubrica, os 17 casos sintéticos e os 204 ensaios foram conferidos integralmente
 frente às fontes primárias e aos logs brutos. Assim, a autoria e a
