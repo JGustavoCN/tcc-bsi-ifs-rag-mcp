@@ -81,7 +81,7 @@ modalidades complementares:
 \label{sec:contexto}
 % ------------------------------------------------------------------
 
-O estudo situa-se no IFS, \textit{Campus} Lagarto, tomando como referência os
+O estudo situa-se no IFS, Campus Lagarto, tomando como referência os
 requerimentos acadêmicos do Bacharelado em Sistemas de Informação (BSI). Nesse
 ambiente, a CRE intermedia a recepção e a conferência preliminar dos pedidos,
 cuja análise articula três fontes institucionais:
@@ -95,7 +95,7 @@ cuja análise articula três fontes institucionais:
     define requisitos de elegibilidade, prazos e vedações \cite{ifs2016rod};\par}
     \item \textbf{Calendário Acadêmico Oficial da Graduação:} Documento
     semestral que fixa as datas limite de protocolo ordinário, adotando-se neste
-    estudo os registros dos períodos 2026.1 e 2026.2 do \textit{Campus} Lagarto.
+    estudo os registros dos períodos 2026.1 e 2026.2 do Campus Lagarto.
 \end{enumerate}
 
 A delimitação do recorte baseou-se nessas fontes formais e nos contatos
@@ -150,7 +150,7 @@ de fontes documentais e técnicas:
     Integrado de Patrimônio, Administração e Contratos (SIPAC);
     \item \textbf{Análise do Formulário Oficial da CRE:} Levantamento
     estrutural do requerimento impresso da secretaria para subsidiar o leiaute
-    digital em Folha Única A4;
+    digital em folha única A4;
     \item \textbf{Especificações Técnicas Abertas:} Estudo do \textit{Model
     Context Protocol} \cite{mcp2024spec}, do transporte \textit{Streamable
     HTTP}, da extensão MCP Apps (\textit{Specification Enhancement Proposal 1865},
@@ -242,7 +242,7 @@ O arranjo manipula dois fatores independentes binários:
 \begin{itemize}
     \item \textbf{Fator N (Contexto Normativo-Temporal):} Disponibilidade
     simultânea das ferramentas de consulta aos dispositivos do ROD e às datas do
-    Calendário Acadêmico Oficial do \textit{Campus} Lagarto. Assume nível 0
+    Calendário Acadêmico Oficial do Campus Lagarto. Assume nível 0
     (ausente) ou nível 1 (presente). Como ambas as fontes são ativadas em
     conjunto sob o mesmo fator, as conclusões empíricas associadas a $N$
     referem-se ao pacote normativo-temporal integrado;
@@ -382,7 +382,7 @@ toda a bancada:
 A execução da pesquisa adotou uma arquitetura dual para separar demonstração
 interativa e rigor experimental. No ambiente interativo (\textit{Teste~1}), o
 servidor MCP opera localmente em \textit{Streamable HTTP} com ponte
-\textit{STDIO} no cliente Claude Desktop e renderiza a Folha Única A4 via MCP
+\textit{STDIO} no cliente Claude Desktop e renderiza a folha única A4 via MCP
 Apps sob revisão HITL. A conectividade real com a API do SUAP foi
 validada nesse ambiente por autenticação \textit{JSON Web Token} (JWT) com a conta institucional do
 pesquisador. Na bancada experimental (\textit{Testes~2 e~3}), o executor
@@ -619,7 +619,7 @@ implementadas na função avaliadora
 \subsection{Cegamento no estudo piloto e avaliação na coleta principal}
 \label{sec:cegamento}
 
-{\sloppy No Estudo Piloto ($N = 8$), cada minuta foi renderizada em Folha Única A4 da CRE
+{\sloppy No Estudo Piloto ($N = 8$), cada minuta foi renderizada em folha única A4 da CRE
 com código neutro (\texttt{DOC-P01.pdf} a \texttt{DOC-P08.pdf}), sem indicar
 condição ou caso de teste. A correspondência permaneceu isolada no arquivo
 \texttt{mapa-\allowbreak cegamento.json}. Após a calibração no piloto
@@ -676,7 +676,7 @@ No Estágio~1 (\textit{Teste~2}, $N = 8$), dois casos contrastantes,
     visou viabilizar as cerca de 410 a 550 chamadas HTTP da coleta principal a
     custo zero;
     \item {\sloppy\textbf{Calibração Cega do Oráculo:} Confrontar a pontuação
-    cega do autor sobre os oito PDFs em Folha Única A4 (\texttt{DOC-\allowbreak
+    cega do autor sobre os oito PDFs em folha única A4 (\texttt{DOC-\allowbreak
     P01.pdf} a \texttt{DOC-\allowbreak P08.pdf}), persistida em
     \texttt{avaliacao-\allowbreak humana-\allowbreak piloto.json} via
     \texttt{painel-\allowbreak avaliacao-\allowbreak piloto.html} (gerado por
@@ -747,10 +747,11 @@ a $C_4$):
     \item Estabilidade intra-célula entre as três repetições ($k = 3$) nas 68
     células caso-condição ($17 \times 4$), aferindo a consistência estocástica da
     execução;
-    \item Os seis contrastes fatoriais pareados sobre as médias por caso
-    ($C_2 - C_1$, $C_4 - C_3$, $C_3 - C_1$, $C_4 - C_2$, $C_4 - C_1$ e a
-    interação $N \times D$), além de médias e desvios-padrão de consumo de
-    tokens, latência e aderência à invocação de ferramentas.
+    \item Os contrastes fatoriais pareados sobre as médias por caso
+    ($C_2 - C_1$, $C_4 - C_3$, $C_3 - C_1$, $C_4 - C_2$, $C_4 - C_1$,
+    $C_3 - C_2$ e a interação $N \times D$), além de médias de consumo de tokens
+    e turnos, médias e desvios-padrão de latência e aderência à invocação de
+    ferramentas.
 \end{itemize}
 
 Optou-se por não aplicar testes inferenciais paramétricos de variância
@@ -810,7 +811,7 @@ respectivas medidas de controle:
 
     \item \textbf{Validade Externa:} Os resultados restringem-se ao conjunto
     fechado dos 17 casos sintéticos, às disposições do ROD do IFS, ao registro
-    congelado do calendário do \textit{Campus} Lagarto e ao modelo invariante
+    congelado do calendário do Campus Lagarto e ao modelo invariante
     \texttt{gemini-\allowbreak 3.5-\allowbreak flash-\allowbreak lite}. A
     transposição para outras instituições, regulamentos de pós-graduação ou
     modelos de outra escala requer replicação em novo recorte experimental;

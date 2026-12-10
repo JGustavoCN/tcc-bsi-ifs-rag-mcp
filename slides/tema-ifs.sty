@@ -8,13 +8,13 @@
 \RequirePackage{booktabs}
 
 % Paleta Institucional do IFS (Verde + Grafite + Neutros Sóbrios)
-\definecolor{IFSVerde}{HTML}{006B3F}
-\definecolor{IFSVerdeClaro}{HTML}{10B981}
-\definecolor{IFSVerdeSuave}{HTML}{ECFDF5}
+\definecolor{IFSVerde}{HTML}{359830}
+\definecolor{IFSVerdeClaro}{HTML}{72B96D}
+\definecolor{IFSVerdeSuave}{HTML}{EFF8EE}
 \definecolor{IFSGrafite}{HTML}{0F172A}
 \definecolor{IFSCinzaTexto}{HTML}{334155}
 \definecolor{IFSCinzaClaro}{HTML}{E2E8F0}
-\definecolor{IFSVermelho}{HTML}{B91C1C}
+\definecolor{IFSVermelho}{HTML}{C90C0F}
 \definecolor{IFSFundo}{HTML}{FFFFFF}
 
 % Base limpa sem poluição visual
@@ -46,6 +46,7 @@
 \setbeamerfont{framesubtitle}{size=\small, series=\mdseries}
 \setbeamerfont{block title}{size=\normalsize, series=\bfseries}
 \setbeamerfont{footline}{size=\scriptsize}
+\setlength{\emergencystretch}{3pt}
 \setbeamerfont{bibliography item}{size=\footnotesize}
 \setbeamerfont{bibliography entry author}{size=\footnotesize}
 \setbeamerfont{bibliography entry title}{size=\footnotesize}
@@ -56,6 +57,7 @@
 \setbeamertemplate{itemize item}{\raisebox{0.15ex}{\tikz\fill[IFSVerde] (0,0) circle (2pt);}}
 \setbeamertemplate{itemize subitem}{\raisebox{0.2ex}{\tikz\draw[IFSVerdeClaro, thick] (0,0) circle (1.8pt);}}
 \setbeamertemplate{enumerate item}{\textbf{\color{IFSVerde}\insertenumlabel.}}
+\setlength{\itemsep}{0.2em}
 
 % Blocos sóbrios (sem sombras 3D pesadas)
 \setbeamercolor{block title}{fg=IFSVerde, bg=IFSVerdeSuave}
@@ -67,19 +69,20 @@
 \setbeamertemplate{blocks}[rounded][shadow=false]
 
 % Margens confortáveis em 16:9
-\setbeamersize{text margin left=1.0cm, text margin right=1.0cm}
+\setbeamersize{text margin left=1.25cm, text margin right=1.25cm}
 
 % Cabeçalho de cada slide (Frametitle com faixa institucional e linha divisória)
 \setbeamertemplate{frametitle}{%
+  \vspace*{0.90cm}%
   \nointerlineskip%
-  \begin{beamercolorbox}[wd=\paperwidth, sep=0pt, leftskip=1.0cm, rightskip=1.0cm]{frametitle}%
+  \begin{beamercolorbox}[wd=\paperwidth, sep=0pt, leftskip=1.25cm, rightskip=1.25cm]{frametitle}%
     \vspace*{0.22cm}%
     {\usebeamerfont{frametitle}\insertframetitle\par}%
     \ifx\insertframesubtitle\@empty\else%
-      \vspace{2pt}%
+      \vspace{4pt}%
       {\usebeamerfont{framesubtitle}\color{IFSCinzaTexto}\insertframesubtitle\par}%
     \fi%
-    \vspace*{0.16cm}%
+    \vspace*{0.22cm}%
   \end{beamercolorbox}%
   \nointerlineskip%
   \begin{beamercolorbox}[wd=\paperwidth, ht=2pt, dp=0pt]{frametitle}%
@@ -124,6 +127,7 @@
         \hfill\ififsrefs\textbf{\color{IFSVerde}Referências}\else\textbf{\color{IFSVerde}Backup~B\insertframenumber}\fi%
       \end{beamercolorbox}%
     }%
+      \vspace*{0.8cm}%
   \else\ifnum\theframenumber>1\relax%
     \leavevmode%
     \hbox{\begin{tikzpicture}%
@@ -137,12 +141,13 @@
         \color{IFSCinzaTexto}\insertshortauthor%
       \end{beamercolorbox}%
       \begin{beamercolorbox}[wd=0.47\paperwidth, ht=0.38cm, dp=0.14cm, center]{footline}%
-        \color{IFSCinzaTexto}\insertshorttitle%
+        \color{IFSCinzaTexto}IFS · Campus Lagarto · BSI%
       \end{beamercolorbox}%
       \begin{beamercolorbox}[wd=0.15\paperwidth, ht=0.38cm, dp=0.14cm, rightskip=1.0cm]{footline}%
         \hfill\textbf{\color{IFSVerde}\insertframenumber}\color{IFSCinzaTexto}\,/\,\ifsmainframenumber%
       \end{beamercolorbox}%
     }%
+      \vspace*{0.8cm}%
   \fi\fi%
 }
 
@@ -157,12 +162,13 @@
     \fill[IFSVerde, opacity=0.22] ([xshift=-4.2cm]current page.north east) -- (current page.north east) -- ([yshift=-4.2cm]current page.north east) -- cycle;
     \fill[IFSVerdeClaro, opacity=0.14] ([xshift=-2.4cm]current page.north east) -- (current page.north east) -- ([yshift=-2.4cm]current page.north east) -- cycle;
   \end{tikzpicture}%
-  \vspace{0.15cm}%
+  \vspace*{0.72cm}%
+  \setlength{\columnsep}{0pt}%
   \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.76\textwidth}
+    \begin{column}{0.72\textwidth}
       {\footnotesize\bfseries\color{IFSVerdeClaro}\insertinstitute\par}%
       \vspace{0.35cm}%
-      {\usebeamerfont{title}\raggedright\color{IFSFundo}\inserttitle\par}%
+      {\large\bfseries\raggedright\color{IFSFundo}\inserttitle\par}%
       \ifx\insertsubtitle\@empty\else%
         \vspace{0.20cm}%
         {\usebeamerfont{subtitle}\raggedright\color{IFSCinzaClaro}\insertsubtitle\par}%
@@ -176,18 +182,19 @@
       \vspace{0.18cm}%
       {\small\color{IFSCinzaClaro}\insertdate\par}%
     \end{column}
-    \begin{column}{0.22\textwidth}
+    \begin{column}{0.28\textwidth}
       \centering
-      \IfFileExists{../src/logo_ifs.png}{%
+      \IfFileExists{../resources/institucional/identidade-visual/IFS-horizontal-01.png}{%
         \vspace{0.15cm}%
         \begin{tikzpicture}
-          \node[fill=white, rounded corners=6pt, inner sep=8pt] {%
-            \includegraphics[width=0.78\linewidth]{../src/logo_ifs.png}%
+          \node[fill=white, rounded corners=6pt, inner sep=6pt] {%
+            \includegraphics[width=0.84\linewidth]{../resources/institucional/identidade-visual/IFS-horizontal-01.png}%
           };
         \end{tikzpicture}%
       }{}%
     \end{column}
   \end{columns}%
+  \vfill%
 }
 
 % Slide de divisão automática de seção (opcional via \AtBeginSection)

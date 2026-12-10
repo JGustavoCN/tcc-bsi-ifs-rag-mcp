@@ -8,7 +8,7 @@
 
 Este capítulo descreve a engenharia de software e a construção do artefato
 computacional proposto para apoiar requerimentos acadêmicos no IFS,
-\textit{Campus} Lagarto. Em alinhamento ao Capítulo~\ref{cap:metodologia}, a
+Campus Lagarto. Em alinhamento ao Capítulo~\ref{cap:metodologia}, a
 solução materializa uma arquitetura baseada no MCP e em \textit{MCP Apps} sob
 supervisão humana obrigatória.
 
@@ -19,7 +19,7 @@ camadas e operação dual (Seção~\ref{sec:arquitetura_sistema}) e as decisões
 arquiteturais com seus \textit{trade-offs} (Seção~\ref{sec:adrs}). Na sequência,
 detalham-se a implementação do servidor e contratos tipados
 (Seção~\ref{sec:componentes}), a modelagem normativa do ROD
-(Seção~\ref{sec:modelagem_regras}), a interface em Folha Única A4 com fluxo HITL
+(Seção~\ref{sec:modelagem_regras}), a interface em folha única A4 com fluxo HITL
 (Seção~\ref{sec:interface_hitl}) e a validação técnica com rastreabilidade
 (Seção~\ref{sec:validacao_tecnica}).
 
@@ -35,7 +35,7 @@ Em vez de depender apenas da memória paramétrica de um LLM, o projeto separa
 responsabilidades. O modelo realiza de modo probabilístico a interpretação do
 pedido, a orquestração de chamadas e a redação da minuta. Em paralelo, os
 provedores MCP recuperam deterministicamente dados do SUAP \cite{ifs2026suap},
-regras do ROD \cite{ifs2016rod} e prazos letivos, submetendo a Folha Única A4 à
+regras do ROD \cite{ifs2016rod} e prazos letivos, submetendo a folha única A4 à
 revisão HITL antes da exportação em JSON e PDF.
 
 A engenharia seguiu uma trajetória iterativa de redução de risco em quatro
@@ -46,7 +46,7 @@ o paradigma \textit{stateless} (\texttt{2026-07-28}) motivou a migração para
 TypeScript com \texttt{mcp-use v2}, unificando servidor, Zod e interface React.
 
 Na terceira etapa, adotaram-se a base JSON do ROD em Dupla Camada Semântica, a
-Folha Única A4 acessível e o protocolo HITL em três intenções. Por fim, a etapa
+folha única A4 acessível e o protocolo HITL em três intenções. Por fim, a etapa
 de consolidação validou ao vivo a integração ao SUAP real e o fluxo no Claude
 Desktop, acompanhados pela bancada automatizada (\texttt{runner-tcd.ts}) e pelo
 congelamento de versões em repositório Git.
@@ -88,7 +88,7 @@ os cinco requisitos do núcleo normativo e documental (\texttt{Alta-TCD}).
 \texttt{RF-02} & Recuperação Normativa do ROD & \textbf{Quando} solicitada consulta normativa, o sistema \textbf{deve} recuperar regras do ROD com artigo literal, explicação operacional, parâmetros estruturados e indicação explícita de dispositivo revogado (\texttt{ROD-PROF-07}). & Implem. \\
 \texttt{RF-03} & Validação Temporal Paramétrica & \textbf{Quando} solicitada verificação de tempestividade, o sistema \textbf{deve} obter os marcos do Campus Lagarto para o semestre aplicável, calcular a diferença em dias frente à referência e classificar segundo \texttt{RN-TEMP-01}. & Implem. \\
 \texttt{RF-04} & Auditoria e Emissão da Minuta & \textbf{Quando} acionada a geração do requerimento, o sistema \textbf{deve} verificar os cinco blocos informacionais previstos para a minuta (identificação, enquadramento, dispositivos, fundamentação e parecer, detalhados na Seção~\ref{sec:contratos_zod}), redigir o pedido na perspectiva do requerente, registrar parecer opinativo preliminar e retornar saída dual. & Implem. \\
-\texttt{RF-05} & Exportação A4 e Registro & \textbf{Quando} concluída a minuta estruturada, o sistema \textbf{deve} gerar Folha Única A4 oficial da CRE com persistência em JSON e PDF e registrar trilha estruturada de execução para auditoria. & Implem. \\
+\texttt{RF-05} & Exportação A4 e Registro & \textbf{Quando} concluída a minuta estruturada, o sistema \textbf{deve} gerar folha única A4 oficial da CRE com persistência em JSON e PDF e registrar trilha estruturada de execução para auditoria. & Implem. \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026), adaptado de \textcite{wiegers2013}.}
@@ -111,10 +111,10 @@ três planejados para evolução pós-TCC (\texttt{Média-FUT}).
 \texttt{RF-06} & Triagem Dialógica Proativa & \textbf{Se} o pedido interativo omitir modalidade, componente ou justificativa fática necessária ao enquadramento (\texttt{ROD-TRANC-06}), o sistema \textbf{deve} formular perguntas objetivas antes da emissão conclusiva. & \texttt{Alta-PROT} & Implem. \\
 \texttt{RF-07} & Painel A4 e Download & \textbf{Quando} gerada a minuta em cliente compatível, o sistema \textbf{deve} exibir o formulário A4 da CRE com critérios auditados, controles de ampliação e exportação do PDF sincronizada com o servidor. & \texttt{Alta-PROT} & Implem. \\
 \texttt{RF-08} & Supervisão Humana & \textbf{Enquanto} a minuta estiver aberta no painel visual, o sistema \textbf{deve} permitir aprovação ou escolha entre três intenções de retorno (retificação, dúvida normativa ou explicação), mantendo o modelo sincronizado. & \texttt{Alta-PROT} & Implem. \\
-\texttt{RF-09} & Operação Dual e Roteiro & \textbf{Antes} de inicializar o servidor, o sistema \textbf{deve} permitir alternar entre base simulada e SUAP real via JWT com contratos idênticos, além de prover roteiro demonstrativo no cliente. & \texttt{Alta-PROT} & Implem. \\
-\texttt{RF-10} & Expansão de Rotas SUAP & \textbf{Em} evoluções futuras, o sistema \textbf{deve} incorporar ferramentas às demais rotas discentes para simulador de aprovação, auditor de atividades complementares e recomendador de matrícula. & \texttt{Média-FUT} & Planej. \\
-\texttt{RF-11} & RAG Multi-Documento & \textbf{Em} evoluções futuras, o sistema \textbf{deve} ampliar a base normativa para consultas cruzadas sobre o ROD integral, Projetos Pedagógicos de Curso (PPCs), estágios e editais. & \texttt{Média-FUT} & Planej. \\
-\texttt{RF-12} & Cache e Multi-Campus & \textbf{Em} evoluções futuras, o sistema \textbf{deve} persistir \textit{snapshots} locais (\textit{Stale-While-Revalidate}) para contingência e selecionar calendários por campus do IFS. & \texttt{Média-FUT} & Planej. \\
+\texttt{RF-09} & Operação Dual e Roteiro & \textbf{Quando} o servidor for inicializado, o sistema \textbf{deve} permitir alternar entre base simulada e SUAP real via JWT com contratos idênticos, além de prover roteiro demonstrativo no cliente. & \texttt{Alta-PROT} & Implem. \\
+\texttt{RF-10} & Expansão de Rotas SUAP & \textbf{Onde} as rotas acadêmicas estendidas do SUAP forem habilitadas, o sistema \textbf{deve} incorporar ferramentas para simulador de aprovação, auditor de atividades complementares e recomendador de matrícula. & \texttt{Média-FUT} & Planej. \\
+\texttt{RF-11} & RAG Multi-Documento & \textbf{Onde} a consulta normativa multi-documento for habilitada, o sistema \textbf{deve} ampliar a base para buscas cruzadas sobre o ROD integral, Projetos Pedagógicos de Curso (PPCs), estágios e editais. & \texttt{Média-FUT} & Planej. \\
+\texttt{RF-12} & Cache e Multicampus & \textbf{Onde} a operação multicampus e de contingência for habilitada, o sistema \textbf{deve} persistir \textit{snapshots} locais (\textit{Stale-While-Revalidate}) e selecionar calendários por campus do IFS. & \texttt{Média-FUT} & Planej. \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026), adaptado de \textcite{wiegers2013}.}
@@ -147,26 +147,27 @@ minimização de dados alinhadas à LGPD (Lei nº~13.709/2018)
 \texttt{RNF-03} adota critérios selecionados da WCAG 2.2 Nível AA
 \cite{w3c2023wcag22}, reservando auditoria completa com leitores de tela a
 trabalhos futuros. A Tabela~\ref{tab:rnf_qualidade} consolida esses requisitos
-em formato \textit{Planguage} \cite{wiegers2013}.
+em formato \textit{Planguage} \cite{wiegers2013}, onde o \texttt{ID} atua como
+\textit{TAG} e a declaração expressa o campo \textit{AMBITION}.
 
 \begin{table}[!htbp]
 \centering
 \caption{Requisitos não funcionais segundo a Tabela 14-1 e notação \textit{Planguage}}
 \label{tab:rnf_qualidade}
-\footnotesize
+\scriptsize
 \renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.25cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.65cm} >{\raggedright\arraybackslash}p{1.95cm}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.65cm} >{\raggedright\arraybackslash}p{3.25cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{1.8cm}@{}}
 \toprule
-\textbf{ID} & \textbf{Atributo} & \textbf{Declaração do Requisito} & \textbf{Métrica e Meta de Projeto (\textit{Scale / Goal})} & \textbf{Faixa} \\
+\textbf{ID} & \textbf{Atributo} & \textbf{Declaração (\textit{Ambition})} & \textbf{Especificação \textit{Planguage} (\textit{Scale / Goal / Meter / Fail})} & \textbf{Faixa} \\
 \midrule
-\texttt{RNF-01} & Segurança (\textit{Safety}) & Evitar parecer favorável diante de impedimento ou intempestividade e exigir revisão discente. & Meta: zero falhas críticas em Trancamento ($C_4$); parecer opinativo em 100\% das minutas. & \texttt{Alta-TCD} \\
-\texttt{RNF-02} & Integridade (\textit{Integrity}) & Manter consistência entre dados discentes, ROD, pedido e folha A4 da CRE. & Zero erros Zod, 32/32 critérios e 16/16 flags no piloto ($N=8$) e 1 página A4. & \texttt{Alta-TCD} \\
-\texttt{RNF-03} & Usabilidade (\textit{Usability}) & Adotar critérios da WCAG 2.2 AA (contraste, alvos táteis, teclado) sem emojis. & Contraste $\geq$ 4,5:1, alvos $\geq$ 44 px, teclado completo, 0 emojis e 3 intenções HITL. & \texttt{Alta-PROT} \\
-\texttt{RNF-04} & Seg. da Info. (\textit{Security}) & Reduzir exposição via máscara de CPF, JWT no \texttt{.env} e CSP na view. & Zero ocorrências de CPF integral, senha ou token em envelopes, logs ou repositório. & \texttt{Alta-TCD} \\
-\texttt{RNF-05} & Robustez (\textit{Robustness}) & Aplicar \textit{timeout}, renovar JWT em 401, isolar falhas e prover \textit{fallback} temporal. & Timeout de 15 s, ponte até 20 s e zero mistura entre modo real e simulado. & \texttt{Alta-PROT} \\
-\texttt{RNF-06} & Desempenho (\textit{Performance}) & Responder consultas locais rapidamente com cache de 30 s nas chamadas ao SUAP. & Ferramentas locais $<$ 200 ms, primeira carga SUAP $<$ 2.000 ms e cache $<$ 200 ms. & \texttt{Alta-PROT} \\
-\texttt{RNF-07} & Interoperabilidade & Aderir ao contrato MCP (\textit{Streamable HTTP} + \textit{STDIO}), \texttt{SEP-1865} e API SUAP. & Reconhecimento das 4 ferramentas, 1 view e 1 prompt, com paridade real/simulado. & \texttt{Alta-PROT} \\
-\texttt{RNF-08} & Portabilidade (\textit{Portability}) & Empacotar a interface em \textit{bundle} estático \textit{inline} sem CDNs externas. & Zero dependências remotas após build \texttt{-{}-inline} em Node.js ($\geq$ 22.22). & \texttt{Alta-PROT} \\
+\texttt{RNF-01} & Segurança (\textit{Safety}) & Evitar parecer favorável diante de impedimento ou intempestividade e exigir revisão discente. & \textbf{Goal:} 0 falhas críticas em Trancamento ($C_4$); 100\% opinativo. \textbf{Meter:} bancada $N=204$ e fluxo A4. \textbf{Fail:} falso deferimento em $C_4$ ou omissão opinativa. & \texttt{Alta-TCD} \\
+\texttt{RNF-02} & Integridade (\textit{Integrity}) & Manter consistência entre dados discentes, ROD, pedido e folha A4 da CRE. & \textbf{Goal:} 0 erros Zod, 32/32 e 16/16 no piloto ($N=8$), 1 pág.\ A4. \textbf{Meter:} \texttt{typecheck}, \texttt{test:pipeline} e $N=8$/$204$. \textbf{Fail:} quebra de contrato, regra revogada ativa ou A4 $>1$ pág. & \texttt{Alta-TCD} \\
+\texttt{RNF-03} & Usabilidade (\textit{Usability}) & Adotar critérios da WCAG 2.2 AA (contraste, alvos táteis, teclado) sem emojis. & \textbf{Goal:} contraste $\geq 4{,}5$:1, alvos $\geq 44$~px, teclado, 0 emojis. \textbf{Meter:} revisão React/CSS e PDFs do piloto. \textbf{Fail:} falha de teclado, contraste ou emoji no PDF. & \texttt{Alta-PROT} \\
+\texttt{RNF-04} & Seg. da Info. (\textit{Security}) & Reduzir exposição via máscara de CPF, JWT no \texttt{.env} e CSP na view. & \textbf{Goal:} 0 exposições de CPF, senha ou token. \textbf{Meter:} \texttt{git grep} e artefatos do \textit{Teste~1}. \textbf{Fail:} token, senha ou dado pessoal sem máscara. & \texttt{Alta-TCD} \\
+\texttt{RNF-05} & Robustez (\textit{Robustness}) & Aplicar \textit{timeout}, renovar JWT em 401, isolar falhas e prover \textit{fallback} temporal. & \textbf{Goal:} \textit{timeout} 15~s, ponte até 20~s, 0 mistura real/simulado. \textbf{Meter:} \texttt{test:suap-real} e ponte STDIO. \textbf{Fail:} queda HTTP ou troca silenciosa real/mock. & \texttt{Alta-PROT} \\
+\texttt{RNF-06} & Desempenho (\textit{Performance}) & Responder consultas locais rapidamente com cache de 30~s nas chamadas ao SUAP. & \textbf{Goal:} local $< 200$~ms, SUAP $< 2.000$~ms, cache $< 200$~ms. \textbf{Meter:} logs do servidor no \textit{Teste~1}. \textbf{Fail:} violação reiterada de 15~s ou $> 500$~ms locais. & \texttt{Alta-PROT} \\
+\texttt{RNF-07} & Interoperabilidade & Aderir ao contrato MCP (\textit{Streamable HTTP} + \textit{STDIO}), \texttt{SEP-1865} e API SUAP. & \textbf{Goal:} 4 ferramentas, 1 view e 1 prompt com paridade real/mock. \textbf{Meter:} \textit{handshake} Claude Desktop/Inspector e SUAP. \textbf{Fail:} rejeição JSON-RPC ou divergência real/mock. & \texttt{Alta-PROT} \\
+\texttt{RNF-08} & Portabilidade (\textit{Portability}) & Empacotar a interface em \textit{bundle} estático \textit{inline} sem CDNs externas. & \textbf{Goal:} 0 dependências remotas após build \texttt{-{}-inline} (Node $\geq 22.22$). \textbf{Meter:} build \texttt{-{}-inline} sob CSP restritiva. \textbf{Fail:} bloqueio de rede ou violação de CSP. & \texttt{Alta-PROT} \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026), com base em \textcite{wiegers2013}.}
@@ -196,7 +197,7 @@ fluxo de dados entre essas camadas.
 
 {\sloppy Na camada superior da Figura~\ref{fig:diagrama_arquitetura}, o cliente hospedeiro
 (Claude Desktop) concentra o diálogo, a orquestração do modelo e o
-\textit{iframe sandboxed} que renderiza a Folha Única A4 via \textit{MCP Apps}
+\textit{iframe sandboxed} que renderiza a folha única A4 via \textit{MCP Apps}
 (\texttt{SEP-1865}). Na camada intermediária, o servidor \texttt{tcc-server}
 opera sobre Node.js ($\geq 22.22.2$) e TypeScript com \texttt{mcp-use}
 (\texttt{2.5.2}) em modo \textit{stateless} (\texttt{legacy: "stateless"})
@@ -278,7 +279,7 @@ escolhas pelos respectivos eixos temáticos.
 1. Plataforma, MCP e Stack & 7 & \texttt{D-001} a \texttt{D-003}, \texttt{D-009}, \texttt{D-010}, \texttt{D-015}, \texttt{D-020} & Arquitetura \textit{stateless}, TypeScript, \texttt{mcp-use v2}, Claude Desktop, envelopes tipados e dependências enxutas. \\
 2. Integração SUAP e Personas & 5 & \texttt{D-006}, \texttt{D-012} a \texttt{D-014}, \texttt{D-019} & Personas sintéticas, ferramenta única agregadora, tratamento de lacunas, modo dual JWT e cache futuro. \\
 3. Conhecimento ROD e Prazos & 5 & \texttt{D-005}, \texttt{D-016} a \texttt{D-018}, \texttt{D-029} & Base JSON em Dupla Camada Semântica, cruzamento curricular sem RAG de PPC, calendário via API e atualizações do ROD. \\
-4. Interface, A4 e HITL & 11 & \texttt{D-004}, \texttt{D-007}, \texttt{D-011}, \texttt{D-021}, \texttt{D-023} a \texttt{D-027}, \texttt{D-036}, \texttt{D-037} & MCP Apps \textit{inline}, Folha Única A4, PDF híbrido, acessibilidade, CSP, \texttt{ModelContext}, HITL e canais duais. \\
+4. Interface, A4 e HITL & 11 & \texttt{D-004}, \texttt{D-007}, \texttt{D-011}, \texttt{D-021}, \texttt{D-023} a \texttt{D-027}, \texttt{D-036}, \texttt{D-037} & MCP Apps \textit{inline}, folha única A4, PDF híbrido, acessibilidade, CSP, \texttt{ModelContext}, HITL e canais duais. \\
 5. Bancada e Governança & 11 & \texttt{D-008}, \texttt{D-022}, \texttt{D-028}, \texttt{D-030} a \texttt{D-035}, \texttt{D-038}, \texttt{D-039} & Isolamento fatorial, blocos \texttt{D1} a \texttt{D5}, Gemini~3, controle de cotas, painel cego, auditoria forense e tags Git. \\
 \bottomrule
 \end{tabularx}
@@ -328,10 +329,10 @@ leiaute. Optou-se pela API nativa do SUAP com \textit{fallback} no
 \textit{snapshot} local \texttt{calendarioLagarto.json}, garantindo determinismo
 nos ensaios mediante atualização manual a cada semestre.
 
-\textbf{Interface \textit{MCP Apps inline} em Folha Única A4 versus portal
+\textbf{Interface \textit{MCP Apps inline} em folha única A4 versus portal
 \textit{web} externo (Eixo~4: \texttt{D-004}, \texttt{D-011}, \texttt{D-021},
 \texttt{D-024}, \texttt{D-025}):} Redirecionar o aluno a um formulário externo
-de duas páginas romperia o diálogo. Embutiu-se a Folha Única A4 autocontida
+de duas páginas romperia o diálogo. Embutiu-se a folha única A4 autocontida
 (\texttt{-{}-inline}) sincronizada por \texttt{<ModelContext>} e
 \texttt{useSendFollowUp} (três intenções HITL), exigindo eliminar CDNs externas
 por restrições de CSP e fixar dimensões da janela.
@@ -373,7 +374,7 @@ Pdf\allowbreak Generator.ts} (Tabela~\ref{tab:componentes}).
 Ferramenta Discente & \texttt{obter-\allowbreak dados-\allowbreak discente} & Agrega cadastro, IRA, histórico do 1º período, disciplinas por categoria e lacunas explícitas da API. \\
 Ferramenta Normativa & \texttt{consultar-\allowbreak regras-rod} & Recupera dispositivos literais e regras operacionais do ROD por categoria ou artigo, sinalizando revogações. \\
 Ferramenta Temporal & \texttt{consultar-\allowbreak calendario-\allowbreak academico} & Consulta marcos letivos de 2026.1/2026.2 e calcula saldo de dias e tempestividade segundo \texttt{RN-TEMP-01}. \\
-Ferramenta Emissora & \texttt{gerar-\allowbreak requerimento} & Valida os cinco blocos (\texttt{D1}–\texttt{D5}), emite saída dual e hidrata a \textit{View} da Folha Única A4. \\
+Ferramenta Emissora & \texttt{gerar-\allowbreak requerimento} & Valida os cinco blocos (\texttt{D1}–\texttt{D5}), emite saída dual e hidrata a \textit{View} da folha única A4. \\
 Interface e Rota & \texttt{painel-\allowbreak auditoria.html} e \texttt{/output/\allowbreak sync-pdf} & Renderiza o formulário A4 interativo sob fluxo HITL e sincroniza o PDF exportado com o servidor. \\
 Roteiro e Respostas & \texttt{demonstracao-\allowbreak trancamento} e \texttt{mcpResponse.ts} & Fornece roteiro demonstrativo guiado e padroniza envelopes \texttt{mcpSuccess} e \texttt{mcpError}. \\
 \bottomrule
@@ -542,7 +543,7 @@ pois equivalência externa exige parecer docente.
 \end{table}
 
 Complementarmente, a tempestividade desacopla \texttt{RN-TEMP-01} dos marcos
-semestrais do \textit{Campus} Lagarto (Eixo~3, Seção~\ref{sec:eixos_adrs}). Em
+semestrais do Campus Lagarto (Eixo~3, Seção~\ref{sec:eixos_adrs}). Em
 \texttt{calendario\allowbreak PrazoHelper.ts}, calcula-se o saldo em dias
 (\texttt{dentro\_\allowbreak do\_\allowbreak prazo = dias\_\allowbreak
 restantes\_\allowbreak ou\_\allowbreak atraso >= 0}). Quando o saldo é negativo,
@@ -588,7 +589,7 @@ resoluções e demandará arquitetura híbrida caso escale para acervos extensos
 \label{sec:interface_hitl}
 % ------------------------------------------------------------------
 
-\subsection{Renderização em Folha Única A4, acessibilidade WCAG 2.2 AA e isolamento CSP}
+\subsection{Renderização em folha única A4, acessibilidade WCAG 2.2 AA e isolamento CSP}
 \label{sec:folha_unica_acessibilidade}
 
 {\sloppy A interface foi construída como \textit{MCP App} (\texttt{SEP-1865}) em React
@@ -619,7 +620,7 @@ Figura~\ref{fig:painel_auditoria_split}.\par}
 
 \begin{figure}[!htbp]
 \centering
-\caption{Painel interativo em modo \textit{Split} no Claude Desktop: Folha Única A4, barra de ações e auditoria do ROD}
+\caption{Painel interativo em modo \textit{Split} no Claude Desktop: folha única A4, barra de ações e auditoria do ROD}
 \label{fig:painel_auditoria_split}
 \includegraphics[width=0.88\textwidth,keepaspectratio]{figuras/capturas/print_painel_split.png}
 \fonte{Elaborado pelo autor (2026), capturado em execução no Claude Desktop sobre persona sintética.}
@@ -694,7 +695,7 @@ A Figura~\ref{fig:minuta_suap_real} exibe a minuta emitida sobre dados reais
 anonimizados.\par}
 \begin{figure}[!htbp]
 \centering
-\caption{Minuta em Folha Única A4 emitida no \textit{Teste 1} sobre dados reais anonimizados da API do SUAP}
+\caption{Minuta em folha única A4 emitida no \textit{Teste 1} sobre dados reais anonimizados da API do SUAP}
 \label{fig:minuta_suap_real}
 \includegraphics[width=0.62\textwidth,keepaspectratio]{figuras/capturas/requerimento_suap_real_trancamento.pdf}
 \fonte{Elaborado pelo autor (2026), gerado pelo protótipo sobre dados reais anonimizados conforme a LGPD.}
@@ -725,26 +726,26 @@ de código e às evidências de verificação.
 
 \begin{table}[!htbp]
 \centering
-\caption[Matriz de rastreabilidade dos requisitos funcionais]{Matriz de rastreabilidade dos requisitos funcionais (\texttt{RF-01} a \texttt{RF-12})}
+\caption[Matriz de rastreabilidade dos requisitos funcionais]{Matriz de rastreabilidade bidirecional dos requisitos funcionais (\texttt{RF-01} a \texttt{RF-12})}
 \label{tab:rastreabilidade_rf}
-\footnotesize
+\scriptsize
 \renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.35cm} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{4.05cm} >{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{3.25cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{ID} & \textbf{Eixos (Seção~\ref{sec:adrs})} & \textbf{Módulos Principais} & \textbf{Evidência de Verificação} \\
+\textbf{ID} & \textbf{Origem (RN / Fonte)} & \textbf{Eixos (Seção~\ref{sec:adrs})} & \textbf{Módulos Principais} & \textbf{Evidência de Verificação} \\
 \midrule
-\texttt{RF-01} & Eixos~2 e~3 & \texttt{SuapHttp\allowbreak Aluno\allowbreak DataProvider.ts}, \texttt{MockAluno\allowbreak DataProvider}, \texttt{aluno.ts} & \texttt{test:suap-real}, \texttt{test:pipeline}, \textit{Teste 1} e coleta ($C_3$/$C_4$). \\
-\texttt{RF-02} & Eixo~3 & \texttt{RodEstruturado\allowbreak Service.ts}, \texttt{rodRegras.json} & \texttt{test:pipeline} (valida \texttt{ROD-PROF-09}), catálogo com \texttt{ROD-PROF-07} revogada e coleta ($C_2$/$C_4$). \\
-\texttt{RF-03} & Eixo~3 & \texttt{calendarioPrazo\allowbreak Helper.ts}, \texttt{calendario\allowbreak Lagarto.json} & \texttt{test:suap-real} (semestre \texttt{2026.2}), \texttt{test:pipeline} e coleta. \\
-\texttt{RF-04} & Eixos~1, 4 e~5 & \texttt{index.ts}, \texttt{requerimento.ts}, \texttt{mcpResponse.ts} & \texttt{test:pipeline}, piloto ($N=8$) e coleta principal ($N=204$). \\
-\texttt{RF-05} & Eixos~4 e~5 & \texttt{requerimentoPdf\allowbreak Generator.ts}, \texttt{runner-tcd.ts} & 8 PDFs do piloto, 204 registros brutos e PDF do \textit{Teste 1}. \\
-\texttt{RF-06} & Eixos~4 e~5 & \texttt{server.instructions} em \texttt{index.ts} & Inspeção conversacional no Claude Desktop (\textit{Teste 1}). \\
-\texttt{RF-07} & Eixo~4 & \texttt{view.tsx}, \texttt{A4Paper\allowbreak Document.tsx}, \texttt{usePDFExport.ts} & \texttt{npm run build} e renderização/sync no Claude Desktop. \\
-\texttt{RF-08} & Eixo~4 & \texttt{view.tsx} (\texttt{ModelContext}), \texttt{RejectModal.tsx} & Verificação interativa do ciclo HITL no Claude Desktop. \\
-\texttt{RF-09} & Eixos~2 e~5 & \texttt{*Provider\allowbreak Factory.ts}, \texttt{demonstracao\allowbreak Tranca\allowbreak mento\allowbreak Prompt.ts} & \texttt{test:suap-real}, \texttt{serve:suap} e \texttt{prompts/get}. \\
-\texttt{RF-10} & Eixos~2 e~3 (ext.) & Não implementado (planejado) & Especificado sobre as demais rotas mapeadas na API do SUAP (Seção~\ref{sec:fontes}). \\
-\texttt{RF-11} & Eixo~3 (ext.) & Não implementado (planejado) & Delimitado no Capítulo~\ref{cap:conclusao} (trabalhos futuros). \\
-\texttt{RF-12} & Eixos~2 e~3 & Não implementado (planejado) & Especificado no Eixo~2 (cache em disco) e no levantamento de calendários (Seção~\ref{sec:fontes}). \\
+\texttt{RF-01} & API SUAP, \texttt{ROD-\allowbreak TRANC-02..10} & Eixos~2 e~3 & \texttt{SuapHttp\allowbreak Aluno\allowbreak DataProvider.ts}, \texttt{MockAluno\allowbreak DataProvider}, \texttt{aluno.ts} & \texttt{test:suap-real}, \texttt{test:pipeline}, \textit{Teste 1} e coleta ($C_3$/$C_4$). \\
+\texttt{RF-02} & \texttt{ROD-\allowbreak TRANC-01..10}, \texttt{ROD-\allowbreak PROF-01..09} & Eixo~3 & \texttt{RodEstruturado\allowbreak Service.ts}, \texttt{rodRegras.json} & \texttt{test:pipeline} (valida \texttt{ROD-PROF-09}), catálogo com \texttt{ROD-PROF-07} revogada e coleta ($C_2$/$C_4$). \\
+\texttt{RF-03} & \texttt{RN-TEMP-01}, \texttt{ROD-TRANC-06}, \texttt{ROD-PROF-02} & Eixo~3 & \texttt{calendarioPrazo\allowbreak Helper.ts}, \texttt{calendario\allowbreak Lagarto.json} & \texttt{test:suap-real} (semestre \texttt{2026.2}), \texttt{test:pipeline} e coleta. \\
+\texttt{RF-04} & Formulário CRE, \texttt{ROD-TRANC-05} & Eixos~1, 4 e~5 & \texttt{index.ts}, \texttt{requerimento.ts}, \texttt{mcpResponse.ts} & \texttt{test:pipeline}, piloto ($N=8$) e coleta principal ($N=204$). \\
+\texttt{RF-05} & Formulário CRE, \texttt{RE-01..06} & Eixos~4 e~5 & \texttt{requerimentoPdf\allowbreak Generator.ts}, \texttt{runner-tcd.ts} & 8 PDFs do piloto, 204 registros brutos e PDF do \textit{Teste 1}. \\
+\texttt{RF-06} & Contatos preliminares BSI/CRE, \texttt{ROD-TRANC-06} & Eixos~4 e~5 & \texttt{server.\allowbreak instructions} em \texttt{index.ts} & Inspeção conversacional no Claude Desktop (\textit{Teste 1}). \\
+\texttt{RF-07} & Formulário CRE, \texttt{SEP-1865} & Eixo~4 & \texttt{view.tsx}, \texttt{A4Paper\allowbreak Document.tsx}, \texttt{usePDFExport.ts} & \texttt{npm run build} e renderização/sync no Claude Desktop. \\
+\texttt{RF-08} & Supervisão HITL, \texttt{SEP-1865} & Eixo~4 & \texttt{view.tsx} (\texttt{ModelContext}), \texttt{RejectModal.tsx} & Verificação interativa do ciclo HITL no Claude Desktop. \\
+\texttt{RF-09} & \texttt{RE-01..06}, API SUAP & Eixos~2 e~5 & \texttt{*Provider\allowbreak Factory.ts}, \texttt{demonstracao\allowbreak Tranca\allowbreak mento\allowbreak Prompt.ts} & \texttt{test:suap-real}, \texttt{serve:suap} e \texttt{prompts/get}. \\
+\texttt{RF-10} & Rotas SUAP mapeadas & Eixos~2 e~3 (ext.) & Não implementado (planejado) & Especificado sobre as demais rotas mapeadas na API do SUAP (Seção~\ref{sec:fontes}). \\
+\texttt{RF-11} & ROD integral / PPCs & Eixo~3 (ext.) & Não implementado (planejado) & Delimitado no Capítulo~\ref{cap:conclusao} (trabalhos futuros). \\
+\texttt{RF-12} & Calendários multicampus & Eixos~2 e~3 & Não implementado (planejado) & Especificado no Eixo~2 (cache em disco) e no levantamento de calendários (Seção~\ref{sec:fontes}). \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026), adaptado de \textcite{wiegers2013}, com eixos definidos na Tabela~\ref{tab:eixos_adrs}.}
@@ -755,31 +756,31 @@ dos oito requisitos não funcionais.
 
 \begin{table}[!htbp]
 \centering
-\caption[Matriz de rastreabilidade dos requisitos não funcionais]{Matriz de rastreabilidade dos requisitos não funcionais (\texttt{RNF-01} a \texttt{RNF-08})}
+\caption[Matriz de rastreabilidade dos requisitos não funcionais]{Matriz de rastreabilidade bidirecional dos requisitos não funcionais (\texttt{RNF-01} a \texttt{RNF-08})}
 \label{tab:rastreabilidade_rnf}
-\footnotesize
+\scriptsize
 \renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.35cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{ID} & \textbf{Eixos (Seção~\ref{sec:adrs})} & \textbf{Módulos Principais} & \textbf{Evidência de Verificação} \\
+\textbf{ID} & \textbf{Origem (RN / Fonte)} & \textbf{Eixos (Seção~\ref{sec:adrs})} & \textbf{Módulos Principais} & \textbf{Evidência de Verificação} \\
 \midrule
-\texttt{RNF-01} & Eixos~3, 4 e~5 & \texttt{RodEstruturado\allowbreak Service.ts}, \texttt{requerimento.ts}, \texttt{view.tsx} & Auditoria da coleta ($N=204$) e trava opinativa \texttt{D5}. \\
-\texttt{RNF-02} & Eixos~1 e~4 & \texttt{src/types/*.ts}, \texttt{mcpResponse.ts}, \texttt{calendarioPrazo\allowbreak Helper.ts} & Checagem estática TypeScript (\texttt{npm run typecheck}, 0 erros), \texttt{test:pipeline} e piloto ($N=8$). \\
-\texttt{RNF-03} & Eixos~4 e~5 & \texttt{view.css}, \texttt{PreviewToolbar.tsx}, \texttt{RejectModal.tsx} & Inspeção CSS/ARIA (\texttt{44px}, \texttt{\#0c326f}) e PDFs sem emojis. \\
-\texttt{RNF-04} & Eixos~1, 2, 4 e~5 & \texttt{SuapAuthClient.ts}, \texttt{SuapHttpAluno\allowbreak DataProvider.ts} & Varredura do repositório (\texttt{git grep}: 0 exposições reais) e \texttt{test:suap-real}. \\
-\texttt{RNF-05} & Eixos~1 a~4 & \texttt{SuapAuthClient.ts}, \texttt{mcp-remote} / \texttt{claude-\allowbreak stdio-\allowbreak bridge.mjs} & Inspeção de \textit{timeout} (15~s / 20~s), \textit{fallback} e captura de erros. \\
-\texttt{RNF-06} & Eixos~2 e~5 & \texttt{SuapHttp\allowbreak Aluno\allowbreak DataProvider.ts}, \texttt{SuapHttp\allowbreak Calendario\allowbreak DataProvider.ts}, \texttt{index.ts} & Logs de latência do \textit{Teste 1} e telemetria do \textit{Teste 3}. \\
-\texttt{RNF-07} & Eixos~1, 2 e~4 & \texttt{index.ts}, \texttt{mcp-remote}, \texttt{claude-\allowbreak stdio-\allowbreak bridge.mjs}, \texttt{view.tsx} & \textit{Handshake} e fluxo validados no Claude Desktop e SUAP real. \\
-\texttt{RNF-08} & Eixos~1 e~4 & \texttt{package.json}, \texttt{index.ts}, \texttt{view.tsx} & \texttt{npm run build} (\texttt{-{}-inline}) sem dependências remotas. \\
+\texttt{RNF-01} & \texttt{ROD-\allowbreak TRANC-01..10}, \texttt{ROD-\allowbreak PROF-01..07} & Eixos~3, 4 e~5 & \texttt{RodEstruturado\allowbreak Service.ts}, \texttt{requerimento.ts}, \texttt{view.tsx} & Auditoria da coleta ($N=204$) e trava opinativa \texttt{D5}. \\
+\texttt{RNF-02} & \texttt{RN-TEMP-01}, Formulário CRE & Eixos~1 e~4 & \texttt{src/types/*.ts}, \texttt{mcpResponse.ts}, \texttt{calendarioPrazo\allowbreak Helper.ts} & Checagem estática TypeScript (\texttt{npm run typecheck}, 0 erros), \texttt{test:pipeline} e piloto ($N=8$). \\
+\texttt{RNF-03} & WCAG 2.2 AA, Formulário CRE & Eixos~4 e~5 & \texttt{view.css}, \texttt{Preview\allowbreak Toolbar.tsx}, \texttt{RejectModal.tsx} & Inspeção CSS/ARIA (\texttt{44px}, \texttt{\#0c326f}) e PDFs sem emojis. \\
+\texttt{RNF-04} & LGPD, API SUAP / SIPAC & Eixos~1, 2, 4 e~5 & \texttt{SuapAuthClient.ts}, \texttt{SuapHttpAluno\allowbreak DataProvider.ts} & Varredura do repositório (\texttt{git grep}: 0 exposições reais) e \texttt{test:suap-real}. \\
+\texttt{RNF-05} & API SUAP, \texttt{RN-TEMP-01} & Eixos~1 a~4 & \texttt{SuapAuthClient.ts}, \texttt{mcp-remote} / \texttt{claude-\allowbreak stdio-\allowbreak bridge.mjs} & Inspeção de \textit{timeout} (15~s / 20~s), \textit{fallback} e captura de erros. \\
+\texttt{RNF-06} & Uso local, API SUAP & Eixos~2 e~5 & \texttt{SuapHttp\allowbreak Aluno\allowbreak DataProvider.ts}, \texttt{SuapHttp\allowbreak Calendario\allowbreak DataProvider.ts}, \texttt{index.ts} & Logs de latência do \textit{Teste 1} e telemetria do \textit{Teste 3}. \\
+\texttt{RNF-07} & MCP (\texttt{2024}), \texttt{SEP-1865} & Eixos~1, 2 e~4 & \texttt{index.ts}, \texttt{mcp-remote}, \texttt{claude-\allowbreak stdio-\allowbreak bridge.mjs}, \texttt{view.tsx} & \textit{Handshake} e fluxo validados no Claude Desktop e SUAP real. \\
+\texttt{RNF-08} & \texttt{SEP-1865}, operação local & Eixos~1 e~4 & \texttt{package.json}, \texttt{index.ts}, \texttt{view.tsx} & \texttt{npm run build} (\texttt{-{}-inline}) sem dependências remotas. \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborado pelo autor (2026), adaptado de \textcite{wiegers2013}, com eixos definidos na Tabela~\ref{tab:eixos_adrs}.}
 \end{table}
+\FloatBarrier
 
 Para assegurar reprodutibilidade sem bloquear a evolução do projeto (Eixo~5), o
 código e os dados permanecem no GitHub
-(\url{https://github.com/JGustavoCN/mcp-ifs}), em repositório privado
-disponibilizado à banca. Os marcos experimentais seguem congelados nas
+(\url{https://github.com/JGustavoCN/mcp-ifs}), em repositório público. Os marcos experimentais seguem congelados nas
 \textit{tags} \texttt{v1.0-piloto-n8}, \texttt{v1.0-coleta-n204-codigo} e
 \texttt{v1.0-coleta-n204-dossie} e na \textit{branch}
 \texttt{experimento/tcd-n204}, preservando integralmente \texttt{tcc-server/}.

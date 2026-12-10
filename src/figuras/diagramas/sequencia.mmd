@@ -9,7 +9,7 @@ sequenceDiagram
 
     D->>C: Solicita trancamento de disciplina
     C->>L: Encaminha mensagem com catálogo de tools
-    
+
     rect rgb(240, 248, 255)
         Note over L,P: Fase 1: Recuperação de Dados Discentes
         L->>M: Tool Call: obter-dados-discente() [Sessão Ativa]
@@ -33,7 +33,7 @@ sequenceDiagram
         Note over L,C: Fase 3: Geração da Minuta e Supervisão HITL
         L->>M: Tool Call: gerar-requerimento(blocos D1 a D5)
         M-->>L: Saída dual (content + structuredContent)
-        L-->>C: Hidratação da Folha Única A4 (MCP App)
+        L-->>C: Hidratação da folha única A4 (MCP App)
         C->>D: Inspeção visual, acessibilidade e ações HITL
         D->>C: Aprovação ou retorno (ModelContext / useSendFollowUp)
         C->>M: Exportação e sincronização (POST /output/sync-pdf)

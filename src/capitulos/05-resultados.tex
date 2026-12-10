@@ -36,7 +36,7 @@ lacuna disciplinar da API do SUAP (Eixo~2, Seção~\ref{sec:eixos_adrs}), pois o
 provedor sintético retornava \texttt{"REGULAR"} para sanções que, na prática,
 constam apenas no SIPAC. Para a coleta principal, o campo passou a retornar
 \texttt{"NAO\_\allowbreak DISPONIVEL\_\allowbreak NA\_API\_\allowbreak SUAP"}, e
-a Seção~5 da Folha Única A4 incorporou a caixa de conferência manual no SIPAC
+a Seção~5 da folha única A4 incorporou a caixa de conferência manual no SIPAC
 pela CRE (Art.~141 do ROD).
 
 O segundo ajuste refinou o Bloco~$D_4$
@@ -662,7 +662,7 @@ e \textcite{soliman2025tabular}. Em contraponto conceitual ao fatiamento vetoria
 suscetível à perda de exceções \cite{gao2024rag} (sem \textit{baseline} vetorial
 nesta coleta, conforme a Seção~\ref{sec:rag}), a base estruturada preservou a
 relação entre regras gerais, exceções médicas (\texttt{TRANC-09}) e revogações
-(\texttt{PROF-06}). Esse desenho alinha-se aos mecanismos de verificação
+(\texttt{ROD-PROF-07}). Esse desenho alinha-se aos mecanismos de verificação
 corretiva e agêntica da literatura
 \cite{asai2024selfrag,yan2026crag,jeong2024adaptiverag,singh2025agentic}.
 
@@ -696,7 +696,7 @@ Trancamento ($97{,}50\%$) e os deslizes de F5 e F6 (\texttt{TRANC-07\_C3},
 três diretrizes centrais. Cumpre deslocar aritmética de borda para
 pré-condições determinísticas no servidor MCP, aplicar validação estrita de
 contrato em \textit{runtime} (com retentativa ou \textit{fallback}) e preservar
-a supervisão humana via Trava~$D_5$, Folha Única A4 e conferência no SIPAC. O
+a supervisão humana via Trava~$D_5$, folha única A4 e conferência no SIPAC. O
 detalhamento prescritivo dessas recomendações para implantação encontra-se na
 Seção~\ref{sec:conclusao_recomendacoes} do Capítulo~\ref{cap:conclusao}.
 
@@ -718,13 +718,13 @@ reportados neste capítulo:
     modelos compactos, podendo variar em modelos maiores ou com raciocínio
     estendido.
 
-    \item \textbf{Base sintética fechada e recorte de um único \textit{campus}:}
+    \item \textbf{Base sintética fechada e recorte de um único campus:}
     o \textit{Teste~1} (Seção~\ref{sec:teste_integracao_real}) validou a
     conectividade autenticada com o SUAP real e o Claude Desktop. Contudo, a
     coleta ($N = 204$) avaliou apenas 17 casos sintéticos de Trancamento e
-    Proficiência sob o calendário do \textit{Campus} Lagarto. Os índices não
+    Proficiência sob o calendário do Campus Lagarto. Os índices não
     capturam variações linguísticas espontâneas de produção nem portarias de
-    outros \textit{campi} ou modalidades.
+    outros campi ou modalidades.
 
     \item {\sloppy \textbf{Focos residuais de ancoragem lexical preservados:} os quatro
     focos em \texttt{requerimento.\allowbreak ts}, \texttt{runner-\allowbreak tcd.\allowbreak ts} e
@@ -744,6 +744,4 @@ reportados neste capítulo:
     os trabalhos futuros do Capítulo~\ref{cap:conclusao}.
 \end{enumerate}
 
-Consolidados os resultados experimentais, a auditoria forense, a telemetria e as
-limitações do estudo, o Capítulo~\ref{cap:conclusao} responde aos objetivos
-propostos e delineia as contribuições e frentes futuras da pesquisa.
+Com esses resultados e limitações consolidados, o Capítulo~\ref{cap:conclusao} responde aos objetivos e apresenta as contribuições e frentes futuras.
