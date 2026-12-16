@@ -1,287 +1,122 @@
 <div align="center">
-  <img src="logo.svg" height="120" alt="Logo Principal" style="margin-right: 20px;" />
-  <img src="src/logo_ifs.png" height="120" alt="Logo do IFS" />
+  <img src="src/logo_ifs.png" height="110" alt="Instituto Federal de Sergipe — Campus Lagarto" />
 
-# 🎓 Template de TCC em LaTeX (Híbrido)
+  <h1>Influência da Recuperação de Informações Normativas e Acadêmicas na Conformidade Documental de Requerimentos Gerados por Inteligência Artificial</h1>
 
+  <p>
+    <strong>Trabalho de Conclusão de Curso (TCC)</strong> — Bacharelado em Sistemas de Informação<br />
+    Instituto Federal de Educação, Ciência e Tecnologia de Sergipe (IFS) — <em>Campus</em> Lagarto
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/IFS-Campus%20Lagarto-006B3F?style=flat-square" alt="IFS Campus Lagarto" />
+    <img src="https://img.shields.io/badge/Curso-Sistemas%20de%20Informa%C3%A7%C3%A3o-0F172A?style=flat-square" alt="BSI" />
+    <img src="https://img.shields.io/badge/LaTeX-ABNT%20%7C%20abnTeX2-2563EB?style=flat-square" alt="LaTeX ABNT" />
+    <img src="https://img.shields.io/badge/Status-Entregue%20%C3%A0%20Banca%20(07%2F01%2F2027)-10B981?style=flat-square" alt="Entregue à Banca" />
+  </p>
 </div>
 
-Este repositório fornece um ambiente pronto, profissional e altamente automatizado para a escrita do seu Trabalho de Conclusão de Curso (TCC) seguindo as normas da ABNT utilizando LaTeX.
+---
 
-Além do suporte à compilação local ou conteinerizada, o grande diferencial deste template é a sua arquitetura preparada para o **Model Context Protocol (MCP)**. Utilizando o servidor **[mcp-gdocs-latex](https://github.com/JGustavoCN/mcp-gdocs-latex)**, agentes de IA podem orquestrar um fluxo supremo de ponta a ponta: lendo feedbacks do seu orientador no Google Docs, espelhando no código LaTeX local, recompilando e sincronizando as atualizações de forma mágica!
+## 📋 Identificação Acadêmica
 
-## 🤖 Skills do Agente e Diretrizes de Autonomia
-
-Para fazer toda a orquestração do MCP junto com este template LaTeX funcionar perfeitamente, o repositório conta com a pasta [`.agents/skills/`](./.agents/skills/). Ela armazena um conjunto de "habilidades" (skills) modulares — como o *TCC-Bridge Workflow* e a *Triagem de Erros* — que ensinam agentes de IA a compilar, editar e sincronizar seu TCC de forma inteligente e segura, sem quebrar o código ABNT.
-
-As diretrizes completas de autonomia, comandos de compilação e normas de pesquisa com BibTeX estão detalhadas no arquivo [`AGENTS.md`](./AGENTS.md).
+| Campo | Informação |
+| :--- | :--- |
+| **Autor** | José Gustavo Correia Nascimento |
+| **Orientador** | Prof. Me. Diego Armando de Oliveira Meneses (IFS) |
+| **Banca Examinadora** | Prof. Dr. Juno Vitorino Saraiva (IFS) · Prof. Me. José Solenir Lima Figuerêdo (IFS) |
+| **Defesa Prevista** | 07 de janeiro de 2027, às 20h — Online ([Google Meet](https://meet.google.com/fyp-iidv-xpr)) |
+| **Delineamento** | Pesquisa Aplicada, Documental e Experimental (fatorial $2 \times 2$, $N = 204$ ensaios) |
 
 ---
 
-## 🚀 Opções de Compartilhamento do PDF
+## 🎯 Sobre a Pesquisa
 
-Este template oferece três vias para você disponibilizar o seu TCC atualizado para o seu orientador ou avaliadores. Você pode utilizar uma ou combinar várias delas:
+A submissão de requerimentos acadêmicos em instituições federais de ensino frequentemente transfere ao estudante a interpretação de regulamentos complexos, provocando erros de instrução processual e retrabalho na Coordenadoria de Registro Escolar (CRE).
 
-1. **Google Drive via MCP:** Atualização cirúrgica e instantânea sem precisar sair do Google Docs (requer configuração local do servidor [mcp-gdocs-latex](https://github.com/JGustavoCN/mcp-gdocs-latex)).
-2. **GitHub Pages (A Vitrine):** Gera um link público e fixo. A cada `git push`, o PDF é recompilado na nuvem e o link é atualizado automaticamente.
-3. **GitHub Releases:** Ideal para marcar entregas oficiais (ex: "Versão Banca", "Versão Final Corrigida").
+Esta monografia investiga experimentalmente o efeito da disponibilização de **contexto normativo-temporal ($N$)** e de **dados acadêmicos discentes ($D$)** sobre a conformidade documental de minutas geradas por Modelos de Linguagem de Grande Escala (LLMs). Para isso, desenvolveu-se um protótipo funcional baseado em **Geração Aumentada por Recuperação (RAG) estruturada** em Dupla Camada Semântica e mediada pelo **Model Context Protocol (MCP)**, com integração validada na interface real do **SUAP** e emissão de minutas em **Folha Única A4** sob supervisão humana ativa (*Human-in-the-Loop*, HITL).
 
-Abaixo estão os passos para configurar a automação na nuvem (GitHub Pages e Releases).
+### Principais Resultados Empíricos ($N = 204$, $n = 17$ casos independentes)
 
----
+| Condição Experimental | Contextos Ativos | $\text{TCD}_{\text{final}}$ Média | Taxa de Falha Crítica ($\text{TFC}$) | Observação Principal |
+| :--- | :--- | :---: | :---: | :--- |
+| **$C_1$ (Linha de Base)** | $N_0, D_0$ | `35,29%` | `23,53%` | Omissão cadastral e fundamentação ausente/parcial |
+| **$C_2$ (Normativo)** | $N_1, D_0$ | `57,35%` | **`0,00%`** | Abstenção segura perfeita ($\text{TDP} = 100{,}00\%$) |
+| **$C_3$ (Discente)** | $N_0, D_1$ | `43,14%` | **`47,06%`** | Pico de falsos confiantes (dados sem regras) |
+| **$C_4$ (Integrada MCP)** | $N_1, D_1$ | **`86,76%`** | `11,76%` | **`+51,47` p.p.** vs. $C_1$; **`97,50%`** em Trancamento vs. `71,43%` em Proficiência |
 
-### ⚙️ Passo 1: Configuração Obrigatória de Permissões (GitHub Actions)
-
-Para que os servidores do GitHub consigam compilar o seu LaTeX e salvar o PDF no seu repositório, você precisa conceder permissão de escrita ao robô de automação.
-
-1. Acesse o seu repositório no GitHub e clique na aba **Settings** (Configurações).
-2. No menu lateral esquerdo, clique em **Actions** e depois em **General**.
-3. Role a página até encontrar a seção **Workflow permissions**.
-4. Marque a opção **Read and write permissions**.
-5. Clique no botão **Save**.
+- **Inferência estatística não paramétrica ($n = 17$):** teste de Friedman significativo ($\chi^2_F = 23{,}10$; $p = 3{,}85 \times 10^{-5} < 0{,}001$) e vantagem de $C_4$ confirmada nos contrastes pareados de Wilcoxon com correção de Holm-Bonferroni ($C_4 - C_1$: $p_{\text{Holm}} = 0{,}0004$; $C_4 - C_3$: $p_{\text{Holm}} = 0{,}0024$; $C_4 - C_2$: $p_{\text{Holm}} = 0{,}0251$).
+- **Confiabilidade:** calibração cega no estudo piloto com `100,0%` de concordância ($N = 8$) e estabilidade intra-célula de `98,53%` ($67/68$ células unânimes) na coleta principal com `gemini-3.5-flash-lite`.
+- **Achados arquiteturais:** evidenciou-se o fenômeno de *schema leakage* (ancoragem em exemplos ilustrativos de contratos MCP) e a necessidade de pré-condições aritméticas determinísticas no servidor associadas à revisão humana.
 
 ---
 
-### 🌐 Passo 2: Configurando o GitHub Pages (URL Pública)
+## 🔗 Ecossistema de Repositórios do Projeto
 
-Se você optou por ter um link limpo e direto para o seu PDF (ex: `https://seunome.github.io/seu-repositorio/main.pdf`), siga estes passos:
-
-**Pré-requisito:** Você precisa fazer pelo menos um `git push` com alterações no seu código para que o GitHub Actions rode pela primeira vez e crie um branch oculto chamado `gh-pages`.
-
-1. Vá na aba **Settings** do seu repositório.
-2. No menu lateral esquerdo, clique em **Pages**.
-3. Na seção **Build and deployment**, em **Source**, selecione a opção **Deploy from a branch**.
-4. No menu suspenso **Branch**, selecione `gh-pages` e a pasta `/ (root)`.
-5. Clique em **Save**.
-6. Aguarde alguns minutos. O link oficial do seu PDF aparecerá no topo dessa mesma tela!
+| Repositório | Papel |
+| :--- | :--- |
+| **[tcc-bsi-ifs-rag-mcp](https://github.com/JGustavoCN/tcc-bsi-ifs-rag-mcp)** *(este repositório)* | Código-fonte LaTeX (ABNT) da monografia, dossiês de auditoria, instrumentos metodológicos e slides de defesa. |
+| **[mcp-ifs](https://github.com/JGustavoCN/mcp-ifs)** | Protótipo funcional do servidor MCP, painel React em Folha Única A4 (MCP Apps / WCAG 2.2 AA), adaptador SUAP real e bancada experimental (`v1.0-coleta-n204-dossie`). |
+| **[template-tcc-ifs-latex](https://github.com/JGustavoCN/template-tcc-ifs-latex)** | Subproduto de autoria própria: template LaTeX ABNT/IFS com linter automático (`make check`), preview PNG, diff visual e CI/CD. |
+| **[mcp-gdocs-latex](https://github.com/JGustavoCN/mcp-gdocs-latex)** | Subproduto de autoria própria: servidor MCP para sincronização bidirecional entre LaTeX local e Google Docs durante a orientação. |
 
 ---
 
-### 📌 Passo 3: Fixando o Link na Tela Inicial (Dica de UX)
+## 📂 Estrutura do Repositório
 
-Para facilitar a vida do seu orientador e de recrutadores que visitarem o seu perfil, coloque o link do seu PDF em destaque na página inicial do repositório:
-
-1. Volte para a página inicial do seu projeto (aba **Code**).
-2. No canto direito da tela, na seção **About**, clique no ícone de engrenagem.
-3. No campo **Website**, cole o link gerado pelo seu GitHub Pages (ou o link público do seu Google Drive).
-4. Clique em **Save changes**.
+```text
+.
+├── src/
+│   ├── main.tex                 # Documento mestre ABNT (abnTeX2) e Lista de Siglas
+│   ├── metadados.tex            # Dados oficiais (autor, título, orientador, banca e data)
+│   ├── pre-textuais.tex         # Dedicatória, Agradecimentos, Epígrafe, Resumo e Abstract
+│   ├── referencias.bib          # Base bibliográfica única (ABNT NBR 6023 / Biber)
+│   ├── capitulos/               # Capítulos 01 a 06 da monografia (71 páginas textuais)
+│   ├── anexos/                  # Anexos institucionais
+│   └── figuras/                 # Diagramas Mermaid (.mmd/.pdf), gráficos e capturas
+├── slides/
+│   ├── apresentacao.tex         # Slides Beamer 16:9 da defesa
+│   └── tema-ifs.sty             # Tema visual institucional do IFS
+├── resources/
+│   ├── experimento/             # Dossiês dos Testes 1, 2 e 3 + logs congelados (N=204)
+│   ├── metodologia/             # Protocolo experimental, rubrica TCD e casos sintéticos
+│   ├── levantamentos/           # Especificação de requisitos v3.0 e estudos L-001 a L-009
+│   ├── decisoes/                # 39 ADRs (D-001 a D-039) e registro consolidado
+│   ├── arquitetura/             # Especificações e auditorias arquiteturais
+│   ├── correlatos/              # Fichas de leitura e matrizes comparativas
+│   ├── institucional/           # ROD (Res. 35/2016 + modificativas) e ativos do IFS
+│   └── guias/                   # Guias metodológicos e preparação para defesa
+├── docs/
+│   ├── banca/                   # Perfis da banca examinadora e mapa de arguição
+│   └── melhorias/               # Dossiês auditáveis dos Setores 1 a 4
+├── scripts/                     # Ferramentas Node.js (check, doctor, preview, diff, portal)
+├── Makefile / make.bat          # Automação multiplataforma (Linux/macOS e Windows)
+└── CHECKLIST_DEFESA.md          # Checklist institucional pré e pós-defesa (IFS IN 06/2024)
+```
 
 ---
 
-## 🧭 Guia Rápido: O que você precisa instalar?
+## 🛠️ Compilação e Auditoria Local
 
-O template foi projetado para ser modular. Você só instala o que realmente for utilizar:
+**Pré-requisitos:** MiKTeX ou TeX Live (com `abntex2`, `biblatex-abnt`, `biber`, `beamer`), Perl e Node.js v18+.
 
-| O que você deseja fazer? | Ferramentas Necessárias | O que você NÃO precisa |
+| Ação | Windows (PowerShell) | Linux / macOS |
 | :--- | :--- | :--- |
-| **Escrever o texto e gerar o PDF** *(Uso Básico)* | MiKTeX ou TeX Live + Perl *(ou Docker)* | ❌ Não precisa de Node.js |
-| **Compilar diagramas Mermaid locais** (`make figures`) | Node.js (v18+) + MiKTeX/TeX Live | — |
-| **Executar diagnóstico de layout e ABNT** (`make check`) | Node.js (v18+) | — |
-| **Pipeline completo automatizado** (`make all`) | Node.js (v18+) + MiKTeX/TeX Live | — |
-| **Criar diagramas sem instalar ferramentas** | Navegador acessando [mermaid.live](https://mermaid.live) | ❌ Não precisa de Node.js |
-| **Ambiente 100% isolado sem poluir o computador** | Docker Desktop + VS Code | ❌ Não precisa de nada no host |
+| **Verificar ambiente** | `.\make.bat doctor` | `make doctor` |
+| **Compilar monografia (`src/build/main.pdf`)** | `.\make.bat build` | `make build` |
+| **Compilar diagramas Mermaid (`.mmd` → `.pdf`)** | `.\make.bat figures` | `make figures` |
+| **Auditoria completa (ABNT, margens e flutuadores)** | `.\make.bat check --floats` | `make check ARGS="--floats"` |
+| **Inspeção visual em PNG** | `.\make.bat preview 1-5` | `make preview PAGES=1-5` |
+| **Relatório visual de diferenças (`diff.html`)** | `.\make.bat diff --html` | `make diff ARGS="--html"` |
+| **Compilar slides da defesa (`slides/build/apresentacao.pdf`)** | `.\make.bat slides` | `make slides` |
+| **Pipeline completo (`figures` → `build` → `clean`)** | `.\make.bat all` | `make all` |
 
 ---
 
-## 🛠️ Como usar (Ambiente Isolado via Docker)
+## 🏷️ Marcos Versionados (Tags Git)
 
-Recomendado para quem não quer instalar nenhuma biblioteca no computador. O contêiner já vem com LaTeX, Biber, Node.js e Make pré-instalados.
-
-**Requisitos:**
-
-1. **Docker Desktop** instalado e rodando.
-2. **VS Code** instalado.
-3. Extensão **[Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)** no VS Code.
-
-**Passos:**
-
-1. Faça o clone deste repositório:
-
-   ```bash
-   git clone https://github.com/JGustavoCN/template-tcc-ifs-latex.git
-   ```
-
-2. Abra a pasta clonada no VS Code.
-3. O VS Code exibirá uma notificação no canto inferior direito: "Folder contains a Dev Container configuration file".
-4. Clique no botão **"Reopen in Container"** (Reabrir no Contêiner).
-5. Aguarde o VS Code construir a imagem (apenas na primeira vez).
-6. Abra qualquer arquivo `.tex` e aperte `Ctrl+S`. O PDF será compilado na pasta `src/build/`!
-
----
-
-## 🖥️ Como usar (Local nativo sem Docker - Para Windows)
-
-Se você preferir compilar diretamente na sua máquina usando o Antigravity / VS Code de forma nativa:
-
-### 1. Instalando Dependências
-
-Abra o **PowerShell** como administrador na pasta do projeto e execute nosso script automatizado:
-
-```powershell
-.\setup-windows.ps1
-```
-
-O script instalará o `Strawberry Perl` e o `MiKTeX`, e oferecerá a instalação opcional do `Node.js LTS` caso você queira suporte a diagramas Mermaid e diagnósticos do TCC Checker.
-
-*Aguarde a conclusão e **reinicie** sua IDE ou terminal para recarregar o PATH do sistema.*
-
-### 2. Compilando automaticamente e Atalhos da IDE
-
-Abra a pasta do projeto no VS Code ou Antigravity. As tarefas e atalhos já vêm prontos:
-
-- **Compilação ao Salvar (`Ctrl+S`):** O projeto está configurado com `"onSave"`. Ao salvar qualquer arquivo `.tex`, a compilação dispara automaticamente.
-- **Atalho de Build Geral (`Ctrl+Shift+B`):** Aciona a compilação nativa enxuta via Makefile/make.bat.
-- **Visualização do PDF:** Clique no ícone do LaTeX Workshop ou use o atalho `Ctrl+Alt+V` para abrir a pré-visualização na aba ao lado.
-
-### 3. Compilando via Terminal e Tarefas da IDE
-
-Incluímos suporte completo multiplataforma via `Makefile` (Linux/macOS/Git Bash) e `make.bat` (Windows cmd/PowerShell), além de atalhos prontos no VS Code (`Ctrl+Shift+B`):
-
-| Comando (Windows) | Comando (Linux/Mac) | O que faz |
-| :--- | :--- | :--- |
-| `.\make.bat build` | `make build` | **Compilação padrão:** Converte o LaTeX em PDF de forma enxuta resolvendo referências BibLaTeX/ABNT. Não requer Node.js. |
-| `.\make.bat figures` | `make figures` | **Compila diagramas:** Varre `src/figuras/*.mmd` e compila para PDF vetorial recortado (`pdfcrop`). *(Requer Node.js)* |
-| `.\make.bat check` | `make check` | **Diagnóstico inteligente & ABNT:** Analisa erros de compilação, espaçamentos anormais entre tabelas/textos (`Underfull \vbox`), vazamento de margem (`Overfull \hbox`), citações órfãs e linter de redação ABNT. *(Requer Node.js)* |
-| `.\make.bat portal` | `make portal` | **Portal Web Acadêmico:** Extrai dados 100% reais do LaTeX/PDF e gera a vitrine web com sumário dinâmico em `public/index.html` para o GitHub Pages. *(Requer Node.js)* |
-| `.\make.bat update` | `make update` | **Sincronização do Template:** Conecta ao repositório oficial e atualiza automações e regras ABNT preservando seu texto. *(Requer Node.js)* |
-| `.\make.bat all` | `make all` | **Pipeline completo:** Executa `figures` → `build` → `clean` em sequência. |
-| `.\make.bat clean` | `make clean` | **Limpeza leve:** Remove arquivos intermediários (`.aux`, `.log`, `.bbl`, etc.), mantendo o PDF final. |
-| `.\make.bat cleanall` | `make cleanall` | **Limpeza total:** Remove todos os artefatos gerados, incluindo o PDF final. |
-| `.\make.bat help` | `make help` | Exibe a lista de opções e resumo de uso. |
-
-> **💡 Dica para IAs e automação:** O comando de verificação suporta a flag `--json` (`.\make.bat check --json` ou `node scripts/check.js --json`), permitindo que agentes de IA inspecionem a saúde do documento em milissegundos sem ler arquivos de log gigantes.
-
----
-
-## 📊 Como usar Diagramas Mermaid (Dois Caminhos)
-
-O template suporta diagramas declarativos via **[Mermaid](https://mermaid.js.org/)**, permitindo criar fluxogramas, diagramas de arquitetura, classes e sequências que são versionados diretamente no Git.
-
-> **💡 Dica de Edição no VS Code:** Recomendamos a extensão **Mermaid Viewer** (`onlyutkarsh.mermaid-diagram-lens`), já pré-configurada nas extensões recomendadas deste projeto. Com ela, você ganha destaque de sintaxe completo, botões rápidos de CodeLens, pré-visualização com zoom/pan e exportação direta sem sair do editor.
-
-### Caminho A: Automatizado via Terminal (Para quem tem Node.js)
-
-1. Crie seu diagrama com a extensão `.mmd` dentro da pasta `src/figuras/` (veja o modelo em `src/figuras/exemplo-diagrama.mmd`).
-2. Execute o comando:
-
-   ```bash
-   .\make.bat figures   # No Windows
-   make figures         # No Linux/Mac
-   ```
-
-3. O Mermaid CLI (`@mermaid-js/mermaid-cli`) gerará o PDF vetorial correspondente e aplicará o `pdfcrop` automaticamente para remover bordas brancas em excesso.
-4. Para gerar tudo de uma vez (figuras + PDF do TCC + limpeza), use `.\make.bat all`.
-
-### Caminho B: Sem Node.js (Exportação Visual via Navegador)
-
-Se você não possui nem deseja instalar o Node.js na sua máquina, você ainda pode utilizar toda a potência do Mermaid:
-
-1. Acesse o editor online oficial: **[mermaid.live](https://mermaid.live)**.
-2. Escreva o código do seu diagrama interativamente.
-3. No painel de exportação (botão **Actions** / **Download**), selecione **PDF** (ou SVG).
-4. Salve o arquivo baixado diretamente dentro de `src/figuras/meu-diagrama.pdf`.
-5. Execute `.\make.bat build` (ou aperte `Ctrl+S` no VS Code). O LaTeX incluirá a sua figura perfeitamente!
-
-### Como incluir a figura no seu capítulo (Padrão ABNT)
-
-No seu arquivo `.tex` dentro de `src/capitulos/`, inclua o bloco de figura respeitando as normas da ABNT (título no topo, fonte abaixo e numeração/label):
-
-```latex
-\begin{figure}[htbp]
-    \centering
-    \caption{Arquitetura Geral do Sistema Proposto}
-    \includegraphics[width=0.85\textwidth]{figuras/exemplo-diagrama.pdf}
-    \fonte{Elaborado pelo autor (\the\year).}
-    \label{fig:arquitetura-sistema}
-\end{figure}
-```
-
-E no corpo do texto você pode referenciá-la normalmente usando `a \autoref{fig:arquitetura-sistema} ilustra...` ou `como visto na Figura~\ref{fig:arquitetura-sistema}`.
-
----
-
-## 🔄 Como Atualizar seu Projeto para a Versão Mais Recente do Template
-
-Se você iniciou seu TCC em uma versão anterior deste repositório e deseja obter as novas funcionalidades (linter de redação ABNT, novo portal web com sumário dinâmico, compilação de apêndices, automações do CI/CD e suporte a novos pacotes), você pode atualizar seu projeto de forma **segura**, sem perder seus capítulos, referências ou figuras.
-
-### 🛡️ Separação de Responsabilidades (O que é protegido?)
-
-O template foi projetado com separação estrita entre o conteúdo autoral do aluno e a infraestrutura de compilação:
-
-- **Área Livre do Aluno (Preservada):**
-  - `src/metadados.tex` (Seus dados pessoais, título do TCC, orientador e banca)
-  - `src/capitulos/*.tex` (O texto dos seus capítulos)
-  - `src/referencias.bib` (Sua base bibliográfica)
-  - `src/figuras/` (Seus diagramas e ilustrações)
-  - `src/pre-textuais.tex` (Agradecimentos, dedicatória e epígrafe)
-- **Área de Infraestrutura do Template (Atualizada):**
-  - `scripts/` (Linter ABNT `check.js`, gerador de portal `build_portal.js`, etc.)
-  - `web/` (Visualizador web e layout responsivo do GitHub Pages)
-  - `.github/workflows/` (Compilação e deploy na nuvem)
-  - `Makefile` e `make.bat` (Comandos multiplataforma)
-  - `src/config.tex` (Regras tipográficas institucionais do IFS)
-
----
-
-### Opção 1: Atualização Automática via Terminal (Recomendado)
-
-Se você utiliza Git, basta executar nosso assistente na raiz do projeto:
-
-```bash
-# No Windows:
-.\make.bat update
-
-# No Linux / macOS:
-make update
-```
-
-O assistente conectará ao repositório oficial e listará as melhorias disponíveis. Para aplicar a atualização imediatamente:
-
-```bash
-# No Windows:
-.\make.bat update --merge
-
-# No Linux / macOS:
-make update ARGS="--merge"
-```
-
----
-
-### Opção 2: Atualização Manual via Git (Linha de Comando)
-
-Você também pode utilizar os comandos padrão do Git:
-
-1. **Salve suas alterações locais:**
-   ```bash
-   git add .
-   git commit -m "chore: salva alterações antes de atualizar o template"
-   ```
-
-2. **Conecte o repositório oficial como `upstream` (apenas na 1ª vez):**
-   ```bash
-   git remote add upstream https://github.com/JGustavoCN/template-tcc-ifs-latex.git
-   ```
-
-3. **Busque as novidades oficiais:**
-   ```bash
-   git fetch upstream
-   ```
-
-4. **Mescle as melhorias na sua branch:**
-   ```bash
-   git merge upstream/main -m "Merge: atualizações oficiais do template IFS"
-   ```
-
-*Nota:* Se houver algum conflito pontual no `src/main.tex`, basta manter seus dados e aceitar os novos comandos (como os blocos de apêndices ou o `\input{metadados}`).
-
----
-
-### Opção 3: Atualização para quem baixou em .ZIP (Overleaf ou Sem Git)
-
-1. Faça uma cópia de segurança (backup) da sua pasta atual de trabalho.
-2. Baixe o `.zip` mais recente do repositório oficial no GitHub.
-3. Extraia e substitua apenas os arquivos e pastas de automação:
-   - Pastas `scripts/`, `web/`, `.github/`, `.agents/`.
-   - Arquivos `Makefile`, `make.bat`, `.latexmkrc` e `src/config.tex`.
-4. **Não substitua** `src/capitulos/` nem `src/referencias.bib`.
-5. Se o seu `src/main.tex` antigo possuía os dados do trabalho diretamente nele, você pode movê-los para o novo arquivo `src/metadados.tex` para manter seu projeto limpo e desacoplado.
+- `marco/tcc1-entrega` — Versão entregue do TCC I (agosto/2026).
+- `marco/inicio-tcc2` — Início do desenvolvimento do TCC II (outubro/2026).
+- `backup/pre-reducao-tcc` — Snapshot completo pré-redução e síntese (`96` páginas textuais / `33.726` palavras).
+- `backup/pos-reducao-tcc` — Snapshot pós-redução linear dos Capítulos 1–6 (`71` páginas textuais / `23.803` palavras, `0` erros e `0` avisos no `make check`).
+- `marco/tcc2-entrega-banca` — Versão oficial da monografia entregue à banca examinadora (defesa em `07/01/2027`).
