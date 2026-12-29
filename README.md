@@ -67,9 +67,10 @@ Esta monografia investiga experimentalmente o efeito da disponibilização de **
 ```text
 .
 ├── src/
-│   ├── main.tex                 # Documento mestre ABNT (abnTeX2) e Lista de Siglas
+│   ├── main.tex                 # Documento mestre ABNT (abnTeX2)
 │   ├── metadados.tex            # Dados oficiais (autor, título, orientador, banca e data)
-│   ├── pre-textuais.tex         # Dedicatória, Agradecimentos, Epígrafe, Resumo e Abstract
+│   ├── pre-textuais/            # Módulos v3.0.0: dedicatória, agradecimentos, epígrafe, resumo e siglas
+│   ├── pre-textuais.tex         # Legado mantido intacto como referência
 │   ├── referencias.bib          # Base bibliográfica única (ABNT NBR 6023 / Biber)
 │   ├── capitulos/               # Capítulos 01 a 06 da monografia (71 páginas textuais)
 │   ├── anexos/                  # Anexos institucionais
@@ -106,9 +107,14 @@ Esta monografia investiga experimentalmente o efeito da disponibilização de **
 | **Compilar monografia (`src/build/main.pdf`)** | `.\make.bat build` | `make build` |
 | **Compilar diagramas Mermaid (`.mmd` → `.pdf`)** | `.\make.bat figures` | `make figures` |
 | **Auditoria completa (ABNT, margens e flutuadores)** | `.\make.bat check --floats` | `make check ARGS="--floats"` |
+| **Auditoria online de referências (DOIs e retratações)** | `.\make.bat check-refs --strict` | `make check-refs ARGS="--strict"` |
 | **Inspeção visual em PNG** | `.\make.bat preview 1-5` | `make preview PAGES=1-5` |
 | **Relatório visual de diferenças (`diff.html`)** | `.\make.bat diff --html` | `make diff ARGS="--html"` |
 | **Compilar slides da defesa (`slides/build/apresentacao.pdf`)** | `.\make.bat slides` | `make slides` |
+| **Auditoria estrita dos slides Beamer** | `.\make.bat slides-check --strict` | `make slides-check ARGS="--strict"` |
+| **Ecossistema da banca (`banca.json` e dossiês)** | `.\make.bat banca init` | `make banca ARGS="init"` |
+| **Portal Web 2.0 (`public/`)** | `.\make.bat portal` | `make portal` |
+| **Simular atualização do template (3 Zonas)** | `.\make.bat update --dry-run` | `make update ARGS="--dry-run"` |
 | **Pipeline completo (`figures` → `build` → `clean`)** | `.\make.bat all` | `make all` |
 
 ---

@@ -2,10 +2,10 @@
   "schemaVersion": "1.0",
   "defesa": {
     "status": "Agendada",
-    "data": "",
-    "horario": "",
-    "local": "",
-    "modalidade": "Híbrida"
+    "data": "2027-01-07",
+    "horario": "20:00",
+    "local": "Videoconferência (Google Meet: https://meet.google.com/fyp-iidv-xpr)",
+    "modalidade": "Online"
   },
   "membros": [
     {
@@ -78,7 +78,7 @@
       "links": {
         "lattes": "http://lattes.cnpq.br/2587393949674134",
         "orcid": "",
-        "scholar": "",
+        "scholar": "https://scholar.google.com/citations?user=3IyLRdkAAAAJ",
         "homepage": ""
       },
       "metricas": {
