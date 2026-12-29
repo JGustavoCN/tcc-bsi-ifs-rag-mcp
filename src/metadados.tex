@@ -1,16 +1,28 @@
 % ==============================================================================
-% DADOS DO TRABALHO E DO AUTOR (Área do Aluno)
+% DADOS DO TRABALHO, BANCA E ARTEFATOS (Fonte Única de Verdade)
 % ==============================================================================
-% Preencha com as informações oficiais do seu Trabalho de Conclusão de Curso (TCC).
-% 
+% Este arquivo alimenta AUTOMATICAMENTE:
+%   1. O TCC em LaTeX (Capa, Folha de Rosto e Folha de Aprovação);
+%   2. Os Slides Beamer da defesa (via \carregarmetadadostcc);
+%   3. O Portal Web no GitHub Pages (scripts/build_portal.js).
+%
 % DICA DE ATUALIZAÇÃO:
-% Este arquivo é isolado do restante do template para que você possa atualizar
-% as configurações do LaTeX e scripts no futuro (via 'make update') sem que seus
-% dados pessoais ou título do trabalho entrem em conflito de versão!
+% Isolado do restante do template (Zona 2) para evitar conflitos ao rodar 'make update'.
+% Para sincronizar a banca automaticamente a partir de docs/banca/banca.json:
+%   make banca sync   (Windows: .\make.bat banca sync)
 % ==============================================================================
 
+% ------------------------------------------------------------------------------
+% 1. FASE / MODO E IDENTIFICAÇÃO DO TRABALHO
+% ------------------------------------------------------------------------------
+\modotcc{final}
+
+\instituicaosigla{IFS}
 \titulo{Influência da Recuperação de Informações Normativas e Acadêmicas na Conformidade Documental de Requerimentos Gerados por Inteligência Artificial}
 \autor{José Gustavo Correia Nascimento}
+\autorlattes{http://lattes.cnpq.br/8772961299363602}
+\autororcid{} % Opcional: crie gratuitamente em https://orcid.org/register (ex.: 0000-0000-0000-0000)
+\autorsite{https://base-apoio-partiuif.vercel.app/}
 \local{Lagarto -- SE}
 \data{2026}
 \instituicao{%
@@ -18,20 +30,64 @@
     Campus Lagarto\par
     Bacharelado em Sistemas de Informação
 }
-\tipotrabalho{Trabalho de Conclusão de Curso}
-\preambulo{Trabalho de Conclusão de Curso apresentado ao curso de Bacharelado em Sistemas de Informação do Instituto Federal de Educação, Ciência e Tecnologia de Sergipe, Campus Lagarto, como requisito parcial para obtenção do grau de Bacharel em Sistemas de Informação.}
+\tipotrabalho{\semodoprojeto{Projeto de Trabalho de Conclusão de Curso}{Trabalho de Conclusão de Curso}}
+\preambulo{\semodoprojeto{Projeto de Trabalho de Conclusão de Curso}{Trabalho de Conclusão de Curso} apresentado ao curso de Bacharelado em Sistemas de Informação do Instituto Federal de Educação, Ciência e Tecnologia de Sergipe, Campus Lagarto, como requisito parcial para \semodoprojeto{aprovação na disciplina de Trabalho de Conclusão de Curso I}{obtenção do grau de Bacharel em Sistemas de Informação}.}
+
+% ------------------------------------------------------------------------------
+% 2. ORIENTAÇÃO E COORIENTAÇÃO
+% ------------------------------------------------------------------------------
 \orientador{Prof. Me. Diego Armando de Oliveira Meneses}
 \orientadorinstituicao{Instituto Federal de Educação, Ciência e Tecnologia de Sergipe -- IFS}
+\orientadorfeminino{nao} % Use 'sim' para exibir "Orientadora"
+\orientadorlattes{http://lattes.cnpq.br/2950891008842682}
+\orientadororcid{0000-0003-4768-5513}
+\orientadorscholar{}
+\orientadorarea{Engenharia de Software; Arquitetura de Sistemas; Representação da Informação; IA Generativa}
+
 % \coorientador{Prof. Nome do Coorientador} % (Descomente se houver)
 % \coorientadorinstituicao{Instituto Federal de Educação, Ciência e Tecnologia de Sergipe -- IFS}
+% \coorientadorfeminino{nao}
+% \coorientadorlattes{}
+% \coorientadororcid{}
+% \coorientadorscholar{}
+% \coorientadorarea{}
 
-% ==============================================================================
-% BANCA EXAMINADORA E APROVAÇÃO (Usados em \imprimirfolhadeaprovacao)
-% ==============================================================================
+% ------------------------------------------------------------------------------
+% 3. BANCA EXAMINADORA E DEFESA (Usados em \imprimirfolhadeaprovacao, Slides e Portal)
+% ------------------------------------------------------------------------------
+\defesastatus{Agendada} % Ex.: Em elaboração | Agendada | Aprovado
+\localdefesa{} % Ex.: Videoconferência (Google Meet) ou Auditório Campus Lagarto
 \dataaprovacao{Lagarto -- SE, \underline{\hspace{1cm}} de \underline{\hspace{3cm}} de 2026.}
+
 \bancaum{Prof. Dr. Juno Vitorino Saraiva}
 \bancauminstituicao{Instituto Federal de Educação, Ciência e Tecnologia de Sergipe -- IFS}
+\bancaumfeminino{nao}
+\bancaumlattes{http://lattes.cnpq.br/2574782084008151}
+\bancaumorcid{}
+\bancaumscholar{}
+\bancaumarea{Computação Inteligente; IHC; Otimização e Redes Sem Fio; Aprendizado por Reforço Profundo}
+
 \bancadois{Prof. Me. José Solenir Lima Figuerêdo}
 \bancadoisinstituicao{Instituto Federal de Educação, Ciência e Tecnologia de Sergipe -- IFS}
+\bancadoisfeminino{nao}
+\bancadoislattes{http://lattes.cnpq.br/2587393949674134}
+\bancadoisorcid{}
+\bancadoisscholar{https://scholar.google.com/citations?user=3IyLRdkAAAAJ}
+\bancadoisarea{Recuperação da Informação; Aprendizado de Máquina; PLN; Visão Computacional; XAI}
+
 % \bancatres{Prof. Avaliador Opcional}
 % \bancatresinstituicao{Instituição do Avaliador}
+% \bancatresfeminino{nao}
+% \bancatreslattes{}
+% \bancatresorcid{}
+% \bancatresscholar{}
+% \bancatresarea{}
+
+% ------------------------------------------------------------------------------
+% 4. ARTEFATOS E LINKS PÚBLICOS (Exibidos no Portal Web; ignorados no PDF)
+% ------------------------------------------------------------------------------
+% Tipos suportados: software | demo | dataset | registro | docs | outro
+% Descomente e ajuste conforme a disponibilidade pública dos artefatos do TCC:
+% \linkartefato[software]{Protótipo mcp-ifs (GitHub)}{https://github.com/JGustavoCN/mcp-ifs}
+% \linkartefato[dataset]{Dossiê e Dados Experimentais}{https://doi.org/...}
+% \linkartefato[registro]{Registro de Software (INPI)}{https://...}

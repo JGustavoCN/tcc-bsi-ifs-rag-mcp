@@ -64,11 +64,18 @@ Sempre utilize o Makefile (ou `make.bat` no Windows). **Nunca execute comandos m
 | :--- | :--- | :--- |
 | `.\make.bat build` | `make build` | Compilação enxuta do PDF (silencia ruídos de fontes e pacotes). |
 | `.\make.bat figures` | `make figures` | Converte diagramas `.mmd` em `src/figuras/` para PDF vetorial recortado. |
-| `.\make.bat check` | `make check` | Auditoria inteligente: detecta erros, `Underfull \vbox` (espaços verticais excessivos de tabelas/figuras), `Overfull \hbox`, represamento de flutuadores (*Float Drift*) e linter ABNT. |
-| `.\make.bat check --json` | `make check --json` | Retorna o status de auditoria em JSON compacto com a seção `layoutAudit` (ideal para consumo por IAs). |
+| `.\make.bat check` / `--strict` | `make check` / `ARGS="--strict"` | Auditoria inteligente: erros, `Underfull \vbox`, `Overfull \hbox`, *Float Drift*, siglas, NBR 10520:2023 e linter ABNT. |
+| `.\make.bat check --json` | `make check --json` | Retorna o status de auditoria em JSON compacto com `layoutAudit` e `acronymsAudit` (ideal para IAs). |
 | `.\make.bat check --floats` | `make check-floats` | Exibe o catálogo completo de todas as tabelas e figuras e suas páginas reais no PDF. |
+| `.\make.bat check-refs` / `--strict` | `make check-refs` / `ARGS="--strict"` | Auditoria online determinística de `src/referencias.bib` (CrossRef/OpenAlex/DataCite/arXiv/IBICT): DOIs e retratações. |
+| `.\make.bat slides` / `slides-all` | `make slides` / `make slides-all` | Compila slides Beamer 16:9 e executa pipeline (`slides` → `slides-check` → `slides-roteiro` → `slides-clean`). |
+| `.\make.bat slides-check` / `--strict` | `make slides-check` / `ARGS="--strict"` | Audita slides Beamer: log, ativos, hyperlinks, `\slidefonte`, `\note` (15–20 min) e metadados. |
+| `.\make.bat slides-roteiro` | `make slides-roteiro` | Gera roteiro de fala em Markdown a partir das notas (`\note{...}`) dos slides. |
+| `.\make.bat banca init\|fetch\|import-lattes\|sync\|crossref` | `make banca ARGS="..."` | Ecossistema da banca: OpenAlex/ORCID/CrossRef, ingestão local do Lattes, sincronia com `src/metadados.tex` e cruzamento com `.bib`. |
+| `.\make.bat doctor` | `make doctor` | Diagnostica ferramentas, pacotes LaTeX e capacidades disponíveis no ambiente. |
 | `.\make.bat preview [pags]` | `make preview ARGS="..."` | Converte páginas do PDF em imagens PNG (`cache/previews/`) para inspeção visual rápida via `view_file`. |
-| `.\make.bat portal` | `make portal` | Gera o portal web dinâmico com PDF embutido e sumário para o GitHub Pages. |
+| `.\make.bat portal` | `make portal` | Gera Portal Web 2.0 (`public/`): Monografia + Slides + Resumo + Banca + Artefatos + SEO Google Scholar. |
+| `.\make.bat update --dry-run` | `make update ARGS="--dry-run"` | Atualizador seguro em 3 Zonas (`--auto`, `--skip-config`, `--rollback`, `--prune-backups`). |
 | `.\make.bat all` | `make all` | Pipeline completo: `figures` -> `build` -> `clean`. |
 | `.\make.bat clean` | `make clean` | Remove arquivos intermediários (`.aux`, `.log`, etc.), preservando o PDF. |
 | `.\make.bat cleanall` | `make cleanall` | Remove todos os arquivos gerados (incluindo o PDF final). |
@@ -109,11 +116,17 @@ Sempre que surgirem dúvidas arquiteturais ou necessidade de expansão da infrae
 
 ### Código LaTeX e Regras do Projeto
 - `src/capitulos/` – **Área Livre de Conteúdo.** Capítulos do TCC onde o texto é elaborado.
+- `src/pre-textuais/` – **Pré-textuais modulares (v3.0.0).** `dedicatoria.tex`, `agradecimentos.tex`, `epigrafe.tex`, `resumo.tex` e `siglas.tex` (o legado `src/pre-textuais.tex` foi mantido intacto como referência).
 - `src/figuras/` – **Diagramas e Ilustrações.** Contém arquivos Mermaid (`.mmd`), PDFs vetoriais e imagens.
 - `src/referencias.bib` – **Base Bibliográfica.** Catálogo único de referências citadas no trabalho.
-- `src/config.tex` e `src/pre-textuais.tex` – **Área Restrita (Template).** Configurações institucionais do IFS e ABNT.
+- `src/config.tex` – **Área Restrita (Template v3.0.0).** Configurações institucionais do IFS e ABNT.
+- `docs/banca/` – **Inteligência de Banca.** Dossiês públicos (`*.md`) e `banca.json`; notas privadas em `docs/banca/privado/` e exportações do Lattes em `docs/banca/lattes/` (ambas ignoradas no Git).
 - `.agents/rules/` – Regras comportamentais persistentes carregadas automaticamente (`mode: always`).
-- `.agents/skills/` – Habilidades modulares ativadas sob demanda (*progressive disclosure*): `bibliographic_research`, `academic_writing_style`, `error_triage`, `makefile_usage`, `architecture_guardian`, `autonomy_rules`, `tcc_bridge_workflow`, `health_check`, `iteration_report`.
+- `.agents/skills/` – **20 habilidades modulares** (19 oficiais da `v3.0.0` + `plano_reducao_sintese` autoral), agrupadas por etapa:
+  - *Ciclo do TCC e Defesa:* `setup_tcc`, `projeto_tcc`, `entrega_tcc`, `slide_deck_workflow`, `banca_intelligence`.
+  - *Escrita, Pesquisa e Revisão:* `academic_writing_style`, `bibliographic_research`, `change_review`, `iteration_report`, `plano_reducao_sintese`.
+  - *Engenharia, Build e Segurança:* `makefile_usage`, `error_triage`, `architecture_guardian`, `autonomy_rules`, `template_updater`.
+  - *Integração Google Docs (MCP opcional):* `mcp_gdocs_guide`, `health_check`, `sync_gdocs_to_latex`, `sync_latex_to_gdocs`, `tcc_bridge_workflow`.
 
 ### Fontes Oficiais da Pesquisa em `resources/`
 > **Regra de Delineamento:** Adote exclusivamente **Pesquisa Aplicada, Documental e Experimental** (`wiegers2013` + `lakatos2003` + `severino2017`). **Não utilizar** *DSR*, *Hevner*, *MoSCoW*, *ISO/IEC 25010* ou *"Observação Participante"*.

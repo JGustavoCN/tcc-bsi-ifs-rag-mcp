@@ -14,11 +14,16 @@ As diretrizes operacionais completas, permissões de autonomia, comandos do Make
    - Sempre consulte e pesquise com base no arquivo [`src/referencias.bib`](./src/referencias.bib).
    - Toda afirmação conceitual ou citação no texto deve ter sua respectiva entrada no `.bib`.
    - Utilize fontes científicas qualificadas para propor novas referências.
-3. **Uso Obrigatório do Makefile / make.bat:**
+3. **Uso Obrigatório do Makefile / make.bat (v3.0.0):**
    - Para compilar: `make build` (ou `.\make.bat build`).
    - Para diagramas Mermaid: `make figures` (ou `.\make.bat figures`).
-   - Para auditoria de layout/ABNT: `make check` (ou `.\make.bat check`).
+   - Para auditoria de layout/ABNT: `make check` / `--strict` (ou `.\make.bat check --strict`).
+   - Para auditoria de referências/DOIs: `make check-refs` / `--strict` (ou `.\make.bat check-refs --strict`).
+   - Para slides e roteiro: `make slides-all` / `make slides-check` (ou `.\make.bat slides-all`).
+   - Para banca examinadora: `make banca init|fetch|import-lattes|sync|crossref`.
+   - Para atualizar o template: `make update` (ou `.\make.bat update --dry-run`).
    - Para pipeline completo: `make all` (ou `.\make.bat all`).
+   - Para Portal Web 2.0: `make portal` (ou `.\make.bat portal`).
 4. **Preservação de Autoria Intelectual:**
    - Nunca altere a semântica do trabalho sem autorização explícita do usuário.
    - Respeite as regras de consentimento da skill `.agents/skills/autonomy_rules`.

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "defesa": {
+    "status": "Agendada",
+    "data": "",
+    "horario": "",
+    "local": "",
+    "modalidade": "Híbrida"
+  },
+  "membros": [
+    {
+      "id": "orientador",
+      "papel": "orientador",
+      "nome": "Prof. Me. Diego Armando de Oliveira Meneses",
+      "titulacao": "Mestre",
+      "genero": "M",
+      "instituicao": "Instituto Federal de Educação, Ciência e Tecnologia de Sergipe -- IFS",
+      "campus": "",
+      "areas": [
+        "Engenharia de Software",
+        "Arquitetura de Sistemas",
+        "Representação da Informação",
+        "IA Generativa"
+      ],
+      "links": {
+        "lattes": "http://lattes.cnpq.br/2950891008842682",
+        "orcid": "0000-0003-4768-5513",
+        "scholar": "",
+        "homepage": ""
+      },
+      "metricas": {
+        "obras": 0,
+        "citacoes": 0
+      },
+      "publicacoesChave": []
+    },
+    {
+      "id": "banca1",
+      "papel": "banca1",
+      "nome": "Prof. Dr. Juno Vitorino Saraiva",
+      "titulacao": "Doutor",
+      "genero": "M",
+      "instituicao": "Instituto Federal de Educação, Ciência e Tecnologia de Sergipe -- IFS",
+      "campus": "",
+      "areas": [
+        "Computação Inteligente",
+        "IHC",
+        "Otimização e Redes Sem Fio",
+        "Aprendizado por Reforço Profundo"
+      ],
+      "links": {
+        "lattes": "http://lattes.cnpq.br/2574782084008151",
+        "orcid": "",
+        "scholar": "",
+        "homepage": ""
+      },
+      "metricas": {
+        "obras": 0,
+        "citacoes": 0
+      },
+      "publicacoesChave": []
+    },
+    {
+      "id": "banca2",
+      "papel": "banca2",
+      "nome": "Prof. Me. José Solenir Lima Figuerêdo",
+      "titulacao": "Mestre",
+      "genero": "M",
+      "instituicao": "Instituto Federal de Educação, Ciência e Tecnologia de Sergipe -- IFS",
+      "campus": "",
+      "areas": [
+        "Recuperação da Informação",
+        "Aprendizado de Máquina",
+        "PLN",
+        "Visão Computacional",
+        "XAI"
+      ],
+      "links": {
+        "lattes": "http://lattes.cnpq.br/2587393949674134",
+        "orcid": "",
+        "scholar": "",
+        "homepage": ""
+      },
+      "metricas": {
+        "obras": 0,
+        "citacoes": 0
+      },
+      "publicacoesChave": []
+    }
+  ]
+}

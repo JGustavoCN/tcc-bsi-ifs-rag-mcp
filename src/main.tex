@@ -29,98 +29,26 @@
 \imprimirfolhaderosto
 
 % Ficha Catalográfica (ativa automaticamente quando figuras/ficha-catalografica.pdf existir)
-\inserirfichacatalografica{figuras/ficha-catalografica.pdf}
+\semodofinal{\inserirfichacatalografica{figuras/ficha-catalografica.pdf}}
 
+% Omitida automaticamente quando \modotcc{projeto} (TCC 1) estiver ativo
 \imprimirfolhadeaprovacao
 
-\input{pre-textuais}
+% Elementos pré-textuais modularizados em src/pre-textuais/ (padrão v3.0.0)
+\input{pre-textuais/dedicatoria}
+\input{pre-textuais/agradecimentos}
+\input{pre-textuais/epigrafe}
+\input{pre-textuais/resumo}
+
+% Declaração de Uso de IA (Resolução CNE/CP nº 1/2026) mantida no final da Metodologia
+% (src/capitulos/03-metodologia.tex), alinhada à transparência metodológica (Art. 28).
+
+\imprimirlistadesiglas
 
 % ------------------------------------------------------------------
-% LISTAS E SUMÁRIO
+% LISTAS DE FIGURAS, QUADROS E TABELAS (Condicionais: oculta listas vazias)
 % ------------------------------------------------------------------
-\pdfbookmark[0]{\listfigurename}{lof}
-\listoffigures*
-\cleardoublepage
-
-%\pdfbookmark[0]{\listofquadrosname}{loq}
-%\listofquadros*
-%\cleardoublepage
-
-\pdfbookmark[0]{\listtablename}{lot}
-\listoftables*
-\cleardoublepage
-
-\begin{siglas}
-	\item[ABNT] Associação Brasileira de Normas Técnicas
-	\item[ADR] \textit{Architectural Decision Record} (Registro de Decisão Arquitetural)
-	\item[ANOVA] \textit{Analysis of Variance} (Análise de Variância)
-	\item[API] \textit{Application Programming Interface} (Interface de Programação de Aplicações)
-	\item[ARIA] \textit{Accessible Rich Internet Applications}
-	\item[BPMN] \textit{Business Process Model and Notation}
-	\item[BSI] Bacharelado em Sistemas de Informação
-	\item[CCHLA] Centro de Ciências Humanas, Letras e Artes
-	\item[CNE/CP] Conselho Nacional de Educação / Conselho Pleno
-	\item[CPF] Cadastro de Pessoas Físicas
-	\item[CRA] Coordenadoria de Registros Acadêmicos
-	\item[CRAG] \textit{Corrective Retrieval-Augmented Generation} (Geração Aumentada por Recuperação Corretiva)
-	\item[CRE] Coordenadoria de Registro Escolar
-	\item[CS/IFS] Conselho Superior do Instituto Federal de Sergipe
-	\item[CSP] \textit{Content Security Policy} (Política de Segurança de Conteúdo)
-	\item[CSS] \textit{Cascading Style Sheets} (Folhas de Estilo em Cascata)
-	\item[DP] Desvio Padrão
-	\item[EARS] \textit{Easy Approach to Requirements Syntax}
-	\item[FAISS] \textit{Facebook AI Similarity Search}
-	\item[FAQ] \textit{Frequently Asked Questions} (Perguntas Frequentes)
-	\item[GPT] \textit{Generative Pre-trained Transformer}
-	\item[HIFPB] Sistema Acadêmico do Instituto Federal da Paraíba
-	\item[HITL] \textit{Human-in-the-Loop} (Supervisão Humana)
-	\item[HTML] \textit{HyperText Markup Language}
-	\item[HTTP] \textit{Hypertext Transfer Protocol}
-	\item[IA] Inteligência Artificial
-	\item[IFEs] Instituições Federais de Ensino
-	\item[IFS] Instituto Federal de Educação, Ciência e Tecnologia de Sergipe
-	\item[IRA] Índice de Rendimento Acadêmico
-	\item[JSON] \textit{JavaScript Object Notation}
-	\item[JSON-RPC] \textit{JSON Remote Procedure Call}
-	\item[JWT] \textit{JSON Web Token}
-	\item[LGPD] Lei Geral de Proteção de Dados Pessoais
-	\item[LLM] \textit{Large Language Model} (Modelo de Linguagem de Grande Escala)
-	\item[LSP] \textit{Language Server Protocol}
-	\item[MAP] \textit{Mean Average Precision} (Precisão Média)
-	\item[MCP] \textit{Model Context Protocol} (Protocolo de Contexto de Modelo)
-	\item[NDCG] \textit{Normalized Discounted Cumulative Gain} (Ganho Cumulativo Descontado Normalizado)
-	\item[NLTK] \textit{Natural Language Toolkit}
-	\item[OAuth] \textit{Open Authorization}
-	\item[OCR] \textit{Optical Character Recognition} (Reconhecimento Óptico de Caracteres)
-	\item[PDF] \textit{Portable Document Format}
-	\item[PLN] Processamento de Linguagem Natural
-	\item[PPC] Projeto Pedagógico de Curso
-	\item[RAG] \textit{Retrieval-Augmented Generation} (Geração Aumentada por Recuperação)
-	\item[RAGAS] \textit{Retrieval-Augmented Generation Assessment}
-	\item[REST] \textit{Representational State Transfer}
-	\item[RF] Requisito Funcional
-	\item[RN] Regra de Negócio
-	\item[RNF] Requisito Não Funcional
-	\item[ROD] Regulamento da Organização Didática
-	\item[RPD] \textit{Requests Per Day} (Requisições por Dia)
-	\item[RPM] \textit{Requests Per Minute} (Requisições por Minuto)
-	\item[SDK] \textit{Software Development Kit}
-	\item[SEP-1865] \textit{Specification Enhancement Proposal 1865} (Extensão MCP Apps)
-	\item[SIGAA] Sistema Integrado de Gestão de Atividades Acadêmicas
-	\item[SIPAC] Sistema Integrado de Patrimônio, Administração e Contratos
-	\item[SSE] \textit{Server-Sent Events}
-	\item[STDIO] \textit{Standard Input/Output} (Entrada e Saída Padrão)
-	\item[SUAP] Sistema Unificado de Administração Pública
-	\item[TCC] Trabalho de Conclusão de Curso
-	\item[TCD] Taxa de Conformidade do Documento
-	\item[TCP] \textit{Transmission Control Protocol} (Protocolo de Controle de Transmissão)
-	\item[TDP] Taxa de Detecção de Pendência
-	\item[TFC] Taxa de Falha Crítica
-	\item[UFPB] Universidade Federal da Paraíba
-	\item[UFRN] Universidade Federal do Rio Grande do Norte
-	\item[WCAG] \textit{Web Content Accessibility Guidelines}
-\end{siglas}
-\cleardoublepage
+\imprimirlistascondicionais
 
 \pdfbookmark[0]{\contentsname}{toc}
 \tableofcontents*
@@ -145,7 +73,7 @@
 
 \SingleSpacing
 {\setlength{\emergencystretch}{2em}
-\printbibliography[heading=bibintoc, title={Referências}]
+\printbibliography[heading=bibintoc, title={REFERÊNCIAS}]
 }
 
 % ------------------------------------------------------------------
