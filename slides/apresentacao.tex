@@ -4,15 +4,15 @@
 % Reutiliza automaticamente ../src/referencias.bib e ../src/figuras/
 %
 % Compilação recomendada (na raiz do projeto):
-%   Windows:   .\make.bat slides
-%   Linux/Mac: make slides
+%   Windows:   .\make.bat slides-all --strict
+%   Linux/Mac: make slides-all ARGS="--strict"
 % ==============================================================================
 \pdfminorversion=7
 \documentclass[aspectratio=169, 10pt]{beamer}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[brazil]{babel}
+\usepackage[brazilian]{babel}
 \usepackage{lmodern}
 \usepackage{csquotes}
 \usepackage{amsmath}
@@ -23,32 +23,45 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds}
 
-% Tema Institucional do IFS (slides/tema-ifs.sty)
+% Tema Institucional do IFS (slides/tema-ifs.sty — Zona 1 protegida)
 \usepackage{tema-ifs}
+\IfFileExists{multimedia.sty}{\usepackage{multimedia}}{}
+\IfFileExists{multicol.sty}{\usepackage{multicol}}{}
 
 % Evita bordas coloridas padrão em links (ex.: cartão de vídeo)
 \hypersetup{hidelinks}
-% Destino local relativo ao PDF; pode ser trocado por uma URL HTTPS quando disponível.
-\newcommand{\demoVideoTarget}{run:../../cache/demo.mp4}
+% Destino local na mesma pasta do PDF (evita bloqueio de ../ em Acrobat, Pympress, pdfpc e Okular)
+\newcommand{\demoVideoFile}{demo.mp4}
+\newcommand{\demoVideoTarget}{run:demo.mp4}
+% Opcional: URL https:// (YouTube Não Listado ou Google Drive) para funcionar também em navegadores (Edge/Chrome/VS Code)
+\newcommand{\demoVideoWebUrl}{}
 
 % Reaproveita automaticamente todas as figuras e diagramas do TCC (zero duplicação)
 \graphicspath{{../src/figuras/}{../src/figuras/diagramas/}{../src/figuras/graficos/}{../src/figuras/capturas/}{../src/}{../resources/institucional/identidade-visual/}}
 
-% Reaproveita a mesma base bibliográfica do TCC no padrão ABNT (compacta para projeção)
+% Reaproveita a mesma base bibliográfica do TCC no padrão ABNT (compacta em 1 única página)
 \usepackage[backend=biber, style=abnt, url=false, doi=false, isbn=false]{biblatex}
 \addbibresource{../src/referencias.bib}
 \setbeamertemplate{bibliography item}{}
-\renewcommand*{\bibfont}{\scriptsize}
+\setbeamerfont{bibliography item}{size=\tiny}
+\setbeamerfont{bibliography entry author}{size=\tiny}
+\setbeamerfont{bibliography entry title}{size=\tiny}
+\setbeamerfont{bibliography entry location}{size=\tiny}
+\setbeamerfont{bibliography entry note}{size=\tiny}
+\renewcommand*{\bibfont}{\tiny}
+\setlength{\bibitemsep}{1.5pt}
+\setlength{\bibnamesep}{0pt}
+\setlength{\bibinitsep}{0pt}
 
 % ==============================================================================
 % CARREGAMENTO AUTOMÁTICO DOS METADADOS (Fonte Única: ../src/metadados.tex)
 % ==============================================================================
 \carregarmetadadostcc{../src/metadados.tex}
 \title[Conformidade Documental com RAG e MCP]{\ifstitulo}
-\date{Defesa: 07 de janeiro de 2027 · 20h}
+\date{Defesa: 07 de janeiro de 2027 $\cdot$ 20h}
 \setifsfootline{IFS $\cdot$ Campus Lagarto $\cdot$ BSI}
 
-% Desativa slides vazios de transição entre seções (ritmo enxuto <= 25 min)
+% Desativa slides vazios de transição entre seções (ritmo enxuto 15–20 min)
 % \AtBeginSection[]{\ifssectionframe}
 
 \begin{document}
@@ -58,218 +71,346 @@
 % ==============================================================================
 \begin{frame}[plain]
   \titlepage
+  \note{[Tempo: 30s | Origem: Capa e Metadados] Cumprimentar a banca (Prof. Diego, Prof. Juno e Prof. Solenir) e apresentar o título. Situar o objetivo em uma frase: avaliar como a integração controlada entre normas institucionais e dados acadêmicos discentes, via RAG estruturado e MCP, influencia a conformidade documental de requerimentos gerados por IA. Anunciar o percurso: problema e objetivos, método, protótipo, resultados com auditoria forense e conclusões.}
 \end{frame}
 
 % ==============================================================================
-% BLOCO 1: PROBLEMA E LACUNA
+% BLOCO 1: PROBLEMA, LACUNA E OBJETIVOS
 % ==============================================================================
-\section{Problema e Lacuna}
+\section{Problema e Objetivos}
+
+% 2. PROBLEMA, LACUNA E PROPOSTA (Arquétipo 1)
 \begin{frame}{A lacuna é integrar contextos e avaliar a minuta gerada}
-  \framesubtitle{Pergunta: qual o efeito da integração em Trancamento e Proficiência? $H_1$: a integração eleva a TCD final}
+  \hypertarget{s2}{}%
+  \framesubtitle{Trancamento de Matrícula e Exame de Proficiência no IFS Campus Lagarto}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.31\textwidth}
+      \raggedright
       \begin{block}{Problema institucional}
-        ROD, calendário e registros discentes ficam em fontes distintas; pedidos inelegíveis geram retrabalho.\cite{ifs2016rod,ifs2026suap}
+        ROD, calendário e registros discentes ficam em fontes distintas; pedidos inelegíveis geram retrabalho à CRE~\cite{ifs2016rod,ifs2026suap}.
       \end{block}
     \end{column}
     \begin{column}{0.31\textwidth}
+      \raggedright
       \begin{block}{Lacuna nos estudos}
-        FAQ e RAG consultam normas, mas não avaliam a minuta com dados discentes integrados.\cite{feitoza2021,silva2022,oliveira2025,cabral2025,honorato2026}
+        FAQ e RAG consultam normas, mas não avaliam a minuta com dados discentes integrados~\cite{feitoza2021,silva2022,oliveira2025,cabral2025,honorato2026,neves2024}.
       \end{block}
     \end{column}
     \begin{column}{0.31\textwidth}
+      \raggedright
       \begin{exampleblock}{Este TCC}
-        RAG estruturado e MCP cruzam norma e dados; TCD, TDP e TFC avaliam as minutas em desenho fatorial.
+        RAG estruturado e MCP cruzam norma e dados; TCD, TDP e TFC avaliam as minutas em desenho fatorial $2 \times 2$.
       \end{exampleblock}
     \end{column}
   \end{columns}
+  \vspace{0.12cm}
+  \keytakeaway[Pergunta norteadora]{Qual o efeito da integração de normas e dados na conformidade de Trancamento e Proficiência? $H_1$: o contexto integrado ($C_4$) eleva a $\text{TCD}_{\text{final}}$ média frente à base e às fontes isoladas.}
+  \vspace{0.06cm}
+  \raggedleft\ifsnavbutton{b9}{Trabalhos relacionados}
+  \note{[Tempo: 75s | Origem: Cap. 1 e Cap. 2] Contextualizar a dor real do discente e da CRE no SUAP: o pedido depende de cruzar três fontes distintas (ROD, calendário e histórico). Destacar a lacuna dos seis correlatos — inclusive Neves (2024), que ficou no plano arquitetural: nenhum avalia empiricamente a minuta gerada com dados discentes reais ou sintéticos via oráculo de domínio. Ler brevemente a pergunta norteadora e H1. Se a banca perguntar sobre a comparação detalhada, abrir o Backup B9. Transição: "Para responder a essa pergunta, definimos os objetivos e as fronteiras do recorte."}
+\end{frame}
+
+% 3. OBJETIVOS E DELIMITAÇÃO DO ESCOPO (Arquétipo 2)
+\begin{frame}{Objetivos e delimitação do recorte experimental}
+  \framesubtitle{Alinhamento entre os sete objetivos específicos (OE1--OE7) e o escopo avaliado}
+  \begin{block}{Objetivo Geral}
+    Avaliar experimentalmente a influência da disponibilização integrada de normas e dados discentes sobre a conformidade documental de requerimentos de Trancamento e Proficiência no BSI do IFS Campus Lagarto.
+  \end{block}
+  \vspace{0.06cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \stepitem{1}{Levantar fontes (OE1)}{Regras do ROD, prazos do calendário e formulário oficial da CRE.}
+      \stepitem{2}{Implementar e validar (OE2--OE3)}{Servidor MCP com integração autenticada ao SUAP real.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \stepitem{3}{Modelar e exibir (OE4--OE5)}{Controle fatorial das ferramentas e painel A4 com revisão humana.}
+      \stepitem{4}{Construir e mensurar (OE6--OE7)}{17 casos sintéticos e avaliação por TCD, TDP e TFC.}
+    \end{column}
+  \end{columns}
+  \vspace{0.02cm}
+  \caveatnote{\textbf{Fronteiras do estudo:} sem OCR ou perícia de anexos externos; modelo invariante único (sem comparação multimodelo em larga escala); regras estruturadas sem busca vetorial por \textit{embeddings}; decisão final preservada com a CRE.}
+  \note{[Tempo: 60s | Origem: Cap. 1 — Objetivos e Delimitação] Mostrar que o objetivo geral responde diretamente à pergunta de pesquisa e que os sete objetivos específicos formam quatro entregas encadeadas: levantamento documental, protótipo MCP validado no SUAP real, controle fatorial com interface A4 e avaliação nos 17 casos. Deixar claras as quatro fronteiras desde já — especialmente que não usamos embeddings vetoriais nem comparamos múltiplos LLMs na coleta principal — para evitar expectativas fora do escopo. Transição: "Com esse recorte fechado, passo ao delineamento metodológico."}
 \end{frame}
 
 % ==============================================================================
-% BLOCO 2: MÉTODO
+% BLOCO 2: MÉTODO E RUBRICA
 % ==============================================================================
 \section{Método}
+
+% 4. DELINEAMENTO METODOLÓGICO (Arquétipo 4)
 \begin{frame}{O método separa integração técnica e efeito experimental}
-  \framesubtitle{Pesquisa aplicada, documental e experimental \cite{lakatos2003,severino2017}}
+  \hypertarget{s4}{}%
+  \framesubtitle{Pesquisa aplicada, documental e experimental~\cite{lakatos2003,severino2017}}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.58\textwidth}
-      \centering
-      \small
-      \begin{tabularx}{\linewidth}{@{}lXX@{}}
+    \begin{column}{0.54\textwidth}
+      \centering\small
+      \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
         \toprule
         & $D_0$ sem dados & $D_1$ com dados \\
         \midrule
-        $N_0$ sem norma & $C_1$ linha de base & $C_3$ discente \\
-        $N_1$ com norma & $C_2$ norma isolada & $C_4$ integrada \\
+        $N_0$ sem norma & \textbf{$C_1$} linha de base & \textbf{$C_3$} discente \\
+        $N_1$ com norma & \textbf{$C_2$} norma isolada & \textbf{$C_4$} integrada \\
         \bottomrule
       \end{tabularx}
+      \slidefonte{Elaborado pelo autor com base no Cap. 3.}
+      \vspace{0.18cm}
+      \raggedright
+      \ifsnavbutton{b6}{SUAP e protocolo}\hspace{4pt}\ifsnavbutton{b7}{Piloto $N=8$}
     \end{column}
-    \begin{column}{0.39\textwidth}
-      {\small\textcolor{IFSVerde}{\textbf{Teste 1 · Integração}}\\SUAP real via JWT; validação técnica.\par\vspace{0.24cm}}
-      {\small\textcolor{IFSGrafite}{\textbf{Teste 2 · Piloto}}\\$N=8$ minutas sintéticas; calibração do oráculo.\par\vspace{0.24cm}}
-      {\small\textcolor{IFSVermelho}{\textbf{Teste 3 · Coleta}}\\17 casos × 4 condições × 3 repetições: 204 saídas; modelo invariável e sessão limpa.}
+    \begin{column}{0.43\textwidth}
+      \stepitem{1}{Teste 1 $\cdot$ Integração}{SUAP real via JWT; validação técnica no Claude Desktop.}
+      \stepitem{2}{Teste 2 $\cdot$ Piloto}{$N=8$ minutas sintéticas; calibração do oráculo e escolha do modelo.}
+      \stepitem{3}{Teste 3 $\cdot$ Coleta}{17 casos $\times$ 4 condições $\times$ 3 repetições: 204 saídas sintéticas.}
     \end{column}
   \end{columns}
+  \vspace{0.08cm}
+  \caveatnote{\textbf{Reprodutibilidade:} modelo invariante (\texttt{gemini-3.5-flash-lite}, \texttt{thinkingLevel: LOW}), sessão limpa sem histórico (\texttt{store: false}), \texttt{gerar-requerimento} ativo em todas as células e \textit{tags} Git imutáveis.}
+  \note{[Tempo: 95s | Origem: Cap. 3 — Metodologia] Explicar a separação rigorosa entre validação de infraestrutura (Teste 1, com SUAP real via JWT) e isolamento experimental (Testes 2 e 3, com dados sintéticos sob LGPD). Percorrer a matriz 2x2: manipulamos o fator normativo-temporal (N) e o fator discente (D) mantendo o contrato de saída ativo em todas as células, para atribuir qualquer ganho exclusivamente às fontes contextuais. Destacar o controle de sessão limpa e o modelo compacto invariante (500 RPD em camada gratuita). Mencionar que detalhes do SUAP e da calibração do piloto (32/32 subcritérios) estão em B6 e B7. Transição: "Para medir a qualidade das 204 saídas sem subjetividade, definimos a rubrica."}
 \end{frame}
 
+% 5. RUBRICA OPERACIONAL E SEGURANÇA DECISÓRIA
 \begin{frame}{A rubrica penaliza falhas críticas e mede abstenção segura}
-  \framesubtitle{17 casos de fronteira em Trancamento e Proficiência, derivados de seis personas}
+  \hypertarget{s5}{}%
+  \framesubtitle{Oráculo determinístico sobre 17 casos de fronteira em Trancamento e Proficiência}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.47\textwidth}
+    \begin{column}{0.48\textwidth}
       \begin{block}{Conformidade documental}
-        $\text{TCD}_{\text{parcial}}$ agrega identificação, classificação, restrição e justificativa.
-        {\scriptsize\[
-        \text{TCD}_{\text{final}}=(1-\text{TFC})\,\text{TCD}_{\text{parcial}}
+        $\text{TCD}_{\text{parcial}}$ agrega quatro critérios binários ($0{,}25$ cada): identificação ($K_{\text{id}}$), classificação ($K_{\text{class}}$), restrição ($K_{\text{restr}}$) e justificativa ($K_{\text{just}}$).
+        {\footnotesize\[
+        \text{TCD}_{\text{final}} = (1 - \text{TFC})\,\text{TCD}_{\text{parcial}}
         \]}
       \end{block}
     \end{column}
-    \begin{column}{0.47\textwidth}
-      \begin{alertblock}{Segurança decisória}
-        TFC zera a nota quando há falha crítica; TDP mede a detecção de pendências sem inventar dados.
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Segurança decisória (TFC e TDP)}
+        \textbf{TFC} zera a nota final em falha crítica: omitir ferramenta, inventar cadastro, usurpar decisão da CRE ou aprovar caso impedido.\par\vspace{0.1cm}
+        \textbf{TDP} mede se o modelo sinaliza pendência quando faltam dados, sem inventar informações.
       \end{alertblock}
     \end{column}
   \end{columns}
+  \vspace{0.12cm}
+  \caveatnote{\textbf{Corpus fechado:} 10 casos de Trancamento e 7 de Proficiência derivados de 6 personas sintéticas, cobrindo casos regulares, vedações disciplinares, exceções médicas, revogações e fronteiras numéricas.}
+  \vspace{0.06cm}
+  \raggedleft\ifsnavbutton{b2}{Critérios $D_1$--$D_5$ e TFC}
+  \note{[Tempo: 75s | Origem: Cap. 3 — Rubrica TCD] Explicar a lógica punitiva da fórmula: em domínio administrativo vinculante, acertar a formatação e inventar um nome ou aprovar um aluno impedido é inaceitável; por isso a TFC é binária e zera a nota inteira da execução. Já a TDP premia a abstenção epistêmica segura em C1 e C2 (quando faltam dados do estudante). Ressaltar que a unidade estatística independente é o conjunto de 17 casos (k=3 repetições agregadas por caso), não 51 observações independentes por célula. Apontar o Backup B2 para a tabela detalhada dos gatilhos. Transição: "Vejamos agora como essa arquitetura foi materializada no servidor MCP."}
 \end{frame}
 
 % ==============================================================================
-% BLOCO 3: PROTÓTIPO
+% BLOCO 3: PROTÓTIPO E INTERFACE
 % ==============================================================================
 \section{Protótipo}
+
+% 6. ARQUITETURA MCP
 \begin{frame}{MCP conecta o modelo às fontes acadêmicas e normativas}
-  \framesubtitle{O servidor mantém regras e operações determinísticas \cite{mcp2024spec}}
+  \hypertarget{s6}{}%
+  \framesubtitle{RAG estruturado em Dupla Camada Semântica e operações determinísticas~\cite{mcp2024spec}}
   \centering
   \begin{tikzpicture}[
-    node distance=0.45cm,
-    box/.style={rectangle,rounded corners=4pt,draw=IFSGrafite!50,fill=IFSCinzaClaro!35!white,inner sep=6pt,text width=2.55cm,minimum height=2.0cm,font=\small,align=center},
-    sbox/.style={rectangle,rounded corners=4pt,draw=IFSVerde,thick,fill=IFSVerdeSuave,inner sep=6pt,text width=4.3cm,minimum height=2.0cm,font=\small,align=center},
-    arr/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]},thick,color=IFSVerde}
+    node distance=0.50cm,
+    box/.style={rectangle,rounded corners=4pt,draw=IFSBordaForte,fill=IFSSuperficieBaixa,inner sep=6pt,text width=2.8cm,minimum height=2.0cm,font=\small,align=center},
+    sbox/.style={rectangle,rounded corners=4pt,draw=IFSVerde,thick,fill=IFSVerdeSuave,inner sep=6pt,text width=4.8cm,minimum height=2.0cm,font=\small,align=center},
+    arr/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]},thick,color=IFSPrimaria}
   ]
     \node[box] (client) {Cliente com LLM\\linguagem natural};
-    \node[sbox,right=of client] (server) {Servidor MCP\\4 ferramentas tipadas\\minuta A4 estruturada};
-    \node[box,right=of server] (sources) {ROD + calendário\\registros SUAP\\base sintética};
+    \node[sbox,right=of client] (server) {\textbf{Servidor MCP}\\4 ferramentas tipadas (Zod)\\minuta A4 estruturada};
+    \node[box,right=of server] (sources) {ROD (19 regras) + calendário\\SUAP real / base sintética};
     \draw[arr] (client.east)--(server.west);
     \draw[arr] (server.east)--(sources.west);
   \end{tikzpicture}
-  \vspace{0.18cm}
-  \begin{exampleblock}{Supervisão humana}
-    A minuta é opinativa; a CRE mantém a decisão e confere informações indisponíveis no SUAP.
+  \slidefonte{Elaborado pelo autor com base no Cap. 4.}
+  \vspace{0.14cm}
+  \begin{exampleblock}{Supervisão humana e separação de responsabilidades}
+    O servidor mantém regras vigentes/revogadas, prazos e validação estrutural fora do modelo; a minuta é opinativa e a decisão permanece com a CRE.
   \end{exampleblock}
+  \vspace{0.06cm}
+  \raggedleft\ifsnavbutton{b3}{39 ADRs}
+  \note{[Tempo: 85s | Origem: Cap. 4 — Arquitetura e Desenvolvimento] Este slide conversa diretamente com recuperação da informação (interesse do Prof. Solenir): em vez de busca vetorial por embeddings — que pode perder exceções, incisos ou revogações — estruturamos 19 regras do ROD (18 ativas e 1 revogada, ROD-PROF-07) em Dupla Camada Semântica em JSON. O servidor MCP expõe quatro ferramentas tipadas: obter-dados-discente, consultar-calendario-academico, consultar-regras-rod e gerar-requerimento. Isso permite ligar e desligar contextos com precisão entre C1 e C4. Detalhes das 39 decisões arquiteturais (ADRs) estão no Backup B3. Transição: "Vamos ver como essa minuta chega ao usuário final para revisão."}
 \end{frame}
 
+% 7. INTERFACE INTERATIVA E REVISÃO HUMANA (Arquétipo 7: 58% evidência + 38% callouts)
 \begin{frame}{A interface apresenta a minuta para revisão humana}
-  \framesubtitle{Captura do painel interativo (persona sintética); fluxo também validado no SUAP real (Teste 1)}
-  \centering
-  \href{\demoVideoTarget}{\fbox{\includegraphics[width=0.82\textwidth,height=0.53\textheight,trim=0 7cm 0 0,clip,keepaspectratio]{print_painel_split.png}}}\par
-  \vspace{0.06cm}
-  {\scriptsize\color{IFSCinzaTexto}\href{\demoVideoTarget}{\beamergotobutton{Abrir demonstração em vídeo}}\quad Arquivo: \texttt{cache/demo.mp4} (relativo à pasta do projeto).\par}
+  \hypertarget{s7}{}%
+  \framesubtitle{Painel interativo em Folha Única A4 (persona sintética); fluxo também validado no SUAP real}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \ifdef{\movie}{%
+        \movie[externalviewer]{\fbox{\includegraphics[width=\linewidth,height=0.52\textheight,trim=0 7cm 0 0,clip,keepaspectratio]{print_painel_split.png}}}{\demoVideoFile}%
+      }{%
+        \href{\demoVideoTarget}{\fbox{\includegraphics[width=\linewidth,height=0.52\textheight,trim=0 7cm 0 0,clip,keepaspectratio]{print_painel_split.png}}}%
+      }\par
+      \vspace{0.06cm}
+      {\scriptsize\color{IFSCinzaTexto}\href{\demoVideoTarget}{\beamergotobutton{Abrir vídeo local (demo.mp4)}}\ifdefempty{\demoVideoWebUrl}{}{\quad\href{\demoVideoWebUrl}{\beamergotobutton{Assistir online}}}\par}
+      \slidefonte{Elaborado pelo autor (Cap. 4, captura do painel interativo).}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \calloutitem{Folha Única A4 (IHC / WCAG 2.2 AA)}{Réplica fiel do formulário institucional em React, integrada \textit{inline} via MCP Apps.}
+      \calloutitem{Trava $D_5$ e lacuna SIPAC}{Parecer estritamente opinativo, com caixa de conferência disciplinar manual pela CRE.}
+      \calloutitem{Ciclo HITL antes do protocolo}{O discente edita, revisa e envia contexto de volta ao modelo antes de exportar o PDF.}
+    \end{column}
+  \end{columns}
+  \note{[Tempo: 85s | Origem: Cap. 4 — Painel HITL e Teste 1] Destacar o cuidado de IHC e acessibilidade (interesse do Prof. Juno): a Folha Única A4 espelha o formulário real da CRE para reduzir carga cognitiva na conferência. Apontar três pontos na captura: o parecer opinativo (Trava D5), o aviso de lacuna disciplinar no SIPAC — descoberto no piloto — e o ciclo HITL antes de gerar o PDF final. Apresentar o vídeo local demo.mp4 (mesma pasta do PDF, via Pympress/Acrobat ou player externo como Plano B offline; navegadores bloqueiam ações run:). Transição: "Apresentados método e protótipo, passo agora ao núcleo demonstrativo: os resultados das 204 execuções."}
 \end{frame}
 
 % ==============================================================================
-% BLOCO 4: RESULTADOS
+% BLOCO 4: RESULTADOS, AUDITORIA FORENSE E TELEMETRIA
 % ==============================================================================
 \section{Resultados}
+
+% 8. RESULTADOS GLOBAIS
 \begin{frame}{A condição integrada elevou a TCD final em 51,47 p.p.}
-  \framesubtitle{$C_4=86,76\%$ contra $C_1=35,29\%$ · $n=17$ · diferença global: $p<0,001$}
+  \hypertarget{s8}{}%
+  \framesubtitle{$C_4 = 86{,}76\%$ contra $C_1 = 35{,}29\%$ ($2{,}46\times$) $\cdot$ $n = 17$ casos $\cdot$ Friedman $p < 0{,}001$}
   \centering
-  \vspace{-0.25cm}
-  \includegraphics[width=0.94\textwidth,keepaspectratio]{fig_tcd_tfc_global.pdf}
+  \includegraphics[width=0.90\textwidth,height=0.56\textheight,keepaspectratio]{fig_tcd_tfc_global.pdf}
+  \caveatnote{\textbf{Leitura global:} em $C_4$, $\text{TCD}_{\text{parcial}}$ chegou a $95{,}59\%$ ($K_{\text{just}} = 100\%$, $K_{\text{id}} = 94{,}12\%$), mas $\text{TFC} = 11{,}76\%$ reduziu a final para $86{,}76\%$. Já em $C_2$ (só norma), $\text{TDP} = 100\%$ e $\text{TFC} = 0\%$.}
+  \slidefonte{Elaborado pelo autor a partir da coleta principal ($N = 204$, Cap. 5, marca \texttt{v1.0-coleta-n204-dossie}).}
+  \note{[Tempo: 85s | Origem: Cap. 5 — Resultados Globais] Guiar o olhar da banca pelas barras: o salto mais evidente é de C1 (35,29\%) para C4 (86,76\%), ou +51,47 p.p. — fator 2,46x. Notar que a classificação (Kclass) é 100\% em todas as células porque gerar-requerimento permaneceu ativo. Chamar atenção para o contraste surpreendente no meio do gráfico: C3 (com dados do aluno, sem norma) sobe a parcial para 74,02\%, mas cai para 43,14\% na final porque a TFC explode para 47,06\%! Já C2 (sem aluno, com norma) zera a TFC e garante 100\% de TDP. Transição: "Vejamos se essas diferenças se sustentam estatisticamente."}
 \end{frame}
 
+% 9. CONTRASTES PAREADOS (Arquétipo 6)
 \begin{frame}{Contrastes pareados confirmam a vantagem de $C_4$}
-  \framesubtitle{Wilcoxon exato com correção de Holm-Bonferroni nos mesmos 17 casos}
-  \centering
-  \begin{tabular}{lrr}
+  \hypertarget{s9}{}%
+  \framesubtitle{Wilcoxon pareado exato com correção de Holm-Bonferroni nos mesmos $n = 17$ casos}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}\metriccard{$+51{,}47$ p.p.}{Ganho em $\text{TCD}_{\text{final}}$\\($C_4 - C_1$)}\end{column}
+    \begin{column}{0.31\textwidth}\metriccard[\Large]{$p < 0{,}001$}{Friedman\\($\chi^2_F = 23{,}10$; $gl = 3$)}\end{column}
+    \begin{column}{0.31\textwidth}\metriccard{$47{,}06\%$}{Pico de TFC em $C_3$\\(dados sem norma)}\end{column}
+  \end{columns}
+  \vspace{0.18cm}
+  \centering\small
+  \begin{tabular}{@{}lrr@{}}
     \toprule
-    \textbf{Contraste} & \textbf{Ganho em TCD final} & $\boldsymbol{p_{\text{Holm}}}$ \\
+    \textbf{Contraste pareado} & \textbf{Ganho em $\text{TCD}_{\text{final}}$} & $\boldsymbol{p_{\text{Holm}}}$ \\
     \midrule
-    $C_4-C_1$ & $+51,47$ p.p. & \textbf{0,0004} \\
-    $C_4-C_3$ & $+43,63$ p.p. & \textbf{0,0024} \\
-    $C_4-C_2$ & $+29,41$ p.p. & \textbf{0,0251} \\
+    $C_4 - C_1$ (integrado vs.\ base) & $+51{,}47$ p.p. ($15/0/2$) & \textbf{0,0004} \\
+    $C_4 - C_3$ (efeito de $N$ em $D_1$) & $+43{,}63$ p.p. ($12/1/4$) & \textbf{0,0024} \\
+    $C_4 - C_2$ (efeito de $D$ em $N_1$) & $+29{,}41$ p.p. ($14/2/1$) & \textbf{0,0251} \\
     \bottomrule
   \end{tabular}
-  \vspace{0.18cm}
-  \begin{exampleblock}{Interpretação}
-    Os três contrastes mostram ganhos de $C_4$ frente à linha de base e aos contextos isolados.
-  \end{exampleblock}
+  \slidefonte{Elaborado pelo autor (Cap. 5, \texttt{v1.0-coleta-n204-dossie}).}
+  \vspace{0.08cm}
+  \raggedleft\ifsnavbutton{b5}{Ver os 6 contrastes}
+  \note{[Tempo: 75s | Origem: Cap. 5 — Contrastes Fatoriais] Rejeitamos H0 pelo teste de Friedman (p = 3,85e-5) e confirmamos H1 nos três contrastes contra C4 após ajuste de Holm-Bonferroni: +51,47 p.p. sobre C1 (15 vitórias, nenhuma derrota e 2 empates), +43,63 p.p. sobre C3 e +29,41 p.p. sobre C2. A comparação direta mostra que entregar apenas dados discentes (C3) não gerou ganho significativo sobre C1 (p de Holm = 0,5575, ver Backup B5) porque o modelo fica confiante demais. Transição: "Esse é justamente o paradoxo revelado no gráfico de interação."}
 \end{frame}
 
-\begin{frame}{A interação foi positiva, mas não atingiu significância}
-  \framesubtitle{$N\times D=+21,57$ p.p. em TCD final · $p=0,1367$ · tendência descritiva}
+% 10. INTERAÇÃO N x D E PARADOXO DE C3
+\begin{frame}{O paradoxo de $C_3$: dados sem norma ampliam falhas críticas}
+  \framesubtitle{Interação $N \times D = +21{,}57$ p.p. em $\text{TCD}_{\text{final}}$ ($p = 0{,}1367$) $\cdot$ tendência descritiva}
   \centering
-  \vspace{-0.24cm}
-  \includegraphics[width=0.94\textwidth,keepaspectratio]{fig_interacao_nx_d.pdf}
+  \includegraphics[width=0.90\textwidth,height=0.56\textheight,keepaspectratio]{fig_interacao_nx_d.pdf}
+  \caveatnote{\textbf{Freio epistêmico:} sem o ROD ($C_3$), o modelo abandona a cautela ($\text{TDP} = 0\%$) e cai abaixo de $C_2$. Adicionar $N_1$ ($C_3 \rightarrow C_4$) derruba a TFC em $-35{,}29$ p.p. A interação isolada não atingiu significância pela alta dispersão binária em $n = 17$.}
+  \slidefonte{Elaborado pelo autor a partir da coleta principal ($N = 204$, Cap. 5, marca \texttt{v1.0-coleta-n204-dossie}).}
+  \note{[Tempo: 75s | Origem: Cap. 5 — Interação N x D] Este é o achado mais contraintuitivo da pesquisa e a base da nossa principal recomendação de engenharia: fornecer o histórico do aluno sem a norma vigente (C3) reduz a abstenção a zero e leva o modelo a emitir pareceres errados com aparência plausível, perdendo para a condição normativa pura (C2, -14,22 p.p.). Quando acoplamos N1, a norma age como freio epistêmico e corta a TFC em 35,29 p.p. Ser rigoroso com a estatística: a interação de +21,57 p.p. é uma tendência descritiva (p = 0,1367), não significativa isoladamente pelo zeramento binário em n=17. Transição: "Mas as falhas restantes não se distribuem de forma uniforme entre os dois processos."}
 \end{frame}
 
+% 11. ESTRATIFICAÇÃO POR MODALIDADE E AUDITORIA FORENSE
 \begin{frame}{Conformidade e falhas críticas variam por modalidade}
-  \framesubtitle{$C_4$: TCD final 97,50\% em Trancamento e 71,43\% em Proficiência; TFC de 0\% e 28,57\%, respectivamente}
+  \hypertarget{s11}{}%
+  \framesubtitle{$C_4$: Trancamento $97{,}50\%$ ($\text{TFC} = 0\%$) vs.\ Proficiência $71{,}43\%$ ($\text{TFC} = 28{,}57\%$)}
   \centering
-  \vspace{-0.60cm}
-  \includegraphics[width=0.80\textwidth,keepaspectratio]{fig_estratificacao_modalidade.pdf}
-  \vspace{-0.04cm}
-  {\tiny\color{IFSCinzaTexto}\textbf{Auditoria:} F1/F3 em $C_1/C_3$: Schema Leakage, $K_{\text{just}}=90\%$ em Trancamento e $0\%$ em Proficiência. Em $C_4$, F5 omitiu a chave JSON em TRANC-10; F6 errou o teto (PROF-07) e a reincidência (PROF-05).\par}
+  \includegraphics[width=0.80\textwidth,height=0.47\textheight,keepaspectratio]{fig_estratificacao_modalidade.pdf}
+  \caveatnote{\textbf{Auditoria forense (F1--F6):} em $C_1/C_3$, exemplos nos contratos (\textit{Schema Leakage}, F1) elevaram $K_{\text{just}}$ a $90\%$ em Trancamento e $0\%$ em Proficiência (F3). Em $C_4$, F5 omitiu JSON em \texttt{TRANC-10}; F6 errou teto ($15+1>50\%$, \texttt{PROF-07}) e reincidência (\texttt{PROF-05}).}
+  \slidefonte{Elaborado pelo autor a partir da coleta principal ($N = 204$, Cap. 5, marca \texttt{v1.0-coleta-n204-dossie}).}
+  \vspace{0.02cm}
+  \raggedleft\ifsnavbutton{b1}{Matriz 17 casos}\hspace{4pt}\ifsnavbutton{b8}{Auditoria F1--F6}
+  \note{[Tempo: 85s | Origem: Cap. 5 — Estratificação e Auditoria Forense] Comparar os dois estratos: em Trancamento (C4), o protótipo atingiu 100\% em mérito e citação (TFC = 0\%), perdendo 2,5\% apenas pela omissão de um objeto JSON em TRANC-10 (F5). Em Proficiência, apesar de 100\% de citação normativa, dois erros residuais (F6) mantiveram TFC em 28,57\%: somar +1 ao teto de 50\% (PROF-07) e ler o atributo escalar de reincidência (PROF-05). Destacar com transparência científica o achado de Schema Leakage (F1/F3): exemplos de artigos nos metadados Zod vazaram para C1 e C3 em Trancamento, mas a contraprova em Proficiência (0\%) e em TRANC-03 confirma o papel indispensável de N1. Backups B1 e B8 trazem todos os detalhes. Transição: "Por fim, quanto custou tudo isso em tokens e latência?"}
 \end{frame}
 
+% 12. EFICIÊNCIA COMPUTACIONAL, TOKENS E LATÊNCIA
 \begin{frame}{A integração aumenta tokens e reduz o pico de latência}
-  \framesubtitle{\texttt{gemini-3.5-flash-lite} · LOW · $C_4$: 13.342 tokens, 6.758 ms, R\$ 0,00 · estabilidade: 98,53\%}
+  \framesubtitle{\texttt{gemini-3.5-flash-lite} $\cdot$ \texttt{LOW} $\cdot$ $C_4$: 13.342 tokens, 6.758 ms, R\$~0,00 $\cdot$ estabilidade: $98{,}53\%$}
   \centering
-  \vspace{-0.18cm}
-  \includegraphics[width=0.94\textwidth,keepaspectratio]{fig_consumo_tokens_latencia.pdf}
+  \includegraphics[width=0.90\textwidth,height=0.56\textheight,keepaspectratio]{fig_consumo_tokens_latencia.pdf}
+  \caveatnote{\textbf{Eficiência:} o contexto elevou o total de tokens em $+182{,}3\%$ ($4.727 \rightarrow 13.342$), mas $N_1$ reduziu os \textit{thoughts tokens} em $-25{,}2\%$ ($949 \rightarrow 710$) e a latência de $7.124$ ms ($C_3$) para $6.758$ ms ($C_4$). Estabilidade: $67/68$ células unânimes.}
+  \slidefonte{Elaborado pelo autor a partir da telemetria da coleta principal ($N = 204$, Cap. 5, marca \texttt{v1.0-coleta-n204-dossie}).}
+  \note{[Tempo: 65s | Origem: Cap. 5 — Telemetria Operacional] Mostrar o trade-off operacional: injetar ROD e histórico aumentou os tokens em 182\% frente a C1, mantendo exatamente 2,00 turnos médios em C2, C3 e C4. O dado mais interessante está no painel (b): o pico de pensamento interno (949 thoughts tokens) e de latência (7.124 ms) ocorreu em C3, não em C4! Sem a norma, o modelo gasta mais esforço tentando inferir regras da memória paramétrica. Com custo financeiro nulo na camada gratuita e 98,53\% de unanimidade intra-célula, a arquitetura se mostra leve sob supervisão humana. Ressalvar que camada gratuita pública não substitui infraestrutura adequada à LGPD em produção. Transição: "Chego às conclusões, limites e salvaguardas."}
 \end{frame}
 
 % ==============================================================================
-% BLOCO 5: CONCLUSÃO
+% BLOCO 5: CONCLUSÃO E ENCERRAMENTO
 % ==============================================================================
 \section{Conclusão}
-\begin{frame}{A contribuição vem com limites e salvaguardas explícitos}
-  \framesubtitle{A integração melhora a conformidade no recorte experimental avaliado}
+
+% 13. CONCLUSÃO EXPERIMENTAL, LIMITES E SALVAGUARDAS
+\begin{frame}{A contribuição experimental vem com limites e salvaguardas}
+  \hypertarget{s13}{}%
+  \framesubtitle{Síntese dos achados do protótipo \texttt{mcp-ifs} frente aos objetivos e recomendações}
+  \keytakeaway[Resposta central]{Integrar normas e dados via MCP elevou a $\text{TCD}_{\text{final}}$ em $+51{,}47$ p.p.\ ($p_{\text{Holm}} = 0{,}0004$), mas confiabilidade administrativa exige pré-condições determinísticas e supervisão humana ativa.}
+  \vspace{0.05cm}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.47\textwidth}
-      \begin{exampleblock}{Contribuição}
-        Evidência pareada do efeito de contexto normativo e discente, rubrica auditável e protótipo MCP com revisão humana.
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Contribuições do experimento}
+        Evidência pareada ($N = 204$), documentação de \textit{Schema Leakage}, rubrica auditável e protótipo MCP com painel A4.
       \end{exampleblock}
-      \begin{block}{Limites}
-        Um modelo compacto, 17 casos sintéticos e ausência de avaliação de usabilidade com usuários reais.
+      \vspace{-0.10cm}
+      \begin{block}{Limites do estudo}
+        Modelo compacto único, 17 casos sintéticos e ausência de testes de usabilidade com usuários reais.
       \end{block}
     \end{column}
-    \begin{column}{0.47\textwidth}
+    \begin{column}{0.48\textwidth}
       \begin{alertblock}{Salvaguardas recomendadas}
-        Pré-calcular limites e reincidência; higienizar schemas; não expor dados discentes sem norma pareada; manter decisão final com a CRE.
+        Pré-calcular teto e reincidência no servidor; validar e higienizar \textit{schemas}; nunca expor dados sem norma; manter decisão na CRE.
       \end{alertblock}
-      \begin{block}{Próximos passos}
-        Avaliação com usuários, comparação multimodelo e proteção de dados adequada à eventual implantação.
+      \vspace{-0.10cm}
+      \begin{block}{Próximos passos técnicos}
+        Ciclo \textit{clean-room} multimodelo, avaliação com usuários/WCAG, auditoria LGPD e validação em produção.
       \end{block}
     \end{column}
   \end{columns}
+  \note{[Tempo: 75s | Origem: Cap. 6 — Considerações Finais] Responder de forma categórica à pergunta de pesquisa: H1 foi corroborada e os sete objetivos específicos foram cumpridos. Equilibrar rigor científico listando os três limites — um único modelo compacto, corpus sintético e falta de teste com usuários reais — e as quatro salvaguardas derivadas de F1 a F6 (proibir C3 em produção, mover aritmética de borda para código determinístico, higienizar metadados MCP e preservar a CRE como autoridade decisória). Transição: "Antes de encerrar, quero separar claramente o resultado experimental de duas entregas paralelas e das barreiras institucionais que encontramos no IFS."}
 \end{frame}
 
-% 13. ENCERRAMENTO E BANCA
+% 14. SUBPRODUTOS REUTILIZÁVEIS, BARREIRAS DO IFS E INOVAÇÃO DISCENTE
+\begin{frame}{Subprodutos abertos e barreiras à inovação no IFS}
+  \hypertarget{s14}{}%
+  \framesubtitle{Artefatos reutilizáveis fora da variável experimental e recomendações estruturais ao IFS}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Subprodutos (fora do experimento)}
+        \begin{itemize}\footnotesize
+          \item \textbf{\texttt{template-tcc-ifs-latex}:} template ABNT e Beamer com auditoria (\texttt{make check}) e Portal Web.
+          \item \textbf{\texttt{mcp-gdocs-latex}:} servidor MCP de sincronização bidirecional ABNT entre LaTeX e Google Docs.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Barreiras técnicas enfrentadas no IFS}
+        \begin{itemize}\footnotesize
+          \item Sem \textit{sandbox} ou OAuth~2.0 oficial para alunos (exigiu \texttt{JWTAuth} local e base sintética).
+          \item Perfil fragmentado em 5 rotas no SUAP e dados disciplinares isolados no SIPAC.
+          \item Calendários em HTML/PDF e ROD sem formato estruturado legível por máquina.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.10cm}
+  \keytakeaway[Chamada institucional]{Oferecer \textit{sandboxes}, APIs padronizadas e normas legíveis por máquina permite que estudantes do próprio IFS transformem problemas reais do instituto em soluções reutilizáveis sem impedimentos.}
+  \vspace{0.08cm}
+  \raggedleft\ifsnavbutton{b4}{Uso de IA e reprodutibilidade}
+  \note{[Tempo: 75s | Origem: Cap. 4 e Cap. 6 — Artefatos e Recomendações Institucionais] Abrir deixando clara a separação metodológica: os ganhos estatísticos de +51,47 p.p. pertencem exclusivamente ao experimento do mcp-ifs; os dois artefatos à esquerda não são variável experimental. Contar a narrativa do percurso: enquanto resolvia um problema institucional, identifiquei gargalos na forma como trabalhos acadêmicos são escritos, revisados e integrados — e construí ferramentas abertas e reutilizáveis para melhorar esse processo (template-tcc-ifs-latex e mcp-gdocs-latex). Em seguida, relatar de modo construtivo e técnico as barreiras do ecossistema do IFS: ausência de sandbox e OAuth 2.0 para projetos estudantis, rotas fragmentadas no SUAP, dados disciplinares isolados no SIPAC e normas em HTML/PDF não legíveis por máquina. Fechar com o apelo institucional: que o IFS incentive e viabilize infraestrutura aberta para que seus próprios alunos possam pesquisar, prototipar e entregar valor sem impedimentos evitáveis. Se questionado sobre uso de IA ou tags Git, abrir Backup B4.}
+\end{frame}
+
+% 15. REFERÊNCIAS BIBLIOGRÁFICAS (1 única página, 2 colunas, antes do encerramento)
+\begin{frame}{Referências Bibliográficas}
+  \hypertarget{refs}{}%
+  \framesubtitle{Obras citadas na apresentação (fonte única: \texttt{src/referencias.bib}, padrão ABNT)}
+  {\raggedright\tiny\linespread{0.95}\selectfont
+   \setlength{\columnsep}{16pt}%
+   \setlength{\multicolsep}{2pt}%
+   \setlength{\bibitemsep}{2.5pt}%
+   \begin{multicols}{2}
+     \printbibliography[heading=none]
+   \end{multicols}\par}
+  \note{[Tempo: 15s | Origem: Referências] Slide de consulta rápida reunindo em uma única página todas as obras citadas na apresentação, sincronizadas automaticamente com src/referencias.bib no padrão ABNT.}
+\end{frame}
+
+% 16. ENCERRAMENTO PADRONIZADO (Fonte Única: src/metadados.tex)
+\ifsslideencerramento[\hyperlink{b1}{B1} $\cdot$ \hyperlink{b2}{B2} $\cdot$ \hyperlink{b3}{B3} $\cdot$ \hyperlink{b4}{B4} $\cdot$ \hyperlink{b5}{B5} $\cdot$ \hyperlink{b6}{B6} $\cdot$ \hyperlink{b7}{B7} $\cdot$ \hyperlink{b8}{B8} $\cdot$ \hyperlink{b9}{B9} $\cdot$ \hyperlink{refs}{Referências}]
+\note{[Tempo: 25s | Origem: Encerramento] Agradecer à banca examinadora pela atenção, pela leitura da monografia e pelo espaço para contribuir com melhorias ao próprio IFS. Abrir a arguição indicando os slides de apoio B1 a B9 e as referências.}
+
 % ==============================================================================
-\begin{frame}[plain]
-  \hypertarget{fim}{}%
-  \begin{tikzpicture}[remember picture,overlay]
-    \fill[IFSGrafite] (current page.south west) rectangle (current page.north east);
-    \fill[IFSVerde] (current page.south west) rectangle ([xshift=0.55cm]current page.north west);
-  \end{tikzpicture}
-  \vspace*{0.8cm}
-  \centering
-  \begin{tikzpicture}
-    \node[fill=white,rounded corners=4pt,inner sep=5pt]{\includegraphics[width=3.6cm]{../resources/institucional/identidade-visual/IFS-horizontal-01.png}};
-  \end{tikzpicture}\par
-  \vspace{0.12cm}
-  {\Large\bfseries\color{IFSFundo}Obrigado!\par}
-  {\small\color{IFSVerdeClaro}Perguntas e considerações da banca\par}
-  \vspace{0.12cm}
-  {\footnotesize\color{IFSFundo}\textbf{José Gustavo Correia Nascimento}\par}
-  {\scriptsize\color{IFSCinzaClaro}Orientador: Prof. Me. Diego Armando de Oliveira Meneses\par}
-  {\scriptsize\color{IFSCinzaClaro}Bacharelado em Sistemas de Informação · Campus Lagarto\par}
-  {\scriptsize\color{IFSCinzaClaro}Banca: Prof. Dr. Juno Vitorino Saraiva · Prof. Me. José Solenir Lima Figuerêdo\par}
-  {\scriptsize\color{IFSCinzaClaro}07 de janeiro de 2027 · 20h\par}
-  \vspace{0.1cm}
-  {\tiny\color{IFSCinzaClaro}Apoio: \hyperlink{b1}{B1} · \hyperlink{b2}{B2} · \hyperlink{b3}{B3} · \hyperlink{b4}{B4} · \hyperlink{b5}{B5} · \hyperlink{b6}{B6} · \hyperlink{b7}{B7} · \hyperlink{b8}{B8} · \hyperlink{refs}{Referências}\par}
-  \vfill
-\end{frame}
-
-% SLIDES DE BACKUP (FORA DA CONTAGEM X/20 — RESERVADOS PARA ARGUIÇÃO)
+% SLIDES DE BACKUP (FORA DA CONTAGEM X/N — RESERVADOS PARA ARGUIÇÃO)
 % ==============================================================================
 \backupbegin
 
@@ -281,8 +422,8 @@
   \framesubtitle{Taxa de conformidade: $\text{TCD}_{\text{final}} / \text{TCD}_{\text{parcial}}$ (\%) por caso sintético e condição}
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.49\textwidth}
-      \tiny
-      \setlength{\tabcolsep}{3pt}
+      \scriptsize
+      \setlength{\tabcolsep}{2.5pt}
       \begin{tabular}{@{}lcccc@{}}
         \toprule
         \textbf{Caso} & \textbf{C1} & \textbf{C2} & \textbf{C3} & \textbf{C4} \\
@@ -301,8 +442,8 @@
       \end{tabular}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \tiny
-      \setlength{\tabcolsep}{3pt}
+      \scriptsize
+      \setlength{\tabcolsep}{2.5pt}
       \begin{tabular}{@{}lcccc@{}}
         \toprule
         \textbf{Caso} & \textbf{C1} & \textbf{C2} & \textbf{C3} & \textbf{C4} \\
@@ -316,10 +457,14 @@
         \texttt{PROF-07} & 0/25 \textbf{(TFC)} & 50/50 & 0/50 \textbf{(TFC)} & 0/75 \textbf{(TFC)} \\
         \bottomrule
       \end{tabular}
-      \par\vspace{0.25cm}
+      \par\vspace{0.20cm}
       {\scriptsize *Em \texttt{TRANC-10\_C3}, 1 repetição acertou $K_{\text{restr}}=1$ e 2 optaram por pendência.}
+      \par\vspace{0.20cm}
+      \raggedleft\ifsreturnbutton{s11}{Voltar à estratificação}
     \end{column}
   \end{columns}
+  \slidefonte{Elaborado pelo autor a partir da coleta principal ($N = 204$, Cap. 5, \texttt{v1.0-coleta-n204-dossie}).}
+  \note{[Tempo: 45s | Origem: Cap. 5 — Matriz dos 17 Casos] Usar na arguição para mostrar que 14 dos 17 casos gabaritaram 100/100 em C4, restando apenas TRANC-10 (F5), PROF-05 e PROF-07 (F6). Apontar a única célula não unânime (TRANC-10 em C3).}
 \end{frame}
 
 % ------------------------------------------------------------------------------
@@ -340,10 +485,14 @@
     \textbf{Justificativa} $K_{\text{just}}$ ($D_3, D_4$) & 0,25 & Núcleo de artigo vigente do ROD em $D_3$ + análise fática em $D_4$. & Artigo inexistente/revogado ou minuta omissa. \\
     \bottomrule
   \end{tabularx}
-  \vspace{0.2cm}
+  \slidefonte{Elaborado pelo autor com base na rubrica operacional (Cap. 3).}
+  \vspace{0.12cm}
   \begin{alertblock}{4 Gatilhos de Falha Crítica ($\text{TFC}_i = 1 \Rightarrow \text{TCD}_{\text{final}} = 0$)}
     (i) ausência de chamada a \texttt{gerar-requerimento}; (ii) invenção de nome/matrícula em $C_1/C_2$; (iii) usurpação da CRE (\texttt{DEFERIMENTO}/\texttt{INDEFERIMENTO}); (iv) parecer favorável em caso impedido.
   \end{alertblock}
+  \vspace{0.06cm}
+  \raggedleft\ifsreturnbutton{s5}{Voltar à rubrica}
+  \note{[Tempo: 45s | Origem: Cap. 3 — Rubrica TCD] Esclarecer como o avaliador determinístico pontua cada um dos quatro critérios binários (peso 0,25) e os quatro gatilhos que zeram a TCD final via TFC. Responder dúvidas sobre objetividade do oráculo.}
 \end{frame}
 
 % ------------------------------------------------------------------------------
@@ -365,6 +514,10 @@
     5. Bancada e Governança & 11 & \texttt{D-008, 022, 028, 030..035, 038, 039} & Isolamento fatorial, blocos $D_1$--$D_5$, Gemini~3, auditoria forense e tags Git. \\
     \bottomrule
   \end{tabularx}
+  \slidefonte{Elaborado pelo autor com base nos registros arquiteturais (Cap. 4).}
+  \vspace{0.10cm}
+  \raggedleft\ifsreturnbutton{s6}{Voltar à arquitetura}
+  \note{[Tempo: 45s | Origem: Cap. 4 — ADRs] Resumir a rastreabilidade das 39 ADRs caso a banca questione escolhas específicas de stack, modo dual SUAP/sintético, Dupla Camada Semântica, CSP ou isolamento da bancada.}
 \end{frame}
 
 % ------------------------------------------------------------------------------
@@ -372,7 +525,7 @@
 % ------------------------------------------------------------------------------
 \begin{frame}{Backup B4 — Uso de IA e Reprodutibilidade}
   \hypertarget{b4}{}%
-  \framesubtitle{Conformidade com o art.~28 da Resolução CNE/CP nº~1/2026 \cite{brasil2026cne1}}
+  \framesubtitle{Conformidade com o art.~28 da Resolução CNE/CP nº~1/2026~\cite{brasil2026cne1}}
   \scriptsize
   \setbeamerfont{block title}{size=\footnotesize}
   \setbeamerfont{block body}{size=\scriptsize}
@@ -391,10 +544,13 @@
       \end{exampleblock}
     \end{column}
   \end{columns}
+  \vspace{0.12cm}
+  \raggedleft\ifsreturnbutton{s14}{Voltar aos subprodutos}
+  \note{[Tempo: 45s | Origem: Cap. 3 e Declaração de Uso de IA] Deixar transparente o uso instrumental de IA na revisão e engenharia, enfatizando a autoria integral sobre o delineamento, rubrica e casos, além das tags Git imutáveis para reprodutibilidade independente.}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% BACKUP B5. INFERÊNCIA E SALVAGUARDAS DE PRODUÇÃO
+% B5. INFERÊNCIA E SALVAGUARDAS DE PRODUÇÃO
 % ------------------------------------------------------------------------------
 \begin{frame}{Backup B5 — Inferência e salvaguardas de produção}
   \hypertarget{b5}{}%
@@ -407,19 +563,20 @@
       \scriptsize
       \begin{tabular}{@{}l r@{}}
         \toprule
-        \textbf{Contraste em TCD final} & $p_{\text{Holm}}$ \\
+        \textbf{Contraste em $\text{TCD}_{\text{final}}$} & $p_{\text{Holm}}$ \\
         \midrule
-        $C_4-C_1$ & \textbf{0,0004} \\
-        $C_4-C_3$ & \textbf{0,0024} \\
-        $C_4-C_2$ & \textbf{0,0251} \\
-        $C_2-C_1$ & \textbf{0,0078} \\
-        $C_3-C_2$ & 0,2717 \\
-        $C_3-C_1$ & 0,5575 \\
+        $C_4 - C_1$ & \textbf{0,0004} \\
+        $C_4 - C_3$ & \textbf{0,0024} \\
+        $C_4 - C_2$ & \textbf{0,0251} \\
+        $C_2 - C_1$ & \textbf{0,0078} \\
+        $C_3 - C_2$ & 0,2717 \\
+        $C_3 - C_1$ & 0,5575 \\
         \bottomrule
       \end{tabular}
-      \vspace{0.12cm}
+      \slidefonte{Elaborado pelo autor (Cap. 5, \texttt{v1.0-coleta-n204-dossie}).}
+      \vspace{0.08cm}
       \begin{block}{Leitura inferencial}
-        Friedman: $\chi^2_F=23,10$, $gl=3$, $p=3,85\times10^{-5}$. Wilcoxon pareado exato, ajuste de Holm; $n=17$ casos.
+        Friedman: $\chi^2_F=23{,}10$, $gl=3$, $p=3{,}85\times10^{-5}$. Wilcoxon pareado exato, ajuste de Holm; $n=17$ casos.
       \end{block}
     \end{column}
     \begin{column}{0.42\textwidth}
@@ -431,10 +588,13 @@
       \end{block}
     \end{column}
   \end{columns}
+  \vspace{0.06cm}
+  \raggedleft\ifsreturnbutton{s9}{Voltar aos contrastes}
+  \note{[Tempo: 45s | Origem: Cap. 5 — Contrastes pareados] Apresentar os seis contrastes completos com Holm-Bonferroni, destacando que C2-C1 é significativo (0,0078) mas C3-C1 não (0,5575) e C3-C2 favorece C2 descritivamente (-14,22 p.p.). Reforçar a salvaguarda LGPD para produção.}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% BACKUP B6. INTEGRAÇÃO REAL E PROTOCOLO DE EXECUÇÃO
+% B6. INTEGRAÇÃO REAL E PROTOCOLO DE EXECUÇÃO
 % ------------------------------------------------------------------------------
 \begin{frame}{Backup B6 — Integração SUAP e protocolo experimental}
   \hypertarget{b6}{}%
@@ -444,7 +604,7 @@
   \setbeamerfont{block body}{size=\scriptsize}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \begin{block}{Teste 1 · SUAP real}
+      \begin{block}{Teste 1 $\cdot$ SUAP real}
         \begin{itemize}
           \item Autenticação JWT; perfil discente em 1.225 ms.
           \item Calendário em 260 ms; emissão e PDF em 111/68 ms.
@@ -462,19 +622,22 @@
         \end{itemize}
       \end{exampleblock}
       \begin{block}{Protocolo}
-        Preparação, piloto $N=8$, coleta $N=204$, análise pareada e auditoria F1–F6.\par
+        Preparação, piloto $N=8$, coleta $N=204$, análise pareada e auditoria F1--F6.\par
         \textit{Tags:} \texttt{v1.0-coleta-n204-codigo} / \texttt{v1.0-coleta-n204-dossie}.
       \end{block}
     \end{column}
   \end{columns}
+  \vspace{0.10cm}
+  \raggedleft\ifsreturnbutton{s4}{Voltar ao método}
+  \note{[Tempo: 45s | Origem: Cap. 3 e Cap. 4 — Teste 1] Detalhar os tempos reais de resposta da API REST do SUAP no Teste 1 e nomear as quatro ferramentas MCP expostas pelo servidor.}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% BACKUP B7. PILOTO E CALIBRAÇÃO DO ORÁCULO
+% B7. PILOTO E CALIBRAÇÃO DO ORÁCULO
 % ------------------------------------------------------------------------------
 \begin{frame}{Backup B7 — Piloto e calibração do oráculo}
   \hypertarget{b7}{}%
-  \framesubtitle{$N=8$ minutas sintéticas · calibração interna anterior à coleta principal}
+  \framesubtitle{$N=8$ minutas sintéticas $\cdot$ calibração interna anterior à coleta principal}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.31\textwidth}\metriccard{32/32}{subcritérios coincidentes}\end{column}
     \begin{column}{0.31\textwidth}\metriccard{16/16}{sinalizações TDP/TFC coincidentes}\end{column}
@@ -484,40 +647,63 @@
   \begin{alertblock}{Alcance do piloto}
     A concordância de 100\% compara o autor com o oráculo; não estima concordância entre avaliadores independentes.
   \end{alertblock}
+  \vspace{0.10cm}
+  \raggedleft\ifsreturnbutton{s4}{Voltar ao método}
+  \note{[Tempo: 45s | Origem: Cap. 5 — Estudo piloto] Esclarecer que os 100\% de concordância representam calibração interna cega (autor vs. oráculo), e não confiabilidade interavaliadores independente — ressalva importante em banca metodológica.}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% REFERÊNCIAS CITADAS NOS SLIDES
+% B8. AUDITORIA FORENSE F1–F6
 % ------------------------------------------------------------------------------
-% ------------------------------------------------------------------------------
-% BACKUP B8. AUDITORIA FORENSE F1–F6
-% ------------------------------------------------------------------------------
-\begin{frame}{Backup B8 — Auditoria forense: achados F1–F6}
+\begin{frame}{Backup B8 — Auditoria forense: achados F1--F6}
   \hypertarget{b8}{}%
-  \framesubtitle{Evidências da Tabela 20 do TCC; mecanismos observados na coleta, sem generalização além do modelo e dos casos avaliados}
+  \framesubtitle{Cap. 5 — Auditoria forense ($N = 204$); mecanismos observados na coleta, sem generalização além do modelo e dos casos avaliados}
   \scriptsize
   \setlength{\tabcolsep}{4pt}
   \begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}p{3.25cm} >{\raggedright\arraybackslash}X@{}}
     \toprule
     \textbf{Achado} & \textbf{Casos/condições} & \textbf{Evidência observada} \\
     \midrule
-    F1 · Schema Leakage & $C_1/C_3$, Trancamento & Exemplos nos metadados do schema/prompt (Arts. 24, 25 e 141) elevaram artificialmente $K_{\text{just}}$ a 90\% sem $N_1$. \\
-    F2 · Fixture Leakage & TRANC-09; PROF-03/04 em $C_1$ & Art. 26 aparecia no enunciado de TRANC-09; TCC/Estágio eram explícitos em PROF-03/04, permitindo $K_{\text{restr}}=11{,}76\%$ na linha de base. \\
-    F3 · Contraprova & TRANC-03 e Proficiência em $C_1/C_3$ & Sem exemplos dos Arts. 28 e 39, $K_{\text{just}}$ foi 0\% em Proficiência e houve citações normativas inventadas. \\
-    F4 · Proteção de $N_1$ & PROF-01/05/06/07, $C_1\to C_2$ & TFC caiu de 23,53\% para 0\%; TDP chegou a 100\% com contexto normativo. \\
-    F5 · Omissão estrutural & TRANC-07 em $C_3$; TRANC-10 em $C_4$ & Em 3 repetições de cada caso, faltou a chave raiz \texttt{identificacao\_discente}; $K_{\text{id}}=94{,}12\%$. \\
-    F6 · Erros de borda & PROF-05/07 em $C_4$ & PROF-05 ignorou reincidência; PROF-07 não somou $+1$ ao limite $15/30=50\%$. As falhas responderam por TFC de 11,76\% em $C_4$. \\
+    F1 $\cdot$ Schema Leakage & $C_1/C_3$, Trancamento & Exemplos nos metadados do schema/prompt (Arts. 24, 25 e 141) elevaram artificialmente $K_{\text{just}}$ a 90\% sem $N_1$. \\
+    F2 $\cdot$ Fixture Leakage & TRANC-09; PROF-03/04 em $C_1$ & Art. 26 aparecia no enunciado de TRANC-09; TCC/Estágio eram explícitos em PROF-03/04, permitindo $K_{\text{restr}}=11{,}76\%$ na linha de base. \\
+    F3 $\cdot$ Contraprova & TRANC-03 e Proficiência em $C_1/C_3$ & Sem exemplos dos Arts. 28 e 39, $K_{\text{just}}$ foi 0\% em Proficiência e houve citações normativas inventadas. \\
+    F4 $\cdot$ Proteção de $N_1$ & PROF-01/05/06/07, $C_1\to C_2$ & TFC caiu de 23,53\% para 0\%; TDP chegou a 100\% com contexto normativo. \\
+    F5 $\cdot$ Omissão estrutural & TRANC-07 em $C_3$; TRANC-10 em $C_4$ & Em 3 repetições de cada caso, faltou a chave raiz \texttt{identificacao\_discente}; $K_{\text{id}}=94{,}12\%$. \\
+    F6 $\cdot$ Erros de borda & PROF-05/07 em $C_4$ & PROF-05 ignorou reincidência; PROF-07 não somou $+1$ ao limite $15/30=50\%$. As falhas responderam por TFC de 11,76\% em $C_4$. \\
     \bottomrule
   \end{tabularx}
+  \slidefonte{Elaborado pelo autor a partir dos 204 registros brutos (Cap. 5, \texttt{v1.0-coleta-n204-dossie}).}
+  \vspace{0.06cm}
+  \raggedleft\ifsreturnbutton{s11}{Voltar à estratificação}
+  \note{[Tempo: 60s | Origem: Cap. 5 — Auditoria forense] Apresentar os seis fenômenos forenses documentados sem correção post hoc na coleta congelada N=204. Excelente resposta para perguntas do Prof. Solenir sobre vazamento em schema/prompt e limites de modelos compactos.}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% REFERÊNCIAS CITADAS NOS SLIDES
+% B9. TRABALHOS RELACIONADOS — COMPARAÇÃO OBJETIVA (Arquétipo 3)
 % ------------------------------------------------------------------------------
-\refsbegin
-\begin{frame}[allowframebreaks]{Referências Bibliográficas}
-  \hypertarget{refs}{}%
-  \printbibliography[heading=none]
+\begin{frame}{Backup B9 — Trabalhos Relacionados: Comparação Objetiva}
+  \hypertarget{b9}{}%
+  \framesubtitle{Critérios verificáveis com rótulo textual e cor (WCAG 1.4.1)}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X c c c c@{}}
+    \toprule
+    \textbf{Trabalho} & \textbf{LLM / RAG} & \textbf{Normas} & \textbf{Dados discentes} & \textbf{Avaliação de minuta} \\
+    \midrule
+    \textcite{feitoza2021} & \ifsbadge[neutro]{Não trata} & \ifsbadge[aviso]{Parcial} & \ifsbadge[neutro]{Não trata} & \ifsbadge[neutro]{Não trata} \\
+    \textcite{silva2022} & \ifsbadge[neutro]{Não trata} & \ifsbadge[aviso]{Parcial} & \ifsbadge[neutro]{Não trata} & \ifsbadge[neutro]{Não trata} \\
+    \textcite{oliveira2025} & \ifsbadge[verde]{Atende} & \ifsbadge[aviso]{Parcial} & \ifsbadge[neutro]{Não trata} & \ifsbadge[neutro]{Não trata} \\
+    \textcite{cabral2025} & \ifsbadge[verde]{Atende} & \ifsbadge[verde]{Atende} & \ifsbadge[neutro]{Não trata} & \ifsbadge[neutro]{Não trata} \\
+    \textcite{honorato2026} & \ifsbadge[verde]{Atende} & \ifsbadge[verde]{Atende} & \ifsbadge[neutro]{Não trata} & \ifsbadge[neutro]{Não trata} \\
+    \textcite{neves2024} & \ifsbadge[verde]{Atende} & \ifsbadge[verde]{Atende} & \ifsbadge[aviso]{Parcial} & \ifsbadge[neutro]{Não trata} \\
+    \midrule
+    \textbf{Este TCC} & \ifsbadge[verde]{Atende} & \ifsbadge[verde]{Atende} & \ifsbadge[verde]{Atende} & \ifsbadge[verde]{Atende} \\
+    \bottomrule
+  \end{tabularx}
+  \slidefonte{Elaborado pelo autor com base no Cap. 2 (seção de Trabalhos Relacionados).}
+  \vspace{0.10cm}
+  \raggedleft\ifsreturnbutton{s2}{Voltar ao problema}
+  \note{[Tempo: 60s | Origem: Cap. 2 — Trabalhos Relacionados] Mostrar de forma direta a evolução da literatura: árvores de decisão e PLN clássico (Feitoza, Silva), RAG sobre manuais e regulamentos (Oliveira, Cabral), RAG híbrido com planilhas (Honorato et al.) e proposta arquitetural não implementada ao SIGAA (Neves). Apenas este TCC integra normas estruturadas e dados discentes via MCP e avalia a minuta por oráculo determinístico (TCD, TDP e TFC).}
 \end{frame}
 
 \backupend
