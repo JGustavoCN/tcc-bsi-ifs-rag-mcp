@@ -2,10 +2,12 @@
   "schemaVersion": "1.0",
   "defesa": {
     "status": "Agendada",
-    "data": "2027-01-07",
-    "horario": "20:00",
-    "local": "Videoconferência (Google Meet: https://meet.google.com/fyp-iidv-xpr)",
-    "modalidade": "Online"
+    "data": "07 de janeiro de 2027",
+    "horario": "20h",
+    "modalidade": "Online",
+    "local": "Videoconferência (Google Meet)",
+    "link": "https://meet.google.com/fyp-iidv-xpr",
+    "nota": ""
   },
   "membros": [
     {
