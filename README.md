@@ -76,8 +76,9 @@ Esta monografia investiga experimentalmente o efeito da disponibilização de **
 │   ├── anexos/                  # Anexos institucionais
 │   └── figuras/                 # Diagramas Mermaid (.mmd/.pdf), gráficos e capturas
 ├── slides/
-│   ├── apresentacao.tex         # Slides Beamer 16:9 da defesa
-│   └── tema-ifs.sty             # Tema visual institucional do IFS
+│   ├── apresentacao.tex         # Slides Beamer 16:9 da defesa (sem e com notas)
+│   ├── tema-ifs.sty             # Tema visual institucional do IFS + painel \ifsnota*
+│   └── resources/               # Ativos versionáveis exclusivos dos slides (ex.: demo.mp4)
 ├── resources/
 │   ├── experimento/             # Dossiês dos Testes 1, 2 e 3 + logs congelados (N=204)
 │   ├── metodologia/             # Protocolo experimental, rubrica TCD e casos sintéticos
@@ -110,8 +111,10 @@ Esta monografia investiga experimentalmente o efeito da disponibilização de **
 | **Auditoria online de referências (DOIs e retratações)** | `.\make.bat check-refs --strict` | `make check-refs ARGS="--strict"` |
 | **Inspeção visual em PNG** | `.\make.bat preview 1-5` | `make preview PAGES=1-5` |
 | **Relatório visual de diferenças (`diff.html`)** | `.\make.bat diff --html` | `make diff ARGS="--html"` |
-| **Compilar slides da defesa (`slides/build/apresentacao.pdf`)** | `.\make.bat slides` | `make slides` |
-| **Auditoria estrita dos slides Beamer** | `.\make.bat slides-check --strict` | `make slides-check ARGS="--strict"` |
+| **Compilar slides sem notas (`slides/build/apresentacao/apresentacao.pdf`)** | `.\make.bat slides` | `make slides` |
+| **Compilar slides com notas (`secondscreen` 32:9 ou `intercalado` 16:9)** | `.\make.bat slides-notas [intercalado]` | `make slides-notas [NOTES_MODE=intercalado]` |
+| **Auditoria estrita dos slides (normal + notas)** | `.\make.bat slides-check --all --strict` | `make slides-check ARGS="--all --strict"` |
+| **Pipeline completo dos slides + roteiro (`slides/build/roteiro-fala.md`)** | `.\make.bat slides-all --strict` | `make slides-all ARGS="--strict"` |
 | **Ecossistema da banca (`banca.json` e dossiês)** | `.\make.bat banca init` | `make banca ARGS="init"` |
 | **Portal Web 2.0 (`public/`)** | `.\make.bat portal` | `make portal` |
 | **Simular atualização do template (3 Zonas)** | `.\make.bat update --dry-run` | `make update ARGS="--dry-run"` |

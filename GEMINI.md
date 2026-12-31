@@ -19,7 +19,7 @@ As diretrizes operacionais completas, permissões de autonomia, comandos do Make
    - Para diagramas Mermaid: `make figures` (ou `.\make.bat figures`).
    - Para auditoria de layout/ABNT: `make check` / `--strict` (ou `.\make.bat check --strict`).
    - Para auditoria de referências/DOIs: `make check-refs` / `--strict` (ou `.\make.bat check-refs --strict`).
-   - Para slides e roteiro: `make slides-all` / `make slides-check` (ou `.\make.bat slides-all`).
+   - Para slides (sem/com notas) e roteiro: `make slides-all ARGS="--strict"` / `make slides-notas` / `make slides-check ARGS="--all --strict"` (ou `.\make.bat slides-all --strict`).
    - Para banca examinadora: `make banca init|fetch|import-lattes|sync|crossref`.
    - Para atualizar o template: `make update` (ou `.\make.bat update --dry-run`).
    - Para pipeline completo: `make all` (ou `.\make.bat all`).

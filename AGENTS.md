@@ -68,9 +68,9 @@ Sempre utilize o Makefile (ou `make.bat` no Windows). **Nunca execute comandos m
 | `.\make.bat check --json` | `make check --json` | Retorna o status de auditoria em JSON compacto com `layoutAudit` e `acronymsAudit` (ideal para IAs). |
 | `.\make.bat check --floats` | `make check-floats` | Exibe o catálogo completo de todas as tabelas e figuras e suas páginas reais no PDF. |
 | `.\make.bat check-refs` / `--strict` | `make check-refs` / `ARGS="--strict"` | Auditoria online determinística de `src/referencias.bib` (CrossRef/OpenAlex/DataCite/arXiv/IBICT): DOIs e retratações. |
-| `.\make.bat slides` / `slides-all` | `make slides` / `make slides-all` | Compila slides Beamer 16:9 e executa pipeline (`slides` → `slides-check` → `slides-roteiro` → `slides-clean`). |
-| `.\make.bat slides-check` / `--strict` | `make slides-check` / `ARGS="--strict"` | Audita slides Beamer: log, ativos, hyperlinks, `\slidefonte`, `\note` (15–20 min) e metadados. |
-| `.\make.bat slides-roteiro` | `make slides-roteiro` | Gera roteiro de fala em Markdown a partir das notas (`\note{...}`) dos slides. |
+| `.\make.bat slides` / `slides-notas` / `slides-all` | `make slides` / `slides-notas` / `slides-all` | Compila slides Beamer sem/com notas (`secondscreen` 32:9 ou `intercalado` 16:9) e executa pipeline (`slides` → `slides-notas` → `slides-check --all` → `slides-roteiro` → `slides-clean`). |
+| `.\make.bat slides-check` / `--all --strict` | `make slides-check` / `ARGS="--all --strict"` | Audita slides Beamer (`normal`, `notas`, `secondscreen`, `intercalado`, `all`): log, MD5, ativos, vídeos, geometria, hyperlinks, `\slidefonte`, `\ifsnota`/`\note` (15–20 min) e metadados. |
+| `.\make.bat slides-roteiro` | `make slides-roteiro` | Gera roteiro de fala em `slides/build/roteiro-fala.md` a partir de `\ifsnota` / `\note`. |
 | `.\make.bat banca init\|fetch\|import-lattes\|sync\|crossref` | `make banca ARGS="..."` | Ecossistema da banca: OpenAlex/ORCID/CrossRef, ingestão local do Lattes, sincronia com `src/metadados.tex` e cruzamento com `.bib`. |
 | `.\make.bat doctor` | `make doctor` | Diagnostica ferramentas, pacotes LaTeX e capacidades disponíveis no ambiente. |
 | `.\make.bat preview [pags]` | `make preview ARGS="..."` | Converte páginas do PDF em imagens PNG (`cache/previews/`) para inspeção visual rápida via `view_file`. |
