@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Nome Completo** | José Solenir Lima Figuerêdo |
 | **Papel na Banca** | Membro Titular 2 (Avaliador Interno) |
-| **Titulação para `metadados.tex`** | `Prof. Me. José Solenir Lima Figuerêdo` *(confirmar conclusão formal da dissertação UEFS 2025 registrada no Google Scholar)* |
+| **Titulação para `metadados.tex`** | `Prof. Me. José Solenir Lima Figuerêdo` |
 | **Vínculo Atual** | Professor no Instituto Federal de Sergipe (IFS) *(conforme Google Scholar)* |
 | **Áreas no Google Scholar** | Artificial Intelligence; Machine Learning; Deep Learning; Computer Vision; Information Retrieval |
 | **E-mail verificado (Scholar)** | `ecomp.uefs.br` |
@@ -26,7 +26,7 @@ Possui experiência prévia na indústria como Desenvolvedor de Software (Luby T
 
 | Período | Grau / Curso | Instituição | Detalhes / Trabalho / Orientação |
 | :--- | :--- | :--- | :--- |
-| **2023 – 2025** | Mestrado em Ciência da Computação *(no Lattes de 03/2025 constava em andamento; dissertação registrada em 2025 no Scholar)* | Universidade Estadual de Feira de Santana (UEFS) | **Dissertação (Scholar, 2025):** *Aprendizado auto-supervisionado para classificação e recuperação de imagens histopatológicas*. **Orientador:** Rodrigo Tripodi Calumby. Bolsista CAPES (Dedicação Exclusiva). |
+| **2023 – 2025** | Mestrado em Ciência da Computação | Universidade Estadual de Feira de Santana (UEFS) | **Dissertação (Scholar, 2025):** *Aprendizado auto-supervisionado para classificação e recuperação de imagens histopatológicas*. **Orientador:** Rodrigo Tripodi Calumby. Bolsista CAPES (Dedicação Exclusiva). |
 | **2024 – 2024** | Especialização em Big Data | Faculdade Iguaçu | *Lato sensu* (TCC opcional conforme Res. CNE/CES 01/2018). |
 | **2024 – 2024** | Especialização em Inteligência Artificial | Faculdade Iguaçu | *Lato sensu* (TCC opcional conforme Res. CNE/CES 01/2018). |
 | **2014 – 2021** | Graduação em Engenharia de Computação | Universidade Estadual de Feira de Santana (UEFS) | **Título:** *Deep Learning e Fusão de Dados para Detecção Precoce de Depressão em Redes Sociais*. **Orientadora:** Ana Lúcia Lima Marreiros Maia. |
@@ -125,10 +125,3 @@ Possui experiência prévia na indústria como Desenvolvedor de Software (Luby T
 - **2020:** Menção Honrosa — XX Simpósio Brasileiro de Computação Aplicada à Saúde (SBCAS) (*On Text Preprocessing for Early Detection of Depression on Social Media*).
 - **2013:** 13º Prêmio Escola Voluntária — Fundação Itaú e Rede Bandeirantes.
 
----
-
-## 8. Mapeamento Estratégico para a Defesa do TCC
-
-1. **Recuperação da Informação (IR) e Arquitetura RAG (Cap. 2, Cap. 3 e Cap. 4):** Especialista direto em IR e eficácia de sistemas de recuperação (SBBD/JIDM/ERBASE). Pode aprofundar perguntas sobre: (a) a escolha da **Dupla Camada Semântica em JSON** em vez de recuperação vetorial densa/híbrida e como escalaria para centenas de regulamentos (`RF-11`); e (b) a justificativa metodológica na **Seção 3.6** de não usar métricas clássicas de *ranking* (MAP, NDCG) nem avaliadores LLM-as-a-Judge (RAGAS) em favor de TCD/TDP/TFC.
-2. **PLN, Pré-processamento, Explicabilidade (XAI) e Rubrica (Cap. 3 e Cap. 5):** Trabalha com PLN, pré-processamento textual e explicabilidade (LIME/JIDM 2025). Tende a avaliar a clareza da rubrica determinística do oráculo (`N=8` piloto com 100% de concordância cega), a interpretabilidade do parecer/justificativa gerada ao aluno e a origem do fenômeno de *schema leakage* (`F4`/`F5`).
-3. **Qualidade de Software, Reprodutibilidade e LGPD (Cap. 3 e Cap. 4):** Possui experiência prática em desenvolvimento, detecção de *bad smells* (KDMiLe 2021), reprodutibilidade científica e formação em LGPD — pontos diretamente endereçados pela tipagem estrita TypeScript/Zod, suítes automatizadas, repositório congelado por tags (`v1.0-*`) e anonimização/minimização de dados na integração com o SUAP.

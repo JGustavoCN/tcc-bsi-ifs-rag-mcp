@@ -63,3 +63,7 @@ docs/banca/privado/
 docs/banca/lattes/
 docs/normas/*.pdf
 !docs/normas/brasil2026cne1-diretrizes-ia-educacao.pdf
+
+# Acervo bibliográfico local (livros/artigos protegidos por copyright não sobem ao Git; preserva README.md)
+resources/references/**/*.pdf
+resources/*.pdf

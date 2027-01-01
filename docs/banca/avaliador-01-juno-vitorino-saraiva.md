@@ -94,10 +94,3 @@ Graduado em Engenharia de Computação pela Universidade Federal do Ceará (UFC)
 - **2009:** Menção Honrosa na XVII Olimpíada Cearense de Ciências — Física 3 (UFC).
 - **2009:** Menção Honrosa na XVII Olimpíada Cearense de Ciências — Química 2 (UFC).
 
----
-
-## 7. Mapeamento Estratégico para a Defesa do TCC
-
-1. **Rigor Estatístico e Delineamento Experimental (Cap. 3 e Cap. 5):** Como pesquisador de alto rigor matemático/IEEE (otimização e avaliação quantitativa), tende a examinar a unidade amostral independente ($n = 17$ vs. $k = 3$ repetições teste-reteste sem pseudorreplicação), a opção por Friedman + Wilcoxon pareado com correção de Holm (em vez de ANOVA paramétrica) e o cuidado de tratar a interação $N \times D$ como padrão descritivo não aditivo.
-2. **Computação Inteligente e Limitações de LLMs (Cap. 2, Cap. 4 e Cap. 5):** Leciona *Computação Inteligente*; pode questionar a escolha do modelo compacto (`gemini-3.5-flash-lite`, `thinkingLevel: LOW`), o custo computacional (latência e consumo de tokens de $C_1$ a $C_4$) e por que o raciocínio aritmético de prazos falhou em Proficiência (`F1–F3`).
-3. **Interação Humano-Computador — IHC (Cap. 4 e Cap. 5):** Leciona *Introdução à IHC*; tende a avaliar a proposta da Folha Única A4, os critérios WCAG 2.2 Nível AA, o ciclo *Human-in-the-Loop* (`<ModelContext>` / `useSendFollowUp`) e a limitação assumida de ainda não ter executado teste de usabilidade com discentes reais.
