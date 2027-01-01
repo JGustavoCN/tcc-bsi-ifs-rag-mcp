@@ -11,9 +11,9 @@
 
 | Papel na Banca | Nome Completo | Titulação Sugerida (ABNT/IFS) | Vínculo Institucional | Dossiê Individual |
 | :--- | :--- | :--- | :--- | :--- |
-| **Orientador (Presidente)** | Diego Armando de Oliveira Meneses | `Prof. Me. Diego Armando de Oliveira Meneses` *(Doutorando em Ciência da Informação — UFS)* | IFS — *Campus* Lagarto | [orientador-diego-armando-de-oliveira-meneses.md](file:///c:/Projetos/latex/project-tcc/docs/banca/orientador-diego-armando-de-oliveira-meneses.md) |
-| **Membro Titular 1** | Juno Vitorino Saraiva | `Prof. Dr. Juno Vitorino Saraiva` | IFS — *Campus* Lagarto | [avaliador-01-juno-vitorino-saraiva.md](file:///c:/Projetos/latex/project-tcc/docs/banca/avaliador-01-juno-vitorino-saraiva.md) |
-| **Membro Titular 2** | José Solenir Lima Figuerêdo | `Prof. Me. José Solenir Lima Figuerêdo` | IFS — *Campus* Lagarto | [avaliador-02-jose-solenir-lima-figueredo.md](file:///c:/Projetos/latex/project-tcc/docs/banca/avaliador-02-jose-solenir-lima-figueredo.md) |
+| **Orientador (Presidente)** | Diego Armando de Oliveira Meneses | `Prof. Me. Diego Armando de Oliveira Meneses` *(Doutorando em Ciência da Informação — UFS)* | IFS — *Campus* Lagarto | [orientador-diego-armando-de-oliveira-meneses.md](./orientador-diego-armando-de-oliveira-meneses.md) |
+| **Membro Titular 1** | Juno Vitorino Saraiva | `Prof. Dr. Juno Vitorino Saraiva` | IFS — *Campus* Lagarto | [avaliador-01-juno-vitorino-saraiva.md](./avaliador-01-juno-vitorino-saraiva.md) |
+| **Membro Titular 2** | José Solenir Lima Figuerêdo | `Prof. Me. José Solenir Lima Figuerêdo` | IFS — *Campus* Lagarto | [avaliador-02-jose-solenir-lima-figueredo.md](./avaliador-02-jose-solenir-lima-figueredo.md) |
 
 ---
 

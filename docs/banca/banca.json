@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "defesa": {
     "status": "Agendada",
     "data": "07 de janeiro de 2027",
@@ -31,10 +31,48 @@
         "homepage": ""
       },
       "metricas": {
-        "obras": 0,
-        "citacoes": 0
+        "obras": 6,
+        "citacoes": 4
       },
-      "publicacoesChave": []
+      "publicacoesChave": [
+        {
+          "titulo": "PROTÓTIPO EXPERIMENTAL EM REALIDADE VIRTUAL PARA ESTUDOS DA PERCEPÇÃO ESPACIAL DE USUÁRIO COM VISÃO MONOCULAR.",
+          "ano": 2026,
+          "venue": "",
+          "doi": "10.17648/eneac-2026-230079"
+        },
+        {
+          "titulo": "DOMÍNIOS DA TECNOLOGIA DA INFORMAÇÃO E COMUNICAÇÃO NA PROMOÇÃO E ATENÇÃO PRIMÁRIA À SAÚDE",
+          "ano": 2019,
+          "venue": "",
+          "doi": "10.22533/at.ed.9871926118"
+        },
+        {
+          "titulo": "Archealth : enterprise architecture framework para sistemas telehealth baseados em tv digital interativa",
+          "ano": 2016,
+          "venue": "Americanae (AECID Library)",
+          "doi": ""
+        },
+        {
+          "titulo": "Technology assessment: Interactive digital TV applied to telehealth",
+          "ano": 2016,
+          "venue": "Euro American Conference on Telematics and Information Systems",
+          "doi": "10.1109/eatis.2016.7520095"
+        },
+        {
+          "titulo": "ANÁLISE DAS TAXONOMIAS DE TELESSAÚDE E TELEMEDICINA: UMA REVISÃO SISTEMÁTICA DA LITERATURA",
+          "ano": 2015,
+          "venue": "Antonella Carvalho de Oliveira eBooks",
+          "doi": "10.22533/at.ed.0121919037"
+        },
+        {
+          "titulo": "APAI: Uma Proposta de Framework para Análise e Projeto de Aplicações Interativas para TV Digital.",
+          "ano": 2013,
+          "venue": "CEUR Workshop Proceedings",
+          "doi": ""
+        }
+      ],
+      "dossie": "orientador-diego-armando-de-oliveira-meneses.md"
     },
     {
       "id": "banca1",
@@ -52,15 +90,65 @@
       ],
       "links": {
         "lattes": "http://lattes.cnpq.br/2574782084008151",
-        "orcid": "",
+        "orcid": "0000-0001-5044-6009",
         "scholar": "",
         "homepage": ""
       },
       "metricas": {
-        "obras": 0,
-        "citacoes": 0
+        "obras": 20,
+        "citacoes": 56
       },
-      "publicacoesChave": []
+      "publicacoesChave": [
+        {
+          "titulo": "Meninas na Computação: uma Revisão da Literatura sobre Barreiras e Estratégias de Inclusão no Nordeste Brasileiro",
+          "ano": 2026,
+          "venue": "",
+          "doi": "10.5753/erbase.2026.32227"
+        },
+        {
+          "titulo": "Integrating Aerial and Ground Users: Deep Reinforcement Learning and Convex Optimization for Data Power Control in Cell-Free Networks",
+          "ano": 2026,
+          "venue": "IEEE Transactions on Vehicular Technology",
+          "doi": "10.1109/tvt.2026.3651962"
+        },
+        {
+          "titulo": "Zone-Based Interference Management for Underlay Spectrum Sharing in Cell-Free Networks",
+          "ano": 2026,
+          "venue": "Anais de XXXV Simpósio Brasileiro de Telecomunicações e Processamento de Sinais",
+          "doi": "10.14209/sbrt.2026.1571291510"
+        },
+        {
+          "titulo": "Precoding Strategies for Network Coexistence and Interference Mitigation on Licensed Spectrum",
+          "ano": 2025,
+          "venue": "IEEE Virtual Conference on Communications (VCC)",
+          "doi": "10.1109/vcc67261.2025.11351080"
+        },
+        {
+          "titulo": "Enhancing Energy Efficiency of D-MIMO Networks: Scalable Clustering and Deep Learning-Based Power Control",
+          "ano": 2025,
+          "venue": "International Symposium on Modeling and Optimization in Mobile, Ad Hoc, and Wireless Networks (WiOpt)",
+          "doi": "10.23919/wiopt66569.2025.11123402"
+        },
+        {
+          "titulo": "Power Control and Clustering for Terrestrial and Aerial Users in D-MIMO Networks",
+          "ano": 2024,
+          "venue": "Workshop on Communication Networks and Power Systems (WCNPS)",
+          "doi": "10.1109/wcnps65035.2024.10814221"
+        },
+        {
+          "titulo": "Adaptive Power Management for Maximizing Spectral Efficiency and QoS in Cell-Free Systems",
+          "ano": 2024,
+          "venue": "International Symposium on Wireless Communication Systems",
+          "doi": "10.1109/iswcs61526.2024.10639066"
+        },
+        {
+          "titulo": "Optimizing power control in centralized and distributed MIMO Networks: strategies and solutions",
+          "ano": 2024,
+          "venue": "Repositório Institucional da Universidade Federal do Ceará (UFC)",
+          "doi": ""
+        }
+      ],
+      "dossie": "avaliador-01-juno-vitorino-saraiva.md"
     },
     {
       "id": "banca2",
@@ -79,15 +167,65 @@
       ],
       "links": {
         "lattes": "http://lattes.cnpq.br/2587393949674134",
-        "orcid": "",
+        "orcid": "0000-0003-1892-3455",
         "scholar": "https://scholar.google.com/citations?user=3IyLRdkAAAAJ",
         "homepage": ""
       },
       "metricas": {
-        "obras": 0,
-        "citacoes": 0
+        "obras": 28,
+        "citacoes": 229
       },
-      "publicacoesChave": []
+      "publicacoesChave": [
+        {
+          "titulo": "Enhancing COVID-19 Prognosis Prediction with Machine Learning and LIME Explanation",
+          "ano": 2025,
+          "venue": "Journal of Information and Data Management",
+          "doi": ""
+        },
+        {
+          "titulo": "Harnessing Self-Supervised Features for Histopathological Image Retrieval and Classification Through Efficient Fine-Tuning",
+          "ano": 2025,
+          "venue": "",
+          "doi": "10.5753/sbcas.2025.7677"
+        },
+        {
+          "titulo": "GDRF: An Innovative Graph-Based Rank Fusion Method for Enhancing Diversity in Image Metasearch",
+          "ano": 2025,
+          "venue": "Journal of Information and Data Management",
+          "doi": ""
+        },
+        {
+          "titulo": "Early Cardiovascular Risk Prediction in Quilombola Afro-descendants: A Data-Driven Approach",
+          "ano": 2024,
+          "venue": "Anais do Symposium on Knowledge Discovery, Mining and Learning (KDMiLe)",
+          "doi": "10.5753/kdmile.2024.244746"
+        },
+        {
+          "titulo": "(In)visibilidade da Diversidade nos Cursos Presenciais de Computação e Tecnologias da Informação e Comunicação: Um Panorama das Universidades Públicas da Bahia",
+          "ano": 2024,
+          "venue": "",
+          "doi": "10.5753/educomp.2024.237512"
+        },
+        {
+          "titulo": "Machine Learning for Soil Attribute Prediction: An Effectiveness and Dimensionality Reduction Analysis",
+          "ano": 2023,
+          "venue": "Congresso Brasileiro de Agroinformática (SBIAGRO)",
+          "doi": "10.5753/sbiagro.2023.26572"
+        },
+        {
+          "titulo": "Towards Effective and Reliable Data-driven Prognostication: An Application to COVID-19",
+          "ano": 2023,
+          "venue": "",
+          "doi": "10.5753/kdmile.2023.232894"
+        },
+        {
+          "titulo": "A Novel Graph-based Diversity-aware Rank Fusion Method Applied to Image Metasearch",
+          "ano": 2023,
+          "venue": "Simpósio Brasileiro de Bancos de Dados (SBBD)",
+          "doi": "10.5753/sbbd.2023.233400"
+        }
+      ],
+      "dossie": "avaliador-02-jose-solenir-lima-figueredo.md"
     }
   ]
 }
